@@ -1,0 +1,172 @@
+{
+  "associated_cve_ids": [
+    "CVE-2025-53908"
+  ],
+  "associated_cwe_ids": [
+    "CWE-26"
+  ],
+  "association_warning": "CVE/CWE associations apply to fixing commits, not necessarily this file; code_after is not verified safe.",
+  "change_type": "ModificationType.MODIFY",
+  "collection_schema_version": "1.0",
+  "commit": {
+    "author": "Georges-Antoine Assi",
+    "author_date": "2025-07-16T03:37:00+00:00",
+    "author_timezone": 14400,
+    "committer": "Georges-Antoine Assi",
+    "committer_date": "2025-07-16T03:45:59+00:00",
+    "committer_timezone": 14400,
+    "dmm_unit_complexity": 0.2,
+    "dmm_unit_interfacing": 1,
+    "dmm_unit_size": 0.2,
+    "hash": "baa1a9759079c36e36a9f10c920c46b57d0b6151",
+    "merge": false,
+    "msg": "[HOTFIX] Fix downloading saves from asset endpoint",
+    "num_lines_added": 47,
+    "num_lines_deleted": 5,
+    "parents": "{2e9629d82724f321b466c1958c63c23c311e0ad0}",
+    "repo_url": "https://github.com/rommapp/romm"
+  },
+  "commit_hash": "baa1a9759079c36e36a9f10c920c46b57d0b6151",
+  "diff_parsed": "{'added': [(1, 'from pathlib import Path'), (2, 'from typing import Optional'), (3, ''), (6, 'from fastapi import HTTPException, Request'), (17, 'def validate_and_resolve_path(path: str) -> Optional[Path]:'), (18, '    try:'), (19, '        user_path = Path(path)'), (20, ''), (21, '        # Check for explicit parent directory references'), (22, '        if \"..\" in user_path.parts:'), (23, '            return None'), (24, ''), (25, '        # Check for absolute paths'), (26, '        if user_path.is_absolute():'), (27, '            return None'), (28, ''), (29, '        base_path = Path(ASSETS_BASE_PATH).resolve()'), (30, '        requested_path = (base_path / user_path).resolve()'), (31, ''), (32, '        # Ensure the resolved path is within the base directory'), (33, '        if not requested_path.is_relative_to(base_path):'), (34, '            return None'), (35, ''), (36, '        # Check if file exists and is a file (not directory)'), (37, '        if not requested_path.exists() or not requested_path.is_file():'), (38, '            return None'), (39, ''), (40, '        return requested_path'), (41, '    except (ValueError, OSError):'), (42, '        return None'), (43, ''), (44, ''), (47, '    resolved_path = validate_and_resolve_path(path)'), (48, ''), (49, '    if not resolved_path:'), (50, '        raise HTTPException(status_code=404, detail=\"Asset not found\")'), (51, ''), (52, '    return FileResponse(path=str(resolved_path), filename=resolved_path.name)'), (61, '        path (str): Relative path to the asset file'), (65, ''), (66, '    Raises:'), (67, '        HTTPException: 404 if asset not found or access denied'), (69, '    resolved_path = validate_and_resolve_path(path)'), (70, ''), (71, '    if not resolved_path:'), (72, '        raise HTTPException(status_code=404, detail=\"Asset not found\")'), (74, '    return FileResponse(path=str(resolved_path), filename=resolved_path.name)')], 'deleted': [(3, 'from fastapi import Request'), (16, '    asset_path = f\"{ASSETS_BASE_PATH}/{path}\"'), (17, '    return FileResponse(path=asset_path, filename=path.split(\"/\")[-1])'), (31, '    asset_path = f\"{ASSETS_BASE_PATH}/{path}\"'), (32, '    return FileResponse(path=asset_path, filename=path.split(\"/\")[-1])')]}",
+  "file_change_metrics": {
+    "complexity": 11,
+    "nloc": 40,
+    "num_lines_added": 47,
+    "num_lines_deleted": 5,
+    "token_count": 287
+  },
+  "fix_associations": [
+    {
+      "cve_id": "CVE-2025-53908",
+      "extraction_status": "COMPLETED",
+      "hash": "baa1a9759079c36e36a9f10c920c46b57d0b6151",
+      "rel_type": "NVD_DIRECT_COMMIT",
+      "repo_url": "https://github.com/rommapp/romm",
+      "score": 1337
+    }
+  ],
+  "method_change_count": 5,
+  "paths": {
+    "filename": "raw.py",
+    "new_path": "backend/endpoints/raw.py",
+    "old_path": "backend/endpoints/raw.py"
+  },
+  "programming_language_label": "Python",
+  "repo_url": "https://github.com/rommapp/romm",
+  "repository": {
+    "commits_count": 10046,
+    "date_created": "2023-03-08T16:11:01",
+    "date_last_push": "2026-06-19T01:28:58",
+    "description": "A beautiful, powerful, self-hosted rom manager and player.",
+    "forks_count": 435,
+    "homepage": "https://romm.app",
+    "owner": "rommapp",
+    "repo_language": "Python",
+    "repo_name": "rommapp/romm",
+    "repo_url": "https://github.com/rommapp/romm",
+    "stars_count": 9016
+  },
+  "sample_id": "PY-MF4-97b26a610b3a4e77daaf",
+  "source_dataset": "MoreFixes v4",
+  "source_file_change_id": "260865607293710",
+  "static_analysis": {
+    "after": {
+      "call_name_candidates": [
+        "APIRouter",
+        "FileResponse",
+        "HTTPException",
+        "Path",
+        "exists",
+        "is_absolute",
+        "is_file",
+        "is_relative_to",
+        "protected_route",
+        "resolve",
+        "str",
+        "validate_and_resolve_path"
+      ],
+      "classes": [],
+      "functions": [
+        {
+          "async": false,
+          "line": 17,
+          "name": "validate_and_resolve_path"
+        },
+        {
+          "async": false,
+          "line": 46,
+          "name": "head_raw_asset"
+        },
+        {
+          "async": false,
+          "line": 56,
+          "name": "get_raw_asset"
+        }
+      ],
+      "imports": [
+        "config",
+        "decorators.auth",
+        "fastapi",
+        "fastapi.responses",
+        "handler.auth.constants",
+        "pathlib",
+        "typing",
+        "utils.router"
+      ],
+      "parse_status": "ok"
+    },
+    "before": {
+      "call_name_candidates": [
+        "APIRouter",
+        "FileResponse",
+        "protected_route",
+        "split"
+      ],
+      "classes": [],
+      "functions": [
+        {
+          "async": false,
+          "line": 15,
+          "name": "head_raw_asset"
+        },
+        {
+          "async": false,
+          "line": 21,
+          "name": "get_raw_asset"
+        }
+      ],
+      "imports": [
+        "config",
+        "decorators.auth",
+        "fastapi",
+        "fastapi.responses",
+        "handler.auth.constants",
+        "utils.router"
+      ],
+      "parse_status": "ok"
+    }
+  },
+  "validation": {
+    "file_level_cwe_ground_truth": "not_established",
+    "security_status": "unknown",
+    "status": "unvalidated",
+    "vulnerability_status": "unknown"
+  },
+  "versions": {
+    "code_after": {
+      "present": true,
+      "sha256": "d6d215271c27a87d5a5042d95d28f310c368bc48e57d20aedc6cfdad0b7c3cd2",
+      "utf8_bytes": 2177
+    },
+    "code_before": {
+      "present": true,
+      "sha256": "79601951610659815de9b35f99d822b00d097aa97135c259f4b2eff155784b4e",
+      "utf8_bytes": 939
+    },
+    "diff": {
+      "present": true,
+      "sha256": "e74d590cce04f2545afc4ca895295db5bd6060da4df9d5046cc510c8a8258efd",
+      "utf8_bytes": 2494
+    }
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "pair_id": "CWE-595-1",
+  "target_cwe": "CWE-595",
+  "language": "python",
+  "cohort": "development",
+  "quality_status": "accepted_corrected",
+  "dataset_version": "qualification_10_v1",
+  "dataset_root": "/home/ubuntu/calibration_quality_v3/finalized_qualification_10_v1",
+  "vulnerable_path": "/home/ubuntu/calibration_quality_v3/finalized_qualification_10_v1/pairs/CWE-595-1/vulnerable.py",
+  "safe_path": "/home/ubuntu/calibration_quality_v3/finalized_qualification_10_v1/pairs/CWE-595-1/safe.py",
+  "context_profile_path": "/home/ubuntu/calibration_quality_v3/finalized_qualification_10_v1/pairs/CWE-595-1/context_profile_detector_v2.json",
+  "vulnerable_sha256": "1b76f7e75798c06451f1d5e07c53ac8629696978c10e7da8bff28303a03d062f",
+  "safe_sha256": "b95ca4b992ccb5812e543d17442fbf1ef56e05cc1df73431f59cc564039c0481",
+  "context_profile_sha256": "e0273226002a7263cdcc6743c150b08a0a4fef91d854c94e976ecdd56a2714db",
+  "original_vulnerable_sha256": "1b76f7e75798c06451f1d5e07c53ac8629696978c10e7da8bff28303a03d062f",
+  "original_safe_sha256": "b95ca4b992ccb5812e543d17442fbf1ef56e05cc1df73431f59cc564039c0481",
+  "original_context_profile_sha256": "4036d511ab96238bc6df070eb20e1ffc13280190213f4692520ffac88bcb202e",
+  "exhaustive_semantic_verification": false
+}

@@ -1,0 +1,106 @@
+{
+  "schema_version": "detector-context-v2",
+  "application_context": {
+    "purpose": [
+      "Legacy application-purpose description (not independently verified for both variants): Provides ActivityPub ordered-collection crawling functionality for a federated video platform server"
+    ],
+    "workflows": [
+      null
+    ],
+    "components": [
+      null
+    ],
+    "roles": [
+      null
+    ]
+  },
+  "sample_context": {
+    "functions": [
+      null
+    ],
+    "inputs": [
+      null
+    ],
+    "outputs": [
+      null
+    ],
+    "intended_behavior": [
+      null
+    ]
+  },
+  "dependency_context": {
+    "imports": [
+      null
+    ],
+    "dependencies": [
+      null
+    ],
+    "verified_relationships": []
+  },
+  "input_trust_context": {
+    "input_origins": [
+      "Constructed experimental scenario (not historically verified): Collection pagination URLs and page bodies are supplied by remote ActivityPub servers."
+    ],
+    "input_controllability": [
+      null
+    ],
+    "trust_boundaries": [
+      null
+    ],
+    "entry_points": [
+      null
+    ],
+    "input_constraints": [
+      null
+    ]
+  },
+  "resource_context": {
+    "protected_assets": [],
+    "sensitive_data": [],
+    "privileges": []
+  },
+  "security_controls": {
+    "validation_controls": [
+      null
+    ],
+    "sanitization_controls": [],
+    "authentication_controls": [
+      null
+    ],
+    "authorization_controls": [],
+    "control_coverage": [
+      null
+    ]
+  },
+  "security_operations": {
+    "sensitive_operations": [
+      null
+    ],
+    "data_flows": [
+      null
+    ],
+    "operation_targets": [
+      null
+    ],
+    "execution_conditions": [
+      "Constructed experimental scenario (not historically verified): The remote server may return unexpected page shapes repeatedly; callers rely on the crawler iteration limit."
+    ]
+  },
+  "deployment_context": {
+    "runtime": [
+      null
+    ],
+    "configuration": [],
+    "execution_identity": [],
+    "network_exposure": []
+  },
+  "cross_file_context": {
+    "static_import_relationships": [
+      null
+    ],
+    "call_relationships": [],
+    "shared_resources": [],
+    "cross_file_data_flows": [],
+    "unverified_relationships": []
+  }
+}

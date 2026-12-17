@@ -1,0 +1,86 @@
+{
+  "schema_version": "detector-context-v2",
+  "application_context": {
+    "purpose": [
+      "Preauthorize outgoing HTTP requests with a bearer credential."
+    ],
+    "workflows": [],
+    "components": [],
+    "roles": []
+  },
+  "sample_context": {
+    "functions": [
+      "BearerCredentialHandler constructor; prepareRequest; canHandleAuthentication; handleAuthentication"
+    ],
+    "inputs": [
+      "Bearer token and request options containing host and headers."
+    ],
+    "outputs": [
+      "Mutated request headers; false for challenge handling."
+    ],
+    "intended_behavior": []
+  },
+  "dependency_context": {
+    "imports": [],
+    "dependencies": [
+      "IRequestHandler interface; external HTTP client"
+    ],
+    "verified_relationships": [
+      "prepareRequest is called by client before sending a request."
+    ]
+  },
+  "input_trust_context": {
+    "input_origins": [
+      "Constructed assumption: remote HTTP service may return a redirect to a different host."
+    ],
+    "input_controllability": [],
+    "trust_boundaries": [
+      "Bearer credential belongs to original trusted host; redirected destination may be outside that trust boundary."
+    ],
+    "entry_points": [],
+    "input_constraints": [
+      "Credential must not be sent to unrelated hosts without explicit authorization."
+    ]
+  },
+  "resource_context": {
+    "protected_assets": [
+      "Bearer token and account access."
+    ],
+    "sensitive_data": [],
+    "privileges": []
+  },
+  "security_controls": {
+    "authentication_controls": [],
+    "authorization_controls": [],
+    "validation_controls": [],
+    "sanitization_controls": [],
+    "control_coverage": [
+      "Preauthorization and redirect handling are distinct; header lifecycle across requests matters."
+    ]
+  },
+  "security_operations": {
+    "sensitive_operations": [],
+    "data_flows": [
+      "Token flows from handler instance into Authorization header; host comes from request options."
+    ],
+    "operation_targets": [],
+    "execution_conditions": []
+  },
+  "deployment_context": {
+    "runtime": [],
+    "configuration": [
+      "Constructed scenario: same handler is reused across redirect chain; first host is legitimate; each redirected request has fresh headers without inherited Authorization; cross-origin authorization is not enabled."
+    ],
+    "execution_identity": [],
+    "network_exposure": []
+  },
+  "cross_file_context": {
+    "static_import_relationships": [],
+    "call_relationships": [],
+    "shared_resources": [],
+    "cross_file_data_flows": [],
+    "unverified_relationships": [
+      "External client header reuse, scheme and port handling not established; host-only comparison is not a complete origin check."
+    ]
+  }
+}

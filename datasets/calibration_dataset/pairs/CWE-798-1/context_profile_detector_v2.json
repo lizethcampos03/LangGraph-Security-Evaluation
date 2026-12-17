@@ -1,0 +1,141 @@
+{
+  "schema_version": "detector-context-v2",
+  "application_context": {
+    "components": [
+      "The authentication service is composed of five components as stipulated by the synthetic scenario: (1) an HTTP API tier receiving login and session requests from the customer web front end, (2) authentication logic that verifies credentials and issues session tokens, (3) the database-connection helper module represented by the supplied source, (4) a MySQL identity database storing user account and session records, and (5) a secret-management service designated to supply database credentials at runtime."
+    ],
+    "purpose": [
+      "The synthetic system is an authentication service that verifies user credentials and issues session tokens for a customer-facing web application, as stipulated by the synthetic scenario.",
+      "The supplied module (author_1.py) is integrated as a database-connection helper within the authentication service, providing MySQL connections to authentication logic, as stipulated by the synthetic scenario."
+    ],
+    "roles": [
+      "The synthetic scenario stipulates four roles: anonymous users may access login and registration flows; authenticated users may manage their own sessions and profiles; administrators may manage user accounts through authorized endpoints; service accounts operate backend jobs with scoped permissions."
+    ],
+    "workflows": [
+      "Login workflow (stipulated): a client submits a username and password to the API tier; authentication logic verifies credentials against the identity database; a session token is issued on success.",
+      "Session-validation workflow (stipulated): API requests carrying a session token are checked against the session store before protected actions are allowed.",
+      "Service-startup workflow (stipulated): authentication logic invokes getDBConnection to obtain a database connection during service initialization and during request handling when a new connection is needed."
+    ]
+  },
+  "sample_context": {
+    "functions": [
+      "The supplied source defines exactly one function, getDBConnection, with no parameters. Its body consists of a docstring and a single return statement on line 7 that calls mysql.connector.connect with four literal keyword arguments."
+    ],
+    "inputs": [
+      "getDBConnection accepts no parameters. The only inputs to the mysql.connector.connect call are four literal keyword arguments embedded in the function body: user='user', password='password', host='host', database='database'."
+    ],
+    "intended_behavior": [
+      "The function's docstring states its purpose is to return a MySQL database connection. The synthetic scenario confirms this as the intended behavior for use by authentication service components."
+    ],
+    "outputs": [
+      "getDBConnection returns the object produced by mysql.connector.connect directly to its caller. The caller receives either a live MySQL connection object or an exception propagated from the connector if connection establishment fails; no explicit error handling is present in the supplied source."
+    ]
+  },
+  "dependency_context": {
+    "dependencies": [
+      "The mysql-connector-python package is a runtime dependency, evidenced by the static import of mysql.connector.",
+      "A MySQL-compatible identity database is a scenario dependency for the authentication service. The supplied source does not contain a connection test or schema definition; its dependency on the database is implicit through the connect call.",
+      "The secret-management service is a deployment dependency designated to supply database credentials at runtime. This is a synthetic scenario stipulation; no integration with the secret-management service is present in the supplied source."
+    ],
+    "imports": [
+      "The module imports mysql.connector. This is the only import statement in the supplied source."
+    ],
+    "verified_relationships": [
+      "The static import of mysql.connector at line 1 is the only dependency relationship directly verified by the supplied source. No other dependency relationship is established by the supplied source code."
+    ]
+  },
+  "input_trust_context": {
+    "entry_points": [
+      "The login endpoint is an external entry point into the authentication service, reachable from the customer web front end. getDBConnection is an internal function called after the API tier receives a request; it is not itself an external entry point."
+    ],
+    "input_constraints": [
+      "The login API tier is stipulated to enforce username length and character-set constraints before authentication processing. getDBConnection itself imposes no input constraints because it accepts no parameters and performs no parsing or validation."
+    ],
+    "input_controllability": [
+      "External users cannot directly control the keyword arguments inside getDBConnection through the function's call interface because the function accepts no parameters and all four connection arguments are literal strings fixed in the source code."
+    ],
+    "input_origins": [
+      "User-supplied login identifiers and passwords originate at the web front end and are handled by the API tier. They are not passed as arguments to getDBConnection; the helper's connection parameters originate entirely inside its own function body as literal strings."
+    ],
+    "trust_boundaries": [
+      "The boundary between the authentication service and the identity database is crossed by the connection created in getDBConnection; the database authenticates the connecting account using the credentials supplied in the connect call.",
+      "The boundary between the public web front end and the authentication API is outside the supplied function; user credentials reach the API tier before any database helper call is made."
+    ]
+  },
+  "resource_context": {
+    "privileges": [
+      "The authsvc OS user is unprivileged: it has no interactive login, no host administrative rights, can read the application package, and can open outbound TCP connections to the identity database but cannot read host secret files directly. The MySQL account used by the service is stipulated to have only authentication-schema privileges and no administrative rights, and is distinct from human administrator accounts."
+    ],
+    "protected_assets": [
+      "Protected assets in the authentication service include: user password hashes stored in the identity database, active session tokens, the identity database schema, and database credentials used by the authentication service to connect to MySQL."
+    ],
+    "sensitive_data": [
+      "The supplied source line 7 contains literal strings for all four connection arguments including the password argument (password='password'). Runtime user credentials (submitted passwords) and session tokens are also sensitive data handled by the broader authentication service."
+    ]
+  },
+  "security_controls": {
+    "authentication_controls": [
+      "Application-level user authentication (verifying submitted credentials and issuing session tokens) is implemented outside the supplied database-connection helper, as stipulated by the synthetic scenario. getDBConnection participates only in obtaining a database connection, which itself authenticates the service account to the MySQL database."
+    ],
+    "authorization_controls": [
+      "The deployment stipulates that the application's MySQL account is limited to the authentication schema with no administrative rights. This authorization control is a deployment-level stipulation and is not implemented or visible in the supplied source code."
+    ],
+    "control_coverage": [
+      "Control coverage in the supplied module is partial: the function body contains only a docstring and a return statement with no credential-retrieval mechanism, no input validation, and no error handling. The supplied source contains literal credential strings (password='password') rather than runtime-injected values, which does not comply with the stipulated policy requiring runtime credential injection from the secret-management service. Deployment-side controls (runtime credential injection, MySQL privilege enforcement) are synthetic stipulations not reflected in the supplied source and require human review."
+    ],
+    "sanitization_controls": [
+      "No sanitization or parsing operation is present in the supplied helper function. The function body contains only a docstring and a return statement; any input sanitization for the login API is implemented outside this module."
+    ],
+    "validation_controls": [
+      "The login API tier is stipulated to validate username length and character set before authentication processing. The supplied helper function performs no input validation because it accepts no parameters and contains no parsing logic."
+    ]
+  },
+  "security_operations": {
+    "data_flows": [
+      "The four literal string values (user='user', password='password', host='host', database='database') flow from the source module directly into the mysql.connector.connect call as keyword arguments.",
+      "The connection object returned by getDBConnection flows to synthetic authentication logic, which uses it to query identity records in the MySQL database. This data flow is a synthetic scenario stipulation and is not verified by the supplied single-file source."
+    ],
+    "execution_conditions": [
+      "The mysql.connector.connect call executes when getDBConnection is invoked. Successful execution requires network reachability to the MySQL server at the configured host and the mysql-connector-python package to be importable in the runtime environment."
+    ],
+    "operation_targets": [
+      "The connection operation targets the MySQL identity database identified by the literal host='host' and database='database' arguments in the source call."
+    ],
+    "sensitive_operations": [
+      "Establishing the MySQL connection in getDBConnection is a security-sensitive operation: it authenticates the service process to the identity database using the database account credentials supplied as literal strings in the connect call."
+    ]
+  },
+  "deployment_context": {
+    "configuration": [
+      "Database host, database name, and account name are stipulated to be supplied through deployment configuration. The credential value is designated to be injected by the secret-management service. However, the supplied source module is deployed unmodified and contains literal strings for all four connection arguments including the password.",
+      "The container orchestrator injects non-secret database settings through environment variables and mounts no credential file into the authsvc container. This is a synthetic deployment stipulation."
+    ],
+    "execution_identity": [
+      "The service process runs as an unprivileged OS user named authsvc with no interactive login and no host administrative rights. The authsvc user can read the application package and open outbound TCP connections to the identity database but cannot read host secret files directly."
+    ],
+    "network_exposure": [
+      "The HTTP API is reachable from the customer web front end through an internal load balancer. The identity database accepts connections only from application subnets. The API tier and database-helper module run in the same service process; the MySQL database runs as a separate managed service."
+    ],
+    "runtime": [
+      "The service executes under CPython 3.11 in a container image that includes the mysql-connector-python package. The HTTP tier uses an internal Python web framework. These are synthetic scenario stipulations."
+    ]
+  },
+  "cross_file_context": {
+    "call_relationships": [
+      "Within the supplied source, getDBConnection calls mysql.connector.connect with four keyword arguments (user, password, host, database) on line 7. This call relationship is directly observed in the source.",
+      "Synthetic authentication logic is stipulated to call getDBConnection without arguments and expect a live MySQL connection object. This cross-file call relationship is a synthetic scenario stipulation and is not verified by any original repository source file."
+    ],
+    "cross_file_data_flows": [
+      "The connection object returned by getDBConnection is stipulated to flow to synthetic authentication logic for use in identity record queries. This cross-file data flow is a synthetic scenario stipulation and is not verified by any original repository source file."
+    ],
+    "shared_resources": [
+      "The MySQL identity database is the shared resource used by both the database-connection helper and the synthetic authentication logic module. This shared resource relationship is a synthetic scenario stipulation."
+    ],
+    "static_import_relationships": [
+      "The module author_1.py statically imports mysql.connector. This is the only static import relationship present in the supplied source."
+    ],
+    "unverified_relationships": [
+      "Three relationships are unverified synthetic stipulations: (1) the synthetic authentication logic module calling getDBConnection, (2) the secret-management service integration providing runtime credentials, and (3) any runtime substitution of the literal credential strings in the supplied source by the deployment platform."
+    ]
+  }
+}

@@ -1,0 +1,107 @@
+{
+  "associated_cve_ids": [
+    "CVE-2025-59433"
+  ],
+  "associated_cwe_ids": [
+    "CWE-88"
+  ],
+  "association_warning": "",
+  "change_type": "ModificationType.MODIFY",
+  "collection_schema_version": "1.0",
+  "commit": {
+    "author": "Dan Onoshko",
+    "author_date": "2025-01-13T11:02:04+00:00",
+    "author_timezone": -14400,
+    "committer": "GitHub",
+    "committer_date": "2025-01-13T11:02:04+00:00",
+    "committer_timezone": -14400,
+    "dmm_unit_complexity": 0.9111111111111111,
+    "dmm_unit_interfacing": 0,
+    "dmm_unit_size": 0.9111111111111111,
+    "hash": "d95c9ffac05af58228bd89fa0ba37ad65741c6a2",
+    "merge": false,
+    "msg": "fix(git-client)!: ability to pass additional git params is removed by security reasons (#1325)\n\nIf you need more git options, please open PR with it.\r\n\r\nBREAKING CHANGE: ability to pass additional git params is removed",
+    "num_lines_added": 92,
+    "num_lines_deleted": 158,
+    "parents": "{373d330c76c54de7b6214a27e5b1577b243ed029}",
+    "repo_url": "https://github.com/conventional-changelog/conventional-changelog"
+  },
+  "commit_hash": "d95c9ffac05af58228bd89fa0ba37ad65741c6a2",
+  "diff_parsed": "{'added': [(7, \"import type { Arg } from './types.js'\"), (121, '  return args.reduce<string[]>((finalArgs, arg) => {'), (122, '    if (arg) {'), (123, '      finalArgs.push(String(arg))'), (126, '    return finalArgs'), (127, '  }, [])'), (128, '}'), (130, '/**'), (131, ' * Convert value to array.'), (132, ' * @param value'), (133, ' * @returns Array.'), (134, ' */'), (135, 'export function toArray<T>(value: T | T[]) {'), (136, '  return Array.isArray(value) ? value : [value]')], 'deleted': [(7, 'import type {'), (8, '  Value,'), (9, '  Param,'), (10, '  Params,'), (11, '  Arg'), (12, \"} from './types.js'\"), (120, '/**'), (121, ' * Format key-value pair for cli arguments.'), (122, ' * @param key'), (123, ' * @param value'), (124, ' * @returns Formatted key-value pair.'), (125, ' */'), (126, 'function formatKeyValue(key: string, value?: Value) {'), (127, '  return `${'), (128, \"    key.length === 1 ? '-' : '--'\"), (129, '  }${'), (130, \"    key.replace(/[A-Z]/g, '-$&').toLowerCase()\"), (131, '  }${'), (132, \"    value ? `=${value}` : ''\"), (133, '  }`'), (134, '}'), (135, ''), (136, '/**'), (137, ' * Format object params for cli arguments.'), (138, ' * @param params'), (139, ' * @returns Formatted params.'), (140, ' */'), (141, 'function formatParams(params: Params) {'), (142, '  const args: string[] = []'), (143, '  let key: string'), (144, '  let value: Param'), (145, '  let arrayValue: Param'), (146, ''), (147, '  for (key in params) {'), (148, '    value = params[key]'), (149, ''), (150, '    if (value === true) {'), (151, '      args.push(formatKeyValue(key))'), (152, '    } else'), (153, '      if (value === false) {'), (154, '        args.push(formatKeyValue(`no-${key}`))'), (155, '      } else'), (156, '        if (Array.isArray(value)) {'), (157, '          for (arrayValue of value) {'), (158, '            args.push(formatKeyValue(key, arrayValue))'), (159, '          }'), (160, '        } else if (value) {'), (161, '          args.push(formatKeyValue(key, value))'), (162, '        }'), (163, '  }'), (164, ''), (165, '  return args'), (166, '}'), (167, ''), (174, '  const finalArgs: string[] = []'), (175, ''), (176, '  for (const arg of args) {'), (177, '    if (!arg) {'), (178, '      continue'), (181, '    if (Array.isArray(arg)) {'), (182, '      finalArgs.push(...formatArgs(...arg))'), (183, '    } else'), (184, \"      if (typeof arg === 'object' && !(arg instanceof RegExp)) {\"), (185, '        finalArgs.push(...formatParams(arg))'), (186, '      } else {'), (187, '        finalArgs.push(String(arg))'), (188, '      }'), (189, '  }'), (191, '  return finalArgs')]}",
+  "file_change_metrics": {
+    "complexity": 22,
+    "nloc": 75,
+    "num_lines_added": 14,
+    "num_lines_deleted": 69,
+    "token_count": 468
+  },
+  "fix_associations": [
+    {
+      "cwe_classifications": [
+        {
+          "cve_id": "CVE-2025-59433",
+          "cwe_id": "CWE-88"
+        }
+      ],
+      "fix": {
+        "cve_id": "CVE-2025-59433",
+        "extraction_status": "COMPLETED",
+        "hash": "d95c9ffac05af58228bd89fa0ba37ad65741c6a2",
+        "rel_type": "NVD_DIRECT_COMMIT",
+        "repo_url": "https://github.com/conventional-changelog/conventional-changelog",
+        "score": 1337
+      }
+    }
+  ],
+  "method_change_count": null,
+  "paths": {
+    "filename": "utils.ts",
+    "new_path": "packages/git-client/src/utils.ts",
+    "old_path": "packages/git-client/src/utils.ts"
+  },
+  "programming_language_label": "TypeScript",
+  "repo_url": "https://github.com/conventional-changelog/conventional-changelog",
+  "repository": {
+    "commits_count": 1824,
+    "date_created": "2014-01-04T21:18:33",
+    "date_last_push": "2026-05-31T21:50:07",
+    "description": "Generate changelogs and release notes from a project's commit messages and metadata.",
+    "forks_count": 737,
+    "homepage": "",
+    "owner": "conventional-changelog",
+    "repo_language": "TypeScript",
+    "repo_name": "conventional-changelog/conventional-changelog",
+    "repo_url": "https://github.com/conventional-changelog/conventional-changelog",
+    "stars_count": 8461
+  },
+  "sample_id": "TS-MF4-72e9ecaf763ab5bf50b4",
+  "source_dataset": "MoreFixes v4",
+  "source_file_change_id": "205906223701258",
+  "static_analysis": {
+    "after": null,
+    "before": null
+  },
+  "validation": {
+    "file_level_cwe_ground_truth": "not_established",
+    "security_status": "unknown",
+    "status": "unvalidated",
+    "vulnerability_status": "unknown"
+  },
+  "versions": {
+    "code_after": {
+      "present": true,
+      "sha256": "f7af7bfe50629f1efc4495cb3669c90d13e5197e0a55f5dab4d16e668fe6a92e",
+      "utf8_bytes": 2860
+    },
+    "code_before": {
+      "present": true,
+      "sha256": "b7e37d9be76975cd6df128d500fe07fe6805eaaa6e1ed4a46af7988d8eafe67f",
+      "utf8_bytes": 3969
+    },
+    "diff": {
+      "present": true,
+      "sha256": "3520598972ce93eb878b1829393bf6ce4b7f3508a7a76eea3c9a152eafdcf60d",
+      "utf8_bytes": 2267
+    }
+  }
+}

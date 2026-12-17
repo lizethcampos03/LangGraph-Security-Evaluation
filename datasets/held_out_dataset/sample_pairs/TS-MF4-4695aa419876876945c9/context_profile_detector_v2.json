@@ -1,0 +1,80 @@
+{
+  "schema_version": "detector-context-v2",
+  "application_context": {
+    "purpose": [
+      "Electron Windows executable resource editing"
+    ],
+    "workflows": [],
+    "components": [],
+    "roles": []
+  },
+  "sample_context": {
+    "functions": [
+      "resedit loads PE resources, updates metadata and writes generated executable; optional ASAR integrity metadata is serialized."
+    ],
+    "inputs": [
+      "Executable path, metadata options and file integrity records."
+    ],
+    "outputs": [
+      "Modified Windows executable."
+    ],
+    "intended_behavior": [
+      "Resource serializer must respect byte view offset and length; integrity metadata must match consumer format."
+    ]
+  },
+  "dependency_context": {
+    "imports": [],
+    "dependencies": [
+      "fs-extra; resedit; Node Buffer; Electron ASAR metadata."
+    ],
+    "verified_relationships": []
+  },
+  "input_trust_context": {
+    "input_origins": [
+      "Build pipeline supplies integrity records; generated executable may be distributed publicly."
+    ],
+    "input_controllability": [],
+    "trust_boundaries": [
+      "Build process memory crosses into distributed executable resource bytes."
+    ],
+    "entry_points": [],
+    "input_constraints": []
+  },
+  "resource_context": {
+    "protected_assets": [
+      "Build process memory confidentiality and archive integrity."
+    ],
+    "sensitive_data": [],
+    "privileges": []
+  },
+  "security_controls": {
+    "validation_controls": [],
+    "sanitization_controls": [],
+    "authentication_controls": [],
+    "authorization_controls": [],
+    "control_coverage": []
+  },
+  "security_operations": {
+    "sensitive_operations": [],
+    "data_flows": [],
+    "operation_targets": [],
+    "execution_conditions": []
+  },
+  "deployment_context": {
+    "runtime": [],
+    "configuration": [
+      "Constructed evaluation assumption: small JSON buffers may use a pooled backing allocation containing unrelated build data; the resource writer serializes the supplied binary extent and distributed executables are readable by recipients."
+    ],
+    "execution_identity": [],
+    "network_exposure": []
+  },
+  "cross_file_context": {
+    "static_import_relationships": [],
+    "call_relationships": [],
+    "shared_resources": [],
+    "cross_file_data_flows": [],
+    "unverified_relationships": [
+      "Exact resource serializer behavior and pool contents are absent. The patch also changes resource identifiers and JSON format; disclosure mechanism requires verification."
+    ]
+  }
+}

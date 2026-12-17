@@ -1,0 +1,208 @@
+{
+  "associated_cve_ids": [
+    "CVE-2026-25479"
+  ],
+  "associated_cwe_ids": [
+    "CWE-185"
+  ],
+  "association_warning": "CVE/CWE associations apply to fixing commits, not necessarily this file; code_after is not verified safe.",
+  "change_type": "ModificationType.MODIFY",
+  "collection_schema_version": "1.0",
+  "commit": {
+    "author": "Janek Nouvertné",
+    "author_date": "2026-02-08T12:10:07+00:00",
+    "author_timezone": -3600,
+    "committer": "Janek Nouvertné",
+    "committer_date": "2026-02-08T12:18:08+00:00",
+    "committer_timezone": -3600,
+    "dmm_unit_complexity": 0,
+    "dmm_unit_interfacing": 0,
+    "dmm_unit_size": 1,
+    "hash": "06b36f481d1bfea6f19995cfb4f203aba45c4ace",
+    "merge": false,
+    "msg": "fix(allowed hosts): Ensure host names are always properly escaped when used in a regex\n\n(cherry picked from commit 7bb477e1871fb09516ff1fa68200a7d8e8d4995a)",
+    "num_lines_added": 18,
+    "num_lines_deleted": 22,
+    "parents": "{eb87703b309efcc0d1b087dcb12784e76b003d5a}",
+    "repo_url": "https://github.com/litestar-org/litestar"
+  },
+  "commit_hash": "06b36f481d1bfea6f19995cfb4f203aba45c4ace",
+  "diff_parsed": "{'added': [(40, '            rf\".*\\\\.{re.escape(host.replace(\\'*.\\', \\'\\'))}$\" if host.startswith(\"*.\") else re.escape(host)'), (41, '            for host in config.allowed_hosts')], 'deleted': [(40, '            rf\".*\\\\.{host.replace(\\'*.\\', \\'\\')}$\" if host.startswith(\"*.\") else host for host in config.allowed_hosts')]}",
+  "file_change_metrics": {
+    "complexity": 15,
+    "nloc": null,
+    "num_lines_added": 2,
+    "num_lines_deleted": 1,
+    "token_count": null
+  },
+  "fix_associations": [
+    {
+      "cve_id": "CVE-2026-25479",
+      "extraction_status": "COMPLETED",
+      "hash": "06b36f481d1bfea6f19995cfb4f203aba45c4ace",
+      "rel_type": "NVD_DIRECT_COMMIT",
+      "repo_url": "https://github.com/litestar-org/litestar",
+      "score": 1337
+    }
+  ],
+  "method_change_count": 2,
+  "paths": {
+    "filename": "allowed_hosts.py",
+    "new_path": "litestar/middleware/allowed_hosts.py",
+    "old_path": "litestar/middleware/allowed_hosts.py"
+  },
+  "programming_language_label": "Python",
+  "repo_url": "https://github.com/litestar-org/litestar",
+  "repository": {
+    "commits_count": 3447,
+    "date_created": "2021-12-06T19:43:06",
+    "date_last_push": "2026-06-17T09:19:37",
+    "description": "Light, flexible and extensible ASGI framework | Built to scale",
+    "forks_count": 564,
+    "homepage": "https://docs.litestar.dev/",
+    "owner": "litestar-org",
+    "repo_language": "Python",
+    "repo_name": "litestar-org/litestar",
+    "repo_url": "https://github.com/litestar-org/litestar",
+    "stars_count": 8296
+  },
+  "sample_id": "PY-MF4-8f1f8277ec677cd720f8",
+  "source_dataset": "MoreFixes v4",
+  "source_file_change_id": "196809660285377",
+  "static_analysis": {
+    "after": {
+      "call_name_candidates": [
+        "ASGIRedirectResponse",
+        "ASGIResponse",
+        "MutableScopeHeaders",
+        "__init__",
+        "any",
+        "app",
+        "compile",
+        "escape",
+        "from_scope",
+        "fullmatch",
+        "get",
+        "join",
+        "redirect_response",
+        "replace",
+        "response",
+        "sorted",
+        "split",
+        "startswith",
+        "str",
+        "super",
+        "with_replacements"
+      ],
+      "classes": [
+        {
+          "line": 20,
+          "name": "AllowedHostsMiddleware"
+        }
+      ],
+      "functions": [
+        {
+          "async": false,
+          "line": 23,
+          "name": "__init__"
+        },
+        {
+          "async": true,
+          "line": 51,
+          "name": "__call__"
+        }
+      ],
+      "imports": [
+        "__future__",
+        "litestar.config.allowed_hosts",
+        "litestar.datastructures",
+        "litestar.middleware.base",
+        "litestar.response.base",
+        "litestar.response.redirect",
+        "litestar.status_codes",
+        "litestar.types",
+        "re",
+        "typing"
+      ],
+      "parse_status": "ok"
+    },
+    "before": {
+      "call_name_candidates": [
+        "ASGIRedirectResponse",
+        "ASGIResponse",
+        "MutableScopeHeaders",
+        "__init__",
+        "any",
+        "app",
+        "compile",
+        "from_scope",
+        "fullmatch",
+        "get",
+        "join",
+        "redirect_response",
+        "replace",
+        "response",
+        "sorted",
+        "split",
+        "startswith",
+        "str",
+        "super",
+        "with_replacements"
+      ],
+      "classes": [
+        {
+          "line": 20,
+          "name": "AllowedHostsMiddleware"
+        }
+      ],
+      "functions": [
+        {
+          "async": false,
+          "line": 23,
+          "name": "__init__"
+        },
+        {
+          "async": true,
+          "line": 50,
+          "name": "__call__"
+        }
+      ],
+      "imports": [
+        "__future__",
+        "litestar.config.allowed_hosts",
+        "litestar.datastructures",
+        "litestar.middleware.base",
+        "litestar.response.base",
+        "litestar.response.redirect",
+        "litestar.status_codes",
+        "litestar.types",
+        "re",
+        "typing"
+      ],
+      "parse_status": "ok"
+    }
+  },
+  "validation": {
+    "file_level_cwe_ground_truth": "not_established",
+    "security_status": "unknown",
+    "status": "unvalidated",
+    "vulnerability_status": "unknown"
+  },
+  "versions": {
+    "code_after": {
+      "present": true,
+      "sha256": "84481a5aaf9e6a961305ef1e05f85f58fca62d3bf7dffa808b01da5051cb18a2",
+      "utf8_bytes": 3055
+    },
+    "code_before": {
+      "present": true,
+      "sha256": "3b4efcae77b2380520c1c9f1986bfb22b3e9adfa324e381dbf932777c28212d2",
+      "utf8_bytes": 3021
+    },
+    "diff": {
+      "present": true,
+      "sha256": "dbec2a5f9afa02feb1266c2847aed8ad4154af0ae70e7548676d3e80ab02c554",
+      "utf8_bytes": 504
+    }
+  }
+}

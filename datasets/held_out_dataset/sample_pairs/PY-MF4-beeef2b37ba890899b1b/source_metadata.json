@@ -1,0 +1,145 @@
+{
+  "associated_cve_ids": [
+    "CVE-2026-22034"
+  ],
+  "associated_cwe_ids": [
+    "CWE-636"
+  ],
+  "association_warning": "CVE/CWE associations apply to fixing commits, not necessarily this file; code_after is not verified safe.",
+  "change_type": "ModificationType.MODIFY",
+  "collection_schema_version": "1.0",
+  "commit": {
+    "author": "jvoisin",
+    "author_date": "2025-12-30T23:45:46+00:00",
+    "author_timezone": -3600,
+    "committer": "jvoisin",
+    "committer_date": "2026-01-05T20:43:10+00:00",
+    "committer_timezone": -3600,
+    "dmm_unit_complexity": 1,
+    "dmm_unit_interfacing": 1,
+    "dmm_unit_size": 0,
+    "hash": "9278dc77bab2a219e770a1b31dd6797bc9070e37",
+    "merge": false,
+    "msg": "Fix possible arbitrary code execution on misconfigured deployments\n\nWhen `upload_validation` is enabled, and when VLD isn't installed, an attacker\nsending a multipart POST is able to get arbitrary PHP content executed.\n\nReported-By: thomas-chauchefoin-tob",
+    "num_lines_added": 2,
+    "num_lines_deleted": 0,
+    "parents": "{e586b7df4e575d7d5e017b4134bdac9b297b667b}",
+    "repo_url": "https://github.com/jvoisin/snuffleupagus"
+  },
+  "commit_hash": "9278dc77bab2a219e770a1b31dd6797bc9070e37",
+  "diff_parsed": "{'added': [(18, '            \"-l\",')], 'deleted': []}",
+  "file_change_metrics": {
+    "complexity": 5,
+    "nloc": 33,
+    "num_lines_added": 1,
+    "num_lines_deleted": 0,
+    "token_count": 180
+  },
+  "fix_associations": [
+    {
+      "cve_id": "CVE-2026-22034",
+      "extraction_status": "COMPLETED",
+      "hash": "9278dc77bab2a219e770a1b31dd6797bc9070e37",
+      "rel_type": "NVD_DIRECT_COMMIT",
+      "repo_url": "https://github.com/jvoisin/snuffleupagus",
+      "score": 1337
+    }
+  ],
+  "method_change_count": 1,
+  "paths": {
+    "filename": "upload_validation.py",
+    "new_path": "scripts/upload_validation.py",
+    "old_path": "scripts/upload_validation.py"
+  },
+  "programming_language_label": "Python",
+  "repo_url": "https://github.com/jvoisin/snuffleupagus",
+  "repository": {
+    "commits_count": 1170,
+    "date_created": "2017-09-20T08:06:45",
+    "date_last_push": "2026-05-13T12:54:36",
+    "description": "Security module for php7 and php8 - Killing bugclasses and virtual-patching the rest!",
+    "forks_count": 94,
+    "homepage": "https://snuffleupagus.readthedocs.io",
+    "owner": "jvoisin",
+    "repo_language": "C",
+    "repo_name": "jvoisin/snuffleupagus",
+    "repo_url": "https://github.com/jvoisin/snuffleupagus",
+    "stars_count": 837
+  },
+  "sample_id": "PY-MF4-beeef2b37ba890899b1b",
+  "source_dataset": "MoreFixes v4",
+  "source_file_change_id": "91144453777725",
+  "static_analysis": {
+    "after": {
+      "call_name_candidates": [
+        "check",
+        "check_output",
+        "exit",
+        "len",
+        "print",
+        "split",
+        "splitlines"
+      ],
+      "classes": [],
+      "functions": [
+        {
+          "async": false,
+          "line": 8,
+          "name": "check"
+        }
+      ],
+      "imports": [
+        "subprocess",
+        "sys"
+      ],
+      "parse_status": "ok"
+    },
+    "before": {
+      "call_name_candidates": [
+        "check",
+        "check_output",
+        "exit",
+        "len",
+        "print",
+        "split",
+        "splitlines"
+      ],
+      "classes": [],
+      "functions": [
+        {
+          "async": false,
+          "line": 8,
+          "name": "check"
+        }
+      ],
+      "imports": [
+        "subprocess",
+        "sys"
+      ],
+      "parse_status": "ok"
+    }
+  },
+  "validation": {
+    "file_level_cwe_ground_truth": "not_established",
+    "security_status": "unknown",
+    "status": "unvalidated",
+    "vulnerability_status": "unknown"
+  },
+  "versions": {
+    "code_after": {
+      "present": true,
+      "sha256": "a2552b15faa2ec9d7415ea31356ead1c8e5d39cc0cbd567565cff1b4fc896064",
+      "utf8_bytes": 1088
+    },
+    "code_before": {
+      "present": true,
+      "sha256": "bf39af5ac5bc8f6e96e601d280738f905348e6e6063fc3f62a24454466947032",
+      "utf8_bytes": 1070
+    },
+    "diff": {
+      "present": true,
+      "sha256": "8e542981c77b935db3094d927afc2c235357e4f2f1aebf09252902962c8910a5",
+      "utf8_bytes": 282
+    }
+  }
+}

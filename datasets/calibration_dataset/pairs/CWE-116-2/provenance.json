@@ -1,0 +1,10 @@
+{
+  "original_sample_id": "CWE-116_codeql_1.py",
+  "original_inventory_path": "quarantine/repair_validation_excluded_v1/CWE-116/CWE-116-2",
+  "original_hashes": {
+    "vulnerable": "9dd8e79a23bd01a44281148814e050bcbcc58b499ada26c4545564fafccd47fd",
+    "safe": "fd92ce59344d50e2846dc24fc63d451f3dbc1e076c0788f1fe64a124abe36273"
+  },
+  "replaces": "CWE-113-1",
+  "synthetic_context": true
+}

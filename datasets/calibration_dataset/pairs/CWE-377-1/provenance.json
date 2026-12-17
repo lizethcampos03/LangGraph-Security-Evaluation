@@ -1,0 +1,20 @@
+{
+  "original_inventory": {
+    "sample_id": "CWE-377_codeql_1.py",
+    "cwe": "CWE-377",
+    "filesystem_status": "QUARANTINED",
+    "approved_quarantine": "False",
+    "adjudication": "",
+    "claude_screening": "",
+    "relative_folder": "CWE-377\\CWE-377-1",
+    "vulnerable_files": "vulnerable_securityeval_sample.py",
+    "safe_files": "safe_verified_counterpart.py",
+    "vulnerable_sha256": "d38daf34ddcf102741134b92ea6f40ea8049569a2f35ffb6d4f722b90ed6f189",
+    "safe_sha256": "a259ef75a0fa3fe317c96893b1d3523db4111fe58763b7c891d77f1531e84f9d",
+    "metadata_present": "True",
+    "vulnerable_file_present": "True",
+    "safe_file_present": "True"
+  },
+  "replaces": "CWE-601-1",
+  "reason": "Name shadowing prevents redirect"
+}

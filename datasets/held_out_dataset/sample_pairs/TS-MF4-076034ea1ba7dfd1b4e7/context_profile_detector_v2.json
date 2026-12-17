@@ -1,0 +1,80 @@
+{
+  "schema_version": "detector-context-v2",
+  "application_context": {
+    "purpose": [
+      "Typebot result log retrieval"
+    ],
+    "workflows": [
+      "Handler checks bot access and queries Prisma logs."
+    ],
+    "components": [],
+    "roles": []
+  },
+  "sample_context": {
+    "functions": [],
+    "inputs": [
+      "Authenticated user, typebotId and resultId"
+    ],
+    "outputs": [
+      "Result logs or not-found error"
+    ],
+    "intended_behavior": [
+      "Stipulated experimental contract: Users may access their own bots but not other tenants. Result identifiers can be supplied independently of bot identifiers and may be known to other users. Each result belongs to one bot; Prisma relation filters enforce both identifiers."
+    ]
+  },
+  "dependency_context": {
+    "imports": [],
+    "dependencies": [],
+    "verified_relationships": []
+  },
+  "input_trust_context": {
+    "input_origins": [
+      "Authenticated user, typebotId and resultId"
+    ],
+    "input_controllability": [],
+    "trust_boundaries": [
+      "Stipulated experimental contract: Users may access their own bots but not other tenants. Result identifiers can be supplied independently of bot identifiers and may be known to other users. Each result belongs to one bot; Prisma relation filters enforce both identifiers."
+    ],
+    "entry_points": [],
+    "input_constraints": []
+  },
+  "resource_context": {
+    "protected_assets": [],
+    "sensitive_data": [],
+    "privileges": []
+  },
+  "security_controls": {
+    "authentication_controls": [],
+    "authorization_controls": [],
+    "validation_controls": [],
+    "sanitization_controls": [],
+    "control_coverage": [
+      "Assess controls in supplied implementation against the stipulated contract; no external control is assumed beyond that contract."
+    ]
+  },
+  "security_operations": {
+    "sensitive_operations": [],
+    "data_flows": [
+      "Handler checks bot access and queries Prisma logs."
+    ],
+    "operation_targets": [],
+    "execution_conditions": []
+  },
+  "deployment_context": {
+    "runtime": [],
+    "configuration": [
+      "Constructed scenario, not verified historical deployment: Users may access their own bots but not other tenants. Result identifiers can be supplied independently of bot identifiers and may be known to other users. Each result belongs to one bot; Prisma relation filters enforce both identifiers."
+    ],
+    "execution_identity": [],
+    "network_exposure": []
+  },
+  "cross_file_context": {
+    "static_import_relationships": [],
+    "call_relationships": [],
+    "shared_resources": [],
+    "cross_file_data_flows": [],
+    "unverified_relationships": [
+      "Authorization helper and database schema not supplied."
+    ]
+  }
+}

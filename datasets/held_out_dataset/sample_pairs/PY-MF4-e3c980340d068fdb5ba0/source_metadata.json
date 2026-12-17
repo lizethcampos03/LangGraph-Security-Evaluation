@@ -1,0 +1,315 @@
+{
+  "associated_cve_ids": [
+    "CVE-2022-37109"
+  ],
+  "associated_cwe_ids": [
+    "CWE-522"
+  ],
+  "association_warning": "CVE/CWE associations apply to fixing commits, not necessarily this file; code_after is not verified safe.",
+  "change_type": "ModificationType.MODIFY",
+  "collection_schema_version": "1.0",
+  "commit": {
+    "author": "Patrick Fuller",
+    "author_date": "2022-07-21T14:03:39+00:00",
+    "author_timezone": 18000,
+    "committer": "Patrick Fuller",
+    "committer_date": "2022-07-21T14:03:39+00:00",
+    "committer_timezone": 18000,
+    "dmm_unit_complexity": 0,
+    "dmm_unit_interfacing": 0,
+    "dmm_unit_size": 0,
+    "hash": "bf6af5c2e5cf713e4050c11c52dd4c55e89880b1",
+    "merge": false,
+    "msg": "Fix vulnerability and add warning",
+    "num_lines_added": 13,
+    "num_lines_deleted": 17,
+    "parents": "['bbd53a256ed70e79bd8758080936afbf6d738767']",
+    "repo_url": "https://github.com/patrickfuller/camp"
+  },
+  "commit_hash": "bf6af5c2e5cf713e4050c11c52dd4c55e89880b1",
+  "diff_parsed": "{'added': [(44, '        if hashlib.sha512(password.encode()).hexdigest() == PASSWORD:'), (125, \"            (r'/static/(.*)', tornado.web.StaticFileHandler, {'path': os.path.join(ROOT, 'static')})]\"), (126, ''), (127, \"secret = base64.b64encode(os.urandom(50)).decode('ascii')\"), (128, 'application = tornado.web.Application(handlers, cookie_secret=secret)')], 'deleted': [(10, 'import threading'), (45, '        if hashlib.sha512(password).hexdigest() == PASSWORD:'), (53, 'class ErrorHandler(tornado.web.RequestHandler):'), (54, '    def get(self):'), (55, '        self.send_error(status_code=403)'), (56, ''), (57, ''), (131, '            (r\"/static/password.txt\", ErrorHandler),'), (132, \"            (r'/static/(.*)', tornado.web.StaticFileHandler, {'path': ROOT})]\"), (133, 'application = tornado.web.Application(handlers, cookie_secret=PASSWORD)')]}",
+  "file_change_metrics": {
+    "complexity": 14,
+    "nloc": null,
+    "num_lines_added": 5,
+    "num_lines_deleted": 10,
+    "token_count": null
+  },
+  "fix_associations": [
+    {
+      "cve_id": "CVE-2022-37109",
+      "extraction_status": "COMPLETED",
+      "hash": "bf6af5c2e5cf713e4050c11c52dd4c55e89880b1",
+      "rel_type": "NVD_DIRECT_COMMIT",
+      "repo_url": "https://github.com/patrickfuller/camp",
+      "score": 1337
+    }
+  ],
+  "method_change_count": 3,
+  "paths": {
+    "filename": "server.py",
+    "new_path": "server.py",
+    "old_path": "server.py"
+  },
+  "programming_language_label": "Python",
+  "repo_url": "https://github.com/patrickfuller/camp",
+  "repository": {
+    "commits_count": 20,
+    "date_created": "2014-06-03T17:01:09",
+    "date_last_push": "2022-07-21T14:03:42",
+    "description": "A websocket-powered raspberry pi camera webserver",
+    "forks_count": 50,
+    "homepage": "",
+    "owner": "patrickfuller",
+    "repo_language": "Python",
+    "repo_name": "patrickfuller/camp",
+    "repo_url": "https://github.com/patrickfuller/camp",
+    "stars_count": 108
+  },
+  "sample_id": "PY-MF4-e3c980340d068fdb5ba0",
+  "source_dataset": "MoreFixes v4",
+  "source_file_change_id": "69878434478437",
+  "static_analysis": {
+    "after": {
+      "call_name_candidates": [
+        "Application",
+        "ArgumentParser",
+        "BytesIO",
+        "Exception",
+        "PeriodicCallback",
+        "PiCamera",
+        "StringIO",
+        "VideoCapture",
+        "add_argument",
+        "b64encode",
+        "capture",
+        "cvtColor",
+        "decode",
+        "dirname",
+        "encode",
+        "fromarray",
+        "get_argument",
+        "get_secure_cookie",
+        "getvalue",
+        "hexdigest",
+        "instance",
+        "join",
+        "listen",
+        "normpath",
+        "open",
+        "parse_args",
+        "print",
+        "read",
+        "redirect",
+        "render",
+        "save",
+        "set",
+        "set_secure_cookie",
+        "sha512",
+        "sleep",
+        "start",
+        "start_preview",
+        "stop",
+        "str",
+        "strip",
+        "time",
+        "urandom",
+        "write_message"
+      ],
+      "classes": [
+        {
+          "line": 28,
+          "name": "IndexHandler"
+        },
+        {
+          "line": 37,
+          "name": "LoginHandler"
+        },
+        {
+          "line": 52,
+          "name": "WebSocket"
+        }
+      ],
+      "functions": [
+        {
+          "async": false,
+          "line": 30,
+          "name": "get"
+        },
+        {
+          "async": false,
+          "line": 39,
+          "name": "get"
+        },
+        {
+          "async": false,
+          "line": 42,
+          "name": "post"
+        },
+        {
+          "async": false,
+          "line": 54,
+          "name": "on_message"
+        },
+        {
+          "async": false,
+          "line": 69,
+          "name": "loop"
+        }
+      ],
+      "imports": [
+        "PIL",
+        "argparse",
+        "base64",
+        "cStringIO",
+        "cv2",
+        "hashlib",
+        "io",
+        "os",
+        "picamera",
+        "time",
+        "tornado.ioloop",
+        "tornado.web",
+        "tornado.websocket",
+        "webbrowser"
+      ],
+      "parse_status": "ok"
+    },
+    "before": {
+      "call_name_candidates": [
+        "Application",
+        "ArgumentParser",
+        "BytesIO",
+        "Exception",
+        "PeriodicCallback",
+        "PiCamera",
+        "StringIO",
+        "VideoCapture",
+        "add_argument",
+        "b64encode",
+        "capture",
+        "cvtColor",
+        "dirname",
+        "fromarray",
+        "get_argument",
+        "get_secure_cookie",
+        "getvalue",
+        "hexdigest",
+        "instance",
+        "join",
+        "listen",
+        "normpath",
+        "open",
+        "parse_args",
+        "print",
+        "read",
+        "redirect",
+        "render",
+        "save",
+        "send_error",
+        "set",
+        "set_secure_cookie",
+        "sha512",
+        "sleep",
+        "start",
+        "start_preview",
+        "stop",
+        "str",
+        "strip",
+        "time",
+        "write_message"
+      ],
+      "classes": [
+        {
+          "line": 29,
+          "name": "IndexHandler"
+        },
+        {
+          "line": 38,
+          "name": "LoginHandler"
+        },
+        {
+          "line": 53,
+          "name": "ErrorHandler"
+        },
+        {
+          "line": 58,
+          "name": "WebSocket"
+        }
+      ],
+      "functions": [
+        {
+          "async": false,
+          "line": 31,
+          "name": "get"
+        },
+        {
+          "async": false,
+          "line": 40,
+          "name": "get"
+        },
+        {
+          "async": false,
+          "line": 43,
+          "name": "post"
+        },
+        {
+          "async": false,
+          "line": 54,
+          "name": "get"
+        },
+        {
+          "async": false,
+          "line": 60,
+          "name": "on_message"
+        },
+        {
+          "async": false,
+          "line": 75,
+          "name": "loop"
+        }
+      ],
+      "imports": [
+        "PIL",
+        "argparse",
+        "base64",
+        "cStringIO",
+        "cv2",
+        "hashlib",
+        "io",
+        "os",
+        "picamera",
+        "threading",
+        "time",
+        "tornado.ioloop",
+        "tornado.web",
+        "tornado.websocket",
+        "webbrowser"
+      ],
+      "parse_status": "ok"
+    }
+  },
+  "validation": {
+    "file_level_cwe_ground_truth": "not_established",
+    "security_status": "unknown",
+    "status": "unvalidated",
+    "vulnerability_status": "unknown"
+  },
+  "versions": {
+    "code_after": {
+      "present": true,
+      "sha256": "962021a7cbea03376419a6fa7ceede9bf3de526cf3dabf698107805c635b41fb",
+      "utf8_bytes": 4333
+    },
+    "code_before": {
+      "present": true,
+      "sha256": "3ce321b8c7538773238895d6932dd94e5074d5386a84315ccafe072225fedc04",
+      "utf8_bytes": 4423
+    },
+    "diff": {
+      "present": true,
+      "sha256": "3c889b7a6e148fa674e21164c3051633644abe9dd5681845a9cc065ea5a98dba",
+      "utf8_bytes": 1493
+    }
+  }
+}

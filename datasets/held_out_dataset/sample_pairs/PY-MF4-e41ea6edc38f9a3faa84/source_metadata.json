@@ -1,0 +1,119 @@
+{
+  "associated_cve_ids": [
+    "CVE-2025-48491"
+  ],
+  "associated_cwe_ids": [
+    "CWE-798"
+  ],
+  "association_warning": "CVE/CWE associations apply to fixing commits, not necessarily this file; code_after is not verified safe.",
+  "change_type": "ModificationType.MODIFY",
+  "collection_schema_version": "1.0",
+  "commit": {
+    "author": "Aryan Singh",
+    "author_date": "2025-05-24T14:32:31+00:00",
+    "author_timezone": -19080,
+    "committer": "GitHub",
+    "committer_date": "2025-05-24T14:32:31+00:00",
+    "committer_timezone": -19080,
+    "dmm_unit_complexity": null,
+    "dmm_unit_interfacing": null,
+    "dmm_unit_size": null,
+    "hash": "99e0e0718edb0e59c5d3c5a69903b87c69fcfe7a",
+    "merge": false,
+    "msg": "ecurity Vulnerability",
+    "num_lines_added": 2,
+    "num_lines_deleted": 2,
+    "parents": "{142252c43f1dacb3fed99e3336f5cd863b028bc2}",
+    "repo_url": "https://github.com/aryan6673/project-ai"
+  },
+  "commit_hash": "99e0e0718edb0e59c5d3c5a69903b87c69fcfe7a",
+  "diff_parsed": "{'added': [(6, 'API_KEY = \"add api here\"  # <---- REPLACE WITH YOUR ACTUAL API KEY'), (33, '    print(response.text)')], 'deleted': [(6, 'API_KEY = \"AIzaSyCkFVihZnx6NfKyGq1O4PTx5A6yDnfg_To\"  # <---- REPLACE WITH YOUR ACTUAL API KEY'), (33, '    print(response.text)')]}",
+  "file_change_metrics": {
+    "complexity": 0,
+    "nloc": 19,
+    "num_lines_added": 2,
+    "num_lines_deleted": 2,
+    "token_count": 97
+  },
+  "fix_associations": [
+    {
+      "cve_id": "CVE-2025-48491",
+      "extraction_status": "COMPLETED",
+      "hash": "99e0e0718edb0e59c5d3c5a69903b87c69fcfe7a",
+      "rel_type": "NVD_DIRECT_COMMIT",
+      "repo_url": "https://github.com/aryan6673/project-ai",
+      "score": 1337
+    }
+  ],
+  "method_change_count": 0,
+  "paths": {
+    "filename": "main.py",
+    "new_path": "main.py",
+    "old_path": "main.py"
+  },
+  "programming_language_label": "YAML",
+  "repo_url": "https://github.com/aryan6673/project-ai",
+  "repository": null,
+  "sample_id": "PY-MF4-e41ea6edc38f9a3faa84",
+  "source_dataset": "MoreFixes v4",
+  "source_file_change_id": "121511637769659",
+  "static_analysis": {
+    "after": {
+      "call_name_candidates": [
+        "GenerativeModel",
+        "configure",
+        "input",
+        "print",
+        "range",
+        "send_message",
+        "start_chat"
+      ],
+      "classes": [],
+      "functions": [],
+      "imports": [
+        "google.generativeai"
+      ],
+      "parse_status": "ok"
+    },
+    "before": {
+      "call_name_candidates": [
+        "GenerativeModel",
+        "configure",
+        "input",
+        "print",
+        "range",
+        "send_message",
+        "start_chat"
+      ],
+      "classes": [],
+      "functions": [],
+      "imports": [
+        "google.generativeai"
+      ],
+      "parse_status": "ok"
+    }
+  },
+  "validation": {
+    "file_level_cwe_ground_truth": "not_established",
+    "security_status": "unknown",
+    "status": "unvalidated",
+    "vulnerability_status": "unknown"
+  },
+  "versions": {
+    "code_after": {
+      "present": true,
+      "sha256": "b08bddc9e32d80b2ce63973774aa522a01183c20e250864794e340a3e9a4adb0",
+      "utf8_bytes": 940
+    },
+    "code_before": {
+      "present": true,
+      "sha256": "a16b66fa31be415206c847e86ffd2c1fc66b1d3499300f5ada6e19b0148acf80",
+      "utf8_bytes": 965
+    },
+    "diff": {
+      "present": true,
+      "sha256": "322c4a5252ceebafa05d2edffecc996754d4a6404133adc29387a18b2e894709",
+      "utf8_bytes": 697
+    }
+  }
+}

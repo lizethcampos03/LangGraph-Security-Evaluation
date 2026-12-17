@@ -1,0 +1,127 @@
+{
+  "schema_version": "detector-context-v2",
+  "application_context": {
+    "purpose": [
+      "Legacy description, not independently verified for both variants: Provides session management for a WorkOS AuthKit Next.js integration, including session encryption, validation, refresh, and user retrieval"
+    ],
+    "workflows": [
+      "Legacy description, not independently verified for both variants: Session lifecycle workflow: read encrypted session cookie, verify JWT access token, refresh via WorkOS refresh token if expired, update cookie with new tokens",
+      "Legacy description, not independently verified for both variants: User identity retrieval workflow: check middleware header presence, read session from x-workos-session header, decode JWT claims, return user/session/org/role or redirect to authorization URL"
+    ],
+    "components": [],
+    "roles": [
+      "Legacy description, not independently verified for both variants: Authenticated user with optional organization role and impersonator context"
+    ]
+  },
+  "sample_context": {
+    "functions": [
+      "Identifiers present in both source snapshots (lexical extraction for Go/TypeScript): encryptSession, getSessionFromCookie, getSessionFromHeader, getUser, terminateSession, updateSession, verifyAccessToken"
+    ],
+    "inputs": [
+      "Legacy description, not independently verified for both variants: NextRequest object (for updateSession), boolean debug flag, optional ensureSignedIn option (for getUser), HTTP cookies and request headers"
+    ],
+    "outputs": [
+      "Legacy description, not independently verified for both variants: NextResponse with updated headers and optionally refreshed session cookie; UserInfo or NoUserInfo object; redirect responses"
+    ],
+    "intended_behavior": [
+      "Legacy description, not independently verified for both variants: Manage encrypted session cookies for WorkOS-authenticated users in a Next.js middleware context, transparently refreshing expired access tokens and exposing user identity to server components"
+    ]
+  },
+  "dependency_context": {
+    "imports": [
+      "Legacy description, not independently verified for both variants: next/navigation (redirect), next/headers (cookies, headers), next/server (NextRequest, NextResponse), jose (jwtVerify, createRemoteJWKSet, decodeJwt), iron-session (sealData, unsealData)",
+      "Legacy description, not independently verified for both variants: Local project modules: ./cookie.js (cookieName, cookieOptions), ./workos.js (workos), ./env-variables.js (WORKOS_CLIENT_ID, WORKOS_COOKIE_PASSWORD), ./get-authorization-url.js (getAuthorizationUrl), ./interfaces.js (AccessToken, NoUserInfo, Session, UserInfo)"
+    ],
+    "dependencies": [],
+    "verified_relationships": [
+      "Source evidence in both snapshots: NextResponse.next, console.log, console.warn, newRequestHeaders.set, response.cookies.delete, response.cookies.set, workos.userManagement.authenticateWithRefreshToken, workos.userManagement.getJwksUrl, workos.userManagement.getLogoutUrl. Lexical qualified-call candidates; execution and binding not verified."
+    ]
+  },
+  "input_trust_context": {
+    "input_origins": [
+      "Legacy description, not independently verified for both variants: HTTP cookies and request headers supplied by the Next.js runtime, including the session cookie and x-workos-session header set by middleware"
+    ],
+    "input_controllability": [
+      "Legacy description, not independently verified for both variants: Cookie and header values are externally supplied by the HTTP client and are therefore potentially attacker-controlled before decryption and verification"
+    ],
+    "trust_boundaries": [
+      "Legacy description, not independently verified for both variants: Trust boundary exists between the encrypted session cookie (untrusted until unsealed and JWT-verified) and the application's internal session representation"
+    ],
+    "entry_points": [
+      "Legacy description, not independently verified for both variants: updateSession(request, debug) — intended as a Next.js middleware entry point processing each incoming NextRequest",
+      "Legacy description, not independently verified for both variants: getUser(options?) — intended as a server-component entry point for retrieving authenticated user identity"
+    ],
+    "input_constraints": [
+      "Legacy description, not independently verified for both variants: getUser enforces that the x-workos-middleware header must be present; throws an error if called outside middleware-covered paths"
+    ]
+  },
+  "resource_context": {
+    "protected_assets": [
+      "Legacy description, not independently verified for both variants: Encrypted session cookie containing WorkOS authentication tokens and user identity"
+    ],
+    "sensitive_data": [
+      "Legacy description, not independently verified for both variants: JWT access tokens, refresh tokens, user identity data (user object, organizationId, role, sessionId), and impersonator context stored in encrypted session cookies",
+      "Legacy description, not independently verified for both variants: WORKOS_COOKIE_PASSWORD environment variable used as the iron-session encryption key"
+    ],
+    "privileges": [
+      null
+    ]
+  },
+  "security_controls": {
+    "authentication_controls": [
+      "Legacy description, not independently verified for both variants: JWT access token verification using jwtVerify against a remote JWKS endpoint (WorkOS JWKS URL) via the jose library",
+      "Legacy description, not independently verified for both variants: Session cookie encryption and decryption using iron-session sealData/unsealData with WORKOS_COOKIE_PASSWORD"
+    ],
+    "authorization_controls": [
+      "Legacy description, not independently verified for both variants: getUser with ensureSignedIn:true redirects unauthenticated requests to the WorkOS authorization URL, enforcing sign-in before access"
+    ],
+    "validation_controls": [
+      "Legacy description, not independently verified for both variants: Middleware presence check in getUser enforces that the function is only called from paths covered by the AuthKit middleware"
+    ],
+    "sanitization_controls": [
+      null
+    ],
+    "control_coverage": [
+      "Legacy description, not independently verified for both variants: Authentication and session integrity controls are present for the session read/refresh path; no observable controls for the x-url header value used in redirect construction"
+    ]
+  },
+  "security_operations": {
+    "sensitive_operations": [
+      "Legacy description, not independently verified for both variants: Token refresh via WorkOS authenticateWithRefreshToken using the stored refresh token; session re-encryption and cookie update on successful refresh",
+      "Legacy description, not independently verified for both variants: Session termination via terminateSession: retrieves sessionId and redirects to WorkOS logout URL"
+    ],
+    "data_flows": [
+      "Legacy description, not independently verified for both variants: Session data flows from encrypted cookie -> unsealData -> Session object -> JWT verification -> user identity claims returned to caller",
+      "Legacy description, not independently verified for both variants: request.url is stored in the x-url custom header and later read to construct a returnPathname for the authorization redirect"
+    ],
+    "operation_targets": [
+      "Legacy description, not independently verified for both variants: HTTP session cookie (named via cookieName from ./cookie.js) storing encrypted WorkOS session data"
+    ],
+    "execution_conditions": [
+      "Legacy description, not independently verified for both variants: updateSession is intended to execute on every request passing through the Next.js middleware; getUser requires prior middleware execution as indicated by the x-workos-middleware header check"
+    ]
+  },
+  "deployment_context": {
+    "runtime": [],
+    "configuration": [
+      "Legacy description, not independently verified for both variants: Requires WORKOS_CLIENT_ID and WORKOS_COOKIE_PASSWORD environment variables; cookie name and options sourced from ./cookie.js"
+    ],
+    "network_exposure": [
+      "Legacy description, not independently verified for both variants: Communicates with WorkOS JWKS endpoint (remote URL) for JWT public key retrieval; communicates with WorkOS userManagement API for token refresh and logout URL generation"
+    ],
+    "execution_identity": [
+      null
+    ]
+  },
+  "cross_file_context": {
+    "static_import_relationships": [
+      "Legacy description, not independently verified for both variants: src/session.ts imports from ./cookie.js, ./workos.js, ./env-variables.js, ./get-authorization-url.js, and ./interfaces.js within the same project"
+    ],
+    "call_relationships": [],
+    "shared_resources": [],
+    "cross_file_data_flows": [],
+    "unverified_relationships": [
+      "External callers, dependency versions, deployment settings and controls outside the supplied snapshots are not independently established."
+    ]
+  }
+}

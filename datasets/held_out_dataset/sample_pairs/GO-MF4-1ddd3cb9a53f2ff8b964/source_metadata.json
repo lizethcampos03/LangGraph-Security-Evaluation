@@ -1,0 +1,107 @@
+{
+  "associated_cve_ids": [
+    "CVE-2022-2321"
+  ],
+  "associated_cwe_ids": [
+    "CWE-307"
+  ],
+  "association_warning": "",
+  "change_type": "ModificationType.MODIFY",
+  "collection_schema_version": "1.0",
+  "commit": {
+    "author": "Fernando Takagi",
+    "author_date": "2022-07-05T18:22:19+00:00",
+    "author_timezone": 10800,
+    "committer": "GitHub",
+    "committer_date": "2022-07-05T18:22:19+00:00",
+    "committer_timezone": -3600,
+    "dmm_unit_complexity": 0,
+    "dmm_unit_interfacing": 0.8888888888888888,
+    "dmm_unit_size": 0.31851851851851853,
+    "hash": "e2e02fce80ff33ce45f8a6ebc0b7a99ee0b03824",
+    "merge": false,
+    "msg": "Better limit for unsuccessful login attempts on the devconsole. (#878)",
+    "num_lines_added": 220,
+    "num_lines_deleted": 7,
+    "parents": "['5666361ab1e2f1856d0c2ade11f4fc2681d1457c']",
+    "repo_url": "https://github.com/heroiclabs/nakama"
+  },
+  "commit_hash": "e2e02fce80ff33ce45f8a6ebc0b7a99ee0b03824",
+  "diff_parsed": "{'added': [(25, '\\t\"github.com/gofrs/uuid\"'), (33, '\\t\"google.golang.org/protobuf/types/known/emptypb\"'), (74, '\\tip, _ := extractClientAddressFromContext(s.logger, ctx)'), (75, '\\tif !s.loginAttemptCache.Allow(in.Username, ip) {'), (76, '\\t\\treturn nil, status.Error(codes.ResourceExhausted, \"Try again later.\")'), (77, '\\t}'), (78, ''), (89, '\\t\\t} else {'), (90, '\\t\\t\\tif lockout, until := s.loginAttemptCache.Add(s.config.GetConsole().Username, ip); lockout != LockoutTypeNone {'), (91, '\\t\\t\\t\\tswitch lockout {'), (92, '\\t\\t\\t\\tcase LockoutTypeAccount:'), (93, '\\t\\t\\t\\t\\ts.logger.Info(fmt.Sprintf(\"Console admin account locked until %v.\", until))'), (94, '\\t\\t\\t\\tcase LockoutTypeIp:'), (95, '\\t\\t\\t\\t\\ts.logger.Info(fmt.Sprintf(\"Console admin IP locked until %v.\", until))'), (96, '\\t\\t\\t\\t}'), (97, '\\t\\t\\t}'), (98, '\\t\\t\\treturn nil, status.Error(codes.Unauthenticated, \"Invalid credentials.\")'), (102, '\\t\\tid, uname, email, role, err = s.lookupConsoleUser(ctx, in.Username, in.Password, ip)'), (112, '\\ts.loginAttemptCache.Reset(uname)'), (113, ''), (115, ''), (153, 'func (s *ConsoleServer) lookupConsoleUser(ctx context.Context, unameOrEmail, password, ip string) (id uuid.UUID, uname string, email string, role console.UserRole, err error) {'), (161, '\\t\\t\\tif lockout, until := s.loginAttemptCache.Add(\"\", ip); lockout == LockoutTypeIp {'), (162, '\\t\\t\\t\\ts.logger.Info(fmt.Sprintf(\"Console user IP locked until %v.\", until))'), (163, '\\t\\t\\t}'), (164, '\\t\\t\\terr = status.Error(codes.Unauthenticated, \"Invalid credentials.\")'), (169, '\\t// Check lockout again as the login attempt may have been through email.'), (170, '\\tif !s.loginAttemptCache.Allow(uname, ip) {'), (171, '\\t\\terr = status.Error(codes.ResourceExhausted, \"Try again later.\")'), (172, '\\t\\treturn'), (173, '\\t}'), (174, ''), (185, '\\t\\tif lockout, until := s.loginAttemptCache.Add(uname, ip); lockout != LockoutTypeNone {'), (186, '\\t\\t\\tswitch lockout {'), (187, '\\t\\t\\tcase LockoutTypeAccount:'), (188, '\\t\\t\\t\\ts.logger.Info(fmt.Sprintf(\"Console user account locked until %v.\", until))'), (189, '\\t\\t\\tcase LockoutTypeIp:'), (190, '\\t\\t\\t\\ts.logger.Info(fmt.Sprintf(\"Console user IP locked until %v.\", until))'), (191, '\\t\\t\\t}'), (192, '\\t\\t}')], 'deleted': [(23, '\\t\"github.com/gofrs/uuid\"'), (24, '\\t\"google.golang.org/protobuf/types/known/emptypb\"'), (87, '\\t\\tid, uname, email, role, err = s.lookupConsoleUser(ctx, in.Username, in.Password)'), (135, 'func (s *ConsoleServer) lookupConsoleUser(ctx context.Context, unameOrEmail, password string) (id uuid.UUID, uname string, email string, role console.UserRole, err error) {'), (143, '\\t\\t\\terr = nil')]}",
+  "file_change_metrics": {
+    "complexity": 38,
+    "nloc": 161,
+    "num_lines_added": 40,
+    "num_lines_deleted": 5,
+    "token_count": 1298
+  },
+  "fix_associations": [
+    {
+      "cwe_classifications": [
+        {
+          "cve_id": "CVE-2022-2321",
+          "cwe_id": "CWE-307"
+        }
+      ],
+      "fix": {
+        "cve_id": "CVE-2022-2321",
+        "extraction_status": "COMPLETED",
+        "hash": "e2e02fce80ff33ce45f8a6ebc0b7a99ee0b03824",
+        "rel_type": "NVD_DIRECT_COMMIT",
+        "repo_url": "https://github.com/heroiclabs/nakama",
+        "score": 1337
+      }
+    }
+  ],
+  "method_change_count": null,
+  "paths": {
+    "filename": "console_authenticate.go",
+    "new_path": "server/console_authenticate.go",
+    "old_path": "server/console_authenticate.go"
+  },
+  "programming_language_label": "Go",
+  "repo_url": "https://github.com/heroiclabs/nakama",
+  "repository": {
+    "commits_count": 1809,
+    "date_created": "2017-01-13T17:15:12",
+    "date_last_push": "2026-05-22T10:48:07",
+    "description": "Scalable open-source game backend server: multiplayer, matchmaking, leaderboards, chat, and social features for games.",
+    "forks_count": 1427,
+    "homepage": "https://heroiclabs.com",
+    "owner": "heroiclabs",
+    "repo_language": "Go",
+    "repo_name": "heroiclabs/nakama",
+    "repo_url": "https://github.com/heroiclabs/nakama",
+    "stars_count": 12740
+  },
+  "sample_id": "GO-MF4-1ddd3cb9a53f2ff8b964",
+  "source_dataset": "MoreFixes v4",
+  "source_file_change_id": "88508763752216",
+  "static_analysis": {
+    "after": null,
+    "before": null
+  },
+  "validation": {
+    "file_level_cwe_ground_truth": "not_established",
+    "security_status": "unknown",
+    "status": "unvalidated",
+    "vulnerability_status": "unknown"
+  },
+  "versions": {
+    "code_after": {
+      "present": true,
+      "sha256": "a41664b4e0f86e204a8ccad3df97b51302c7df5becdf9c56848243d693a50b43",
+      "utf8_bytes": 6813
+    },
+    "code_before": {
+      "present": true,
+      "sha256": "797d133fbdf796fe85dbc8814513a073f2f60043b5f0faec31f9f6e89198b094",
+      "utf8_bytes": 5407
+    },
+    "diff": {
+      "present": true,
+      "sha256": "566767ad409ccdc08ea7f93c0fdb66dbbf651243d8d4f9e8404bf043dec0bc24",
+      "utf8_bytes": 4579
+    }
+  }
+}

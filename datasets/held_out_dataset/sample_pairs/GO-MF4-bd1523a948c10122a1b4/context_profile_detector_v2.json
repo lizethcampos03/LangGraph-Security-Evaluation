@@ -1,0 +1,76 @@
+{
+  "schema_version": "detector-context-v2",
+  "application_context": {
+    "purpose": [
+      "Container image registry authentication"
+    ],
+    "workflows": [],
+    "components": [],
+    "roles": []
+  },
+  "sample_context": {
+    "functions": [
+      "CheckOptions; GetCredential"
+    ],
+    "inputs": [
+      "Registry hostname and optional credential-store path"
+    ],
+    "outputs": [
+      "Registry username and secret or error"
+    ],
+    "intended_behavior": []
+  },
+  "dependency_context": {
+    "imports": [],
+    "dependencies": [
+      "Google credential store and helper"
+    ],
+    "verified_relationships": []
+  },
+  "input_trust_context": {
+    "input_origins": [],
+    "input_controllability": [],
+    "trust_boundaries": [
+      "Untrusted image registry selection to locally held cloud credentials"
+    ],
+    "entry_points": [],
+    "input_constraints": []
+  },
+  "resource_context": {
+    "protected_assets": [],
+    "sensitive_data": [],
+    "privileges": []
+  },
+  "security_controls": {
+    "authentication_controls": [],
+    "authorization_controls": [],
+    "validation_controls": [],
+    "sanitization_controls": [],
+    "control_coverage": []
+  },
+  "security_operations": {
+    "sensitive_operations": [],
+    "data_flows": [
+      "CheckOptions accepts a domain and stores it; GetCredential passes that domain to the helper."
+    ],
+    "operation_targets": [],
+    "execution_conditions": []
+  },
+  "deployment_context": {
+    "runtime": [],
+    "configuration": [
+      "Constructed evaluation assumption: an image-scanning client accepts externally selected registry hostnames, calls CheckOptions before GetCredential and stops on its error. A configured Google credential store holds usable secrets. For accepted hosts the helper supplies credentials and the caller sends them to that registry; neither independently enforces Google hostname ownership. Registry domains are canonical lowercase hostnames without ports."
+    ],
+    "execution_identity": [],
+    "network_exposure": []
+  },
+  "cross_file_context": {
+    "static_import_relationships": [],
+    "call_relationships": [],
+    "shared_resources": [],
+    "cross_file_data_flows": [],
+    "unverified_relationships": [
+      "Actual helper behavior and downstream HTTP credential forwarding are absent; the stipulated integration is not verified historical behavior."
+    ]
+  }
+}

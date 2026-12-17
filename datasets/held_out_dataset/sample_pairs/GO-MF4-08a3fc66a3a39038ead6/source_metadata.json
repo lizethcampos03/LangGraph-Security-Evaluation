@@ -1,0 +1,107 @@
+{
+  "associated_cve_ids": [
+    "CVE-2024-56138"
+  ],
+  "associated_cwe_ids": [
+    "CWE-299"
+  ],
+  "association_warning": "",
+  "change_type": "ModificationType.MODIFY",
+  "collection_schema_version": "1.0",
+  "commit": {
+    "author": "Patrick Zheng",
+    "author_date": "2024-12-02T00:30:56+00:00",
+    "author_timezone": -28800,
+    "committer": "Patrick Zheng",
+    "committer_date": "2024-12-09T06:17:01+00:00",
+    "committer_timezone": -28800,
+    "dmm_unit_complexity": 0,
+    "dmm_unit_interfacing": 0.7878787878787878,
+    "dmm_unit_size": 0,
+    "hash": "e7005a6d13e5ba472d4e166fbb085152f909e102",
+    "merge": false,
+    "msg": "fix: enable timestamping cert chain revocation check during signing (#482)\n\nSigned-off-by: Patrick Zheng <patrickzheng@microsoft.com>",
+    "num_lines_added": 62,
+    "num_lines_deleted": 15,
+    "parents": "{0a9ff2a2e200ab9bf756d188f84607a83346d4a6}",
+    "repo_url": "https://github.com/notaryproject/notation-go"
+  },
+  "commit_hash": "e7005a6d13e5ba472d4e166fbb085152f909e102",
+  "diff_parsed": "{'added': [(127, '\\t\\tSigner:                 s.signer,'), (128, '\\t\\tSigningTime:            time.Now(),'), (129, '\\t\\tSigningScheme:          signature.SigningSchemeX509,'), (130, '\\t\\tSigningAgent:           signingAgentId,'), (131, '\\t\\tTimestamper:            opts.Timestamper,'), (132, '\\t\\tTSARootCAs:             opts.TSARootCAs,'), (133, '\\t\\tTSARevocationValidator: opts.TSARevocationValidator,'), (147, '\\tif signReq.Timestamper != nil {'), (148, '\\t\\tlogger.Debug(\"Enabled timestamping\")'), (149, '\\t\\tif signReq.TSARevocationValidator != nil {'), (150, '\\t\\t\\tlogger.Debug(\"Enabled timestamping certificate chain revocation check\")'), (151, '\\t\\t}'), (152, '\\t}')], 'deleted': [(110, ''), (128, '\\t\\tSigner:        s.signer,'), (129, '\\t\\tSigningTime:   time.Now(),'), (130, '\\t\\tSigningScheme: signature.SigningSchemeX509,'), (131, '\\t\\tSigningAgent:  signingAgentId,'), (132, '\\t\\tTimestamper:   opts.Timestamper,'), (133, '\\t\\tTSARootCAs:    opts.TSARootCAs,'), (156, ''), (161, '')]}",
+  "file_change_metrics": {
+    "complexity": 25,
+    "nloc": null,
+    "num_lines_added": 13,
+    "num_lines_deleted": 9,
+    "token_count": null
+  },
+  "fix_associations": [
+    {
+      "cwe_classifications": [
+        {
+          "cve_id": "CVE-2024-56138",
+          "cwe_id": "CWE-299"
+        }
+      ],
+      "fix": {
+        "cve_id": "CVE-2024-56138",
+        "extraction_status": "COMPLETED",
+        "hash": "e7005a6d13e5ba472d4e166fbb085152f909e102",
+        "rel_type": "NVD_DIRECT_COMMIT",
+        "repo_url": "https://github.com/notaryproject/notation-go",
+        "score": 1337
+      }
+    }
+  ],
+  "method_change_count": null,
+  "paths": {
+    "filename": "signer.go",
+    "new_path": "signer/signer.go",
+    "old_path": "signer/signer.go"
+  },
+  "programming_language_label": "Go",
+  "repo_url": "https://github.com/notaryproject/notation-go",
+  "repository": {
+    "commits_count": 288,
+    "date_created": "2020-09-23T02:58:29",
+    "date_last_push": "2026-05-11T00:49:10",
+    "description": "A collection of libraries for supporting sign and verify OCI artifacts. Based on Notary Project specifications.",
+    "forks_count": 48,
+    "homepage": "",
+    "owner": "notaryproject",
+    "repo_language": "Go",
+    "repo_name": "notaryproject/notation-go",
+    "repo_url": "https://github.com/notaryproject/notation-go",
+    "stars_count": 44
+  },
+  "sample_id": "GO-MF4-08a3fc66a3a39038ead6",
+  "source_dataset": "MoreFixes v4",
+  "source_file_change_id": "25280088258596",
+  "static_analysis": {
+    "after": null,
+    "before": null
+  },
+  "validation": {
+    "file_level_cwe_ground_truth": "not_established",
+    "security_status": "unknown",
+    "status": "unvalidated",
+    "vulnerability_status": "unknown"
+  },
+  "versions": {
+    "code_after": {
+      "present": true,
+      "sha256": "4763311f1d21e651f49ba13a2fc8b0b813834e4e8e6b2693b1ac0210d6cbc3ff",
+      "utf8_bytes": 5959
+    },
+    "code_before": {
+      "present": true,
+      "sha256": "b420b2647ccbbf00332ad5319050146be1440a3774ae12bbf5dc963b2b838ce5",
+      "utf8_bytes": 5654
+    },
+    "diff": {
+      "present": true,
+      "sha256": "5ebd96faa6b28bcdd251f488f084b7d455f659613885455a3eecffce5a13e2c6",
+      "utf8_bytes": 1999
+    }
+  }
+}

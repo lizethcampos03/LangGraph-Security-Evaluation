@@ -1,0 +1,193 @@
+{
+  "associated_cve_ids": [
+    "CVE-2021-44556"
+  ],
+  "associated_cwe_ids": [
+    "CWE-611"
+  ],
+  "association_warning": "CVE/CWE associations apply to fixing commits, not necessarily this file; code_after is not verified safe.",
+  "change_type": "ModificationType.MODIFY",
+  "collection_schema_version": "1.0",
+  "commit": {
+    "author": "jorgectf",
+    "author_date": "2021-08-25T14:54:38+00:00",
+    "author_timezone": -7200,
+    "committer": "jorgectf",
+    "committer_date": "2021-08-25T14:54:38+00:00",
+    "committer_timezone": -7200,
+    "dmm_unit_complexity": 0,
+    "dmm_unit_interfacing": 1,
+    "dmm_unit_size": 0,
+    "hash": "6697d1269d981e35e11f240725b16401b5ce3db5",
+    "merge": false,
+    "msg": "Disable entities while parsing XML",
+    "num_lines_added": 2,
+    "num_lines_deleted": 1,
+    "parents": "['399d0d5f4d50d36cce74047cf32c3f93a745f698']",
+    "repo_url": "https://github.com/KBNLresearch/digger"
+  },
+  "commit_hash": "6697d1269d981e35e11f240725b16401b5ce3db5",
+  "diff_parsed": "{'added': [(47, \"                                  encoding='utf-8',\"), (48, '                                  resolve_entities=False)')], 'deleted': [(47, \"                                  encoding='utf-8')\")]}",
+  "file_change_metrics": {
+    "complexity": 18,
+    "nloc": null,
+    "num_lines_added": 2,
+    "num_lines_deleted": 1,
+    "token_count": null
+  },
+  "fix_associations": [
+    {
+      "cve_id": "CVE-2021-44556",
+      "extraction_status": "COMPLETED",
+      "hash": "6697d1269d981e35e11f240725b16401b5ce3db5",
+      "rel_type": "NVD_GIT_REPOBASED",
+      "repo_url": "https://github.com/KBNLresearch/digger",
+      "score": 76
+    }
+  ],
+  "method_change_count": 2,
+  "paths": {
+    "filename": "remove_leading_place.py",
+    "new_path": "remove_leading_place.py",
+    "old_path": "remove_leading_place.py"
+  },
+  "programming_language_label": "Python",
+  "repo_url": "https://github.com/KBNLresearch/digger",
+  "repository": {
+    "commits_count": 4,
+    "date_created": "2020-01-20T12:54:52",
+    "date_last_push": "2021-08-25T20:56:40",
+    "description": "DIGGER dataset code",
+    "forks_count": 1,
+    "homepage": "",
+    "owner": "KBNLresearch",
+    "repo_language": "Python",
+    "repo_name": "KBNLresearch/digger",
+    "repo_url": "https://github.com/KBNLresearch/digger",
+    "stars_count": 0
+  },
+  "sample_id": "PY-MF4-392c900846637c9feb48",
+  "source_dataset": "MoreFixes v4",
+  "source_file_change_id": "240911438132130",
+  "static_analysis": {
+    "after": {
+      "call_name_candidates": [
+        "Flask",
+        "Response",
+        "XMLParser",
+        "append",
+        "dumps",
+        "fromstring",
+        "get",
+        "is_in_text",
+        "isupper",
+        "iter",
+        "join",
+        "len",
+        "lower",
+        "ocr_to_dict",
+        "print",
+        "replace",
+        "route",
+        "split"
+      ],
+      "classes": [],
+      "functions": [
+        {
+          "async": false,
+          "line": 14,
+          "name": "index"
+        },
+        {
+          "async": false,
+          "line": 33,
+          "name": "is_in_text"
+        },
+        {
+          "async": false,
+          "line": 41,
+          "name": "ocr_to_dict"
+        }
+      ],
+      "imports": [
+        "flask",
+        "json",
+        "lxml",
+        "lxml.html",
+        "requests"
+      ],
+      "parse_status": "ok"
+    },
+    "before": {
+      "call_name_candidates": [
+        "Flask",
+        "Response",
+        "XMLParser",
+        "append",
+        "dumps",
+        "fromstring",
+        "get",
+        "is_in_text",
+        "isupper",
+        "iter",
+        "join",
+        "len",
+        "lower",
+        "ocr_to_dict",
+        "print",
+        "replace",
+        "route",
+        "split"
+      ],
+      "classes": [],
+      "functions": [
+        {
+          "async": false,
+          "line": 14,
+          "name": "index"
+        },
+        {
+          "async": false,
+          "line": 33,
+          "name": "is_in_text"
+        },
+        {
+          "async": false,
+          "line": 41,
+          "name": "ocr_to_dict"
+        }
+      ],
+      "imports": [
+        "flask",
+        "json",
+        "lxml",
+        "lxml.html",
+        "requests"
+      ],
+      "parse_status": "ok"
+    }
+  },
+  "validation": {
+    "file_level_cwe_ground_truth": "not_established",
+    "security_status": "unknown",
+    "status": "unvalidated",
+    "vulnerability_status": "unknown"
+  },
+  "versions": {
+    "code_after": {
+      "present": true,
+      "sha256": "48a24ef66550e4167d3894077dcbfab3c73fbd2ba633c31d26c88a5727e2e775",
+      "utf8_bytes": 2407
+    },
+    "code_before": {
+      "present": true,
+      "sha256": "37b150cbb76372620adec8df4d377c4b41f325ea72efe1f975d6c9cf9daf5f8a",
+      "utf8_bytes": 2349
+    },
+    "diff": {
+      "present": true,
+      "sha256": "c668fdb147fa8d3473a07b2f7ddb4ba8d71c677ad0c02bf9e9c4f7fce66e211f",
+      "utf8_bytes": 364
+    }
+  }
+}

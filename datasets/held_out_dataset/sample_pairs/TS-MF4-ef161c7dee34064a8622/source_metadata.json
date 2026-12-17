@@ -1,0 +1,107 @@
+{
+  "associated_cve_ids": [
+    "CVE-2026-25221"
+  ],
+  "associated_cwe_ids": [
+    "CWE-352"
+  ],
+  "association_warning": "",
+  "change_type": "ModificationType.MODIFY",
+  "collection_schema_version": "1.0",
+  "commit": {
+    "author": "andr3i1010",
+    "author_date": "2026-01-31T10:00:32+00:00",
+    "author_timezone": -3600,
+    "committer": "andr3i1010",
+    "committer_date": "2026-01-31T10:00:32+00:00",
+    "committer_timezone": -3600,
+    "dmm_unit_complexity": 0.034482758620689655,
+    "dmm_unit_interfacing": 1,
+    "dmm_unit_size": 0.034482758620689655,
+    "hash": "44669bbb5b647c7625f22dd82f3121c7d7bfbe19",
+    "merge": false,
+    "msg": "fix(security): validate OAuth 'state' parameter for Google & GitHub (prevent Login CSRF - GHSA-fhhm-574m)",
+    "num_lines_added": 85,
+    "num_lines_deleted": 43,
+    "parents": "{602de137c82fd0a67c2e6ae5300010f6e1c21b87}",
+    "repo_url": "https://github.com/polarnl/PolarLearn"
+  },
+  "commit_hash": "44669bbb5b647c7625f22dd82f3121c7d7bfbe19",
+  "diff_parsed": "{'added': [(7, 'import { randomBytes } from \"crypto\";'), (15, '  const stateParam = searchParams.get(\"state\");'), (16, '  const requestCookies = await cookies();'), (19, '    const state = randomBytes(32).toString(\"hex\");'), (20, '    const url = await getGoogleAuthUrl(state);'), (21, '    const response = NextResponse.redirect(url, 302);'), (22, '    const secure = process.env.NODE_ENV === \"production\";'), (23, '    response.cookies.set(\"polarlearn.oauth_state_google\", state, {'), (24, '      httpOnly: true,'), (25, '      secure,'), (26, '      sameSite: \"lax\",'), (27, '      path: \"/api/v1/auth\",'), (28, '      maxAge: 60 * 15,'), (29, '    });'), (30, '    return response;'), (31, '  }'), (32, ''), (33, '  // Verify the state parameter matches a previously set cookie'), (34, '  const stateCookie = requestCookies.get(\"polarlearn.oauth_state_google\")?.value;'), (35, '  if (!stateParam || !stateCookie || stateParam !== stateCookie) {'), (36, '    const errResponse = NextResponse.redirect('), (37, '      new URL(\"/auth/sign-in?error=invalid_state&provider=google\", baseUrl),'), (38, '      302'), (39, '    );'), (40, '    // Clean up any leftover state cookie'), (41, '    errResponse.cookies.delete(\"polarlearn.oauth_state_google\");'), (42, '    return errResponse;'), (48, '    const badResponse = new NextResponse(\"geen id_token\", { status: 400 });'), (49, \"    badResponse.cookies.delete('polarlearn.oauth_state_google');\"), (50, '    return badResponse;'), (61, '    const errResponse = NextResponse.redirect('), (65, \"    errResponse.cookies.delete('polarlearn.oauth_state_google');\"), (66, '    return errResponse;'), (82, '    const errResponse = NextResponse.redirect('), (86, \"    errResponse.cookies.delete('polarlearn.oauth_state_google');\"), (87, '    return errResponse;'), (104, '  // Create response with redirect and clear the goto cookie and oauth state cookie'), (107, \"  response.cookies.delete('polarlearn.oauth_state_google');\")], 'deleted': [(16, '    const url = await getGoogleAuthUrl();'), (17, '    return Response.redirect(url, 302);'), (23, '    return new Response(\"geen id_token\", { status: 400 });'), (34, '    return NextResponse.redirect('), (53, '    return NextResponse.redirect('), (73, '  // Create response with redirect and clear the goto cookie')]}",
+  "file_change_metrics": {
+    "complexity": 13,
+    "nloc": null,
+    "num_lines_added": 38,
+    "num_lines_deleted": 6,
+    "token_count": null
+  },
+  "fix_associations": [
+    {
+      "cwe_classifications": [
+        {
+          "cve_id": "CVE-2026-25221",
+          "cwe_id": "CWE-352"
+        }
+      ],
+      "fix": {
+        "cve_id": "CVE-2026-25221",
+        "extraction_status": "COMPLETED",
+        "hash": "44669bbb5b647c7625f22dd82f3121c7d7bfbe19",
+        "rel_type": "NVD_DIRECT_COMMIT",
+        "repo_url": "https://github.com/polarnl/PolarLearn",
+        "score": 1337
+      }
+    }
+  ],
+  "method_change_count": null,
+  "paths": {
+    "filename": "route.ts",
+    "new_path": "src/app/api/v1/auth/google/route.ts",
+    "old_path": "src/app/api/v1/auth/google/route.ts"
+  },
+  "programming_language_label": "TypeScript",
+  "repo_url": "https://github.com/polarnl/PolarLearn",
+  "repository": {
+    "commits_count": 876,
+    "date_created": "2024-10-24T08:07:25",
+    "date_last_push": "2026-05-30T13:36:53",
+    "description": "PolarLearn is een gratis en open-source alternatief voor StudyGo, gemaakt in Next.js.",
+    "forks_count": 6,
+    "homepage": "https://polarlearn.nl",
+    "owner": "polarnl",
+    "repo_language": "TypeScript",
+    "repo_name": "polarnl/PolarLearn",
+    "repo_url": "https://github.com/polarnl/PolarLearn",
+    "stars_count": 14
+  },
+  "sample_id": "TS-MF4-ef161c7dee34064a8622",
+  "source_dataset": "MoreFixes v4",
+  "source_file_change_id": "245479051618239",
+  "static_analysis": {
+    "after": null,
+    "before": null
+  },
+  "validation": {
+    "file_level_cwe_ground_truth": "not_established",
+    "security_status": "unknown",
+    "status": "unvalidated",
+    "vulnerability_status": "unknown"
+  },
+  "versions": {
+    "code_after": {
+      "present": true,
+      "sha256": "cda09ab346b5f932f83c8dfa19e4aadcc7314a1acbefd6a5c0653d0d54c61af7",
+      "utf8_bytes": 3754
+    },
+    "code_before": {
+      "present": true,
+      "sha256": "d96427a9ff4380bd225d11db17c6860220e7b5c9a0f850cd5caf21ce17b16faf",
+      "utf8_bytes": 2409
+    },
+    "diff": {
+      "present": true,
+      "sha256": "35bee1cbd34e1c59eae3aa57cef8981a0beffa9654f4c823bb9b85140162c16f",
+      "utf8_bytes": 3548
+    }
+  }
+}

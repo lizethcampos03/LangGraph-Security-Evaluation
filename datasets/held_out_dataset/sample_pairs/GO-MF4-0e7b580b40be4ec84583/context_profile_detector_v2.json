@@ -1,0 +1,86 @@
+{
+  "schema_version": "detector-context-v2",
+  "application_context": {
+    "purpose": [
+      "Go wrapper for native LZ4 compression and decompression."
+    ],
+    "workflows": [],
+    "components": [],
+    "roles": []
+  },
+  "sample_context": {
+    "functions": [
+      "Uncompress; Compress; CompressBound; p; clen"
+    ],
+    "inputs": [
+      "Caller-supplied compressed input and preallocated output byte slices."
+    ],
+    "outputs": [
+      "Output buffer mutation and error; compression additionally returns output size."
+    ],
+    "intended_behavior": []
+  },
+  "dependency_context": {
+    "imports": [],
+    "dependencies": [
+      "CGo; bundled src/lz4.h and src/lz4.c; unsafe"
+    ],
+    "verified_relationships": [
+      "p converts a slice to a native pointer; clen converts length to C.int."
+    ]
+  },
+  "input_trust_context": {
+    "input_origins": [
+      "Callers supply both buffers; external provenance is not established."
+    ],
+    "input_controllability": [],
+    "trust_boundaries": [
+      "Native calls operate on raw pointers rather than Go bounds-checked slice indexing."
+    ],
+    "entry_points": [],
+    "input_constraints": [
+      "Uncompress expects output length equal to known decoded size. A known output length does not establish valid compressed input."
+    ]
+  },
+  "resource_context": {
+    "protected_assets": [
+      "Memory adjacent to native input/output buffers and process availability."
+    ],
+    "sensitive_data": [],
+    "privileges": []
+  },
+  "security_controls": {
+    "validation_controls": [],
+    "sanitization_controls": [],
+    "authentication_controls": [],
+    "authorization_controls": [],
+    "control_coverage": [
+      "Empty slices map to nil pointers. Compression uses a limited-output API. Decompression API bounds and error semantics must be assessed separately; post-call checks cannot prevent earlier native memory access."
+    ]
+  },
+  "security_operations": {
+    "sensitive_operations": [],
+    "data_flows": [
+      "Compressed bytes and buffer lengths cross into native LZ4; native code writes into the caller output buffer."
+    ],
+    "operation_targets": [],
+    "execution_conditions": []
+  },
+  "deployment_context": {
+    "runtime": [],
+    "configuration": [
+      "Constructed evaluation assumption: callers may supply malformed compressed bytes and the bundled native API follows its documented bounded or unbounded decoding contract."
+    ],
+    "execution_identity": [],
+    "network_exposure": []
+  },
+  "cross_file_context": {
+    "static_import_relationships": [],
+    "call_relationships": [],
+    "shared_resources": [],
+    "cross_file_data_flows": [],
+    "unverified_relationships": [
+      "Native source and exact library version are absent; whether malformed input causes a write beyond output rather than a read beyond input requires native evidence. Do not infer the exact memory violation solely from unsafe.Pointer."
+    ]
+  }
+}

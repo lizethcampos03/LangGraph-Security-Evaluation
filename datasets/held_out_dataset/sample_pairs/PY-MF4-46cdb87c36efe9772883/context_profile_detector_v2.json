@@ -1,0 +1,116 @@
+{
+  "schema_version": "detector-context-v2",
+  "application_context": {
+    "purpose": [],
+    "workflows": [
+      null
+    ],
+    "components": [
+      null
+    ],
+    "roles": [
+      null
+    ]
+  },
+  "sample_context": {
+    "functions": [
+      null
+    ],
+    "inputs": [
+      null
+    ],
+    "outputs": [
+      null
+    ],
+    "intended_behavior": [
+      null
+    ]
+  },
+  "dependency_context": {
+    "imports": [
+      null
+    ],
+    "dependencies": [
+      null
+    ],
+    "verified_relationships": []
+  },
+  "input_trust_context": {
+    "input_origins": [
+      "Constructed experimental scenario (not historically verified): The append operation targets a file in a directory accessible to a less privileged local account."
+    ],
+    "input_controllability": [
+      null
+    ],
+    "trust_boundaries": [
+      null
+    ],
+    "entry_points": [
+      null
+    ],
+    "input_constraints": [
+      "Clarification of the constructed scenario: directory accessibility does not establish permission to create, replace or hard-link directory entries. The precise directory permissions, existing file ownership and operating-system hard-link restrictions are unknown."
+    ]
+  },
+  "resource_context": {
+    "protected_assets": [
+      null
+    ],
+    "sensitive_data": [],
+    "privileges": [
+      null
+    ]
+  },
+  "security_controls": {
+    "validation_controls": [
+      null
+    ],
+    "sanitization_controls": [
+      null
+    ],
+    "authentication_controls": [
+      null
+    ],
+    "authorization_controls": [
+      null
+    ],
+    "control_coverage": [
+      null
+    ]
+  },
+  "security_operations": {
+    "sensitive_operations": [
+      null
+    ],
+    "data_flows": [
+      null
+    ],
+    "operation_targets": [
+      null
+    ],
+    "execution_conditions": [
+      "Constructed experimental scenario (not historically verified): The writer runs with greater filesystem privileges than that account; the OS supports O_NOFOLLOW."
+    ]
+  },
+  "deployment_context": {
+    "runtime": [
+      null
+    ],
+    "configuration": [
+      null
+    ],
+    "execution_identity": [
+      null
+    ],
+    "network_exposure": [
+      null
+    ]
+  },
+  "cross_file_context": {
+    "static_import_relationships": [],
+    "call_relationships": [],
+    "shared_resources": [],
+    "cross_file_data_flows": [],
+    "unverified_relationships": []
+  }
+}

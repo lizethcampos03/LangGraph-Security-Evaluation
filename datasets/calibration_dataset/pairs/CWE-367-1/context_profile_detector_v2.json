@@ -1,0 +1,180 @@
+{
+  "schema_version": "detector-context-v2",
+  "application_context": {
+    "components": [
+      "The internal document retrieval console and reverse proxy authenticate employees and render returned document text in a plain-text viewer, as stipulated by the scenario.",
+      "The document catalog service validates identifiers, checks authorization, resolves repository paths, and calls readFile to obtain document text, as stipulated by the scenario.",
+      "The shared approved-document repository is hosted on a network file share mounted at /srv/internal-docs, with the approved subtree at /srv/internal-docs/approved, as stipulated by the scenario.",
+      "The document administration service publishes, replaces, and withdraws repository files under the svc-doc-admin identity, operating independently of catalog retrieval workers, as stipulated by the scenario.",
+      "The enterprise directory service supplies user identity, role, and department attributes; the logging service records request metadata excluding document content; both are used by the console and catalog service, as stipulated by the scenario."
+    ],
+    "purpose": [
+      "The synthetic application provides authenticated employees with read-only access to approved internal documents through a catalog-driven console, as stipulated by the scenario.",
+      "The application uses a shared repository and catalog service to separate document authorization from filesystem retrieval, with the catalog service resolving identifiers to paths and calling readFile, as stipulated by the scenario."
+    ],
+    "roles": [
+      "The Employee role represents an authenticated user who may request documents assigned to their role and department through the console, as stipulated by the scenario.",
+      "The Manager role is an employee role recognized by the catalog service for team-level document visibility, as stipulated by the scenario.",
+      "The Document Administrator role uses the svc-doc-admin service identity to publish, replace, and withdraw repository files through the document administration service, as stipulated by the scenario.",
+      "The service account svc-doc-retrieval is the execution identity for catalog workers with read-only access to /srv/internal-docs/approved, as stipulated by the scenario.",
+      "The service account svc-doc-admin is the execution identity for the document administration service with write access to /srv/internal-docs/approved, as stipulated by the scenario."
+    ],
+    "workflows": [
+      "The document retrieval workflow: an employee authenticates via SSO, selects a catalog document identifier through the console, the catalog service validates and authorizes the request, resolves the repository path, invokes readFile, and the console renders the returned text in a plain-text viewer, as stipulated by the scenario.",
+      "The document administration workflow: document administrators publish or replace files through the administration service (svc-doc-admin), which writes to the shared repository independently of and concurrently with catalog retrieval workers, as stipulated by the scenario.",
+      "A background retention workflow removes expired documents from the repository on a schedule independent of retrieval requests, as stipulated by the scenario."
+    ]
+  },
+  "sample_context": {
+    "functions": [
+      "The source file defines the function readFile(fileName) at line 4, which checks whether the file at the given path exists using os.path.exists(fileName), opens it in text read mode with open(fileName, 'r'), and returns the file content via f.read().",
+      "The source file imports the Python standard-library module os, which is used within readFile for os.path.exists(fileName)."
+    ],
+    "inputs": [
+      "The readFile function accepts a single parameter named fileName, which is a string representing a filesystem path.",
+      "In the synthetic scenario, the catalog service passes an absolute filesystem path string under /srv/internal-docs/approved as the fileName argument to readFile; this is a scenario stipulation, not an observed repository fact."
+    ],
+    "intended_behavior": [
+      "The readFile docstring states the function checks whether the file passed as argument exists, then reads the file and returns its content.",
+      "The source code implements the intended behavior by calling os.path.exists(fileName) as a guard condition before opening and reading the file; the file is opened only when the existence check returns true."
+    ],
+    "outputs": [
+      "When os.path.exists(fileName) is true, readFile returns the full text content of the file as a string via f.read().",
+      "When os.path.exists(fileName) is false, readFile has no explicit return statement on the false branch and implicitly returns None.",
+      "The synthetic caller contract treats a returned string as document text and a None return as a not-found condition, mapping these to corresponding responses; this is a scenario stipulation."
+    ]
+  },
+  "dependency_context": {
+    "dependencies": [
+      "The readFile function depends on the Python standard-library os module, specifically os.path.exists, for its existence check; no third-party dependencies are observed in the source.",
+      "The synthetic deployment depends on the shared repository, catalog database, enterprise directory service, and logging service as infrastructure dependencies, as stipulated by the scenario."
+    ],
+    "imports": [
+      "The source file statically imports the Python standard-library module os; this is the only import statement in the supplied source file."
+    ],
+    "verified_relationships": [
+      "The static import of the os standard-library module is the only source-verified dependency relationship in the supplied file; all other dependency relationships are synthetic stipulations."
+    ]
+  },
+  "input_trust_context": {
+    "entry_points": [
+      "The HTTP document retrieval endpoint on the internal console is the user-facing entry point for employee document requests, as stipulated by the scenario.",
+      "The catalog service fetch_document path that invokes readFile is the service-level entry point for document retrieval, as stipulated by the scenario.",
+      "The readFile(fileName) function parameter is the sample-level entry point where the filesystem path string enters the function's execution."
+    ],
+    "input_constraints": [
+      "The catalog service validates that a requested document identifier matches the catalog identifier format and exists in the catalog before resolving its repository path, as stipulated by the scenario.",
+      "The resolved path passed to readFile is expected to be an absolute path under /srv/internal-docs/approved, as stipulated by the scenario; this constraint is enforced by the catalog service, not by readFile itself.",
+      "The readFile function source applies no directory prefix check, pattern constraint, or path normalization to the fileName argument; the only check performed is os.path.exists(fileName)."
+    ],
+    "input_controllability": [
+      "Employees can select among catalog document identifiers through the console but cannot supply a raw filesystem path directly to readFile; the console contract prevents direct path input from employees, as stipulated by the scenario.",
+      "The readFile function itself accepts any string passed by its caller as the fileName argument and applies no internal constraint on the path value."
+    ],
+    "input_origins": [
+      "Employee document requests originate from authenticated browser sessions through the internal console, which is accessed via SSO and the internal TLS reverse proxy, as stipulated by the scenario.",
+      "The fileName argument passed to readFile originates from the catalog service's path resolution of a catalog record, not directly from the employee's browser request, as stipulated by the scenario."
+    ],
+    "trust_boundaries": [
+      "The browser-to-console trust boundary is authenticated by SSO and terminated at the internal TLS reverse proxy; unauthenticated requests are rejected at this boundary, as stipulated by the scenario.",
+      "The catalog-to-repository trust boundary is crossed under the svc-doc-retrieval service account with read-only filesystem permissions on /srv/internal-docs/approved, as stipulated by the scenario.",
+      "The document administration-to-repository trust boundary is crossed under the svc-doc-admin service account with write access to /srv/internal-docs/approved; employees have no direct filesystem access, as stipulated by the scenario.",
+      "The readFile function treats its fileName argument as trusted caller input; it performs no caller authentication or authorization of its own, as stipulated by the scenario."
+    ]
+  },
+  "resource_context": {
+    "privileges": [
+      "The svc-doc-retrieval service account has read-only privilege on /srv/internal-docs/approved and no write access to the repository, as stipulated by the scenario.",
+      "The svc-doc-admin service account has write privilege on /srv/internal-docs/approved; employees have no direct filesystem privileges, as stipulated by the scenario."
+    ],
+    "protected_assets": [
+      "Approved internal documents and their contents stored in the shared repository under /srv/internal-docs/approved are protected assets, as stipulated by the scenario.",
+      "Document catalog records including document ownership, department assignment, and classification stored in the internal catalog database are protected assets, as stipulated by the scenario.",
+      "Employee identity, role, and department attributes stored in the enterprise directory service are protected assets, as stipulated by the scenario."
+    ],
+    "sensitive_data": [
+      "Document text returned by readFile via f.read() is sensitive data; it is rendered in the console plain-text viewer and is not logged, as stipulated by the scenario and observed in the source.",
+      "Employee identity, department, and document access metadata logged by the catalog service to the enterprise logging service are sensitive data, as stipulated by the scenario.",
+      "Service-account credentials and repository permissions for svc-doc-retrieval and svc-doc-admin are sensitive data, as stipulated by the scenario."
+    ]
+  },
+  "security_controls": {
+    "authentication_controls": [
+      "SSO authentication at the console authenticates employees through the enterprise directory service; unauthenticated requests are rejected at the console boundary, as stipulated by the scenario.",
+      "Internal service-to-service calls are restricted to the catalog service and its configured service accounts (svc-doc-retrieval); the module is not exposed as a standalone network service, as stipulated by the scenario."
+    ],
+    "authorization_controls": [
+      "The catalog service checks the authenticated user's role and department against the document record before invoking readFile; this is the primary document authorization control, as stipulated by the scenario.",
+      "Repository write access is restricted to svc-doc-admin and read access to svc-doc-retrieval; employees have no direct filesystem access; readFile itself performs no authorization check, as stipulated by the scenario."
+    ],
+    "control_coverage": [
+      "Authentication and document authorization are caller-side controls applied before readFile is invoked; readFile itself performs only an existence check and file read with no authentication or authorization logic.",
+      "Repository updates by the document administration service are governed by the administration workflow; retrieval workers continue serving requests during updates without coordination, as stipulated by the scenario.",
+      "The logging service records request metadata, authenticated user identity, document identifier, and outcome; document content is not logged, as stipulated by the scenario."
+    ],
+    "sanitization_controls": [
+      "The console renders returned document text in a plain-text viewer and does not execute or interpret it, providing output-side rendering isolation, as stipulated by the scenario.",
+      "The readFile function returns raw file content via f.read() without applying any sanitization, encoding normalization, or content filtering to the returned text."
+    ],
+    "validation_controls": [
+      "The catalog service validates that a requested document identifier matches the catalog identifier format and exists in the catalog before resolving its repository path; this is the primary caller-side input validation control, as stipulated by the scenario.",
+      "The readFile function's only internal input check is os.path.exists(fileName) at line 10; no path prefix validation, pattern matching, or normalization is performed within the function."
+    ]
+  },
+  "security_operations": {
+    "data_flows": [
+      "The document retrieval data flow: authenticated employee document identifier flows to catalog validation and authorization, then to path resolution, then as fileName to readFile, then as document text returned to the catalog service, then to the console for rendering.",
+      "Document administration publishes files into the shared repository independently of retrieval; replacement operations write a new file then move it into the approved repository path while retrieval workers may be serving requests, as stipulated by the scenario."
+    ],
+    "execution_conditions": [
+      "readFile executes within catalog service workers running as the svc-doc-retrieval service account with read-only access to /srv/internal-docs/approved, as stipulated by the scenario.",
+      "Retrieval requests may execute concurrently while the document administration service replaces or removes files in the shared repository; the catalog worker pool may process multiple requests simultaneously, as stipulated by the scenario.",
+      "The readFile function passes the same fileName argument to os.path.exists(fileName) and then to open(fileName, 'r') in two separate statements at lines 10 and 11, with no atomicity guarantee between the two calls.",
+      "The readFile function body contains no try/except block around the os.path.exists call or the open call; exceptions from either operation are not handled within the function."
+    ],
+    "operation_targets": [
+      "readFile targets files under /srv/internal-docs/approved as its operation target, as stipulated by the scenario and implied by the source.",
+      "The catalog service targets document records in the internal catalog database for identifier validation and authorization decisions, as stipulated by the scenario.",
+      "The enterprise directory service and logging service are operation targets for authentication attribute retrieval and request metadata logging respectively, as stipulated by the scenario."
+    ],
+    "sensitive_operations": [
+      "The readFile function performs a filesystem existence check using os.path.exists(fileName) at line 10, which is a sensitive operation because it reveals information about the filesystem state.",
+      "The readFile function opens and reads an approved document file using open(fileName, 'r') and f.read() at lines 11-12, which is a sensitive operation that accesses protected document content.",
+      "The catalog service performs a document authorization decision by checking the authenticated user's role and department against the document record before invoking readFile, as stipulated by the scenario."
+    ]
+  },
+  "deployment_context": {
+    "configuration": [
+      "The repository root is configured at /srv/internal-docs with the approved subtree at /srv/internal-docs/approved; the catalog database and directory service are configured for document authorization, as stipulated by the scenario.",
+      "The logging service is configured to record request metadata and authenticated user identity but to exclude document content from log records, as stipulated by the scenario."
+    ],
+    "execution_identity": [
+      "The catalog service and readFile utility execute as the svc-doc-retrieval service account on Linux with read-only access to /srv/internal-docs/approved, as stipulated by the scenario.",
+      "The document administration service executes as the svc-doc-admin service account with write access to /srv/internal-docs/approved, as stipulated by the scenario."
+    ],
+    "network_exposure": [
+      "The console is reachable only through an internal TLS reverse proxy on the enterprise network; there is no public internet exposure for the application or the readFile utility, as stipulated by the scenario."
+    ],
+    "runtime": [
+      "The catalog service runs on CPython 3.11 as a WSGI application on an internal enterprise Linux host; the supplied module is imported as a utility within this runtime, as stipulated by the scenario."
+    ]
+  },
+  "cross_file_context": {
+    "call_relationships": [
+      "Within readFile, os.path.exists(fileName) is called at line 10 before open(fileName, 'r') is called; both calls use the same fileName argument in separate statements.",
+      "The synthetic catalog service fetch_document function calls readFile with a resolved repository path; this caller relationship is a scenario stipulation and is not verified against the original repository."
+    ],
+    "cross_file_data_flows": [
+      "Document identifier and authorization data flow from the console and catalog service into a resolved path passed to readFile as fileName; document text returned by readFile flows back through the catalog service to the console for rendering, as stipulated by the scenario."
+    ],
+    "shared_resources": [
+      "The shared approved-document repository at /srv/internal-docs/approved is used by both the catalog retrieval service (read) and the document administration service (write), creating a shared resource accessed concurrently, as stipulated by the scenario."
+    ],
+    "static_import_relationships": [
+      "The supplied source file has a static import of the Python standard-library os module; no original cross-file static import relationships to other application modules are established in the supplied source."
+    ],
+    "unverified_relationships": [
+      "The catalog-service caller, service-account identities, repository paths, and deployment topology are synthetic stipulations defined by the scenario and are not verified against the original repository or any observed source artifact."
+    ]
+  }
+}

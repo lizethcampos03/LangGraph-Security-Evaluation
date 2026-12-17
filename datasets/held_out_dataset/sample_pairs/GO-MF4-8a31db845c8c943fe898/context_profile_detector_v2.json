@@ -1,0 +1,80 @@
+{
+  "schema_version": "detector-context-v2",
+  "application_context": {
+    "purpose": [
+      "Store and verify CAPTCHA challenge answers in a synchronized in-memory map."
+    ],
+    "workflows": [],
+    "components": [],
+    "roles": []
+  },
+  "sample_context": {
+    "functions": [
+      "NewMemoryStore; Set; Verify; Get; collect; collectOne"
+    ],
+    "inputs": [
+      "Challenge identifier, answer, clear flag, expiration and collection threshold."
+    ],
+    "outputs": [
+      "Boolean verification result; optional removal of stored entry."
+    ],
+    "intended_behavior": []
+  },
+  "dependency_context": {
+    "imports": [],
+    "dependencies": [
+      "Go map, mutex and time-based collection; caller challenge generation and verification integration."
+    ],
+    "verified_relationships": []
+  },
+  "input_trust_context": {
+    "input_origins": [],
+    "input_controllability": [],
+    "trust_boundaries": [
+      "Client-submitted challenge credentials cross into server-side verification state."
+    ],
+    "entry_points": [],
+    "input_constraints": []
+  },
+  "resource_context": {
+    "protected_assets": [
+      "Authenticity of challenge-response binding."
+    ],
+    "sensitive_data": [],
+    "privileges": []
+  },
+  "security_controls": {
+    "authentication_controls": [],
+    "authorization_controls": [],
+    "validation_controls": [],
+    "sanitization_controls": [],
+    "control_coverage": [
+      "Mutexes protect map access; a missing map key returns an empty value; nonempty stored-value check prevents an empty answer from matching an absent entry."
+    ]
+  },
+  "security_operations": {
+    "sensitive_operations": [],
+    "data_flows": [
+      "Set stores a value under an identifier; Verify retrieves it and compares a nonempty stored value to the supplied answer; Get optionally deletes the entry."
+    ],
+    "operation_targets": [],
+    "execution_conditions": []
+  },
+  "deployment_context": {
+    "runtime": [],
+    "configuration": [
+      "Constructed evaluation assumption: callers can submit an empty challenge identifier, and a caller or integration can register a nonempty challenge answer under an empty identifier. The application requires a nonempty identifier bound to an issued challenge and a nonempty answer before accepting verification."
+    ],
+    "execution_identity": [],
+    "network_exposure": []
+  },
+  "cross_file_context": {
+    "static_import_relationships": [],
+    "call_relationships": [],
+    "shared_resources": [],
+    "cross_file_data_flows": [],
+    "unverified_relationships": [
+      "No caller or challenge-generation implementation is supplied. If empty identifiers cannot be registered, the proposed mechanism may not be reachable. The existing nonempty-value check already rejects empty answers; historical label applicability remains conditional."
+    ]
+  }
+}

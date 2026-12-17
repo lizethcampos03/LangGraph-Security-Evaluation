@@ -1,0 +1,86 @@
+{
+  "schema_version": "detector-context-v2",
+  "application_context": {
+    "purpose": [
+      "Convert an ODT document stream to text and metadata."
+    ],
+    "workflows": [],
+    "components": [],
+    "roles": []
+  },
+  "sample_context": {
+    "functions": [
+      "ConvertODT"
+    ],
+    "inputs": [
+      "io.Reader containing ODT ZIP bytes."
+    ],
+    "outputs": [
+      "Text, metadata map and error."
+    ],
+    "intended_behavior": []
+  },
+  "dependency_context": {
+    "imports": [],
+    "dependencies": [
+      "io; ioutil; archive/zip; XMLToMap; XMLToText"
+    ],
+    "verified_relationships": [
+      "Reads stream into a byte slice before constructing zip.NewReader; extracts meta.xml and content.xml."
+    ]
+  },
+  "input_trust_context": {
+    "input_origins": [
+      "Reader is provided by the caller; document upload is a possible integration, not observed here."
+    ],
+    "input_controllability": [],
+    "trust_boundaries": [
+      "Document stream crosses into process memory and then ZIP/XML parsers."
+    ],
+    "entry_points": [],
+    "input_constraints": [
+      "ODT is a ZIP container; compressed input size and expanded XML size are separate quantities."
+    ]
+  },
+  "resource_context": {
+    "protected_assets": [
+      "Process memory and conversion availability."
+    ],
+    "sensitive_data": [],
+    "privileges": []
+  },
+  "security_controls": {
+    "validation_controls": [],
+    "sanitization_controls": [],
+    "authentication_controls": [],
+    "authorization_controls": [],
+    "control_coverage": [
+      "Read errors and ZIP/XML errors are handled. A stream read limit, if present, bounds bytes consumed at that stage, not all decompression or XML allocation."
+    ]
+  },
+  "security_operations": {
+    "sensitive_operations": [],
+    "data_flows": [
+      "Reader to in-memory byte slice to ZIP reader to XML extraction."
+    ],
+    "operation_targets": [],
+    "execution_conditions": []
+  },
+  "deployment_context": {
+    "runtime": [],
+    "configuration": [
+      "Constructed evaluation assumption: a caller can provide a large document stream without a smaller upstream byte cap; any configured maxBytes is positive and finite."
+    ],
+    "execution_identity": [],
+    "network_exposure": []
+  },
+  "cross_file_context": {
+    "static_import_relationships": [],
+    "call_relationships": [],
+    "shared_resources": [],
+    "cross_file_data_flows": [],
+    "unverified_relationships": [
+      "Caller limits, maxBytes definition and XML helper allocation behavior are not established. Do not equate bounded compressed input with bounded decompressed output."
+    ]
+  }
+}

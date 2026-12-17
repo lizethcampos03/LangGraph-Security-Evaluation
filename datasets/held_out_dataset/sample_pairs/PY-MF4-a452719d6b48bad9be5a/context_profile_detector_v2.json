@@ -1,0 +1,80 @@
+{
+  "schema_version": "detector-context-v2",
+  "application_context": {
+    "purpose": [
+      "Snapcraft runtime environment generation"
+    ],
+    "workflows": [],
+    "components": [],
+    "roles": []
+  },
+  "sample_context": {
+    "functions": [
+      "runtime_env",
+      "build_env",
+      "environment_to_replacements"
+    ],
+    "inputs": [
+      "Staging root, architecture and inherited environment"
+    ],
+    "outputs": [
+      "Shell environment assignments"
+    ],
+    "intended_behavior": [
+      "Resolve binaries from intended trusted runtime directories."
+    ]
+  },
+  "dependency_context": {
+    "imports": [],
+    "dependencies": [
+      "POSIX shell parameter expansion; empty PATH components denote the current directory in typical shell lookup."
+    ],
+    "verified_relationships": []
+  },
+  "input_trust_context": {
+    "input_origins": [],
+    "input_controllability": [],
+    "trust_boundaries": [
+      "Inherited environment and working directory to command resolution"
+    ],
+    "entry_points": [],
+    "input_constraints": []
+  },
+  "resource_context": {
+    "protected_assets": [],
+    "sensitive_data": [],
+    "privileges": []
+  },
+  "security_controls": {
+    "authentication_controls": [],
+    "authorization_controls": [],
+    "validation_controls": [],
+    "sanitization_controls": [],
+    "control_coverage": []
+  },
+  "security_operations": {
+    "sensitive_operations": [],
+    "data_flows": [
+      "Runtime environment construction prepends staged binary directories to inherited PATH."
+    ],
+    "operation_targets": [],
+    "execution_conditions": []
+  },
+  "deployment_context": {
+    "runtime": [],
+    "configuration": [
+      "Constructed evaluation assumption: Generated assignments are evaluated by a POSIX shell with PATH initially unset or empty. The current working directory is writable by an untrusted local principal; later command lookup uses the generated PATH. Intended staged directories are trusted and may not contain every requested command."
+    ],
+    "execution_identity": [],
+    "network_exposure": []
+  },
+  "cross_file_context": {
+    "static_import_relationships": [],
+    "call_relationships": [],
+    "shared_resources": [],
+    "cross_file_data_flows": [],
+    "unverified_relationships": [
+      "Downstream shell execution is stipulated, not present in this file."
+    ]
+  }
+}

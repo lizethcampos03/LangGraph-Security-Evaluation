@@ -1,0 +1,159 @@
+{
+  "schema_version": "detector-context-v2",
+  "application_context": {
+    "components": [
+      "The intranet-portal component is the Django web application that hosts http_responser_redirect and other internal portal request handlers.",
+      "The edge-gateway component is stipulated as a reverse proxy and SSO gateway that authenticates requests before forwarding them to the intranet-portal Django application.",
+      "The link-registry component is stipulated as an internal service storing approved destination URLs used by portal navigation policy; the supplied function contains no visible call to it.",
+      "The audit-log component is stipulated as a central logging service for portal access and redirect events; the supplied function contains no visible logging call."
+    ],
+    "purpose": [
+      "The application is stipulated as Intranet Navigator, an internal enterprise web portal built with Django that routes authenticated employees to approved internal resources such as team reports, document repositories, and administrative consoles, reached through corporate SSO.",
+      "The supplied function http_responser_redirect reads a target URL from the HTTP request query string and returns an HTTP redirect response to that target, as stated in its docstring: 'Get the target url from the request and redirect to it'."
+    ],
+    "roles": [
+      "The stipulated user roles are: Employees (authenticated staff accessing only assigned internal resources), Managers (employee access plus team-level report access), Administrators (manage portal configuration and the approved destination registry), and Service accounts (non-human identities for monitoring and batch jobs with scoped permissions)."
+    ],
+    "workflows": [
+      "After SSO authentication, an employee requests GET /portal/redirect with a target query parameter to reach an internal destination; the edge-gateway authenticates and forwards the request to the Django application, which returns an HTTP redirect response to the client browser.",
+      "Administrators maintain the approved destination registry; changes require approval by the internal platform owner. This is a stipulated administrative workflow with no source-level verification."
+    ]
+  },
+  "sample_context": {
+    "functions": [
+      "The supplied source defines one function: http_responser_redirect(request), which reads the 'target' query parameter from request.GET (defaulting to '/') and returns HttpResponseRedirect(target)."
+    ],
+    "inputs": [
+      "The function accepts one parameter: request, a Django HttpRequest object whose GET attribute is a QueryDict of query parameters parsed from the HTTP query string.",
+      "The 'target' query parameter is read from request.GET; it is optional and defaults to '/' when absent. Its value is a string supplied by the HTTP client."
+    ],
+    "intended_behavior": [
+      "The function docstring states its intent: 'Get the target url from the request and redirect to it'. The function retrieves the target query parameter and issues an HTTP redirect to that target.",
+      "When the target query parameter is absent, the function uses '/' as the default redirect destination."
+    ],
+    "outputs": [
+      "The function returns an HttpResponseRedirect object constructed with the target string as its argument; Django serializes this as an HTTP redirect response with a Location header derived from target."
+    ]
+  },
+  "dependency_context": {
+    "dependencies": [
+      "Django provides the HttpRequest object, the GET QueryDict, and HttpResponseRedirect used by the function; it is the only source-visible dependency. The specific Django version is not determinable from the supplied source.",
+      "The edge-gateway, link-registry, and audit-log are stipulated internal service dependencies in the deployment scenario; none of them are imported or called in the supplied source."
+    ],
+    "imports": [
+      "The supplied source contains one static import: 'from django.http import HttpResponseRedirect' at line 1."
+    ],
+    "verified_relationships": [
+      "The only source-verified dependency relationship is the static import of django.http.HttpResponseRedirect; no other source-level imports or cross-file relationships are present in the supplied source."
+    ]
+  },
+  "input_trust_context": {
+    "entry_points": [
+      "The stipulated HTTP entry point is GET /portal/redirect?target=..., mapped to http_responser_redirect by a synthetic Django URL dispatcher; this route mapping is not present in the supplied source.",
+      "Django invokes http_responser_redirect with a Django HttpRequest object as the request parameter."
+    ],
+    "input_constraints": [
+      "The target query parameter is optional and is a string; when absent the default is '/'. No length, scheme, or host constraints are applied by the supplied function.",
+      "Portal policy requires the target to match an approved internal destination from the link-registry, but the supplied function does not show an allowlist validation step implementing this constraint."
+    ],
+    "input_controllability": [
+      "The target value is a caller-controlled HTTP query parameter; any HTTP client that can reach the endpoint can supply an arbitrary string as the target value.",
+      "The supplied function shows no visible restriction, filtering, or transformation of the target value beyond substituting '/' when the parameter is absent."
+    ],
+    "input_origins": [
+      "The target value originates from the HTTP query string sent by a client browser; it passes through the edge-gateway (which authenticates the user) before reaching the Django application.",
+      "When the target query parameter is absent from the HTTP request, the function substitutes '/' as the origin value, which is a relative URL string defined in the source."
+    ],
+    "trust_boundaries": [
+      "Requests cross a trust boundary from the client browser through the edge-gateway into the Django application; the edge-gateway authenticates the user but the target query parameter value is still client-supplied.",
+      "The redirect response crosses from the Django application back to the client browser, with the Location header value derived from the client-supplied target query parameter."
+    ]
+  },
+  "resource_context": {
+    "privileges": [
+      "The application executes as non-root service account svc-intranet-portal with read-only application files; the account may connect to internal directory and logging endpoints but has no administrative database privileges.",
+      "User privileges follow role assignments: employees access only assigned internal resources, managers have additional team-level report access, administrators manage portal configuration and the destination registry, and service accounts have scoped monitoring permissions."
+    ],
+    "protected_assets": [
+      "The portal protects internal reports and business documents stored in internal file storage, as stipulated by the deployment scenario.",
+      "The portal protects employee records and administrative configuration held by internal services, as stipulated by the deployment scenario.",
+      "The approved destination registry (link-registry) is a protected configuration asset because it defines allowed navigation destinations; unauthorized modification could enable redirection to unapproved destinations."
+    ],
+    "sensitive_data": [
+      "Authenticated user identity and session cookies are handled by the edge-gateway and Django session middleware; the supplied function does not read or modify session cookie values.",
+      "Internal destination URLs and route names passed as the target query parameter may reveal internal application structure and are treated as internal metadata in the stipulated deployment."
+    ]
+  },
+  "security_controls": {
+    "authentication_controls": [
+      "The edge-gateway enforces SSO authentication before forwarding requests to the Django application; this is a deployment-level control external to the supplied function.",
+      "The supplied function http_responser_redirect does not contain any authentication checks; it does not verify user identity or session validity."
+    ],
+    "authorization_controls": [
+      "Role-based portal policy distinguishes employees, managers, administrators, and service accounts, with administrative configuration restricted to administrators; these are stipulated deployment-level controls.",
+      "The supplied function does not contain any role checks or authorization logic; it does not verify the caller's role before issuing the redirect."
+    ],
+    "control_coverage": [
+      "Policy requirements exist for target allowlisting (link-registry lookup), gateway authentication, and audit logging of redirect events; the supplied function implements only target retrieval and redirect construction, with no visible allowlist check, authentication check, or logging call.",
+      "Gateway authentication and URL routing are deployment controls implemented outside the supplied function; whether they are actually enforced in the deployment cannot be verified from the supplied source alone."
+    ],
+    "sanitization_controls": [
+      "Portal policy requires URL normalization or encoding at the response boundary, but the supplied function does not show any sanitization, normalization, or encoding of the target value before passing it to HttpResponseRedirect.",
+      "HttpResponseRedirect provides Django's standard response serialization, but the supplied function adds no additional sanitization step beyond passing the raw target string to the constructor."
+    ],
+    "validation_controls": [
+      "Django parses query parameters through QueryDict, providing basic HTTP query string parsing; the function applies the default '/' when the target parameter is absent. No allowlist or format validation of the target value is present in the supplied function.",
+      "Portal policy requires the target to match an approved internal destination in the link-registry, but the supplied function does not show an allowlist validation step implementing this policy."
+    ]
+  },
+  "security_operations": {
+    "data_flows": [
+      "The target value flows from the HTTP query string into the local variable 'target' via request.GET.get('target', '/'), and then directly into HttpResponseRedirect(target) as the redirect destination.",
+      "Authenticated user identity is established at the edge-gateway and is not read or used by the supplied function; the function does not access session data or user identity."
+    ],
+    "execution_conditions": [
+      "The function executes after edge-gateway SSO authentication and Django URL routing; it runs synchronously in a Django worker process as part of an HTTP request/response cycle.",
+      "The target query parameter may be present or absent; when absent, the function uses '/' as the default, so the function always produces a redirect response."
+    ],
+    "operation_targets": [
+      "The redirect response targets the client browser for navigation; the HttpResponseRedirect object is returned to Django for response serialization.",
+      "Portal policy designates approved internal destinations from the link-registry as the permitted navigation targets for redirect operations; the supplied function does not enforce this restriction."
+    ],
+    "sensitive_operations": [
+      "The function reads the target query parameter from request.GET and constructs an HTTP redirect response using HttpResponseRedirect(target), causing the client browser to navigate to the target URL.",
+      "The client browser may follow the returned redirect to the destination URL specified in the Location header, which is derived from the client-supplied target query parameter."
+    ]
+  },
+  "deployment_context": {
+    "configuration": [
+      "Django configuration is stipulated to have DEBUG disabled, ALLOWED_HOSTS set to internal hostnames, secure session cookies enabled, and CSRF middleware enabled.",
+      "The edge-gateway applies authentication and forwards authenticated requests to the Django app; the route /portal/redirect is stipulated to be mapped to http_responser_redirect, though no URL configuration file is supplied."
+    ],
+    "execution_identity": [
+      "The application executes as non-root service account svc-intranet-portal with read-only application files and scoped network access to internal directory and logging endpoints but no administrative database privileges."
+    ],
+    "network_exposure": [
+      "The portal is reachable only through the corporate VPN or internal network via the edge-gateway; there is no direct public internet route to the Django application."
+    ],
+    "runtime": [
+      "The stipulated runtime is Python 3.11 with Django 4.2 served by a Gunicorn application server; the function executes synchronously in a Django worker process."
+    ]
+  },
+  "cross_file_context": {
+    "call_relationships": [
+      "A synthetic Django URL dispatcher is stipulated to call http_responser_redirect for GET /portal/redirect requests; this caller is not present in the supplied source and the relationship cannot be source-verified."
+    ],
+    "cross_file_data_flows": [
+      "The target value flows from the HTTP query string through the edge-gateway into the Django handler and then into the redirect response Location value; this is a synthetic deployment-level description with no original cross-file repository verification."
+    ],
+    "shared_resources": [
+      "The Django request/response cycle and the request.GET QueryDict are request-scoped resources used by the function; no original shared-file or shared-resource evidence exists beyond the single supplied source file."
+    ],
+    "static_import_relationships": [
+      "The only static import relationship visible in the supplied source is 'from django.http import HttpResponseRedirect' at line 1; no other cross-file import relationships are present."
+    ],
+    "unverified_relationships": [
+      "The /portal/redirect route mapping, SSO gateway integration, and link-registry use are synthetic scenario stipulations rather than verified original repository relationships; no original caller file or URL configuration is supplied."
+    ]
+  }
+}

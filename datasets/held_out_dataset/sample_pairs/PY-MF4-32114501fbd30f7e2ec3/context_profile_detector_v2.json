@@ -1,0 +1,118 @@
+{
+  "schema_version": "detector-context-v2",
+  "application_context": {
+    "purpose": [
+      "Legacy description, not independently verified for both variants: LXDUI is a web-based user interface application for managing LXD/LXC Linux containers, version 2.2, authored by AdaptiveScale, Inc."
+    ],
+    "workflows": [
+      "Legacy description, not independently verified for both variants: On first run, the application auto-loads a default INI configuration (AUTO_LOAD_CONFIG=True) and writes it to a lxdui.conf file if none exists.",
+      "Legacy description, not independently verified for both variants: The default configuration is written to disk only if the lxdui.conf file does not already exist (AUTO_LOAD_CONFIG=True, as described in the embedded docstring)."
+    ],
+    "components": [
+      "Legacy description, not independently verified for both variants: The candidate file is a metadata/configuration module (app/__metadata__.py) that declares application-level constants and an embedded default INI-format configuration template.",
+      "Legacy description, not independently verified for both variants: The application declares an IMAGE_HUB endpoint at http://hub.kuti.io and an LXD_URL at http://localhost:8443, indicating integration with an LXD daemon and a remote image hub."
+    ],
+    "roles": [
+      "Legacy description, not independently verified for both variants: The default configuration declares a single administrative user role with username 'admin' (lxdui.admin.user = admin)."
+    ]
+  },
+  "sample_context": {
+    "functions": [
+      "Legacy description, not independently verified for both variants: The candidate file declares only module-level constants and a multi-line string; it contains no function or class definitions."
+    ],
+    "inputs": [
+      "Legacy description, not independently verified for both variants: The module takes no runtime inputs; all values are statically declared as module-level constants."
+    ],
+    "outputs": [
+      "Legacy description, not independently verified for both variants: The module exports named constants (APP_NAME, APP_CLI_CMD, VERSION, GIT_URL, LXD_URL, LICENSE, AUTHOR, AUTHOR_URL, AUTHOR_EMAIL, KEYWORDS, IMAGE_HUB, AUTO_LOAD_CONFIG, DEFAULT_CONFIG_FORMAT, __default_config__) for use by other modules."
+    ],
+    "intended_behavior": []
+  },
+  "dependency_context": {
+    "imports": [
+      "Legacy description, not independently verified for both variants: The candidate file contains no import statements; it is a pure metadata/configuration constants module."
+    ],
+    "dependencies": [
+      null
+    ],
+    "verified_relationships": [
+      null
+    ]
+  },
+  "input_trust_context": {
+    "input_origins": [],
+    "input_controllability": [
+      null
+    ],
+    "trust_boundaries": [],
+    "entry_points": [],
+    "input_constraints": [
+      null
+    ]
+  },
+  "resource_context": {
+    "protected_assets": [],
+    "sensitive_data": [],
+    "privileges": [
+      null
+    ]
+  },
+  "security_controls": {
+    "validation_controls": [
+      null
+    ],
+    "sanitization_controls": [
+      null
+    ],
+    "authentication_controls": [
+      "Legacy description, not independently verified for both variants: The default configuration references SSL certificate and key files (lxdui.ssl.cert, lxdui.ssl.key) and an optional LXD remote SSL verification setting (lxdui.lxd.sslverify), suggesting TLS is supported for both the application and LXD communication."
+    ],
+    "authorization_controls": [
+      null
+    ],
+    "control_coverage": [
+      "Legacy description, not independently verified for both variants: The candidate file provides default configuration for JWT authentication and SSL/TLS; no runtime enforcement, validation, or sanitization logic is present in this module."
+    ]
+  },
+  "security_operations": {
+    "sensitive_operations": [],
+    "data_flows": [
+      null
+    ],
+    "operation_targets": [],
+    "execution_conditions": [
+      "Legacy description, not independently verified for both variants: The default configuration is written to disk only if the lxdui.conf file does not already exist (AUTO_LOAD_CONFIG=True, as described in the embedded docstring)."
+    ]
+  },
+  "deployment_context": {
+    "runtime": [
+      null
+    ],
+    "configuration": [
+      "Legacy description, not independently verified for both variants: The default configuration includes LXD networking settings: IPv4 bridge (lxdbr0, 10.5.5.0/24, NAT enabled), IPv6 network (2001:470:b368:4242::/64, NAT disabled), and a ZFS pool name (lxdpool)."
+    ],
+    "execution_identity": [
+      null
+    ],
+    "network_exposure": [
+      "Legacy description, not independently verified for both variants: The default configuration binds the application to 0.0.0.0 on port 15151, indicating it is intended to listen on all network interfaces."
+    ]
+  },
+  "cross_file_context": {
+    "static_import_relationships": [
+      null
+    ],
+    "call_relationships": [
+      null
+    ],
+    "shared_resources": [
+      null
+    ],
+    "cross_file_data_flows": [
+      null
+    ],
+    "unverified_relationships": [
+      "External callers, dependency versions, deployment settings and controls outside the supplied snapshots are not independently established."
+    ]
+  }
+}

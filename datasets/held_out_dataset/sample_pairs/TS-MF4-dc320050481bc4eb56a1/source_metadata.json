@@ -1,0 +1,107 @@
+{
+  "associated_cve_ids": [
+    "CVE-2023-50713"
+  ],
+  "associated_cwe_ids": [
+    "CWE-1220"
+  ],
+  "association_warning": "",
+  "change_type": "ModificationType.MODIFY",
+  "collection_schema_version": "1.0",
+  "commit": {
+    "author": "Kristaps Fabians Geikins",
+    "author_date": "2023-12-11T09:23:03+00:00",
+    "author_timezone": -7200,
+    "committer": "Kristaps Fabians Geikins",
+    "committer_date": "2023-12-11T09:23:03+00:00",
+    "committer_timezone": -7200,
+    "dmm_unit_complexity": 1,
+    "dmm_unit_interfacing": 1,
+    "dmm_unit_size": 0.43478260869565216,
+    "hash": "3689e1cd58ec4f06abee836af34889d6ce474571",
+    "merge": false,
+    "msg": "fix: preventing PATs from creating PATs",
+    "num_lines_added": 81,
+    "num_lines_deleted": 15,
+    "parents": "{a329f91a448b80d6c99b9933976578607153f53c}",
+    "repo_url": "https://github.com/specklesystems/speckle-server"
+  },
+  "commit_hash": "3689e1cd58ec4f06abee836af34889d6ce474571",
+  "diff_parsed": "{'added': [(1, \"import { TokenCreateError } from '@/modules/core/errors/user'\"), (2, \"import { Scopes } from '@speckle/shared'\"), (3, ''), (4, 'export const canCreateToken = (params: {'), (5, '  userScopes: string[]'), (6, '  tokenScopes: string[]'), (7, '  strict?: boolean'), (8, '}) => {'), (9, '  const { userScopes, tokenScopes, strict } = params'), (10, '  const hasAllScopes = tokenScopes.every((scope) => userScopes.includes(scope))'), (11, '  if (!hasAllScopes) {'), (12, '    if (!strict) return false'), (13, '    throw new TokenCreateError('), (14, '      \"You can\\'t create a token with scopes that you don\\'t have\"'), (15, '    )'), (16, '  }'), (17, ''), (18, '  return true'), (19, '}'), (20, ''), (21, 'export const canCreatePAT = (params: {'), (22, '  userScopes: string[]'), (23, '  tokenScopes: string[]'), (24, '  strict?: boolean'), (25, '}) => {'), (26, '  const { tokenScopes, strict } = params'), (27, '  if (tokenScopes.includes(Scopes.Tokens.Write)) {'), (28, '    if (!strict) return false'), (29, '    throw new TokenCreateError('), (30, '      \"You can\\'t create a personal access token with the tokens:write scope\"'), (31, '    )'), (32, '  }'), (33, ''), (34, '  return canCreateToken(params)')], 'deleted': [(1, 'export const canCreateToken = (userScopes: string[], tokenScopes: string[]) => {'), (2, '  return tokenScopes.every((scope) => userScopes.includes(scope))')]}",
+  "file_change_metrics": {
+    "complexity": 7,
+    "nloc": null,
+    "num_lines_added": 34,
+    "num_lines_deleted": 2,
+    "token_count": null
+  },
+  "fix_associations": [
+    {
+      "cwe_classifications": [
+        {
+          "cve_id": "CVE-2023-50713",
+          "cwe_id": "CWE-1220"
+        }
+      ],
+      "fix": {
+        "cve_id": "CVE-2023-50713",
+        "extraction_status": "COMPLETED",
+        "hash": "3689e1cd58ec4f06abee836af34889d6ce474571",
+        "rel_type": "NVD_DIRECT_COMMIT",
+        "repo_url": "https://github.com/specklesystems/speckle-server",
+        "score": 1337
+      }
+    }
+  ],
+  "method_change_count": null,
+  "paths": {
+    "filename": "token.ts",
+    "new_path": "packages/server/modules/core/helpers/token.ts",
+    "old_path": "packages/server/modules/core/helpers/token.ts"
+  },
+  "programming_language_label": "TypeScript",
+  "repo_url": "https://github.com/specklesystems/speckle-server",
+  "repository": {
+    "commits_count": 9624,
+    "date_created": "2020-04-14T17:11:45",
+    "date_last_push": "2026-06-12T00:58:42",
+    "description": "The Speckle Server, Frontend, 3D Viewer, & other JS utilities.",
+    "forks_count": 244,
+    "homepage": "https://speckle.systems",
+    "owner": "specklesystems",
+    "repo_language": "TypeScript",
+    "repo_name": "specklesystems/speckle-server",
+    "repo_url": "https://github.com/specklesystems/speckle-server",
+    "stars_count": 820
+  },
+  "sample_id": "TS-MF4-dc320050481bc4eb56a1",
+  "source_dataset": "MoreFixes v4",
+  "source_file_change_id": "9208470237151",
+  "static_analysis": {
+    "after": null,
+    "before": null
+  },
+  "validation": {
+    "file_level_cwe_ground_truth": "not_established",
+    "security_status": "unknown",
+    "status": "unvalidated",
+    "vulnerability_status": "unknown"
+  },
+  "versions": {
+    "code_after": {
+      "present": true,
+      "sha256": "28ff1a37186e9a9a1cc9cb4b19368fdfeb3313df20f2057efd5f3a782a5d6581",
+      "utf8_bytes": 919
+    },
+    "code_before": {
+      "present": true,
+      "sha256": "fb435773be8373c6d066e70f13d5ff8e5ada3cca926f5312880814da7057de0e",
+      "utf8_bytes": 149
+    },
+    "diff": {
+      "present": true,
+      "sha256": "16f8e6613bbd4499160477149da7f405380772b021959ff2234893aeffa55c29",
+      "utf8_bytes": 1120
+    }
+  }
+}

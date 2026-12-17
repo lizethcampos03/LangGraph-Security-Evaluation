@@ -1,0 +1,80 @@
+{
+  "schema_version": "detector-context-v2",
+  "application_context": {
+    "components": [],
+    "purpose": [
+      "Login service (synthetic scenario)"
+    ],
+    "roles": [],
+    "workflows": [
+      "Issue session cookie after credential check."
+    ]
+  },
+  "sample_context": {
+    "functions": [
+      "do_login"
+    ],
+    "inputs": [
+      "Username and password from browser"
+    ],
+    "intended_behavior": [
+      "Issue session cookie after credential check."
+    ],
+    "outputs": [
+      "Issue session cookie after credential check."
+    ]
+  },
+  "dependency_context": {
+    "dependencies": [
+      "Flask; direct HTTP and HTTPS listeners in synthetic test"
+    ],
+    "imports": [],
+    "verified_relationships": []
+  },
+  "input_trust_context": {
+    "entry_points": [
+      "Username and password from browser"
+    ],
+    "input_constraints": [],
+    "input_controllability": [],
+    "input_origins": [],
+    "trust_boundaries": []
+  },
+  "resource_context": {
+    "privileges": [],
+    "protected_assets": [],
+    "sensitive_data": []
+  },
+  "security_controls": {
+    "authentication_controls": [],
+    "authorization_controls": [],
+    "control_coverage": [
+      "Reject cleartext login and restrict session cookies to HTTPS. Requirement, not evidence of enforcement."
+    ],
+    "sanitization_controls": [],
+    "validation_controls": []
+  },
+  "security_operations": {
+    "data_flows": [],
+    "execution_conditions": [],
+    "operation_targets": [],
+    "sensitive_operations": []
+  },
+  "deployment_context": {
+    "configuration": [],
+    "execution_identity": [],
+    "network_exposure": [],
+    "runtime": [
+      "Flask; direct HTTP and HTTPS listeners in synthetic test"
+    ]
+  },
+  "cross_file_context": {
+    "call_relationships": [],
+    "cross_file_data_flows": [],
+    "shared_resources": [],
+    "static_import_relationships": [],
+    "unverified_relationships": [
+      "Browser can reach HTTP listener; no HSTS or upstream redirect assumed. Credential stub is outside target scope."
+    ]
+  }
+}

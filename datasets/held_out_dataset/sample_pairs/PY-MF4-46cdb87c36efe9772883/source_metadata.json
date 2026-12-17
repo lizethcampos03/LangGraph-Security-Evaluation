@@ -1,0 +1,161 @@
+{
+  "associated_cve_ids": [
+    "CVE-2020-28407"
+  ],
+  "associated_cwe_ids": [
+    "CWE-59"
+  ],
+  "association_warning": "CVE/CWE associations apply to fixing commits, not necessarily this file; code_after is not verified safe.",
+  "change_type": "ModificationType.MODIFY",
+  "collection_schema_version": "1.0",
+  "commit": {
+    "author": "Stefan Berger",
+    "author_date": "2020-11-17T18:03:56+00:00",
+    "author_timezone": 18000,
+    "committer": "Stefan Berger",
+    "committer_date": "2020-11-17T20:47:43+00:00",
+    "committer_timezone": 18000,
+    "dmm_unit_complexity": 0.6666666666666666,
+    "dmm_unit_interfacing": 1,
+    "dmm_unit_size": 0.6666666666666666,
+    "hash": "e621b21d4c31029ebe794350fcff2bcd4b0f13a0",
+    "merge": false,
+    "msg": "samples: Do not follow symlink on logfile (CVE-2020-28407)\n\nSigned-off-by: Stefan Berger <stefanb@linux.ibm.com>",
+    "num_lines_added": 14,
+    "num_lines_deleted": 4,
+    "parents": "{526300236dc8a7664acdc265b6fc5d767289ac39}",
+    "repo_url": "https://github.com/stefanberger/swtpm"
+  },
+  "commit_hash": "e621b21d4c31029ebe794350fcff2bcd4b0f13a0",
+  "diff_parsed": "{'added': [(6, 'import os'), (13, '        filedesc = os.open(filename, os.O_WRONLY|os.O_APPEND|os.O_CREAT|os.O_NOFOLLOW, 0o640)'), (14, \"        os.write(filedesc, string.encode('utf-8'))\"), (15, '        os.close(filedesc)'), (16, '    except Exception as ex:'), (17, '        sys.stdout.write(\"Error: %s\\\\n\" % ex)'), (19, '        try:'), (20, '            if filedesc > 0:'), (21, '                os.close(filedesc)'), (22, '        except Exception:'), (23, '            pass')], 'deleted': [(12, \"        fobj = open(filename, 'a')\"), (13, '        fobj.write(string)'), (14, '        fobj.close()'), (15, '    except Exception:')]}",
+  "file_change_metrics": {
+    "complexity": 8,
+    "nloc": 27,
+    "num_lines_added": 11,
+    "num_lines_deleted": 4,
+    "token_count": 167
+  },
+  "fix_associations": [
+    {
+      "cve_id": "CVE-2020-28407",
+      "extraction_status": "COMPLETED",
+      "hash": "e621b21d4c31029ebe794350fcff2bcd4b0f13a0",
+      "rel_type": "NVD_GIT_REPOBASED",
+      "repo_url": "https://github.com/stefanberger/swtpm",
+      "score": 78
+    }
+  ],
+  "method_change_count": 2,
+  "paths": {
+    "filename": "swtpm_utils.py",
+    "new_path": "samples/py_swtpm_localca/swtpm_utils.py",
+    "old_path": "samples/py_swtpm_localca/swtpm_utils.py"
+  },
+  "programming_language_label": "Python",
+  "repo_url": "https://github.com/stefanberger/swtpm",
+  "repository": {
+    "commits_count": 1917,
+    "date_created": "2014-07-24T01:10:58",
+    "date_last_push": "2026-06-12T15:16:00",
+    "description": "Libtpms-based TPM emulator with socket, character device, and Linux CUSE interface.",
+    "forks_count": 174,
+    "homepage": "",
+    "owner": "stefanberger",
+    "repo_language": "C",
+    "repo_name": "stefanberger/swtpm",
+    "repo_url": "https://github.com/stefanberger/swtpm",
+    "stars_count": 791
+  },
+  "sample_id": "PY-MF4-46cdb87c36efe9772883",
+  "source_dataset": "MoreFixes v4",
+  "source_file_change_id": "44021030277090",
+  "static_analysis": {
+    "after": {
+      "call_name_candidates": [
+        "append_to_file",
+        "close",
+        "encode",
+        "len",
+        "open",
+        "write"
+      ],
+      "classes": [],
+      "functions": [
+        {
+          "async": false,
+          "line": 10,
+          "name": "append_to_file"
+        },
+        {
+          "async": false,
+          "line": 26,
+          "name": "logit"
+        },
+        {
+          "async": false,
+          "line": 34,
+          "name": "logerr"
+        }
+      ],
+      "imports": [
+        "os",
+        "sys"
+      ],
+      "parse_status": "ok"
+    },
+    "before": {
+      "call_name_candidates": [
+        "append_to_file",
+        "close",
+        "len",
+        "open",
+        "write"
+      ],
+      "classes": [],
+      "functions": [
+        {
+          "async": false,
+          "line": 9,
+          "name": "append_to_file"
+        },
+        {
+          "async": false,
+          "line": 19,
+          "name": "logit"
+        },
+        {
+          "async": false,
+          "line": 27,
+          "name": "logerr"
+        }
+      ],
+      "imports": [
+        "sys"
+      ],
+      "parse_status": "ok"
+    }
+  },
+  "validation": {
+    "file_level_cwe_ground_truth": "not_established",
+    "security_status": "unknown",
+    "status": "unvalidated",
+    "vulnerability_status": "unknown"
+  },
+  "versions": {
+    "code_after": {
+      "present": true,
+      "sha256": "fa395ee7438d4a25370a76db43504410cd3add0a5009fc62df41b86b2e806621",
+      "utf8_bytes": 967
+    },
+    "code_before": {
+      "present": true,
+      "sha256": "c6115ebbd90ebf5e0df90615e3a1811d5ca59b00207d25161d260069f42b6b36",
+      "utf8_bytes": 697
+    },
+    "diff": {
+      "present": true,
+      "sha256": "181659b0c9297384f212f32118b11ea6e597e8e98b4567f08b0bb4991969798c",
+      "utf8_bytes": 714
+    }
+  }
+}

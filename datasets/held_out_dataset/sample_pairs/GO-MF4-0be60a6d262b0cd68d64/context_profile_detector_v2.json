@@ -1,0 +1,86 @@
+{
+  "schema_version": "detector-context-v2",
+  "application_context": {
+    "purpose": [
+      "Generate Windows kubelet startup arguments and structured configuration."
+    ],
+    "workflows": [],
+    "components": [],
+    "roles": []
+  },
+  "sample_context": {
+    "functions": [
+      "kubeletArgsAndConfig; kubeProxyArgs"
+    ],
+    "inputs": [
+      "Agent configuration including config directory, kubeconfig, runtime sockets and node settings."
+    ],
+    "outputs": [
+      "CLI argument map and KubeletConfiguration, or error."
+    ],
+    "intended_behavior": []
+  },
+  "dependency_context": {
+    "imports": [],
+    "dependencies": [
+      "Kubernetes kubelet v1beta1 configuration; k3s defaultKubeletConfig"
+    ],
+    "verified_relationships": [
+      "Calls defaultKubeletConfig and returns separate CLI and structured configuration values."
+    ]
+  },
+  "input_trust_context": {
+    "input_origins": [
+      "Agent configuration is supplied by deployment code, not directly by HTTP clients."
+    ],
+    "input_controllability": [],
+    "trust_boundaries": [
+      "Configuration generation crosses into the launched kubelet process; effective listener settings depend on serialization and argument precedence."
+    ],
+    "entry_points": [],
+    "input_constraints": [
+      "Windows build constraint; runtime sockets may use npipe://."
+    ]
+  },
+  "resource_context": {
+    "protected_assets": [
+      "Node service interfaces and information exposed by kubelet."
+    ],
+    "sensitive_data": [],
+    "privileges": []
+  },
+  "security_controls": {
+    "validation_controls": [],
+    "sanitization_controls": [],
+    "authentication_controls": [],
+    "authorization_controls": [],
+    "control_coverage": [
+      "A configured numeric zero and an omitted configuration field are not necessarily equivalent after serialization and defaulting. Inspect explicit CLI overrides."
+    ]
+  },
+  "security_operations": {
+    "sensitive_operations": [],
+    "data_flows": [
+      "Generated configuration and arguments are consumed by kubelet startup code outside this file."
+    ],
+    "operation_targets": [],
+    "execution_conditions": []
+  },
+  "deployment_context": {
+    "runtime": [],
+    "configuration": [
+      "Constructed evaluation assumption: the structured configuration is serialized with zero-valued read-only port omitted, the applicable kubelet default enables that listener when unspecified, and explicit CLI values override it."
+    ],
+    "execution_identity": [],
+    "network_exposure": []
+  },
+  "cross_file_context": {
+    "static_import_relationships": [],
+    "call_relationships": [],
+    "shared_resources": [],
+    "cross_file_data_flows": [],
+    "unverified_relationships": [
+      "The defaultKubeletConfig implementation, serializer, actual kubelet version, launch arguments and network reachability are not verified. The proxy health bind address does not establish the kubelet bind address."
+    ]
+  }
+}

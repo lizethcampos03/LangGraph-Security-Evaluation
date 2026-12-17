@@ -1,0 +1,124 @@
+{
+  "schema_version": "detector-context-v2",
+  "application_context": {
+    "purpose": [
+      "Legacy application-purpose description (not independently verified for both variants): Provides an authenticated HTTP API request utility for the Mattermost Electron desktop application's main process, enabling server communication with session-cookie-based authentication and optional pre-authentication secret header injection."
+    ],
+    "workflows": [
+      null
+    ],
+    "components": [
+      null
+    ],
+    "roles": [
+      null
+    ]
+  },
+  "sample_context": {
+    "functions": [
+      null
+    ],
+    "inputs": [
+      null
+    ],
+    "outputs": [
+      null
+    ],
+    "intended_behavior": [
+      null
+    ]
+  },
+  "dependency_context": {
+    "imports": [
+      null
+    ],
+    "dependencies": [
+      null
+    ],
+    "verified_relationships": []
+  },
+  "input_trust_context": {
+    "input_origins": [
+      "Constructed experimental scenario (not historically verified): Authenticated server responses may contain private account data."
+    ],
+    "input_controllability": [
+      null
+    ],
+    "trust_boundaries": [
+      null
+    ],
+    "entry_points": [
+      null
+    ],
+    "input_constraints": [
+      null
+    ]
+  },
+  "resource_context": {
+    "sensitive_data": [
+      null
+    ],
+    "protected_assets": [
+      null
+    ],
+    "privileges": [
+      null
+    ]
+  },
+  "security_controls": {
+    "authentication_controls": [
+      null
+    ],
+    "validation_controls": [
+      null
+    ],
+    "sanitization_controls": [
+      null
+    ],
+    "authorization_controls": [
+      null
+    ],
+    "control_coverage": [
+      null
+    ]
+  },
+  "security_operations": {
+    "sensitive_operations": [
+      null
+    ],
+    "data_flows": [
+      null
+    ],
+    "operation_targets": [
+      null
+    ],
+    "execution_conditions": [
+      "Constructed experimental scenario (not historically verified): Diagnostic logging can be enabled and retained logs are accessible to operators not authorized to see response contents."
+    ]
+  },
+  "deployment_context": {
+    "runtime": [
+      null
+    ],
+    "network_exposure": [
+      null
+    ],
+    "configuration": [
+      null
+    ],
+    "execution_identity": [
+      null
+    ]
+  },
+  "cross_file_context": {
+    "static_import_relationships": [
+      null
+    ],
+    "call_relationships": [],
+    "shared_resources": [],
+    "cross_file_data_flows": [],
+    "unverified_relationships": [
+      null
+    ]
+  }
+}

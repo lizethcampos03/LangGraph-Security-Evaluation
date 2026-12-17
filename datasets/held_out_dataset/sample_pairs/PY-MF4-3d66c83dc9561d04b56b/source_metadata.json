@@ -1,0 +1,201 @@
+{
+  "associated_cve_ids": [
+    "CVE-2025-53909"
+  ],
+  "associated_cwe_ids": [
+    "CWE-1336"
+  ],
+  "association_warning": "CVE/CWE associations apply to fixing commits, not necessarily this file; code_after is not verified safe.",
+  "change_type": "ModificationType.MODIFY",
+  "collection_schema_version": "1.0",
+  "commit": {
+    "author": "FreddleSpl0it",
+    "author_date": "2025-07-15T08:46:50+00:00",
+    "author_timezone": -7200,
+    "committer": "FreddleSpl0it",
+    "committer_date": "2025-07-15T08:46:50+00:00",
+    "committer_timezone": -7200,
+    "dmm_unit_complexity": 0,
+    "dmm_unit_interfacing": 0,
+    "dmm_unit_size": 0,
+    "hash": "8c5f6c03214a4b2bdbf3c78932f860eee949012b",
+    "merge": false,
+    "msg": "[Dovecot] Use Jinja2 sandbox for rendering quota and quarantine notifications",
+    "num_lines_added": 34,
+    "num_lines_deleted": 20,
+    "parents": "{6a16a4886c3687452c0c382787386ada406a5a58}",
+    "repo_url": "https://github.com/mailcow/mailcow-dockerized"
+  },
+  "commit_hash": "8c5f6c03214a4b2bdbf3c78932f860eee949012b",
+  "diff_parsed": "{'added': [(9, 'from jinja2.sandbox import SandboxedEnvironment'), (36, '    env = SandboxedEnvironment()'), (37, \"    template = env.from_string(r.get('QW_HTML'))\"), (38, '  except Exception:'), (39, '    print(\"Error: Cannot parse quota template, falling back to default template.\")'), (41, '      env = SandboxedEnvironment()'), (42, '      template = env.from_string(file_.read())'), (45, '    env = SandboxedEnvironment()'), (46, '    template = env.from_string(file_.read())'), (47, ''), (48, 'try:'), (49, '  html = template.render(username=username, percent=percent)'), (50, 'except (jinja2.exceptions.SecurityError, jinja2.TemplateError) as ex:'), (51, '  print(f\"SecurityError or TemplateError in template rendering: {ex}\")'), (52, '  sys.exit(1)'), (102, '  pass')], 'deleted': [(9, 'from jinja2 import Template'), (36, \"    template = Template(r.get('QW_HTML'))\"), (37, '  except:'), (38, '    print(\"Error: Cannot parse quarantine template, falling back to default template.\")'), (40, '      template = Template(file_.read())'), (43, '    template = Template(file_.read())'), (45, 'html = template.render(username=username, percent=percent)'), (94, '  pass')]}",
+  "file_change_metrics": {
+    "complexity": 0,
+    "nloc": null,
+    "num_lines_added": 16,
+    "num_lines_deleted": 8,
+    "token_count": null
+  },
+  "fix_associations": [
+    {
+      "cve_id": "CVE-2025-53909",
+      "extraction_status": "COMPLETED",
+      "hash": "8c5f6c03214a4b2bdbf3c78932f860eee949012b",
+      "rel_type": "NVD_DIRECT_COMMIT",
+      "repo_url": "https://github.com/mailcow/mailcow-dockerized",
+      "score": 1337
+    }
+  ],
+  "method_change_count": 0,
+  "paths": {
+    "filename": "quota_notify.py",
+    "new_path": "data/Dockerfiles/dovecot/quota_notify.py",
+    "old_path": "data/Dockerfiles/dovecot/quota_notify.py"
+  },
+  "programming_language_label": "Python",
+  "repo_url": "https://github.com/mailcow/mailcow-dockerized",
+  "repository": {
+    "commits_count": 7575,
+    "date_created": "2016-12-09T19:38:35",
+    "date_last_push": "2026-06-11T09:44:01",
+    "description": "mailcow: dockerized - 🐮 + 🐋 = 💕",
+    "forks_count": 1719,
+    "homepage": "https://mailcow.email",
+    "owner": "mailcow",
+    "repo_language": "JavaScript",
+    "repo_name": "mailcow/mailcow-dockerized",
+    "repo_url": "https://github.com/mailcow/mailcow-dockerized",
+    "stars_count": 12933
+  },
+  "sample_id": "PY-MF4-3d66c83dc9561d04b56b",
+  "source_dataset": "MoreFixes v4",
+  "source_file_change_id": "82475754020170",
+  "static_analysis": {
+    "after": {
+      "call_name_candidates": [
+        "MIMEMultipart",
+        "MIMEText",
+        "Popen",
+        "SMTP",
+        "SandboxedEnvironment",
+        "StrictRedis",
+        "as_string",
+        "attach",
+        "bytes",
+        "close",
+        "communicate",
+        "ehlo",
+        "exit",
+        "formatdate",
+        "from_string",
+        "get",
+        "hget",
+        "html2text",
+        "int",
+        "len",
+        "loads",
+        "open",
+        "ping",
+        "print",
+        "quit",
+        "read",
+        "render",
+        "sendmail",
+        "sleep",
+        "split",
+        "str"
+      ],
+      "classes": [],
+      "functions": [],
+      "imports": [
+        "email.mime.multipart",
+        "email.mime.text",
+        "email.utils",
+        "html2text",
+        "jinja2",
+        "jinja2.sandbox",
+        "json",
+        "os",
+        "redis",
+        "smtplib",
+        "subprocess",
+        "sys",
+        "time"
+      ],
+      "parse_status": "ok"
+    },
+    "before": {
+      "call_name_candidates": [
+        "MIMEMultipart",
+        "MIMEText",
+        "Popen",
+        "SMTP",
+        "StrictRedis",
+        "Template",
+        "as_string",
+        "attach",
+        "bytes",
+        "close",
+        "communicate",
+        "ehlo",
+        "exit",
+        "formatdate",
+        "get",
+        "hget",
+        "html2text",
+        "int",
+        "len",
+        "loads",
+        "open",
+        "ping",
+        "print",
+        "quit",
+        "read",
+        "render",
+        "sendmail",
+        "sleep",
+        "split",
+        "str"
+      ],
+      "classes": [],
+      "functions": [],
+      "imports": [
+        "email.mime.multipart",
+        "email.mime.text",
+        "email.utils",
+        "html2text",
+        "jinja2",
+        "json",
+        "os",
+        "redis",
+        "smtplib",
+        "subprocess",
+        "sys",
+        "time"
+      ],
+      "parse_status": "ok"
+    }
+  },
+  "validation": {
+    "file_level_cwe_ground_truth": "not_established",
+    "security_status": "unknown",
+    "status": "unvalidated",
+    "vulnerability_status": "unknown"
+  },
+  "versions": {
+    "code_after": {
+      "present": true,
+      "sha256": "95324a7df44f4757e547aa82e05fc648fef444c0b853d9105ebe3cc02ccbd7a8",
+      "utf8_bytes": 3053
+    },
+    "code_before": {
+      "present": true,
+      "sha256": "989d1b369bd14cc6db151bf6fa371ed2930fc9fa5390c01d7363ba84015c2dac",
+      "utf8_bytes": 2744
+    },
+    "diff": {
+      "present": true,
+      "sha256": "0c6aeeece45bc4908fa40a0b9c1a6cda238f3e08882f5f108f8ccbeeaf603052",
+      "utf8_bytes": 1464
+    }
+  }
+}

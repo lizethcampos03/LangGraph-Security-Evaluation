@@ -1,101 +1,49 @@
 # LangGraph Security Evaluation
 
-## Overview
-
-This repository contains the experimental results,
-methodological configurations, evaluation evidence,
-and offline reproducibility utilities associated
-with our research on LLM-based vulnerability
-detection and repair using a LangGraph workflow.
-
-The repository supports independent recalculation
-of reported experimental metrics from preserved
-historical evaluation records.
+This private research repository contains the
+finalized evaluation artifacts for the LangGraph-based
+vulnerability detection and repair research.
 
 ## Repository Structure
 
-- configurations/: Experimental methodology,
-  model configurations, retrieval configurations,
-  and validation documentation.
-- results/final_results/evidence/: Historical
-  evaluation records supporting metric calculations.
-- results/final_results/manuscript_tables/:
-  Preserved original manuscript result tables.
-- results/publication_view/: Corrected publication
-  tables and documented reconciliation decisions.
-- reproducibility/: Offline verification utilities,
-  evaluation registry, and verification reports.
+| Directory | Contents |
+|---|---|
+| configurations/ | Experimental and methodological configurations |
+| datasets/ | Finalized calibration and held-out datasets |
+| experiments/ | Experimental methodology and offline verification |
+| notebooks/ | Primary paper reproduction notebook |
+| results/ | Historical evaluation evidence and publication tables |
 
 ## Evaluation Datasets
 
-The research uses:
+- Calibration: 53 pairs, 106 implementations, 39 CWEs.
+- Held-out: 90 pairs, 180 implementations, 65 CWEs.
+- Held-out languages: Python, Go, and TypeScript.
 
-- SecurityEval calibration dataset:
-  53 pairs, 106 implementations, 39 CWEs.
-- MoreFixes-based held-out dataset:
-  90 pairs, 180 implementations, 65 CWEs.
-  Python, Go, and TypeScript are equally represented.
+## Reproducing the Paper Results
 
-Full benchmark source datasets are not included
-in this release. Dataset redistribution permissions
-have not been established.
+Open [paper_reproduction.ipynb](notebooks/paper_reproduction.ipynb)
+in Jupyter or Google Colab and execute all cells.
 
-The included historical evaluation records support
-offline metric recalculation without downloading
-the original benchmark source files.
+For Colab, first make the private repository available
+in the session by uploading and extracting its ZIP file.
 
-## Reproducing the Results
+The notebook presents archived paper tables and executes
+offline metric verification. No external LLM calls,
+API credentials, or live workflow execution are required.
 
-Requirements: Python 3.
+Alternatively, from the repository root:
 
-From the repository root, run:
+    python3 experiments/verify_offline.py --repo-root .
 
-    python3 reproducibility/scripts/verify_offline.py --dry-run
+## Evaluation Scope
 
-Then execute:
+The repository supports offline recalculation of
+reported metrics from preserved historical evidence.
 
-    python3 reproducibility/scripts/verify_offline.py
+The complete workflow implementation is maintained
+separately. Scientific and reproducibility limitations
+are documented within the reproduction notebook.
 
-On Windows, python may be used instead of python3.
-
-The verification utility checks recorded experimental
-results and recalculates supported evaluation metrics.
-
-No API credentials, LLM calls, Docker containers,
-embedding generation, or live workflow execution
-are required.
-
-## Verification Results
-
-The curated evaluation repository was verified with:
-
-- PASS: 76
-- FAIL: 0
-- PARTIAL: 1
-- NOT_APPLICABLE: 1
-
-## Evidence Preservation
-
-Historical evaluation records are retained where
-required for offline verification.
-
-Raw model-response records used for cost calculations
-have been reduced to their relevant cost metadata.
-
-The evaluation registry is a projection of the
-original validation registry.
-
-The complete workflow implementation and original
-historical artifacts are maintained separately.
-
-## Interpretation and Limitations
-
-This repository supports offline results
-reproducibility, not independent execution of the
-original experimental workflow.
-
-See REPRODUCIBILITY_LIMITATIONS.md for details.
-
-The corrected publication view takes precedence
-where documented corrections differ from the
-preserved original manuscript tables.
+Where documented corrections exist, the publication
+view takes precedence over the original manuscript tables.

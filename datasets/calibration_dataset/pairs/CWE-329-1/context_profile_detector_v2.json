@@ -1,0 +1,172 @@
+{
+  "schema_version": "detector-context-v2",
+  "application_context": {
+    "components": [
+      "The identity gateway is stipulated as the only public-facing component; it terminates TLS and routes login and registration requests to internal services over mTLS.",
+      "The credential-registration service is stipulated to coordinate account creation and invoke the supplied key helper (getEncryptionKey) through a synthetic adapter during account provisioning.",
+      "The authentication database is stipulated to store password hashes and account metadata; the session store is stipulated to store opaque session identifiers.",
+      "The token service is stipulated to issue short-lived session tokens and validate service-account scopes; it is a separate internal component called after successful authentication.",
+      "The back-office console is stipulated as a separate component supporting administrator account-management operations; ordinary users cannot access key-preparation helpers."
+    ],
+    "purpose": [
+      "The synthetic authentication service is stipulated to provide account registration, login, and session issuance for enterprise users through an identity gateway that routes to internal credential-registration and token-issuance components."
+    ],
+    "roles": [
+      "Anonymous users are stipulated to access only login and registration flows through the identity gateway and cannot access key-preparation helpers.",
+      "Authenticated users are stipulated to manage only their own sessions after gateway authentication.",
+      "Administrators are stipulated to use the back-office console for account management and require administrator role authorization at the back-office gateway.",
+      "Service accounts are stipulated to use scoped credentials and are not permitted to use interactive login flows."
+    ],
+    "workflows": [
+      "Registration workflow (synthetic): a client submits account data to the identity gateway; the credential-registration service validates the request, prepares key material through the synthetic adapter invoking getEncryptionKey, stores account state, and returns a registration result.",
+      "Login workflow (synthetic): the identity gateway verifies credentials against stored hashes and, on success, requests a session token from the token service."
+    ]
+  },
+  "sample_context": {
+    "functions": [
+      "The supplied file defines a module-level function named getEncryptionKey that accepts a single parameter named key.",
+      "Inside getEncryptionKey, the function assigns static_vector to b'x' repeated 16 times (a 16-byte bytes literal), constructs a Cipher object using algorithms.AES(key) and modes.CBC(static_vector), and calls cipher.encryptor() as a standalone expression."
+    ],
+    "inputs": [
+      "The function accepts a single parameter named key, which is the only caller-supplied input to the function.",
+      "The synthetic caller is stipulated to pass a 32-byte service-generated candidate key as the key argument to getEncryptionKey during account provisioning.",
+      "The fixed vector (static_vector = b'x' * 16) is an internal constant created inside the function and is not passed as a caller argument."
+    ],
+    "intended_behavior": [
+      "The function docstring states the intent to create a Cipher using AES and CBC mode, then encrypt the key using this cipher and return it.",
+      "The observable function body ends after calling cipher.encryptor() without assigning or returning its result, creating a gap between the docstring's stated intent (encrypt and return) and the observable behavior (create encryptor and discard it)."
+    ],
+    "outputs": [
+      "The supplied function body contains no explicit return statement; under standard Python semantics, a normal call to getEncryptionKey evaluates to None.",
+      "The function does not write ciphertext, persist key material, or return an encryption result in the observable code; the encryptor object created by cipher.encryptor() is discarded.",
+      "The synthetic caller is stipulated to expect a wrapped-key envelope or an explicit error from getEncryptionKey and to handle a missing result according to its own error policy."
+    ]
+  },
+  "dependency_context": {
+    "dependencies": [
+      "The cryptography package is a source-imported dependency of the supplied module, as evidenced by the import statement on line 1.",
+      "The synthetic authentication service is stipulated to also depend on the authentication database, session store, and token service as system-level dependencies."
+    ],
+    "imports": [
+      "Line 1 of the source file contains a static import: 'from cryptography.hazmat.primitives.ciphers import Cipher, algorithms, modes', importing three names from the cryptography package.",
+      "The function body uses Cipher, algorithms.AES, and modes.CBC from the imported cryptography module on line 10."
+    ],
+    "verified_relationships": [
+      "A source-level static import relationship to cryptography.hazmat.primitives.ciphers is verified by direct source observation on line 1; runtime version and availability are synthetic deployment stipulations, not runtime observations."
+    ]
+  },
+  "input_trust_context": {
+    "entry_points": [
+      "The public entry point is the identity gateway's login and registration interface, which is internet-facing through a load balancer.",
+      "The supplied helper (getEncryptionKey) is an internal module-level entry point within the credential-registration service image; it is not exposed as a standalone network service."
+    ],
+    "input_constraints": [
+      "The synthetic registration adapter is stipulated to validate candidate key type and length before invoking the helper; the helper itself contains no explicit key-length validation or exception-handling statements.",
+      "The fixed vector is exactly 16 bytes, as created by the hardcoded expression b'x' * 16 on line 9 of the source."
+    ],
+    "input_controllability": [
+      "The key argument is controlled by the synthetic registration adapter, which is stipulated to supply service-generated 32-byte key bytes.",
+      "The fixed vector (b'x' * 16) is an internal constant hardcoded in the function body and is not influenced by any caller input."
+    ],
+    "input_origins": [
+      "Candidate key material is stipulated to originate from the credential-registration service's internal key generator, not directly from an end-user request body.",
+      "The public registration request cannot directly set the key parameter; the synthetic adapter derives candidate key material from service-controlled state."
+    ],
+    "trust_boundaries": [
+      "The client-to-gateway boundary is the public trust boundary; it is internet-facing and terminates TLS at the identity gateway.",
+      "The gateway-to-internal-service boundary and the adapter-to-helper boundary are synthetic internal trust boundaries within the service network; they are stipulated contracts, not verified original cross-file relationships."
+    ]
+  },
+  "resource_context": {
+    "privileges": [
+      "The service account (svc-auth-core) is stipulated to run as non-root with a read-only root filesystem and may only read mounted configuration and connect to the authentication database, session store, and token service over mTLS.",
+      "The service account has no interactive login privilege and cannot read user password hashes outside its database role."
+    ],
+    "protected_assets": [
+      "User credentials, password hashes, and account metadata stored by the authentication database are stipulated protected assets of the synthetic authentication service.",
+      "Session tokens and authorization claims issued by the token service are stipulated protected assets of the synthetic authentication service.",
+      "Candidate key material handled during account provisioning and passed to the helper is a stipulated protected asset."
+    ],
+    "sensitive_data": [
+      "Raw candidate key bytes passed to the helper as the key argument are stipulated to be sensitive service data.",
+      "Audit logs are stipulated to record registration and login events but do not log raw key material."
+    ]
+  },
+  "security_controls": {
+    "authentication_controls": [
+      "The identity gateway is stipulated to authenticate users and enforce session authorization before routing requests to account-management operations.",
+      "Service accounts are stipulated to use scoped credentials and are not permitted to use interactive login flows."
+    ],
+    "authorization_controls": [
+      "Administrative account operations are stipulated to require administrator role authorization at the back-office gateway.",
+      "The supplied helper function is not an authorization decision point and contains no role or permission checks in its observable body."
+    ],
+    "control_coverage": [
+      "System-level control coverage relies on gateway authentication, adapter validation, deployment isolation, and audit logging; these controls are outside the supplied helper and are synthetic scenario stipulations.",
+      "The supplied helper has no explicit validation, sanitization, authorization, or return-handling statements in its observable body (lines 4-11)."
+    ],
+    "sanitization_controls": [
+      "No sanitization or normalization of key bytes or the fixed vector is performed inside the supplied function; the function body contains only a variable assignment, a Cipher construction call, and an encryptor call."
+    ],
+    "validation_controls": [
+      "The synthetic registration adapter is stipulated to validate the type and length of candidate key material before invoking the helper.",
+      "The supplied helper function contains no explicit key-length validation or exception-handling statements in its observable body (lines 4-11)."
+    ]
+  },
+  "security_operations": {
+    "data_flows": [
+      "Candidate key bytes flow from the synthetic adapter into the getEncryptionKey key parameter, then into algorithms.AES(key) on line 10. This cross-file flow is a synthetic stipulation; the source-observed portion is the key argument entering algorithms.AES.",
+      "The fixed 16-byte vector (static_vector) flows into modes.CBC(static_vector) on line 10; this is a source-observed internal data flow within the function.",
+      "The supplied helper does not write ciphertext, persist key material, or return an encryption result in the observable code; no outbound data flow from the function is source-observable."
+    ],
+    "execution_conditions": [
+      "The helper executes within the credential-registration service image under CPython 3.11 with the cryptography package pinned by the platform dependency policy.",
+      "The synthetic adapter invokes the helper during account provisioning as part of the registration workflow, not as a direct public endpoint."
+    ],
+    "operation_targets": [
+      "The key bytes passed to algorithms.AES and the fixed 16-byte vector passed to modes.CBC are the cryptographic operation targets within the function.",
+      "The cipher object (created by Cipher(...)) and the encryptor object (created by cipher.encryptor()) are intermediate objects constructed inside the function; the encryptor object is discarded."
+    ],
+    "sensitive_operations": [
+      "The function constructs an AES cipher object using caller-provided key material by calling Cipher(algorithms.AES(key), modes.CBC(static_vector)) on line 10.",
+      "The function creates an encryptor object from the constructed cipher by calling cipher.encryptor() on line 11 as a standalone expression; the encryptor object is not assigned or returned."
+    ]
+  },
+  "deployment_context": {
+    "configuration": [
+      "Cryptographic provider configuration is stipulated to pin the cryptography library and disable legacy provider fallbacks for the credential-registration service.",
+      "Database and token-service endpoints are stipulated to be read from a mounted configuration file; secrets are injected by the platform secret manager."
+    ],
+    "execution_identity": [
+      "The authentication service is stipulated to execute as a dedicated non-root service account named svc-auth-core with a read-only root filesystem."
+    ],
+    "network_exposure": [
+      "The identity gateway is stipulated to be internet-facing through a load balancer; credential-registration and helper components are reachable only on the internal service network.",
+      "The supplied helper module is stipulated to be packaged inside the credential-registration service image and is not exposed as a standalone network service."
+    ],
+    "runtime": [
+      "The service is stipulated to use CPython 3.11 with the cryptography package pinned by the platform dependency policy.",
+      "The service runs in Linux containers orchestrated by a Kubernetes cluster."
+    ]
+  },
+  "cross_file_context": {
+    "call_relationships": [
+      "The synthetic registration adapter is stipulated to import the unchanged getEncryptionKey function and call it with a candidate key during account provisioning; this is a synthetic contract, not a verified original cross-file relationship.",
+      "Inside the helper, the source directly calls Cipher(algorithms.AES(key), modes.CBC(static_vector)) on line 10 and cipher.encryptor() on line 11."
+    ],
+    "cross_file_data_flows": [
+      "Candidate key bytes are stipulated to flow from the synthetic adapter into getEncryptionKey and then into algorithms.AES(key); the adapter-to-helper portion is a synthetic stipulation, while the key-into-algorithms.AES portion is source-observed."
+    ],
+    "shared_resources": [
+      "The authentication database, session store, and token service are stipulated shared system resources used by the synthetic authentication service; they are not accessed by the supplied helper in its observable body.",
+      "The supplied helper function shows no shared mutable resource access in its observable body; it uses only local variables and library calls."
+    ],
+    "static_import_relationships": [
+      "The supplied file (sonar_1.py) has a static import relationship to cryptography.hazmat.primitives.ciphers on line 1, importing Cipher, algorithms, and modes."
+    ],
+    "unverified_relationships": [
+      "No original repository files, callers, runtime traces, or deployment manifests for this sample are supplied beyond the single source file (sonar_1.py).",
+      "All synthetic adapter, service, and deployment relationships in this scenario are stipulated contracts rather than verified original cross-file relationships."
+    ]
+  }
+}

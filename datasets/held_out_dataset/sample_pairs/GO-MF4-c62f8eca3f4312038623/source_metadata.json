@@ -1,0 +1,107 @@
+{
+  "associated_cve_ids": [
+    "CVE-2021-3127"
+  ],
+  "associated_cwe_ids": [
+    "CWE-755"
+  ],
+  "association_warning": "",
+  "change_type": "ModificationType.MODIFY",
+  "collection_schema_version": "1.0",
+  "commit": {
+    "author": "Matthias Hanel",
+    "author_date": "2021-03-14T21:48:04+00:00",
+    "author_timezone": 14400,
+    "committer": "Matthias Hanel",
+    "committer_date": "2021-03-14T22:16:42+00:00",
+    "committer_timezone": 14400,
+    "dmm_unit_complexity": 1,
+    "dmm_unit_interfacing": 1,
+    "dmm_unit_size": 0,
+    "hash": "a826c77dc9d2671c961b75ceefdb439c41029866",
+    "merge": false,
+    "msg": "[fixed] validation to return error when token are in the wrong context\n\nSigned-off-by: Matthias Hanel <mh@synadia.com>",
+    "num_lines_added": 91,
+    "num_lines_deleted": 93,
+    "parents": "['a84d3be015f0691516204e7d112447ea22c9c194']",
+    "repo_url": "https://github.com/nats-io/jwt"
+  },
+  "commit_hash": "a826c77dc9d2671c961b75ceefdb439c41029866",
+  "diff_parsed": "{'added': [(71, '\\t\\tvr.AddError(\"account to import from is not specified\")'), (72, '\\t}'), (73, ''), (74, '\\tif i.GetTo() != \"\" {'), (75, '\\t\\tvr.AddWarning(\"the field to has been deprecated (use LocalSubject instead)\")'), (95, '\\t\\t\\tvr.AddError(\"import %q contains an invalid activation token\", i.Subject)'), (106, '\\t\\tif act.ImportType != i.Type {'), (107, '\\t\\t\\tvr.AddError(\"mismatch between token import type %s and type of import %s\", act.ImportType, i.Type)'), (108, '\\t\\t}'), (110, '\\t\\tsubj := i.Subject'), (111, '\\t\\tif i.IsService() && i.To != \"\" {'), (112, '\\t\\t\\tsubj = i.To'), (113, '\\t\\t}'), (114, '\\t\\tif !subj.IsContainedIn(act.ImportSubject) {'), (115, '\\t\\t\\tvr.AddError(\"activation token import subject %q doesn\\'t match import %q\", act.ImportSubject, i.Subject)'), (116, '\\t\\t}')], 'deleted': [(71, '\\t\\tvr.AddWarning(\"account to import from is not specified\")'), (91, '\\t\\t\\tvr.AddWarning(\"import %q contains an invalid activation token\", i.Subject)'), (99, '')]}",
+  "file_change_metrics": {
+    "complexity": 37,
+    "nloc": 113,
+    "num_lines_added": 16,
+    "num_lines_deleted": 3,
+    "token_count": 730
+  },
+  "fix_associations": [
+    {
+      "cwe_classifications": [
+        {
+          "cve_id": "CVE-2021-3127",
+          "cwe_id": "CWE-755"
+        }
+      ],
+      "fix": {
+        "cve_id": "CVE-2021-3127",
+        "extraction_status": "COMPLETED",
+        "hash": "a826c77dc9d2671c961b75ceefdb439c41029866",
+        "rel_type": "CPE_GIT_REPOBASED",
+        "repo_url": "https://github.com/nats-io/jwt",
+        "score": 72
+      }
+    }
+  ],
+  "method_change_count": null,
+  "paths": {
+    "filename": "imports.go",
+    "new_path": "v2/imports.go",
+    "old_path": "v2/imports.go"
+  },
+  "programming_language_label": "Go",
+  "repo_url": "https://github.com/nats-io/jwt",
+  "repository": {
+    "commits_count": 333,
+    "date_created": "2018-08-22T16:25:50",
+    "date_last_push": "2026-06-02T13:54:22",
+    "description": "JWT tokens signed using NKeys for Ed25519 for the NATS ecosystem.",
+    "forks_count": 36,
+    "homepage": "",
+    "owner": "nats-io",
+    "repo_language": "Go",
+    "repo_name": "nats-io/jwt",
+    "repo_url": "https://github.com/nats-io/jwt",
+    "stars_count": 88
+  },
+  "sample_id": "GO-MF4-c62f8eca3f4312038623",
+  "source_dataset": "MoreFixes v4",
+  "source_file_change_id": "246212771173410",
+  "static_analysis": {
+    "after": null,
+    "before": null
+  },
+  "validation": {
+    "file_level_cwe_ground_truth": "not_established",
+    "security_status": "unknown",
+    "status": "unvalidated",
+    "vulnerability_status": "unknown"
+  },
+  "versions": {
+    "code_after": {
+      "present": true,
+      "sha256": "2adb72ec01d96f96e5f111c626fe1975c64a207b00ce6925d41742a66fc8781f",
+      "utf8_bytes": 5368
+    },
+    "code_before": {
+      "present": true,
+      "sha256": "089be53efd2ef345905ec126faac362f4728a75973b51273c5a679f677518642",
+      "utf8_bytes": 4899
+    },
+    "diff": {
+      "present": true,
+      "sha256": "1edf6455286995bd4d827780e0b8fd6e62a1144019b9472ca051c5e97830633e",
+      "utf8_bytes": 1535
+    }
+  }
+}

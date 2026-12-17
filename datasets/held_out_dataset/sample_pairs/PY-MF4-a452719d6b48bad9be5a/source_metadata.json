@@ -1,0 +1,191 @@
+{
+  "associated_cve_ids": [
+    "CVE-2020-27348"
+  ],
+  "associated_cwe_ids": [
+    "CWE-427"
+  ],
+  "association_warning": "CVE/CWE associations apply to fixing commits, not necessarily this file; code_after is not verified safe.",
+  "change_type": "ModificationType.MODIFY",
+  "collection_schema_version": "1.0",
+  "commit": {
+    "author": "Sergio Schvezov",
+    "author_date": "2020-12-05T00:30:32+00:00",
+    "author_timezone": 10800,
+    "committer": "GitHub",
+    "committer_date": "2020-12-05T00:30:32+00:00",
+    "committer_timezone": 10800,
+    "dmm_unit_complexity": 1,
+    "dmm_unit_interfacing": 0.993006993006993,
+    "dmm_unit_size": 0.8741258741258742,
+    "hash": "a0ceca9d531a34c979251030ed67b5fa2abfdd9a",
+    "merge": false,
+    "msg": "project_loader, formatting_utils: take empty env values into account (#3345)\n\nPrevent library injection vulnerability on strict mode snaps built\r\nwith Snapcraft via misconfigured LD_LIBRARY_PATH:\r\n\r\n- project_loader: do not export empty environment\r\n- meta: do not export empty environment. Warn on empty environment.\r\n\r\nCVE-2020-27348\r\nLP: #1901572\r\n\r\nSigned-off-by: Sergio Schvezov <sergio.schvezov@canonical.com>",
+    "num_lines_added": 296,
+    "num_lines_deleted": 100,
+    "parents": "['6c59e9f55ec940f47c2e030f2a44a405af1e219e']",
+    "repo_url": "https://github.com/snapcore/snapcraft"
+  },
+  "commit_hash": "a0ceca9d531a34c979251030ed67b5fa2abfdd9a",
+  "diff_parsed": "{'added': [(29, '        + \":\".join([\"{0}/usr/sbin\", \"{0}/usr/bin\", \"{0}/sbin\", \"{0}/bin\"]).format(root)'), (30, '        + \\'${PATH:+:$PATH}\"\\'')], 'deleted': [(29, '        + \":\".join('), (30, '            [\"{0}/usr/sbin\", \"{0}/usr/bin\", \"{0}/sbin\", \"{0}/bin\", \"$PATH\"]'), (31, '        ).format(root)'), (32, '        + \\'\"\\'')]}",
+  "file_change_metrics": {
+    "complexity": 10,
+    "nloc": 60,
+    "num_lines_added": 2,
+    "num_lines_deleted": 4,
+    "token_count": 356
+  },
+  "fix_associations": [
+    {
+      "cve_id": "CVE-2020-27348",
+      "extraction_status": "COMPLETED",
+      "hash": "a0ceca9d531a34c979251030ed67b5fa2abfdd9a",
+      "rel_type": "CPE_GITHUB_SEARCH",
+      "repo_url": "https://github.com/canonical/snapcraft",
+      "score": 78
+    },
+    {
+      "cve_id": "CVE-2020-27348",
+      "extraction_status": "COMPLETED",
+      "hash": "a0ceca9d531a34c979251030ed67b5fa2abfdd9a",
+      "rel_type": "NVD_GIT_REPOBASED",
+      "repo_url": "https://github.com/snapcore/snapcraft",
+      "score": 110
+    }
+  ],
+  "method_change_count": 2,
+  "paths": {
+    "filename": "_env.py",
+    "new_path": "snapcraft/internal/project_loader/_env.py",
+    "old_path": "snapcraft/internal/project_loader/_env.py"
+  },
+  "programming_language_label": "Python",
+  "repo_url": "https://github.com/snapcore/snapcraft",
+  "repository": {
+    "commits_count": null,
+    "date_created": "2015-10-29T17:23:15",
+    "date_last_push": "2023-11-09T16:39:29",
+    "description": "Package, distribute, and update any app for Linux and IoT.",
+    "forks_count": 455,
+    "homepage": "https://snapcraft.io",
+    "owner": "snapcore",
+    "repo_language": "Python",
+    "repo_name": "snapcore/snapcraft",
+    "repo_url": "https://github.com/snapcore/snapcraft",
+    "stars_count": 1111
+  },
+  "sample_id": "PY-MF4-a452719d6b48bad9be5a",
+  "source_dataset": "MoreFixes v4",
+  "source_file_change_id": "197519704025090",
+  "static_analysis": {
+    "after": {
+      "call_name_candidates": [
+        "append",
+        "build_env",
+        "determine_ld_library_path",
+        "format",
+        "format_path_variable",
+        "get_include_paths",
+        "get_library_paths",
+        "get_pkg_config_paths",
+        "items",
+        "join"
+      ],
+      "classes": [],
+      "functions": [
+        {
+          "async": false,
+          "line": 23,
+          "name": "runtime_env"
+        },
+        {
+          "async": false,
+          "line": 48,
+          "name": "build_env"
+        },
+        {
+          "async": false,
+          "line": 84,
+          "name": "build_env_for_stage"
+        },
+        {
+          "async": false,
+          "line": 91,
+          "name": "environment_to_replacements"
+        }
+      ],
+      "imports": [
+        "snapcraft",
+        "snapcraft.internal",
+        "typing"
+      ],
+      "parse_status": "ok"
+    },
+    "before": {
+      "call_name_candidates": [
+        "append",
+        "build_env",
+        "determine_ld_library_path",
+        "format",
+        "format_path_variable",
+        "get_include_paths",
+        "get_library_paths",
+        "get_pkg_config_paths",
+        "items",
+        "join"
+      ],
+      "classes": [],
+      "functions": [
+        {
+          "async": false,
+          "line": 23,
+          "name": "runtime_env"
+        },
+        {
+          "async": false,
+          "line": 50,
+          "name": "build_env"
+        },
+        {
+          "async": false,
+          "line": 86,
+          "name": "build_env_for_stage"
+        },
+        {
+          "async": false,
+          "line": 93,
+          "name": "environment_to_replacements"
+        }
+      ],
+      "imports": [
+        "snapcraft",
+        "snapcraft.internal",
+        "typing"
+      ],
+      "parse_status": "ok"
+    }
+  },
+  "validation": {
+    "file_level_cwe_ground_truth": "not_established",
+    "security_status": "unknown",
+    "status": "unvalidated",
+    "vulnerability_status": "unknown"
+  },
+  "versions": {
+    "code_after": {
+      "present": true,
+      "sha256": "5f9686bb746c34fb8cf01138126c688d6fd5ce3abf0c3345517ae0eb679fea16",
+      "utf8_bytes": 3149
+    },
+    "code_before": {
+      "present": true,
+      "sha256": "1e2f53d5e97fb8cb26a56f3c02d3f306e48c7b0152b91b136c3ee877cb786b40",
+      "utf8_bytes": 3165
+    },
+    "diff": {
+      "present": true,
+      "sha256": "ce0fe125a78c7c5f9648fe28b7c79448efdcf3494e55d6acec8d717f7a457089",
+      "utf8_bytes": 420
+    }
+  }
+}

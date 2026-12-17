@@ -1,0 +1,169 @@
+{
+  "schema_version": "detector-context-v2",
+  "application_context": {
+    "components": [
+      "The Artifact Upload Gateway is an authenticated HTTPS entry point for developer and CI uploads that enforces upload identity, project authorization, content type, size limits, and digest recording.",
+      "The Artifact Ingest Worker is a synthetic Python wrapper service that downloads the artifact, calls `extract_tar(file_name)`, and waits for extraction completion; it is not present in the supplied single-file source.",
+      "The Artifact Object Store is an internal storage component for uploaded tar archives keyed by project and artifact identifier; it is a synthetic scenario component not present in the supplied source.",
+      "The Sandboxed Runtime is a per-job Linux container with writable `/tmp` and `/workspace` paths and read-only remaining filesystem paths, providing isolation for each artifact ingest job.",
+      "The Extracted Content Scanner is a synthetic component that reads files under `/tmp` after extraction and writes manifest and scan metadata; it does not perform pre-extraction path containment."
+    ],
+    "purpose": [
+      "The synthetic platform is an internal developer platform for receiving, storing, inspecting, and cataloguing build artifacts produced by developer workstations and CI pipelines, supporting project release workflows under project-scoped access control.",
+      "The supplied `extract_tar` function serves as the archive-unpacking step of the Artifact Ingest Worker, which prepares uploaded tar archives for downstream inspection by the Extracted Content Scanner."
+    ],
+    "roles": [
+      "Developers are authenticated users who create build artifacts and upload them only for assigned projects; maintainers review ingest results and manage project-level artifact settings; organization administrators manage organization-wide access and project membership.",
+      "CI service accounts use workload identity tokens and least-privilege project permissions for artifact uploads; the Artifact Ingest Worker runs as non-root service account `svc-artifact-ingest` with UID 1000."
+    ],
+    "workflows": [
+      "A developer or CI service account authenticates to the Artifact Upload Gateway, selects an authorized project, uploads a tar archive; the gateway records metadata and digest, stores the archive in the object store, and enqueues an ingest job.",
+      "The Artifact Ingest Worker downloads the artifact to `/workspace/artifacts/<job_id>/<artifact_id>.tar`, verifies the digest, and invokes `extract_tar` with that local path; `extract_tar` opens the archive, iterates entries, and extracts each entry to `/tmp/`.",
+      "After `extract_tar` returns, the Extracted Content Scanner reads files under `/tmp` and writes manifest metadata; the sandbox supervisor then cleans the job sandbox.",
+      "Maintainers and organization administrators review project-scoped ingest and scan status through the metadata database."
+    ]
+  },
+  "sample_context": {
+    "functions": [
+      "The function `extract_tar(file_name)` is defined at lines 3 through 11 of extract_tar.py and takes one positional parameter named `file_name`.",
+      "The function body opens the archive with `tarfile.open(file_name)` at line 9, iterates over archive entries with `for entry in tar:` at line 10, and extracts each entry with `tar.extract(entry, '/tmp/')` at line 11.",
+      "The function contains no explicit return statement and implicitly returns `None` upon completion."
+    ],
+    "inputs": [
+      "The `file_name` parameter receives the worker-generated local path `/workspace/artifacts/<job_id>/<artifact_id>.tar`; the uploader does not directly supply this path.",
+      "Archive entry objects come from iteration over the opened `tar` object; their names and content originate from the uploaded tar archive, which is treated as untrusted build input."
+    ],
+    "intended_behavior": [
+      "The docstring at lines 4-8 states the function's intended behavior is to open a TAR file, iterate over each entry, and extract its contents in the `/tmp/` directory.",
+      "The synthetic platform uses the function to unpack uploaded build archives for inspection by the Extracted Content Scanner, not to execute archive contents; extraction is followed by scanner-based manifest collection and sandbox cleanup."
+    ],
+    "outputs": [
+      "The function writes extracted archive entries to the filesystem under the literal destination `/tmp/`; it returns `None` implicitly.",
+      "The worker treats normal completion of `extract_tar` as successful extraction; downstream scanner execution begins after the function returns, enumerating files under `/tmp`."
+    ]
+  },
+  "dependency_context": {
+    "dependencies": [
+      "The function depends on the Python standard library `tarfile` module for archive opening (`tarfile.open`), entry iteration, and extraction (`tar.extract`).",
+      "The synthetic worker depends on the object store, queue, metadata database, and sandbox runtime; the extraction workflow depends on `/tmp` and `/workspace` filesystem paths in the sandbox. These are synthetic scenario components, not imports in the supplied file."
+    ],
+    "imports": [
+      "The supplied source contains exactly one import statement: `import tarfile` at line 1; no other import statements are present in the file."
+    ],
+    "verified_relationships": [
+      "The function `extract_tar` uses the imported `tarfile` module through `tarfile.open` at line 9 and `tar.extract` at line 11; this is the only verified dependency relationship in the supplied single-file source."
+    ]
+  },
+  "input_trust_context": {
+    "entry_points": [
+      "The authenticated upload API at the Artifact Upload Gateway is the external entry point for archive submission by developers and CI service accounts.",
+      "`extract_tar(file_name)` at lines 3-11 of extract_tar.py is the Python function boundary in the supplied source through which archive content enters the extraction process."
+    ],
+    "input_constraints": [
+      "The upload gateway enforces authentication, project-scoped authorization, tar content type, maximum artifact size (2 GiB), and digest recording before accepting an upload; the worker verifies the recorded digest before invoking `extract_tar`.",
+      "The supplied function passes `file_name` directly to `tarfile.open` with no validation of the path shown in the function body; no pre-extraction member-name normalization or containment constraint is stipulated for the worker."
+    ],
+    "input_controllability": [
+      "Authenticated project members and CI service accounts can control the bytes and member names of uploaded tar archives within size and content-type limits enforced by the gateway.",
+      "The uploader cannot directly choose the local `file_name` path used by the worker; the extraction destination is fixed to `/tmp/` by the supplied function and is not controllable by the uploader."
+    ],
+    "input_origins": [
+      "Tar archive bytes and member names originate from developer workstations or CI pipelines and are uploaded through the Artifact Upload Gateway; they are treated as untrusted build input by the synthetic platform.",
+      "The local `file_name` path originates from worker job metadata after artifact download; job identifiers and project identifiers originate from authenticated upload metadata."
+    ],
+    "trust_boundaries": [
+      "The developer/CI upload domain crosses into the platform at the authenticated Artifact Upload Gateway; archive bytes and member names cross this boundary and are treated as untrusted.",
+      "Archive content crosses into the sandbox filesystem through `tarfile.open` and `tar.extract`; the sandbox filesystem boundary separates writable `/tmp` and `/workspace` from read-only container paths."
+    ]
+  },
+  "resource_context": {
+    "privileges": [
+      "The worker runs as non-root UID 1000 (`svc-artifact-ingest`) with read access to the assigned artifact and write access under `/tmp` and `/workspace`; it has no secrets-manager access and no repository-metadata write privilege beyond job status.",
+      "Developers and CI service accounts have project-scoped upload privileges only; maintainers manage project settings; organization administrators manage organization-wide access; the scanner has read-only access to extracted files and write access only for scan metadata."
+    ],
+    "protected_assets": [
+      "Source code contained in uploaded build archives and build artifacts and release outputs stored in the artifact object store are protected assets under project-scoped access control.",
+      "Repository and project metadata in the metadata database, API tokens and CI credentials held in the secrets manager (inaccessible to the worker), and artifact digests and uploader/project audit metadata are protected assets."
+    ],
+    "sensitive_data": [
+      "Source code and build metadata inside tar archives are sensitive data; extracted file contents under `/tmp` during the job are transiently sensitive.",
+      "API tokens and CI service credentials in the secrets manager (inaccessible to the worker), and artifact uploader identity, project identifiers, digests, and job status in the metadata database are sensitive data."
+    ]
+  },
+  "security_controls": {
+    "authentication_controls": [
+      "Developers authenticate to the Artifact Upload Gateway through the organization's OIDC identity provider; CI service accounts authenticate with workload identity tokens.",
+      "The worker authenticates to the object store, queue, and metadata database over authenticated internal service channels."
+    ],
+    "authorization_controls": [
+      "Project-scoped RBAC authorizes developers, maintainers, organization administrators, and CI service accounts; CI service accounts use least-privilege project permissions for artifact uploads.",
+      "The worker service account may read only the artifact assigned to its current job, has no secrets-manager access, and cannot alter project access control settings or repository metadata beyond job status."
+    ],
+    "control_coverage": [
+      "Stated controls cover authentication, project authorization, artifact integrity (digest verification), size limits (2 GiB), sandbox isolation (per-job container), and post-extraction scanning; the scenario does not specify a pre-extraction member-name containment control in the worker.",
+      "The supplied function does not implement authentication, authorization, validation, or sanitization controls; sandbox cleanup is performed by the sandbox supervisor after job completion, not by the supplied function."
+    ],
+    "sanitization_controls": [
+      "No sanitization of archive member names is shown in the supplied function before `tar.extract`; the scenario does not stipulate a pre-extraction member-name normalization step in the worker.",
+      "The Extracted Content Scanner runs after extraction and does not act as a pre-extraction sanitizer for archive member names."
+    ],
+    "validation_controls": [
+      "The Artifact Upload Gateway validates uploader identity, project authorization, tar content type, maximum size, and records the artifact digest; the Artifact Ingest Worker validates the artifact digest before extraction.",
+      "The supplied function does not show validation of `file_name` before passing it to `tarfile.open`; no pre-extraction member-name validation is stipulated in the worker scenario."
+    ]
+  },
+  "security_operations": {
+    "data_flows": [
+      "Artifact bytes flow from the upload gateway to the object store, then to the worker's local path `/workspace/artifacts/<job_id>/<artifact_id>.tar`, and into `tarfile.open(file_name)` at line 9.",
+      "Archive entry metadata from iteration at line 10 flows to `tar.extract(entry, '/tmp/')` at line 11, writing extracted file content to the sandbox filesystem under `/tmp/`.",
+      "Extracted file content flows from `/tmp` to the Extracted Content Scanner and then to scan metadata in the metadata database; job status and artifact digest flow from the worker to the metadata database."
+    ],
+    "execution_conditions": [
+      "The worker runs once per queued artifact job in a fresh sandbox container; the artifact digest is verified before `extract_tar` is called; `/tmp` exists and is writable and the artifact path is readable at invocation time.",
+      "The job has a 300-second timeout and a 2 GiB maximum artifact size; `extract_tar` processes entries sequentially as provided by the opened archive."
+    ],
+    "operation_targets": [
+      "The worker reads the artifact file at `/workspace/artifacts/<job_id>/<artifact_id>.tar`; the supplied function writes extracted entries under the literal destination `/tmp/`.",
+      "The worker's writable filesystem targets are `/tmp` and `/workspace`; other container paths are read-only to the worker process."
+    ],
+    "sensitive_operations": [
+      "Opening an archive from a local filesystem path with `tarfile.open(file_name)` at line 9 is a sensitive operation that initiates processing of untrusted archive content.",
+      "Extracting each archive entry to the filesystem with `tar.extract(entry, '/tmp/')` at line 11 is a sensitive operation that writes archive-controlled content to the sandbox filesystem.",
+      "The worker verifies the artifact digest before invoking `extract_tar`, and the Extracted Content Scanner reads extracted files under `/tmp` for manifest collection after extraction completes."
+    ]
+  },
+  "deployment_context": {
+    "configuration": [
+      "The worker configuration file `/etc/artifact-ingest/config.yaml` sets `extraction_root` to `/tmp`, `job_timeout` to 300 seconds, `max_artifact_size` to 2 GiB, and a fixed sandbox image digest; the configured extraction root matches the literal destination in the supplied function.",
+      "No pre-extraction member-name normalization policy is configured in this scenario; the worker assumes `/tmp` exists and is writable at invocation time."
+    ],
+    "execution_identity": [
+      "The worker process runs as non-root service account `svc-artifact-ingest` with UID 1000; it has no permission to read the secrets manager or alter project access control settings."
+    ],
+    "network_exposure": [
+      "The Artifact Upload Gateway is reachable over the organization's internal HTTPS network for authenticated developers and CI; the Artifact Ingest Worker has no inbound network listener and has restricted egress to the object store, queue, and metadata database endpoints over authenticated internal service channels."
+    ],
+    "runtime": [
+      "The worker executes under CPython 3.11 in the sandbox image; the supplied source uses only the standard-library `tarfile` module.",
+      "`extract_tar` is called in a short-lived Python worker process after artifact download, running in a per-job Linux container sandbox."
+    ]
+  },
+  "cross_file_context": {
+    "call_relationships": [
+      "Within the supplied function, `tarfile.open(file_name)` is called at line 9 and `tar.extract(entry, '/tmp/')` is called; these are the only call relationships directly observed in the source.",
+      "The synthetic Artifact Ingest Worker calls `extract_tar(artifact_path)` after downloading the artifact; the scanner is invoked after `extract_tar` returns. Both are scenario-stipulated relationships, not verified in the original repository."
+    ],
+    "cross_file_data_flows": [
+      "Artifact bytes flow from the object store to the worker's local artifact path and into `tarfile.open(file_name)`; extracted file content flows from `/tmp` to the scanner and then to scan metadata. These flows are scenario stipulations; no original cross-file data flow is observed in the single-file source."
+    ],
+    "shared_resources": [
+      "The `/tmp/` extraction root is shared between `extract_tar` and the Extracted Content Scanner within a job sandbox; the artifact object store is shared by the upload gateway and Artifact Ingest Worker; the metadata database is shared by the worker, scanner, and review interfaces."
+    ],
+    "static_import_relationships": [
+      "The only static import relationship observed in the supplied source is `import tarfile` at line 1; no other static import relationships exist in the single-file source."
+    ],
+    "unverified_relationships": [
+      "The worker wrapper, queue, object store, scanner, metadata database, and secrets manager are synthetic components not present in the supplied source; the caller relationship from the worker to `extract_tar` is a scenario stipulation, not a verified original repository relationship."
+    ]
+  }
+}

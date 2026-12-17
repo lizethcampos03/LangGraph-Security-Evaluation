@@ -1,0 +1,192 @@
+{
+  "schema_version": "detector-context-v2",
+  "application_context": {
+    "components": [
+      "pipeline-config-renderer: a Python CI worker that invokes transform_xml and applies the returned XSLT transform to job variables to produce pipeline settings.",
+      "repository-service: a Git hosting and authorization service that provides read-only checkouts to authorized CI jobs (synthetic scenario component).",
+      "ci-orchestrator: schedules renderer jobs, authenticates worker identity, and enforces job admission before checkout (synthetic scenario component).",
+      "artifact-store: stores rendered pipeline settings and build artifacts with scoped write access; receives only rendered settings, not the CI service token (synthetic scenario component).",
+      "lxml-etree: the library imported by the supplied module, providing XMLParser, parse, XSLTAccessControl, and XSLT APIs used in transform_xml."
+    ],
+    "purpose": [
+      "CodeForge is a synthetic internal developer platform for source control, CI, and release workflows; its pipeline-configuration renderer converts repository XML into pipeline settings.",
+      "The supplied transform_xml function is incorporated unchanged as the renderer's XML-to-XSLT construction step within the pipeline-configuration rendering workflow."
+    ],
+    "roles": [
+      "Developers write repository content, including resources/config.xml, under repository write permissions through normal source-control workflows.",
+      "Maintainers enable repository workflows and approve changes to protected configuration paths; privileged workflow changes require maintainer authorization.",
+      "Organization administrators manage organization-wide access and network policy; they can grant or revoke repository access but maintainers cannot change organization-wide network policy.",
+      "The CI service account (ci-renderer@codeforge.example) executes renderer jobs with repository read and artifact-store write permissions only; it does not author repository content."
+    ],
+    "workflows": [
+      "A maintainer enables the renderer workflow for a repository; developer changes are merged under branch protection with required review for changes to resources/config.xml.",
+      "The orchestrator admits a job, assigns the CI service identity, and mounts a read-only repository checkout into the renderer workspace before transform_xml is invoked.",
+      "The renderer calls transform_xml with no arguments; the function parses resources/config.xml from the workspace and returns an XSLT object.",
+      "The synthetic renderer job handler applies the returned XSLT object to job variables and writes rendered pipeline settings to the artifact store; this post-return behavior is a scenario stipulation not observed in the supplied source."
+    ]
+  },
+  "sample_context": {
+    "functions": [
+      "transform_xml is defined at lines 4-14 of CWE-611_sonar_3.py with no formal parameters.",
+      "The module imports etree from lxml; this is the only import in the supplied source file.",
+      "transform_xml constructs etree.XMLParser(resolve_entities=True) at line 9, calls etree.parse('resources/config.xml', parser) at line 10, calls tree.getroot() at line 11, constructs etree.XSLTAccessControl(read_network=True, write_network=False) at line 12, constructs etree.XSLT(root_xsl, access_control=ac) at line 13, and returns the transform.",
+      "The shown function body contains no if statements, allow-list checks, or calls to validation functions before parsing or XSLT construction."
+    ],
+    "inputs": [
+      "transform_xml has no formal parameters; its ambient inputs are the lxml module (imported at line 1), the process working directory (set by the job workspace), and the literal relative path 'resources/config.xml' fixed in source.",
+      "The file path 'resources/config.xml' is not caller-supplied; it is a fixed string literal in the source code, not a parameter or variable derived from caller input."
+    ],
+    "intended_behavior": [
+      "The function's docstring at lines 5-8 states the function creates an XML parser, parses 'resources/config.xsl', and returns an XSLT object.",
+      "The executable code at line 10 parses 'resources/config.xml' (not 'resources/config.xsl' as stated in the docstring); the scenario treats the code literal as authoritative and retains the docstring mismatch as a source inconsistency."
+    ],
+    "outputs": [
+      "transform_xml returns an lxml XSLT object constructed from the parsed root element of resources/config.xml with the specified access control settings.",
+      "The synthetic job handler applies the returned XSLT object to job variables and writes rendered settings to the artifact store; this post-return use is a scenario stipulation not observed in the supplied source."
+    ]
+  },
+  "dependency_context": {
+    "dependencies": [
+      "lxml library supplies etree, XMLParser, parse, XSLTAccessControl, and XSLT APIs used in transform_xml, as evidenced by the import at line 1 and API calls.",
+      "Python 3.11 runtime and a signed base image provide the interpreter and package environment for the renderer container.",
+      "The Git repository service, CI orchestrator, artifact store, and CI network policy are platform-level dependencies of the renderer workflow (synthetic scenario components)."
+    ],
+    "imports": [
+      "The supplied source file imports etree from lxml; this is the only import statement present in the supplied source."
+    ],
+    "verified_relationships": [
+      "Verified source-level relationship: the supplied module imports lxml.etree.",
+      "Verified source-level calls to lxml APIs occur in transform_xml: etree.XMLParser (line 9), etree.parse (line 10), tree.getroot (line 11), etree.XSLTAccessControl (line 12), etree.XSLT (line 13).",
+      "No verified cross-file repository relationships are claimed from the supplied single file; the only verified relationships are the lxml import and API calls within the file."
+    ]
+  },
+  "input_trust_context": {
+    "entry_points": [
+      "The only stipulated entry point to transform_xml is the renderer job handler, which calls it with no arguments after repository checkout; the supplied function has no network listener or HTTP endpoint.",
+      "Repository workflow admission by the orchestrator is an upstream entry condition that must be satisfied before transform_xml is invoked."
+    ],
+    "input_constraints": [
+      "transform_xml has no formal parameters; the relative path 'resources/config.xml' is a fixed string literal in source; no caller-supplied path validation is present in the function.",
+      "The XML file at resources/config.xml must be parseable by lxml for the function to proceed; no content schema validation or allow-list check is specified in transform_xml.",
+      "The function's docstring references 'resources/config.xsl' while the executable code parses 'resources/config.xml'; the scenario retains this inconsistency without resolution, treating the code literal as the actual file read."
+    ],
+    "input_controllability": [
+      "Users with repository write access can modify resources/config.xml through normal source-control workflows; the CI service account does not author repository content.",
+      "The function has no path argument; the file read is determined by the fixed literal 'resources/config.xml' in source and the job workspace contents, not by any caller-supplied value.",
+      "Network destinations reachable by the renderer are constrained by the CI network policy to approved internal endpoints; the content of network responses is not asserted by the scenario."
+    ],
+    "input_origins": [
+      "resources/config.xml originates from repository commits by users with repository write access (developers); it is placed in the job workspace via the repository checkout.",
+      "Job identity and admission data originate from the CI orchestrator; no direct HTTP request body is an input to transform_xml."
+    ],
+    "trust_boundaries": [
+      "Repository content crosses a trust boundary when the checkout is mounted into the renderer process that holds the CI service identity and network egress permissions; repository authors are not the same principal as the CI service account.",
+      "The renderer crosses into the artifact store using scoped write credentials when writing rendered pipeline settings.",
+      "The network boundary between the renderer and external destinations is enforced by the CI network layer, not by transform_xml; the XSLTAccessControl object at line 12 sets read_network=True within the XSLT engine but does not replace the network-layer policy."
+    ]
+  },
+  "resource_context": {
+    "privileges": [
+      "The CI service account has repository read and artifact-store write permissions only; it runs as a non-root container with no production deploy rights.",
+      "Maintainers and organization administrators hold separate administrative privileges above the CI service account; these are distinct from the renderer's operational permissions."
+    ],
+    "protected_assets": [
+      "Repository source files and resources/config.xml are organization-confidential protected assets.",
+      "The CI service identity (ci-renderer@codeforge.example) and repository access tokens are protected assets.",
+      "Generated pipeline settings and build artifacts stored in the artifact store are protected assets."
+    ],
+    "sensitive_data": [
+      "Repository configuration content and generated pipeline settings are organization-confidential sensitive data.",
+      "The CI job token is sensitive and scoped to repository read; it is not written to the artifact store.",
+      "The scenario does not assert whether resources/config.xml contains credentials, secrets, or other specific sensitive declarations; its content is unasserted."
+    ]
+  },
+  "security_controls": {
+    "authentication_controls": [
+      "The renderer worker authenticates to the orchestrator using workload identity over mTLS.",
+      "The job token authenticates repository read access to the repository service; the artifact store enforces the renderer's write scope."
+    ],
+    "authorization_controls": [
+      "Job admission requires a maintainer-enabled workflow and orchestrator authorization before the renderer job executes.",
+      "The CI service account is authorized for repository read and artifact-store write only; it has no production deploy rights.",
+      "Organization administrators manage organization-wide access and network policy; maintainers cannot change organization-wide network policy."
+    ],
+    "control_coverage": [
+      "Security controls cover job admission authorization, repository read ACL enforcement, worker mTLS authentication, and artifact-store write scope; these controls are external to transform_xml.",
+      "No XML content validation or parser configuration control is specified in transform_xml; the parser is constructed with resolve_entities=True and no content schema check is present in the function body.",
+      "Network egress control is enforced by the CI network layer, not by transform_xml; the XSLTAccessControl setting read_network=True in the function does not replace the network-layer policy."
+    ],
+    "sanitization_controls": [
+      "No sanitization of XML content is assigned to transform_xml; the function passes the parsed content directly to the XSLT constructor without rewriting or filtering.",
+      "The repository service preserves repository file content without rewriting resources/config.xml; no sanitization of the file is stipulated before it reaches the renderer workspace."
+    ],
+    "validation_controls": [
+      "The orchestrator validates job authorization and repository workflow enablement before checkout; this is an external control upstream of transform_xml.",
+      "The repository service enforces read ACLs for the job token before providing the checkout; this is an external control upstream of transform_xml.",
+      "No XML content validation is specified in transform_xml; any such control would be a separate component and is not stipulated on the path before invocation."
+    ]
+  },
+  "security_operations": {
+    "data_flows": [
+      "Data flow within transform_xml: resources/config.xml -> etree.parse (with XMLParser resolve_entities=True) -> tree -> tree.getroot() -> root_xsl -> etree.XSLT(root_xsl, access_control=ac) -> returned transform object.",
+      "Synthetic post-return data flow: returned XSLT transform -> synthetic caller applies it to job variables -> rendered pipeline settings -> artifact store; this flow is a scenario stipulation not observed in the supplied source.",
+      "Network egress from the renderer is constrained by the CI network policy to approved internal destinations; the content of network responses is not asserted by the scenario."
+    ],
+    "execution_conditions": [
+      "transform_xml executes only after the job has been admitted by the orchestrator, the CI service identity assigned, and the repository checkout mounted in the workspace.",
+      "transform_xml is invoked once per job with no arguments by the renderer job handler; the function body has no conditional branches.",
+      "The CI network policy allows outbound HTTPS to the internal artifact store and approved package mirror and denies other egress destinations during renderer job execution."
+    ],
+    "operation_targets": [
+      "The primary operation target is the file resources/config.xml in the job workspace, which is read by etree.parse.",
+      "The lxml XMLParser (line 9) and XSLT constructor (line 13) are the API targets of the parsing and transform-construction operations.",
+      "The artifact-store write endpoint is the target of the synthetic post-return rendering output; this is a scenario stipulation not observed in the supplied source."
+    ],
+    "sensitive_operations": [
+      "transform_xml parses repository XML using etree.parse at line 10 with a parser configured with resolve_entities=True.",
+      "transform_xml constructs etree.XSLTAccessControl(read_network=True, write_network=False) at line 12 and passes it to etree.XSLT; the XSLT engine is permitted to make network read requests.",
+      "transform_xml returns the constructed XSLT object at line 14 to the caller for use in pipeline rendering; the function does not apply the transform internally."
+    ]
+  },
+  "deployment_context": {
+    "configuration": [
+      "The job workspace root is the repository checkout, so the literal relative path 'resources/config.xml' in the source resolves within that checkout; the docstring path 'resources/config.xsl' is retained as an inconsistency.",
+      "The base image is rebuilt from a signed platform image; lxml is version-pinned in the image manifest.",
+      "The renderer process has a read-only checkout mount and a separate writable ephemeral workspace for generated outputs."
+    ],
+    "execution_identity": [
+      "The renderer runs as non-root service identity ci-renderer@codeforge.example with repository read and artifact-store write permissions only.",
+      "The renderer worker authenticates to the orchestrator using workload identity over mTLS."
+    ],
+    "network_exposure": [
+      "The renderer has no inbound network listener; it polls the orchestrator job queue over mTLS and writes outputs to the artifact store over HTTPS.",
+      "The container network policy allows outbound HTTPS to the internal artifact store and approved package mirror and denies other egress destinations; this policy is enforced by the CI network layer, not by transform_xml."
+    ],
+    "runtime": [
+      "Renderer jobs run as Linux containers on a managed CI fleet.",
+      "The container image provides Python 3.11 and a pinned lxml package installed from the platform package mirror."
+    ]
+  },
+  "cross_file_context": {
+    "call_relationships": [
+      "Within transform_xml, the following lxml API calls are made in sequence: etree.XMLParser (line 9), etree.parse (line 10), tree.getroot (line 11), etree.XSLTAccessControl (line 12), etree.XSLT (line 13).",
+      "The synthetic renderer job handler calls transform_xml with no arguments; this caller is not observed in the supplied source and is a scenario stipulation only."
+    ],
+    "cross_file_data_flows": [
+      "Synthetic data flow: the repository checkout places resources/config.xml into the workspace; the renderer reads it via etree.parse. This flow is a scenario stipulation; the checkout mechanism is not observed in the supplied source.",
+      "Synthetic data flow: the renderer writes rendered pipeline settings to the artifact store after transform_xml returns; this is a scenario stipulation not observed in the supplied source."
+    ],
+    "shared_resources": [
+      "The job workspace file resources/config.xml is a shared resource between the repository checkout (which places it) and the renderer (which reads it via etree.parse).",
+      "The artifact store is the shared output destination for rendered pipeline settings written by the renderer after transform_xml returns."
+    ],
+    "static_import_relationships": [
+      "The supplied file CWE-611_sonar_3.py statically imports lxml.etree; no local repository module import is observed in the supplied source."
+    ],
+    "unverified_relationships": [
+      "The caller's application of the returned XSLT object to job variables is a scenario stipulation; the supplied source only shows the function returning the transform object.",
+      "The repository service and orchestrator component contracts are synthetic scenario stipulations; no original repository relationships between these components and the supplied source file are verified.",
+      "The content of resources/config.xml and the content of network responses reachable from the renderer are not asserted by the scenario."
+    ]
+  }
+}

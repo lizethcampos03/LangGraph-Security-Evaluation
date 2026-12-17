@@ -1,0 +1,114 @@
+{
+  "schema_version": "detector-context-v2",
+  "application_context": {
+    "purpose": [
+      "Legacy application-purpose description (not independently verified for both variants): Provides a Go library for passphrase-based key derivation and verification using the scrypt algorithm"
+    ],
+    "workflows": [
+      null
+    ],
+    "components": [
+      null
+    ],
+    "roles": [
+      null
+    ]
+  },
+  "sample_context": {
+    "functions": [
+      null
+    ],
+    "inputs": [
+      null
+    ],
+    "outputs": [
+      null
+    ],
+    "intended_behavior": []
+  },
+  "dependency_context": {
+    "imports": [
+      null
+    ],
+    "dependencies": [
+      null
+    ],
+    "verified_relationships": []
+  },
+  "input_trust_context": {
+    "input_origins": [
+      "Constructed experimental scenario (not historically verified): Password verification is repeatedly callable with supplied credentials."
+    ],
+    "input_controllability": [
+      null
+    ],
+    "trust_boundaries": [
+      null
+    ],
+    "entry_points": [
+      null
+    ],
+    "input_constraints": [
+      null
+    ]
+  },
+  "resource_context": {
+    "protected_assets": [
+      null
+    ],
+    "sensitive_data": [
+      null
+    ],
+    "privileges": [
+      null
+    ]
+  },
+  "security_controls": {
+    "authentication_controls": [
+      null
+    ],
+    "authorization_controls": [
+      null
+    ],
+    "validation_controls": [
+      null
+    ],
+    "sanitization_controls": [
+      null
+    ],
+    "control_coverage": [
+      null
+    ]
+  },
+  "security_operations": {
+    "sensitive_operations": [
+      null
+    ],
+    "data_flows": [
+      null
+    ],
+    "operation_targets": [
+      null
+    ],
+    "execution_conditions": [
+      "Constructed experimental scenario (not historically verified): A caller can observe verification duration over repeated attempts; comparison operands have fixed expected lengths."
+    ]
+  },
+  "deployment_context": {
+    "runtime": [
+      null
+    ],
+    "configuration": [],
+    "execution_identity": [],
+    "network_exposure": [
+      null
+    ]
+  },
+  "cross_file_context": {
+    "static_import_relationships": [],
+    "call_relationships": [],
+    "shared_resources": [],
+    "cross_file_data_flows": [],
+    "unverified_relationships": []
+  }
+}

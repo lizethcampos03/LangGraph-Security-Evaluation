@@ -1,0 +1,207 @@
+{
+  "schema_version": "detector-context-v2",
+  "application_context": {
+    "components": [
+      "Administrative web console used by authorized administrators to search for and delete user accounts, including a confirmation step requiring re-entry of the target username and a deletion reason.",
+      "Account Administration API service that authenticates requests via SSO or mTLS, authorizes deletion via user.delete RBAC, validates request shape and username policy, performs a parameterized existence check, and calls the supplied Python module.",
+      "Supplied Python account-management module (author_1.py) containing two functions: get_connection, which returns a MySQL connector connection, and remove_user, which executes a DELETE statement against the users table.",
+      "MySQL-compatible identity database hosting the users table, reachable at localhost as written in the visible source, with the identity schema selected by deployment configuration.",
+      "SSO/token service that issues short-lived session tokens for administrator authentication and validates scoped service-account credentials.",
+      "Audit log service that receives deletion events from the API after database success; audit-write failure blocks the deletion response and raises an operational alert.",
+      "Automated deprovisioning worker that processes signed HR termination events, verifies their signatures, and calls the same deletion API endpoint with a scoped service credential."
+    ],
+    "purpose": [
+      "The synthetic Identity Administration Service manages workforce user accounts, including account review and deletion, for an internal authentication platform.",
+      "The supplied Python module is the service's account-removal data-access helper; its remove_user function is intended to remove one row from the users table by matching the supplied username value.",
+      "The service supports both interactive administrator-driven deletion and automated deprovisioning from an approved signed HR identity feed.",
+      "Account deletion is recorded in an audit trail for accountability and operational review; audit records are retained for one year in the centralized audit log."
+    ],
+    "roles": [
+      "Anonymous users and ordinary authenticated users have no access to account administration endpoints and cannot invoke account deletion.",
+      "Administrators holding the user.delete RBAC permission may request account deletion through the admin console via SSO-authenticated sessions.",
+      "The svc-identity-admin OS service account runs the Account Administration API process and can connect to the local MySQL listener and write application logs.",
+      "A separate scoped service account runs the automated deprovisioning worker; this account is distinct from the interactive API service account and is scoped only to the deletion endpoint.",
+      "The database role used by the service has DELETE permission on the users table and SELECT for the API's parameterized existence check, with no DDL rights and no access to unrelated schemas."
+    ],
+    "workflows": [
+      "Interactive deletion workflow: an administrator signs in through SSO, opens a user record in the admin console, supplies a deletion reason, re-enters the target username as confirmation, and confirms deletion; the API authenticates and authorizes the request, validates the username, performs a parameterized existence check, invokes remove_user(username), and writes an audit event.",
+      "Automated deprovisioning workflow: the deprovisioning worker consumes a signed HR termination event, verifies the signature, and calls the same deletion API endpoint with a scoped mTLS service credential; the API applies the same authorization and validation steps before invoking remove_user.",
+      "Before invoking remove_user, the API performs a parameterized existence check against the users table and returns a not-found response for unknown usernames.",
+      "If remove_user raises an exception, the API returns a generic failure response without exposing database details and does not emit a success audit event; internal exception details are logged for operators only.",
+      "An audit write failure blocks the deletion response and raises an operational alert; the API applies per-principal rate limits and anomaly alerts to account-deletion requests."
+    ]
+  },
+  "sample_context": {
+    "functions": [
+      "get_connection is a no-argument function; its docstring states it returns a connection to the database, and it returns mysql.connector.connect(host='localhost', user='', passwd='').",
+      "remove_user accepts one parameter named username; its docstring states it removes the user with the specified username from the users table; its body assigns cursor = get_connection().cursor() on line 15 and calls cursor.execute on line 16.",
+      "The supplied module text contains exactly two module-level functions: get_connection and remove_user; no other functions, classes, or module-level executable statements are present in the supplied text."
+    ],
+    "inputs": [
+      "remove_user accepts a single parameter named username, which is a Python str supplied by the synthetic Account Administration API from the request body or signed HR event after trimming and validation.",
+      "get_connection accepts no parameters; it uses hardcoded values host='localhost', user='', passwd='' as its connection arguments."
+    ],
+    "intended_behavior": [
+      "The intended effect of remove_user is to delete exactly the row in the users table whose username column matches the supplied username value, limited to one existing account selected by an authorized actor.",
+      "The intended workflow records a successful deletion in the audit log after the module returns without exception; the supplied module itself does not perform audit logging."
+    ],
+    "outputs": [
+      "get_connection returns the mysql.connector connection object directly to its caller (remove_user), which immediately calls .cursor() on it.",
+      "remove_user has no explicit return statement in the supplied text; it implicitly returns None when no exception is raised; the synthetic API treats this implicit None as database success and returns HTTP 204."
+    ]
+  },
+  "dependency_context": {
+    "dependencies": [
+      "The module depends on a MySQL-compatible database server reachable at host 'localhost' as written in the visible connection call; the synthetic deployment stipulates this is a local MySQL-compatible server.",
+      "The runtime depends on the mysql-connector-python package providing the mysql.connector module.",
+      "The synthetic service depends on an audit log service and an SSO/token service outside the supplied module; these are not imported or referenced in the supplied source."
+    ],
+    "imports": [
+      "The supplied source imports mysql.connector on line 1; this is the only import statement in the supplied source text.",
+      "The mysql.connector name is used in get_connection to call mysql.connector.connect with host, user, and passwd arguments."
+    ],
+    "verified_relationships": [
+      "Source-verified relationship: the module imports mysql.connector on line 1 and get_connection calls mysql.connector.connect on line 8.",
+      "Source-verified relationship: remove_user calls get_connection() on line 15 and then calls cursor.execute on line 16.",
+      "No original cross-file source relationship is verified by the supplied single-module text; the API-to-module and module-to-MySQL relationships are synthetic integration assumptions."
+    ]
+  },
+  "input_trust_context": {
+    "entry_points": [
+      "The interactive entry point is an internal HTTPS endpoint POST /admin/users/delete accepting a JSON body with fields username, reason, and a confirmation token; it is reachable only from the internal corporate network.",
+      "The service-to-service entry point is an internal mTLS endpoint used by the deprovisioning worker for the same deletion operation; it requires a scoped service credential.",
+      "The supplied Python module is not itself an HTTP entry point; it is invoked in-process by the Account Administration API as a library function."
+    ],
+    "input_constraints": [
+      "The API requires a non-empty username string of 1-64 characters; allowed characters are letters, digits, period, underscore, hyphen, and apostrophe, consistent with the directory identifier policy.",
+      "Interactive deletion requests require a deletion reason and a valid confirmation token; the admin console requires the administrator to re-enter the target username as part of the confirmation step.",
+      "The API performs a parameterized existence check and returns HTTP 404 for unknown usernames before invoking remove_user; the supplied module itself does not perform an existence check."
+    ],
+    "input_controllability": [
+      "An authenticated administrator with user.delete permission can choose any username within the directory to submit for deletion; the administrator directly controls the username value passed to the API.",
+      "Automated deprovisioning usernames are determined by the HR feed content and are not directly controlled by the target user; the deprovisioning worker does not accept arbitrary username input from end users.",
+      "Anonymous users and ordinary authenticated users cannot submit deletion usernames; they are rejected at the API boundary before any username is processed."
+    ],
+    "input_origins": [
+      "Interactive deletion usernames originate from an authenticated administrator's admin-console request body, transmitted as a JSON string field named username.",
+      "Automated deletion usernames originate from a signed HR termination feed processed by the deprovisioning worker; the worker verifies the HR event signature before submitting the username to the API."
+    ],
+    "trust_boundaries": [
+      "Trust Boundary 1: administrator browser or deprovisioning worker to the Account Administration API; the API authenticates every request via SSO session token or mTLS service credential and enforces user.delete RBAC authorization.",
+      "Trust Boundary 2: Account Administration API to the in-process supplied module; the API passes a validated Python string (trimmed, length-checked, character-policy-checked) as the username argument to remove_user.",
+      "Trust Boundary 3: supplied module to the local MySQL server; the module opens a connector connection and sends an execute call containing the DELETE statement; this boundary is crossed by the cursor.execute call on line 16.",
+      "Trust Boundary 4: API to audit log service; deletion audit events are transmitted over an authenticated internal channel after database success."
+    ]
+  },
+  "resource_context": {
+    "privileges": [
+      "Interactive administrators hold the user.delete RBAC permission through their administrative role, granting them the ability to request account deletion through the admin console.",
+      "The svc-identity-admin OS account runs the API process and can read its configuration, connect to the local MySQL listener, and write application logs.",
+      "The database role has DELETE on the users table and SELECT for existence checks, with no DDL rights and no access to unrelated schemas.",
+      "The automated deprovisioning service account is scoped to the deletion endpoint and is separate from the interactive API service account; it cannot perform other administrative actions."
+    ],
+    "protected_assets": [
+      "User account records in the users table, including usernames and account state, are protected assets managed by the identity administration service.",
+      "Deletion audit records retained for one year in the centralized audit log, and operational alerts, are protected assets.",
+      "Administrator session tokens and service-account credentials (SSO tokens and mTLS certificates) are protected assets.",
+      "Database connection configuration (host, credentials) and database role permission grants are protected assets; the visible source shows host='localhost' and empty credential strings."
+    ],
+    "sensitive_data": [
+      "Usernames and account state stored in the identity database are sensitive data; the username value flows through the supplied module into the DELETE statement.",
+      "Authentication metadata associated with user accounts is referenced by the synthetic users table but is not shown in the supplied code.",
+      "Audit records containing actor and target identifiers are sensitive data retained for one year.",
+      "Service-account credential material (SSO tokens and mTLS certificates) is sensitive data."
+    ]
+  },
+  "security_controls": {
+    "authentication_controls": [
+      "Interactive administrators authenticate through the corporate SSO provider and receive a short-lived session token; this token is validated by the API before processing any deletion request.",
+      "The automated deprovisioning worker authenticates with a scoped mTLS service credential; anonymous requests and ordinary user sessions are rejected at the API boundary."
+    ],
+    "authorization_controls": [
+      "The API enforces RBAC and requires the user.delete permission for account deletion; this check is performed at the API boundary before remove_user is called.",
+      "Service credentials for the deprovisioning worker are scoped to the deletion endpoint and cannot perform other administrative actions.",
+      "Database privileges restrict the service role to DELETE on the users table and SELECT for existence checks, with no DDL rights and no access to unrelated schemas."
+    ],
+    "control_coverage": [
+      "Authentication and authorization controls are enforced at the API boundary before the supplied module is called; the supplied module's visible text does not implement these controls.",
+      "Input validation and existence checks are enforced by the API layer; the supplied module's visible text does not show these checks, containing only the cursor assignment and execute call.",
+      "The visible data-access code in remove_user does not show parameter binding for the DELETE statement; the synthetic data-access standard requiring parameter binding is not visibly enforced inside the supplied module."
+    ],
+    "sanitization_controls": [
+      "The synthetic data-access standard requires parameter binding for all SQL statements; enforcement of this standard is assigned to data-access code.",
+      "The visible cursor.execute call on line 16 passes a single pre-formatted string constructed via Python % string interpolation of the username argument (\"DELETE FROM users WHERE username = '%s'\" % username), rather than using the cursor.execute(operation, params) parameterized interface with a separate parameter tuple.",
+      "The supplied module text does not show any encoding, escaping, or placeholder-based binding step applied to the username value before it is incorporated into the SQL string; no sanitization is visible inside the module body.",
+      "The API trims surrounding whitespace from the username before passing it to remove_user; no further sanitization is visible inside the supplied module."
+    ],
+    "validation_controls": [
+      "The API validates request schema, required fields (username, reason, confirmation token), username length (1-64 characters), and username character policy (letters, digits, period, underscore, hyphen, apostrophe) before calling remove_user.",
+      "The API performs a parameterized existence check and rejects unknown usernames with HTTP 404 before invoking remove_user; this check uses parameter binding per the data-access standard.",
+      "The visible body of remove_user contains no conditional validation branches; the function body consists only of the cursor assignment and the execute call; validation is an API-layer responsibility in this scenario."
+    ]
+  },
+  "security_operations": {
+    "data_flows": [
+      "Username data flow: admin console or HR feed to Account Administration API to remove_user(username) parameter to the Python %-formatted DELETE string to the MySQL users table via cursor.execute.",
+      "Authorization flow: request credential to SSO/token service for validation, then to API RBAC decision, which either allows or denies the request before the module is called.",
+      "Audit flow: API sends deletion event to audit log service after database success; audit-write failure blocks the deletion response and raises an operational alert.",
+      "Connection flow: remove_user calls get_connection(), which calls mysql.connector.connect(host='localhost', user='', passwd=''), returning a connection object; remove_user then calls .cursor() on it and passes the execute call to the local MySQL server."
+    ],
+    "execution_conditions": [
+      "The API process runs as the svc-identity-admin OS account in the internal service network; the module executes in-process within this API process.",
+      "The actor must have a valid administrator SSO session or a scoped mTLS service credential; the API authorization check must grant user.delete before remove_user is invoked.",
+      "The database role must have DELETE on the users table and the local MySQL server must be reachable from the service; the audit service must be reachable or the API blocks the deletion."
+    ],
+    "operation_targets": [
+      "The DELETE statement targets the users table in the identity schema; the identity schema name is not present in the supplied source and is selected by deployment configuration.",
+      "The DELETE operation targets rows in the users table whose username column value matches the supplied username argument.",
+      "The database connection targets host 'localhost' as written in the visible source; the MySQL listener is restricted to localhost or a private service network segment."
+    ],
+    "sensitive_operations": [
+      "Account deletion: remove_user constructs and executes a DELETE statement against the users table using cursor.execute on line 16, targeting rows where username matches the supplied value.",
+      "Database connection creation: get_connection opens a MySQL connection using host='localhost', user='', passwd='' on line 8; the database identity resolved by the local MySQL server for these empty credentials is a deployment-configuration fact not visible in the source.",
+      "Authorization decision: the synthetic API checks the actor's user.delete RBAC permission before invoking remove_user; this check is performed outside the supplied module.",
+      "Audit event emission: the API records actor, target username, timestamp, request ID, and outcome for every accepted deletion; audit records are retained for one year."
+    ]
+  },
+  "deployment_context": {
+    "configuration": [
+      "The visible connection call specifies host='localhost', user='', passwd=''; the identity schema name is not present in the supplied source and is selected by deployment configuration.",
+      "Admin API configuration defines the allowed SSO issuer, RBAC permission names, audit endpoint, and request rate limits; database role grants are managed outside the supplied module by platform configuration."
+    ],
+    "execution_identity": [
+      "The API process runs as the dedicated OS account svc-identity-admin; interactive administrators act through SSO sessions and the deprovisioning worker uses a separate scoped service credential.",
+      "The database identity used when the module connects is not visible in the supplied source; the visible connection call passes empty user and passwd strings. The synthetic deployment stipulates that the local MySQL server resolves these to a restricted local service account mapped to the service database role."
+    ],
+    "network_exposure": [
+      "The administrative API is reachable only from the internal corporate network over TLS and is not exposed to the public internet.",
+      "The MySQL listener binds to localhost or a private service network segment and is not reachable from user networks; the supplied Python module has no network listener of its own."
+    ],
+    "runtime": [
+      "The module executes under CPython 3.11 in the Account Administration API process; the runtime loads the supplied module as an application library without source edits.",
+      "The API wrapper uses an internal HTTP service framework; the supplied module itself imports only mysql.connector and has no framework dependency."
+    ]
+  },
+  "cross_file_context": {
+    "call_relationships": [
+      "Source-verified intra-module call: remove_user calls get_connection() on line 15, and the resulting cursor's execute method is called on line 16.",
+      "Synthetic call relationship (not source-verified): the Account Administration API calls remove_user(username) after authorization and validation; this is a scenario stipulation, not an original repository-verified relationship."
+    ],
+    "cross_file_data_flows": [
+      "Username data flows from the API request into remove_user as a Python string parameter, then into the Python %-formatted DELETE string on line 16, then to the MySQL users table via cursor.execute.",
+      "Deletion outcome flows from the module's execution result or exception back to the API, which then writes to the audit log or returns a generic error response."
+    ],
+    "shared_resources": [
+      "The users table in the identity schema is shared by the API's parameterized existence check and the supplied module's DELETE operation.",
+      "The audit log service is shared by interactive and automated deletion workflows; both paths write to the same centralized audit log."
+    ],
+    "static_import_relationships": [
+      "The only static import in the supplied source is 'import mysql.connector' on line 1; the supplied source does not statically import the synthetic API, audit service, or SSO components."
+    ],
+    "unverified_relationships": [
+      "The API-to-module caller relationship is a synthetic integration assumption stipulated by the scenario; it is not an original repository-verified relationship.",
+      "The module-to-MySQL server dependency is inferred from the visible connector call and is a scenario dependency; it is not an original runtime-verified relationship.",
+      "The users table schema and audit service integration are synthetic deployment facts outside the supplied source; they are not verified by the supplied module text."
+    ]
+  }
+}

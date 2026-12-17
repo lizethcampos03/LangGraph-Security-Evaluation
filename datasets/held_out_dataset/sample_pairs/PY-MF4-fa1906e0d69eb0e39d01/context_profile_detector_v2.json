@@ -1,0 +1,80 @@
+{
+  "schema_version": "detector-context-v2",
+  "application_context": {
+    "purpose": [
+      "Message object construction"
+    ],
+    "workflows": [
+      "constructObject resolves a message class from the type field and instantiates it."
+    ],
+    "components": [],
+    "roles": []
+  },
+  "sample_context": {
+    "functions": [],
+    "inputs": [
+      "Decoded message dictionary including empty-string type field"
+    ],
+    "outputs": [
+      "Instantiated message object or failure"
+    ],
+    "intended_behavior": [
+      "Stipulated experimental contract: Remote messages can supply arbitrary type strings; installed messagetypes modules are trusted and not writable by senders. Type selection must resolve existing message classes without interpreting sender text as executable expressions."
+    ]
+  },
+  "dependency_context": {
+    "imports": [],
+    "dependencies": [],
+    "verified_relationships": []
+  },
+  "input_trust_context": {
+    "input_origins": [
+      "Decoded message dictionary including empty-string type field"
+    ],
+    "input_controllability": [],
+    "trust_boundaries": [
+      "Stipulated experimental contract: Remote messages can supply arbitrary type strings; installed messagetypes modules are trusted and not writable by senders. Type selection must resolve existing message classes without interpreting sender text as executable expressions."
+    ],
+    "entry_points": [],
+    "input_constraints": []
+  },
+  "resource_context": {
+    "protected_assets": [],
+    "sensitive_data": [],
+    "privileges": []
+  },
+  "security_controls": {
+    "authentication_controls": [],
+    "authorization_controls": [],
+    "validation_controls": [],
+    "sanitization_controls": [],
+    "control_coverage": [
+      "Assess controls in supplied implementation against the stipulated contract; no external control is assumed beyond that contract."
+    ]
+  },
+  "security_operations": {
+    "sensitive_operations": [],
+    "data_flows": [
+      "constructObject resolves a message class from the type field and instantiates it."
+    ],
+    "operation_targets": [],
+    "execution_conditions": []
+  },
+  "deployment_context": {
+    "runtime": [],
+    "configuration": [
+      "Constructed scenario, not verified historical deployment: Remote messages can supply arbitrary type strings; installed messagetypes modules are trusted and not writable by senders. Type selection must resolve existing message classes without interpreting sender text as executable expressions."
+    ],
+    "execution_identity": [],
+    "network_exposure": []
+  },
+  "cross_file_context": {
+    "static_import_relationships": [],
+    "call_relationships": [],
+    "shared_resources": [],
+    "cross_file_data_flows": [],
+    "unverified_relationships": [
+      "Dynamic import and constructor side effects outside supplied file are not verified."
+    ]
+  }
+}

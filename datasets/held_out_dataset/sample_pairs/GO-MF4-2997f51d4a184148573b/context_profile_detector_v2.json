@@ -1,0 +1,112 @@
+{
+  "schema_version": "detector-context-v2",
+  "application_context": {
+    "purpose": [
+      "Legacy application-purpose description (not independently verified for both variants): Implements VMess protocol command serialization and deserialization for the v2ray-core proxy framework, specifically handling the CommandSwitchAccount response command"
+    ],
+    "workflows": [
+      null
+    ],
+    "components": [
+      null
+    ],
+    "roles": [
+      null
+    ]
+  },
+  "sample_context": {
+    "functions": [
+      null
+    ],
+    "inputs": [
+      null
+    ],
+    "outputs": [
+      null
+    ],
+    "intended_behavior": [
+      null
+    ]
+  },
+  "dependency_context": {
+    "imports": [
+      null
+    ],
+    "dependencies": [
+      null
+    ],
+    "verified_relationships": []
+  },
+  "input_trust_context": {
+    "input_origins": [
+      "Constructed experimental scenario (not historically verified): Command decoding receives bytes from remote protocol peers."
+    ],
+    "input_controllability": [],
+    "trust_boundaries": [
+      null
+    ],
+    "entry_points": [
+      null
+    ],
+    "input_constraints": [
+      null
+    ]
+  },
+  "resource_context": {
+    "protected_assets": [],
+    "sensitive_data": [],
+    "privileges": [
+      null
+    ]
+  },
+  "security_controls": {
+    "authentication_controls": [
+      null
+    ],
+    "validation_controls": [
+      null
+    ],
+    "sanitization_controls": [
+      null
+    ],
+    "authorization_controls": [
+      null
+    ],
+    "control_coverage": [
+      null
+    ]
+  },
+  "security_operations": {
+    "sensitive_operations": [
+      null
+    ],
+    "data_flows": [
+      null
+    ],
+    "operation_targets": [
+      null
+    ],
+    "execution_conditions": [
+      "Constructed experimental scenario (not historically verified): Truncated command payloads can reach the decoder; callers expect an error rather than a process panic."
+    ]
+  },
+  "deployment_context": {
+    "runtime": [
+      null
+    ],
+    "configuration": [],
+    "execution_identity": [],
+    "network_exposure": [
+      null
+    ]
+  },
+  "cross_file_context": {
+    "static_import_relationships": [],
+    "call_relationships": [],
+    "shared_resources": [],
+    "cross_file_data_flows": [],
+    "unverified_relationships": [
+      null
+    ]
+  }
+}

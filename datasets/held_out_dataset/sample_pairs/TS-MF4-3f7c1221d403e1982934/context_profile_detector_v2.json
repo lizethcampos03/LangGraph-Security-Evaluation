@@ -1,0 +1,80 @@
+{
+  "schema_version": "detector-context-v2",
+  "application_context": {
+    "purpose": [
+      "LiquidJS template inheritance and named block rendering"
+    ],
+    "workflows": [],
+    "components": [],
+    "roles": []
+  },
+  "sample_context": {
+    "functions": [
+      "Tag constructor parses block contents; render stores or invokes block renderers; getBlockRender links child and parent via BlockDrop."
+    ],
+    "inputs": [
+      "Template tokens, render context and emitter."
+    ],
+    "outputs": [
+      "Rendered content or stored block callback."
+    ],
+    "intended_behavior": [
+      "A render context can revisit the same tag through nested block rendering; valid inheritance should remain supported."
+    ]
+  },
+  "dependency_context": {
+    "imports": [],
+    "dependencies": [
+      "Liquid renderer; Context registers; BlockDrop; parser."
+    ],
+    "verified_relationships": []
+  },
+  "input_trust_context": {
+    "input_origins": [
+      "Constructed evaluation assumption: users can submit templates and inheritance structures to a shared rendering service."
+    ],
+    "input_controllability": [],
+    "trust_boundaries": [
+      "Template-controlled rendering crosses into process execution and resource use."
+    ],
+    "entry_points": [],
+    "input_constraints": []
+  },
+  "resource_context": {
+    "protected_assets": [
+      "Rendering availability and call stack."
+    ],
+    "sensitive_data": [],
+    "privileges": []
+  },
+  "security_controls": {
+    "validation_controls": [],
+    "sanitization_controls": [],
+    "authentication_controls": [],
+    "authorization_controls": [],
+    "control_coverage": []
+  },
+  "security_operations": {
+    "sensitive_operations": [],
+    "data_flows": [],
+    "operation_targets": [],
+    "execution_conditions": []
+  },
+  "deployment_context": {
+    "runtime": [],
+    "configuration": [
+      "Constructed evaluation assumption: renderer and BlockDrop callbacks can re-enter an active block through template inheritance, sharing the same context registers; the service has no independent recursion cap."
+    ],
+    "execution_identity": [],
+    "network_exposure": []
+  },
+  "cross_file_context": {
+    "static_import_relationships": [],
+    "call_relationships": [],
+    "shared_resources": [],
+    "cross_file_data_flows": [],
+    "unverified_relationships": [
+      "External renderer and BlockDrop implementation absent; exact re-entry path not independently demonstrated. Stack cleanup on exceptions is not guaranteed by the patch."
+    ]
+  }
+}

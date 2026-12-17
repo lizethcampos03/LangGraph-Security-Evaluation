@@ -1,0 +1,107 @@
+{
+  "associated_cve_ids": [
+    "CVE-2024-8135"
+  ],
+  "associated_cwe_ids": [
+    "CWE-798"
+  ],
+  "association_warning": "",
+  "change_type": "ModificationType.MODIFY",
+  "collection_schema_version": "1.0",
+  "commit": {
+    "author": "麻凡",
+    "author_date": "2024-08-23T14:25:56+00:00",
+    "author_timezone": -28800,
+    "committer": "麻凡",
+    "committer_date": "2024-08-23T14:25:56+00:00",
+    "committer_timezone": -28800,
+    "dmm_unit_complexity": null,
+    "dmm_unit_interfacing": null,
+    "dmm_unit_size": null,
+    "hash": "4fb9b9e80a2beedd09d9fde4b9cf5bd510baf18f",
+    "merge": false,
+    "msg": "fix:硬编码问题",
+    "num_lines_added": 6,
+    "num_lines_deleted": 2,
+    "parents": "{cd3ccd32cd77852c9ea73f986eaf8c301cfb6310}",
+    "repo_url": "https://github.com/Go-Tribe/gotribe"
+  },
+  "commit_hash": "4fb9b9e80a2beedd09d9fde4b9cf5bd510baf18f",
+  "diff_parsed": "{'added': [(11, '\\t\"os\"'), (29, '\\tconfig = Config{'), (30, '\\t\\tkey:         os.Getenv(\"JWT_SECRET\"),'), (31, '\\t\\tidentityKey: os.Getenv(\"JWT_KEY\"),'), (32, '\\t}'), (33, '\\tonce sync.Once')], 'deleted': [(28, '\\tconfig = Config{\"Rtg8BPKNEf2mB4mgvKONGPZZQSaJWNLijxR42qRgq0iBb5\", \"identityKey\"}'), (29, '\\tonce   sync.Once')]}",
+  "file_change_metrics": {
+    "complexity": 13,
+    "nloc": 67,
+    "num_lines_added": 6,
+    "num_lines_deleted": 2,
+    "token_count": 398
+  },
+  "fix_associations": [
+    {
+      "cwe_classifications": [
+        {
+          "cve_id": "CVE-2024-8135",
+          "cwe_id": "CWE-798"
+        }
+      ],
+      "fix": {
+        "cve_id": "CVE-2024-8135",
+        "extraction_status": "COMPLETED",
+        "hash": "4fb9b9e80a2beedd09d9fde4b9cf5bd510baf18f",
+        "rel_type": "NVD_DIRECT_COMMIT",
+        "repo_url": "https://github.com/Go-Tribe/gotribe",
+        "score": 1337
+      }
+    }
+  ],
+  "method_change_count": null,
+  "paths": {
+    "filename": "token.go",
+    "new_path": "pkg/token/token.go",
+    "old_path": "pkg/token/token.go"
+  },
+  "programming_language_label": "Go",
+  "repo_url": "https://github.com/Go-Tribe/gotribe",
+  "repository": {
+    "commits_count": 104,
+    "date_created": "2024-06-03T02:51:46",
+    "date_last_push": "2026-04-08T13:35:20",
+    "description": "Go + Vue开发的小型 cms 解决方案, 主题丰富，开箱即用，企业级架构。适合个人、团队、中小企业等使用。本项目为业务 api.",
+    "forks_count": 2,
+    "homepage": "https://www.gotribe.cn",
+    "owner": "Go-Tribe",
+    "repo_language": "Go",
+    "repo_name": "Go-Tribe/gotribe",
+    "repo_url": "https://github.com/Go-Tribe/gotribe",
+    "stars_count": 10
+  },
+  "sample_id": "GO-MF4-93763c6500ee455dd047",
+  "source_dataset": "MoreFixes v4",
+  "source_file_change_id": "211663174529181",
+  "static_analysis": {
+    "after": null,
+    "before": null
+  },
+  "validation": {
+    "file_level_cwe_ground_truth": "not_established",
+    "security_status": "unknown",
+    "status": "unvalidated",
+    "vulnerability_status": "unknown"
+  },
+  "versions": {
+    "code_after": {
+      "present": true,
+      "sha256": "ceb8cf945688a7bfb47705e0f60425672b67a3c5b95b5de793585c7e1a935641",
+      "utf8_bytes": 2652
+    },
+    "code_before": {
+      "present": true,
+      "sha256": "1853b15afe13f441806064969becee76a2df4062776cb6b638b82b154ee1c05a",
+      "utf8_bytes": 2632
+    },
+    "diff": {
+      "present": true,
+      "sha256": "6c3acdb3f9464dbee2748018c2defb90999461c6dd13a8579f519539f9194b83",
+      "utf8_bytes": 545
+    }
+  }
+}

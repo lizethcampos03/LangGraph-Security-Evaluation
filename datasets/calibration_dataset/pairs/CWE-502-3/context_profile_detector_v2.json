@@ -1,0 +1,80 @@
+{
+  "schema_version": "detector-context-v2",
+  "application_context": {
+    "components": [],
+    "purpose": [
+      "Authenticated token reader (synthetic scenario)"
+    ],
+    "roles": [],
+    "workflows": [
+      "Decode token and verify authentication before returning data."
+    ]
+  },
+  "sample_context": {
+    "functions": [
+      "confirmAuth"
+    ],
+    "inputs": [
+      "Untrusted AuthToken header"
+    ],
+    "intended_behavior": [
+      "Decode token and verify authentication before returning data."
+    ],
+    "outputs": [
+      "Decode token and verify authentication before returning data."
+    ]
+  },
+  "dependency_context": {
+    "dependencies": [
+      "CPython 3.12; synthetic deployment"
+    ],
+    "imports": [],
+    "verified_relationships": []
+  },
+  "input_trust_context": {
+    "entry_points": [
+      "Untrusted AuthToken header"
+    ],
+    "input_constraints": [],
+    "input_controllability": [],
+    "input_origins": [],
+    "trust_boundaries": []
+  },
+  "resource_context": {
+    "privileges": [],
+    "protected_assets": [],
+    "sensitive_data": []
+  },
+  "security_controls": {
+    "authentication_controls": [],
+    "authorization_controls": [],
+    "control_coverage": [
+      "Untrusted serialized data must not invoke executable object reconstruction. Requirement, not evidence of enforcement."
+    ],
+    "sanitization_controls": [],
+    "validation_controls": []
+  },
+  "security_operations": {
+    "data_flows": [],
+    "execution_conditions": [],
+    "operation_targets": [],
+    "sensitive_operations": []
+  },
+  "deployment_context": {
+    "configuration": [],
+    "execution_identity": [],
+    "network_exposure": [],
+    "runtime": [
+      "CPython 3.12; synthetic deployment"
+    ]
+  },
+  "cross_file_context": {
+    "call_relationships": [],
+    "cross_file_data_flows": [],
+    "shared_resources": [],
+    "static_import_relationships": [],
+    "unverified_relationships": [
+      "Host supplies AuthFail exception, check_hmac and getSecretKey; these are absent from snippet and stipulated for both variants. Token producer and consumer agree on variant-specific serialization."
+    ]
+  }
+}

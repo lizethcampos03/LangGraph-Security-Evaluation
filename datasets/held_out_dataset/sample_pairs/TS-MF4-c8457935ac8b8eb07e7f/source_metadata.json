@@ -1,0 +1,107 @@
+{
+  "associated_cve_ids": [
+    "CVE-2023-37899"
+  ],
+  "associated_cwe_ids": [
+    "CWE-754"
+  ],
+  "association_warning": "",
+  "change_type": "ModificationType.MODIFY",
+  "collection_schema_version": "1.0",
+  "commit": {
+    "author": "David Luecke",
+    "author_date": "2023-07-19T03:38:48+00:00",
+    "author_timezone": 25200,
+    "committer": "GitHub",
+    "committer_date": "2023-07-19T03:38:48+00:00",
+    "committer_timezone": 25200,
+    "dmm_unit_complexity": 0.5675675675675675,
+    "dmm_unit_interfacing": 0.7837837837837838,
+    "dmm_unit_size": 0.05405405405405406,
+    "hash": "0b9a6b19b12ad05934e4c8bd9917448ed39d1ed8",
+    "merge": false,
+    "msg": "fix(transport-commons): Handle invalid service paths on socket lookups (#3242)",
+    "num_lines_added": 103,
+    "num_lines_deleted": 65,
+    "parents": "['022a407dab1e813d23b283d145dfff9a870541ee']",
+    "repo_url": "https://github.com/feathersjs/feathers"
+  },
+  "commit_hash": "0b9a6b19b12ad05934e4c8bd9917448ed39d1ed8",
+  "diff_parsed": "{'added': [(65, 'export function runMethod (app: Application, connection: RealTimeConnection, _path: string, _method: string, args: any[]) {'), (66, \"  const path = typeof _path === 'string' ? _path : null\"), (67, \"  const method = typeof _method === 'string' ? _method : null\"), (86, \"      return Promise.reject(new errors.NotFound(path === null ? 'Invalid service path' : `Service '${path}' not found`));\")], 'deleted': [(65, 'export function runMethod (app: Application, connection: RealTimeConnection, path: string, method: string, args: any[]) {'), (84, \"      return Promise.reject(new errors.NotFound(`Service '${path}' not found`));\")]}",
+  "file_change_metrics": {
+    "complexity": 34,
+    "nloc": null,
+    "num_lines_added": 4,
+    "num_lines_deleted": 2,
+    "token_count": null
+  },
+  "fix_associations": [
+    {
+      "cwe_classifications": [
+        {
+          "cve_id": "CVE-2023-37899",
+          "cwe_id": "CWE-754"
+        }
+      ],
+      "fix": {
+        "cve_id": "CVE-2023-37899",
+        "extraction_status": "COMPLETED",
+        "hash": "0b9a6b19b12ad05934e4c8bd9917448ed39d1ed8",
+        "rel_type": "GHSD_DIRECT_COMMIT",
+        "repo_url": "https://github.com/feathersjs/feathers",
+        "score": 1337
+      }
+    }
+  ],
+  "method_change_count": null,
+  "paths": {
+    "filename": "utils.ts",
+    "new_path": "packages/transport-commons/src/socket/utils.ts",
+    "old_path": "packages/transport-commons/src/socket/utils.ts"
+  },
+  "programming_language_label": "TypeScript",
+  "repo_url": "https://github.com/feathersjs/feathers",
+  "repository": {
+    "commits_count": 4174,
+    "date_created": "2011-10-19T22:45:16",
+    "date_last_push": "2026-06-04T02:20:01",
+    "description": "The API and real-time application framework",
+    "forks_count": 798,
+    "homepage": "https://feathersjs.com",
+    "owner": "feathersjs",
+    "repo_language": "TypeScript",
+    "repo_name": "feathersjs/feathers",
+    "repo_url": "https://github.com/feathersjs/feathers",
+    "stars_count": 15248
+  },
+  "sample_id": "TS-MF4-c8457935ac8b8eb07e7f",
+  "source_dataset": "MoreFixes v4",
+  "source_file_change_id": "271222281437826",
+  "static_analysis": {
+    "after": null,
+    "before": null
+  },
+  "validation": {
+    "file_level_cwe_ground_truth": "not_established",
+    "security_status": "unknown",
+    "status": "unvalidated",
+    "vulnerability_status": "unknown"
+  },
+  "versions": {
+    "code_after": {
+      "present": true,
+      "sha256": "f4e280f082803e08a28c59ee9e7c8458396baaec66c7c63f673f6c10bb0b8a07",
+      "utf8_bytes": 4104
+    },
+    "code_before": {
+      "present": true,
+      "sha256": "06809741fec004a53cdfd38b2e3e06932d0717656fae60619c37b9799e740828",
+      "utf8_bytes": 3943
+    },
+    "diff": {
+      "present": true,
+      "sha256": "28f468d9dee626b06e3a6fa0d19ed180f2ce5172c5a341230747972d87a10c57",
+      "utf8_bytes": 1131
+    }
+  }
+}

@@ -1,0 +1,257 @@
+{
+  "associated_cve_ids": [
+    "CVE-2019-16785"
+  ],
+  "associated_cwe_ids": [
+    "CWE-444"
+  ],
+  "association_warning": "CVE/CWE associations apply to fixing commits, not necessarily this file; code_after is not verified safe.",
+  "change_type": "ModificationType.MODIFY",
+  "collection_schema_version": "1.0",
+  "commit": {
+    "author": "Bert JW Regeer",
+    "author_date": "2019-12-12T22:55:36+00:00",
+    "author_timezone": 28800,
+    "committer": "Bert JW Regeer",
+    "committer_date": "2019-12-19T14:59:57+00:00",
+    "committer_timezone": -3600,
+    "dmm_unit_complexity": 0.6911764705882353,
+    "dmm_unit_interfacing": 1,
+    "dmm_unit_size": 0.23529411764705882,
+    "hash": "8eba394ad75deaf9e5cd15b78a3d16b12e6b0eba",
+    "merge": false,
+    "msg": "Remove support for non CRLF line endings\n\nhttps://tools.ietf.org/html/rfc7230#section-3.5 says that servers MAY\nimplement their parsers to use only the LF as a delimeter between lines,\nhowever if the frontend server does NOT do the same you can potentially\nallow a single HTTP request to be treated differently by the two\nservers.\n\nThis issue can be used to cause HTTP request smuggling or HTTP desync\nwhich may lead to vulnerabilities.\n\nTo increase robustness Waitress will no longer allow bare LF for HTTP\nmessages/headers and chunked encoding and instead now enforces that the\nline endings at CRLF.",
+    "num_lines_added": 408,
+    "num_lines_deleted": 303,
+    "parents": "['7ff1e6b19d3754669d9473104070798f763b56ec']",
+    "repo_url": "https://github.com/Pylons/waitress"
+  },
+  "commit_hash": "8eba394ad75deaf9e5cd15b78a3d16b12e6b0eba",
+  "diff_parsed": "{'added': [(17, 'from waitress.utilities import BadRequest, find_double_newline'), (36, ''), (39, ''), (42, ''), (47, ''), (52, ''), (65, '    validate_chunk_end = False'), (83, ''), (87, ''), (90, ''), (97, ''), (99, ''), (100, '                if self.chunk_remainder == 0:'), (101, '                    self.validate_chunk_end = True'), (102, '            elif self.validate_chunk_end:'), (103, '                pos = s.find(b\"\\\\r\\\\n\")'), (104, ''), (105, '                if pos == 0:'), (106, '                    # Chop off the terminating CR LF from the chunk'), (107, '                    s = s[2:]'), (108, '                else:'), (109, '                    self.error = BadRequest(\"Chunk not properly terminated\")'), (110, '                    self.all_chunks_received = True'), (111, ''), (112, '                # Always exit this loop'), (113, '                self.validate_chunk_end = False'), (117, '                pos = s.find(b\"\\\\r\\\\n\")'), (118, ''), (126, '                    s = s[pos + 2 :]'), (129, ''), (133, ''), (142, ''), (153, ''), (157, ''), (160, ''), (169, ''), (171, '')], 'deleted': [(17, 'from waitress.utilities import find_double_newline'), (18, ''), (19, 'from waitress.utilities import BadRequest'), (94, '                pos = s.find(b\"\\\\n\")'), (102, '                    s = s[pos + 1 :]'), (130, '                elif trailer.startswith(b\"\\\\n\"):'), (131, '                    # No trailer.'), (132, '                    self.completed = True'), (133, '                    return orig_size - (len(trailer) - 1)')]}",
+  "file_change_metrics": {
+    "complexity": 26,
+    "nloc": 107,
+    "num_lines_added": 37,
+    "num_lines_deleted": 9,
+    "token_count": 580
+  },
+  "fix_associations": [
+    {
+      "cve_id": "CVE-2019-16785",
+      "extraction_status": "COMPLETED",
+      "hash": "8eba394ad75deaf9e5cd15b78a3d16b12e6b0eba",
+      "rel_type": "NVD_DIRECT_COMMIT",
+      "repo_url": "https://github.com/Pylons/waitress",
+      "score": 1337
+    }
+  ],
+  "method_change_count": 3,
+  "paths": {
+    "filename": "receiver.py",
+    "new_path": "waitress/receiver.py",
+    "old_path": "waitress/receiver.py"
+  },
+  "programming_language_label": "Python",
+  "repo_url": "https://github.com/Pylons/waitress",
+  "repository": {
+    "commits_count": 1099,
+    "date_created": "2011-12-17T06:58:21",
+    "date_last_push": "2026-03-20T17:22:56",
+    "description": "Waitress - A WSGI server for Python 3",
+    "forks_count": 182,
+    "homepage": "https://docs.pylonsproject.org/projects/waitress/en/latest/",
+    "owner": "Pylons",
+    "repo_language": "Python",
+    "repo_name": "Pylons/waitress",
+    "repo_url": "https://github.com/Pylons/waitress",
+    "stars_count": 1587
+  },
+  "sample_id": "PY-MF4-9c8a5555d4bd7e0e824b",
+  "source_dataset": "MoreFixes v4",
+  "source_file_change_id": "85148044340764",
+  "static_analysis": {
+    "after": {
+      "call_name_candidates": [
+        "BadRequest",
+        "__len__",
+        "append",
+        "find",
+        "find_double_newline",
+        "getfile",
+        "int",
+        "len",
+        "startswith",
+        "strip"
+      ],
+      "classes": [
+        {
+          "line": 20,
+          "name": "FixedStreamReceiver"
+        },
+        {
+          "line": 62,
+          "name": "ChunkedReceiver"
+        }
+      ],
+      "functions": [
+        {
+          "async": false,
+          "line": 26,
+          "name": "__init__"
+        },
+        {
+          "async": false,
+          "line": 30,
+          "name": "__len__"
+        },
+        {
+          "async": false,
+          "line": 33,
+          "name": "received"
+        },
+        {
+          "async": false,
+          "line": 55,
+          "name": "getfile"
+        },
+        {
+          "async": false,
+          "line": 58,
+          "name": "getbuf"
+        },
+        {
+          "async": false,
+          "line": 75,
+          "name": "__init__"
+        },
+        {
+          "async": false,
+          "line": 78,
+          "name": "__len__"
+        },
+        {
+          "async": false,
+          "line": 81,
+          "name": "received"
+        },
+        {
+          "async": false,
+          "line": 174,
+          "name": "getfile"
+        },
+        {
+          "async": false,
+          "line": 177,
+          "name": "getbuf"
+        }
+      ],
+      "imports": [
+        "waitress.utilities"
+      ],
+      "parse_status": "ok"
+    },
+    "before": {
+      "call_name_candidates": [
+        "BadRequest",
+        "__len__",
+        "append",
+        "find",
+        "find_double_newline",
+        "getfile",
+        "int",
+        "len",
+        "startswith",
+        "strip"
+      ],
+      "classes": [
+        {
+          "line": 22,
+          "name": "FixedStreamReceiver"
+        },
+        {
+          "line": 59,
+          "name": "ChunkedReceiver"
+        }
+      ],
+      "functions": [
+        {
+          "async": false,
+          "line": 28,
+          "name": "__init__"
+        },
+        {
+          "async": false,
+          "line": 32,
+          "name": "__len__"
+        },
+        {
+          "async": false,
+          "line": 35,
+          "name": "received"
+        },
+        {
+          "async": false,
+          "line": 52,
+          "name": "getfile"
+        },
+        {
+          "async": false,
+          "line": 55,
+          "name": "getbuf"
+        },
+        {
+          "async": false,
+          "line": 71,
+          "name": "__init__"
+        },
+        {
+          "async": false,
+          "line": 74,
+          "name": "__len__"
+        },
+        {
+          "async": false,
+          "line": 77,
+          "name": "received"
+        },
+        {
+          "async": false,
+          "line": 146,
+          "name": "getfile"
+        },
+        {
+          "async": false,
+          "line": 149,
+          "name": "getbuf"
+        }
+      ],
+      "imports": [
+        "waitress.utilities"
+      ],
+      "parse_status": "ok"
+    }
+  },
+  "validation": {
+    "file_level_cwe_ground_truth": "not_established",
+    "security_status": "unknown",
+    "status": "unvalidated",
+    "vulnerability_status": "unknown"
+  },
+  "versions": {
+    "code_after": {
+      "present": true,
+      "sha256": "c11fc3224b0746803f8bf1336d9dfa7b609eabbc0cf30421fd4d1566962a3459",
+      "utf8_bytes": 5202
+    },
+    "code_before": {
+      "present": true,
+      "sha256": "282fd2c62d64bf3c9f1b806e5823a2edabc7390305d11233daa5ebeb85af4086",
+      "utf8_bytes": 4818
+    },
+    "diff": {
+      "present": true,
+      "sha256": "9b6f768ca202a9a4427a9fcfd740f0a906cda3ac07fc7f524e60233029628429",
+      "utf8_bytes": 4484
+    }
+  }
+}

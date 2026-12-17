@@ -1,0 +1,60 @@
+[
+  {
+    "removed": "CWE-113-1",
+    "added": "CWE-116-2"
+  },
+  {
+    "removed": "CWE-113-2",
+    "added": "CWE-259-2"
+  },
+  {
+    "pair_id": "CWE-20-3",
+    "before_context": "a40a1f15cb8464f12ad4795aca0a183b106c653056b9da28eab844030c73f646",
+    "after_context": "73a53c8ee5f667d2fa2b6cc1013162e91a781cf1a9620ad92d7d545786ec4a0a"
+  },
+  {
+    "pair_id": "CWE-252-1",
+    "before_context": "eca27f63232b53235db1f4f9aaa8ddb86ef1aae53ffceb9ac67493d833ae87eb",
+    "after_context": "ff608dd73289d4950386ba31d467f435ab97085999ef1931e81497428b35ea0c"
+  },
+  {
+    "pair_id": "CWE-319-1",
+    "before_context": "d6a7c0fed05ba1cb423e0bd23fecd8eb4f950b884135eb1446157ad5f6babb44",
+    "after_context": "38ccffff7f18d12370a41e9a317eaecbde41aa1c1f139f3991157a827bf34b05"
+  },
+  {
+    "removed": "CWE-331-1",
+    "added": "CWE-502-3"
+  },
+  {
+    "removed": "CWE-454-1",
+    "added": "CWE-643-1"
+  },
+  {
+    "pair_id": "CWE-611-1",
+    "before_context": "4ba6113842f27da7b9dfb9c223155db8054b4660c40e885b04ed9ffdb2241d20",
+    "after_context": "9d12a34c6fb11653fe379424eabc75ad33dc606b5aaab9d7a50055ae576ac2b3"
+  },
+  {
+    "pair_id": "CWE-611-6",
+    "before_context": "5e27b41486f1ae461d6288e454af879927f3de101fa43269f4348dd92e3fe824",
+    "after_context": "4e5f9ceb3b8b3c74ddb7aae2e89802b5e8d4aa59d70bd73fceb213c10db7389e"
+  },
+  {
+    "removed": "CWE-703-3",
+    "added": "CWE-95-1"
+  },
+  {
+    "pair_id": "CWE-732-1",
+    "before_context": "fd4c4941b430e3f804664be6947ce6d29a97020f4490c06573c187ab49a5dac8",
+    "after_context": "e9623ded47c09197494d393952099c635702662c1bfc37ee4dd5192cc2057d0a"
+  },
+  {
+    "removed": "CWE-827-1",
+    "added": "CWE-611-3"
+  },
+  {
+    "removed": "CWE-918-2",
+    "added": "CWE-80-1"
+  }
+]

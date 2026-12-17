@@ -1,0 +1,107 @@
+{
+  "associated_cve_ids": [
+    "CVE-2025-49011"
+  ],
+  "associated_cwe_ids": [
+    "CWE-358"
+  ],
+  "association_warning": "",
+  "change_type": "ModificationType.MODIFY",
+  "collection_schema_version": "1.0",
+  "commit": {
+    "author": "Maria Ines Parnisari",
+    "author_date": "2025-06-05T20:53:16+00:00",
+    "author_timezone": 25200,
+    "committer": "Maria Ines Parnisari",
+    "committer_date": "2025-06-05T20:58:05+00:00",
+    "committer_timezone": 25200,
+    "dmm_unit_complexity": 1,
+    "dmm_unit_interfacing": 1,
+    "dmm_unit_size": 0,
+    "hash": "fe8dd9f491f6975b3408c401e413a530eb181a67",
+    "merge": false,
+    "msg": "fix: Checks involving relations with caveats can result in no permission when permission is expected",
+    "num_lines_added": 172,
+    "num_lines_deleted": 2,
+    "parents": "{d5479cd123af83c8d7bed2953bff942d11aa6863}",
+    "repo_url": "https://github.com/authzed/spicedb"
+  },
+  "commit_hash": "fe8dd9f491f6975b3408c401e413a530eb181a67",
+  "diff_parsed": "{'added': [(6, '\\t\"github.com/authzed/spicedb/internal/datasets\"'), (87, '\\t\\t\\t\\treturn &TrackingSubjectSet{setByType: make(map[tuple.RelationReference]datasets.BaseSubjectSet[FoundSubject])}, nil')], 'deleted': [(86, '\\t\\t\\t\\treturn nil, fmt.Errorf(\"found intersection with no children\")')]}",
+  "file_change_metrics": {
+    "complexity": 29,
+    "nloc": null,
+    "num_lines_added": 2,
+    "num_lines_deleted": 1,
+    "token_count": null
+  },
+  "fix_associations": [
+    {
+      "cwe_classifications": [
+        {
+          "cve_id": "CVE-2025-49011",
+          "cwe_id": "CWE-358"
+        }
+      ],
+      "fix": {
+        "cve_id": "CVE-2025-49011",
+        "extraction_status": "COMPLETED",
+        "hash": "fe8dd9f491f6975b3408c401e413a530eb181a67",
+        "rel_type": "NVD_DIRECT_COMMIT",
+        "repo_url": "https://github.com/authzed/spicedb",
+        "score": 1337
+      }
+    }
+  ],
+  "method_change_count": null,
+  "paths": {
+    "filename": "membership.go",
+    "new_path": "internal/developmentmembership/membership.go",
+    "old_path": "internal/developmentmembership/membership.go"
+  },
+  "programming_language_label": "Go",
+  "repo_url": "https://github.com/authzed/spicedb",
+  "repository": {
+    "commits_count": 5579,
+    "date_created": "2021-08-16T15:32:09",
+    "date_last_push": "2026-06-12T16:41:22",
+    "description": "Open Source, Google Zanzibar-inspired database for scalably storing and querying fine-grained authorization data",
+    "forks_count": 398,
+    "homepage": "https://authzed.com/docs",
+    "owner": "authzed",
+    "repo_language": "Go",
+    "repo_name": "authzed/spicedb",
+    "repo_url": "https://github.com/authzed/spicedb",
+    "stars_count": 6772
+  },
+  "sample_id": "GO-MF4-d657d9cd4d9fc220bb0e",
+  "source_dataset": "MoreFixes v4",
+  "source_file_change_id": "274275315431347",
+  "static_analysis": {
+    "after": null,
+    "before": null
+  },
+  "validation": {
+    "file_level_cwe_ground_truth": "not_established",
+    "security_status": "unknown",
+    "status": "unvalidated",
+    "vulnerability_status": "unknown"
+  },
+  "versions": {
+    "code_after": {
+      "present": true,
+      "sha256": "7f7d06c0babf4c1ee848c41decfc8e6f6d949b78943c91572bf37e1b64f6d52c",
+      "utf8_bytes": 4857
+    },
+    "code_before": {
+      "present": true,
+      "sha256": "bba0a88bfbbbc57df6d99b7df2fb3fdf0ae0c04c35244855ef04946782a4eb8c",
+      "utf8_bytes": 4755
+    },
+    "diff": {
+      "present": true,
+      "sha256": "6828cae1e3ff8a03d0659a8ed1394f19d006059d62c0be77cc99814f57a8c362",
+      "utf8_bytes": 749
+    }
+  }
+}

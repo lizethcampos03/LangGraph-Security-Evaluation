@@ -1,0 +1,107 @@
+{
+  "associated_cve_ids": [
+    "CVE-2021-3803"
+  ],
+  "associated_cwe_ids": [
+    "CWE-1333"
+  ],
+  "association_warning": "",
+  "change_type": "ModificationType.MODIFY",
+  "collection_schema_version": "1.0",
+  "commit": {
+    "author": "Felix Böhm",
+    "author_date": "2021-09-14T21:42:54+00:00",
+    "author_timezone": -3600,
+    "committer": "GitHub",
+    "committer_date": "2021-09-14T21:42:54+00:00",
+    "committer_timezone": -3600,
+    "dmm_unit_complexity": 0,
+    "dmm_unit_interfacing": 1,
+    "dmm_unit_size": 0,
+    "hash": "9894c1d2010870c351f66c6f6efcf656e26bb726",
+    "merge": false,
+    "msg": "fix(parse): Replace regex with hand-rolled parser (#9)",
+    "num_lines_added": 96,
+    "num_lines_deleted": 48,
+    "parents": "['3ba66fc22d68017baa3a6b97dd2475ab246d5a6f']",
+    "repo_url": "https://github.com/fb55/nth-check"
+  },
+  "commit_hash": "9894c1d2010870c351f66c6f6efcf656e26bb726",
+  "diff_parsed": "{'added': [(3, '// Whitespace as per https://www.w3.org/TR/selectors-3/#lex is \" \\\\t\\\\r\\\\n\\\\f\"'), (4, 'const whitespace = new Set([9, 10, 12, 13, 32]);'), (5, 'const ZERO = \"0\".charCodeAt(0);'), (6, 'const NINE = \"9\".charCodeAt(0);'), (24, \"    // Parse [ ['-'|'+']? INTEGER? {N} [ S* ['-'|'+'] S* INTEGER ]?\"), (26, '    let idx = 0;'), (27, ''), (28, '    let a = 0;'), (29, '    let sign = readSign();'), (30, '    let number = readNumber();'), (31, ''), (32, '    if (idx < formula.length && formula.charAt(idx) === \"n\") {'), (33, '        idx++;'), (34, '        a = sign * (number ?? 1);'), (35, ''), (36, '        skipWhitespace();'), (37, ''), (38, '        if (idx < formula.length) {'), (39, '            sign = readSign();'), (40, '            skipWhitespace();'), (41, '            number = readNumber();'), (42, '        } else {'), (43, '            sign = number = 0;'), (44, '        }'), (45, '    }'), (46, ''), (47, '    // Throw if there is anything else'), (48, '    if (number === null || idx < formula.length) {'), (52, '    return [a, sign * number];'), (54, '    function readSign() {'), (55, '        if (formula.charAt(idx) === \"-\") {'), (56, '            idx++;'), (57, '            return -1;'), (60, '        if (formula.charAt(idx) === \"+\") {'), (61, '            idx++;'), (62, '        }'), (64, '        return 1;'), (65, '    }'), (66, ''), (67, '    function readNumber() {'), (68, '        const start = idx;'), (69, '        let value = 0;'), (70, ''), (71, '        while ('), (72, '            idx < formula.length &&'), (73, '            formula.charCodeAt(idx) >= ZERO &&'), (74, '            formula.charCodeAt(idx) <= NINE'), (75, '        ) {'), (76, '            value = value * 10 + (formula.charCodeAt(idx) - ZERO);'), (77, '            idx++;'), (78, '        }'), (79, ''), (80, \"        // Return `null` if we didn't read anything.\"), (81, '        return idx === start ? null : value;'), (82, '    }'), (83, ''), (84, '    function skipWhitespace() {'), (85, '        while ('), (86, '            idx < formula.length &&'), (87, '            whitespace.has(formula.charCodeAt(idx))'), (88, '        ) {'), (89, '            idx++;'), (90, '        }'), (91, '    }')], 'deleted': [(3, \"// [ ['-'|'+']? INTEGER? {N} [ S* ['-'|'+'] S* INTEGER ]?\"), (4, 'const RE_NTH_ELEMENT = /^([+-]?\\\\d*n)?\\\\s*(?:([+-]?)\\\\s*(\\\\d+))?$/;'), (22, '    const parsed = formula.match(RE_NTH_ELEMENT);'), (24, '    if (!parsed) {'), (28, '    let a;'), (30, '    if (parsed[1]) {'), (31, '        a = parseInt(parsed[1], 10);'), (32, '        if (isNaN(a)) {'), (33, '            a = parsed[1].startsWith(\"-\") ? -1 : 1;'), (35, '    } else a = 0;'), (37, '    const b ='), (38, '        (parsed[2] === \"-\" ? -1 : 1) *'), (39, '        (parsed[3] ? parseInt(parsed[3], 10) : 0);'), (41, '    return [a, b];')]}",
+  "file_change_metrics": {
+    "complexity": 14,
+    "nloc": null,
+    "num_lines_added": 64,
+    "num_lines_deleted": 14,
+    "token_count": null
+  },
+  "fix_associations": [
+    {
+      "cwe_classifications": [
+        {
+          "cve_id": "CVE-2021-3803",
+          "cwe_id": "CWE-1333"
+        }
+      ],
+      "fix": {
+        "cve_id": "CVE-2021-3803",
+        "extraction_status": "COMPLETED",
+        "hash": "9894c1d2010870c351f66c6f6efcf656e26bb726",
+        "rel_type": "NVD_DIRECT_COMMIT",
+        "repo_url": "https://github.com/fb55/nth-check",
+        "score": 1337
+      }
+    }
+  ],
+  "method_change_count": null,
+  "paths": {
+    "filename": "parse.ts",
+    "new_path": "src/parse.ts",
+    "old_path": "src/parse.ts"
+  },
+  "programming_language_label": "TypeScript",
+  "repo_url": "https://github.com/fb55/nth-check",
+  "repository": {
+    "commits_count": 1054,
+    "date_created": "2014-02-15T15:06:10",
+    "date_last_push": "2026-06-12T14:23:14",
+    "description": "Parses and compiles CSS nth-checks to highly optimized functions.",
+    "forks_count": 32,
+    "homepage": "",
+    "owner": "fb55",
+    "repo_language": "TypeScript",
+    "repo_name": "fb55/nth-check",
+    "repo_url": "https://github.com/fb55/nth-check",
+    "stars_count": 63
+  },
+  "sample_id": "TS-MF4-0a61d2966e9b4e18e41f",
+  "source_dataset": "MoreFixes v4",
+  "source_file_change_id": "7555948767820",
+  "static_analysis": {
+    "after": null,
+    "before": null
+  },
+  "validation": {
+    "file_level_cwe_ground_truth": "not_established",
+    "security_status": "unknown",
+    "status": "unvalidated",
+    "vulnerability_status": "unknown"
+  },
+  "versions": {
+    "code_after": {
+      "present": true,
+      "sha256": "b6c3e6bb9a0fc4de6c18d2f95ff02bf7844c17a7b83c93a6c25ab1291aea7fc5",
+      "utf8_bytes": 2250
+    },
+    "code_before": {
+      "present": true,
+      "sha256": "7a4ec68a1d0b64c35c645dd5a9162f3eeb366b8e193f643119569e1e99f7f4af",
+      "utf8_bytes": 1094
+    },
+    "diff": {
+      "present": true,
+      "sha256": "9a9f8c00bd51e45351a962e6216c1b407a257defeb7906387be798cc3e29fd39",
+      "utf8_bytes": 2529
+    }
+  }
+}

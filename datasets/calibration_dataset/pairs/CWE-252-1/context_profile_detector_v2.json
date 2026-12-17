@@ -1,0 +1,80 @@
+{
+  "schema_version": "detector-context-v2",
+  "application_context": {
+    "components": [],
+    "purpose": [
+      "Record counting adapter (synthetic scenario)"
+    ],
+    "roles": [],
+    "workflows": [
+      "Return number of comma-separated fields or zero when unavailable."
+    ]
+  },
+  "sample_context": {
+    "functions": [
+      "getRecord"
+    ],
+    "inputs": [
+      "Request form mapping may contain a null data value"
+    ],
+    "intended_behavior": [
+      "Return number of comma-separated fields or zero when unavailable."
+    ],
+    "outputs": [
+      "Return number of comma-separated fields or zero when unavailable."
+    ]
+  },
+  "dependency_context": {
+    "dependencies": [
+      "CPython 3.12; synthetic deployment"
+    ],
+    "imports": [],
+    "verified_relationships": []
+  },
+  "input_trust_context": {
+    "entry_points": [
+      "Request form mapping may contain a null data value"
+    ],
+    "input_constraints": [],
+    "input_controllability": [],
+    "input_origins": [],
+    "trust_boundaries": []
+  },
+  "resource_context": {
+    "privileges": [],
+    "protected_assets": [],
+    "sensitive_data": []
+  },
+  "security_controls": {
+    "authentication_controls": [],
+    "authorization_controls": [],
+    "control_coverage": [
+      "Check nullable parser return before taking length. Requirement, not evidence of enforcement."
+    ],
+    "sanitization_controls": [],
+    "validation_controls": []
+  },
+  "security_operations": {
+    "data_flows": [],
+    "execution_conditions": [],
+    "operation_targets": [],
+    "sensitive_operations": []
+  },
+  "deployment_context": {
+    "configuration": [],
+    "execution_identity": [],
+    "network_exposure": [],
+    "runtime": [
+      "CPython 3.12; synthetic deployment"
+    ]
+  },
+  "cross_file_context": {
+    "call_relationships": [],
+    "cross_file_data_flows": [],
+    "shared_resources": [],
+    "static_import_relationships": [],
+    "unverified_relationships": [
+      "Custom request adapter can represent absent data as None; not a claim about Flask form semantics."
+    ]
+  }
+}

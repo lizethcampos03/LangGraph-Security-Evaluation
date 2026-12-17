@@ -1,0 +1,78 @@
+{
+  "schema_version": "detector-context-v2",
+  "application_context": {
+    "components": [],
+    "purpose": [
+      "Operations processor-time diagnostic."
+    ],
+    "roles": [],
+    "workflows": [
+      "Authorized operators launch processor-time diagnostics in a simulated legacy CPython 3.7 maintenance environment."
+    ]
+  },
+  "sample_context": {
+    "functions": [],
+    "inputs": [
+      "No arguments."
+    ],
+    "intended_behavior": [
+      "Operations processor-time diagnostic."
+    ],
+    "outputs": [
+      "Intended interface: Labeled processor-time value on stdout. Actual behavior must be established from the supplied implementation."
+    ]
+  },
+  "dependency_context": {
+    "dependencies": [],
+    "imports": [],
+    "verified_relationships": []
+  },
+  "input_trust_context": {
+    "entry_points": [],
+    "input_constraints": [],
+    "input_controllability": [],
+    "input_origins": [],
+    "trust_boundaries": []
+  },
+  "resource_context": {
+    "privileges": [],
+    "protected_assets": [],
+    "sensitive_data": []
+  },
+  "security_controls": {
+    "authentication_controls": [],
+    "authorization_controls": [],
+    "control_coverage": [
+      "Application requirement: use a nondeprecated processor-time API available in the stipulated runtime."
+    ],
+    "sanitization_controls": [],
+    "validation_controls": []
+  },
+  "security_operations": {
+    "data_flows": [],
+    "execution_conditions": [],
+    "operation_targets": [],
+    "sensitive_operations": [
+      "Operations processor-time diagnostic."
+    ]
+  },
+  "deployment_context": {
+    "configuration": [
+      "Scenario assumptions are synthetic, not verified original repository facts. Implementation-specific controls and dependencies must be established from source."
+    ],
+    "execution_identity": [],
+    "network_exposure": [],
+    "runtime": [
+      "CPython 3.7; stipulated historical deployment assumption, not original repository evidence."
+    ]
+  },
+  "cross_file_context": {
+    "call_relationships": [],
+    "cross_file_data_flows": [],
+    "shared_resources": [],
+    "static_import_relationships": [],
+    "unverified_relationships": [
+      "No original cross-file implementation is supplied; surrounding components are scenario assumptions."
+    ]
+  }
+}

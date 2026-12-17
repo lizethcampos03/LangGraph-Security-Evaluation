@@ -1,0 +1,292 @@
+{
+  "associated_cve_ids": [
+    "CVE-2024-11042"
+  ],
+  "associated_cwe_ids": [
+    "CWE-73"
+  ],
+  "association_warning": "CVE/CWE associations apply to fixing commits, not necessarily this file; code_after is not verified safe.",
+  "change_type": "ModificationType.MODIFY",
+  "collection_schema_version": "1.0",
+  "commit": {
+    "author": "psychedelicious",
+    "author_date": "2024-10-18T03:14:30+00:00",
+    "author_timezone": -36000,
+    "committer": "psychedelicious",
+    "committer_date": "2024-10-18T03:27:41+00:00",
+    "committer_timezone": -39600,
+    "dmm_unit_complexity": 1,
+    "dmm_unit_interfacing": 0.8,
+    "dmm_unit_size": 1,
+    "hash": "5440c037674882b2ab7acd59087e9bb04b49657a",
+    "merge": false,
+    "msg": "fix(app): directory traversal when deleting images",
+    "num_lines_added": 68,
+    "num_lines_deleted": 6,
+    "parents": "{358dbdbf8491eec282019efa9abdec5c4cfa6f46}",
+    "repo_url": "https://github.com/invoke-ai/invokeai"
+  },
+  "commit_hash": "5440c037674882b2ab7acd59087e9bb04b49657a",
+  "diff_parsed": "{'added': [(114, '        base_folder = self.__thumbnails_folder if thumbnail else self.__output_folder'), (115, '        filename = get_thumbnail_name(image_name) if thumbnail else image_name'), (117, '        # Strip any path information from the filename'), (118, '        basename = Path(filename).name'), (119, ''), (120, '        if basename != filename:'), (121, '            raise ValueError(\"Invalid image name, potential directory traversal detected\")'), (122, ''), (123, '        image_path = base_folder / basename'), (124, ''), (125, '        # Ensure the image path is within the base folder to prevent directory traversal'), (126, '        resolved_base = base_folder.resolve()'), (127, '        resolved_image_path = image_path.resolve()'), (128, ''), (129, '        if not resolved_image_path.is_relative_to(resolved_base):'), (130, '            raise ValueError(\"Image path outside outputs folder, potential directory traversal detected\")'), (132, '        return resolved_image_path')], 'deleted': [(113, '    # TODO: make this a bit more flexible for e.g. cloud storage'), (115, '        path = self.__output_folder / image_name'), (117, '        if thumbnail:'), (118, '            thumbnail_name = get_thumbnail_name(image_name)'), (119, '            path = self.__thumbnails_folder / thumbnail_name'), (121, '        return path')]}",
+  "file_change_metrics": {
+    "complexity": 36,
+    "nloc": 131,
+    "num_lines_added": 17,
+    "num_lines_deleted": 6,
+    "token_count": 932
+  },
+  "fix_associations": [
+    {
+      "cve_id": "CVE-2024-11042",
+      "extraction_status": "COMPLETED",
+      "hash": "5440c037674882b2ab7acd59087e9bb04b49657a",
+      "rel_type": "NVD_DIRECT_COMMIT",
+      "repo_url": "https://github.com/invoke-ai/invokeai",
+      "score": 1337
+    }
+  ],
+  "method_change_count": 2,
+  "paths": {
+    "filename": "image_files_disk.py",
+    "new_path": "invokeai/app/services/image_files/image_files_disk.py",
+    "old_path": "invokeai/app/services/image_files/image_files_disk.py"
+  },
+  "programming_language_label": "Python",
+  "repo_url": "https://github.com/invoke-ai/invokeai",
+  "repository": null,
+  "sample_id": "PY-MF4-d5657e119f9698c2da36",
+  "source_dataset": "MoreFixes v4",
+  "source_file_change_id": "4210286266078",
+  "static_analysis": {
+    "after": {
+      "call_name_candidates": [
+        "Path",
+        "PngInfo",
+        "ValueError",
+        "__get_cache",
+        "__set_cache",
+        "__validate_storage_folders",
+        "add_text",
+        "exists",
+        "get",
+        "get_path",
+        "get_thumbnail_name",
+        "is_relative_to",
+        "isinstance",
+        "len",
+        "make_thumbnail",
+        "mkdir",
+        "open",
+        "put",
+        "resolve",
+        "save",
+        "unlink"
+      ],
+      "classes": [
+        {
+          "line": 19,
+          "name": "DiskImageFileStorage"
+        }
+      ],
+      "functions": [
+        {
+          "async": false,
+          "line": 22,
+          "name": "__init__"
+        },
+        {
+          "async": false,
+          "line": 32,
+          "name": "start"
+        },
+        {
+          "async": false,
+          "line": 35,
+          "name": "get"
+        },
+        {
+          "async": false,
+          "line": 49,
+          "name": "save"
+        },
+        {
+          "async": false,
+          "line": 94,
+          "name": "delete"
+        },
+        {
+          "async": false,
+          "line": 113,
+          "name": "get_path"
+        },
+        {
+          "async": false,
+          "line": 134,
+          "name": "validate_path"
+        },
+        {
+          "async": false,
+          "line": 139,
+          "name": "get_workflow"
+        },
+        {
+          "async": false,
+          "line": 146,
+          "name": "get_graph"
+        },
+        {
+          "async": false,
+          "line": 153,
+          "name": "__validate_storage_folders"
+        },
+        {
+          "async": false,
+          "line": 159,
+          "name": "__get_cache"
+        },
+        {
+          "async": false,
+          "line": 162,
+          "name": "__set_cache"
+        }
+      ],
+      "imports": [
+        "PIL",
+        "PIL.Image",
+        "invokeai.app.services.image_files.image_files_base",
+        "invokeai.app.services.image_files.image_files_common",
+        "invokeai.app.services.invoker",
+        "invokeai.app.util.thumbnails",
+        "pathlib",
+        "queue",
+        "typing"
+      ],
+      "parse_status": "ok"
+    },
+    "before": {
+      "call_name_candidates": [
+        "Path",
+        "PngInfo",
+        "__get_cache",
+        "__set_cache",
+        "__validate_storage_folders",
+        "add_text",
+        "exists",
+        "get",
+        "get_path",
+        "get_thumbnail_name",
+        "isinstance",
+        "len",
+        "make_thumbnail",
+        "mkdir",
+        "open",
+        "put",
+        "save",
+        "unlink"
+      ],
+      "classes": [
+        {
+          "line": 19,
+          "name": "DiskImageFileStorage"
+        }
+      ],
+      "functions": [
+        {
+          "async": false,
+          "line": 22,
+          "name": "__init__"
+        },
+        {
+          "async": false,
+          "line": 32,
+          "name": "start"
+        },
+        {
+          "async": false,
+          "line": 35,
+          "name": "get"
+        },
+        {
+          "async": false,
+          "line": 49,
+          "name": "save"
+        },
+        {
+          "async": false,
+          "line": 94,
+          "name": "delete"
+        },
+        {
+          "async": false,
+          "line": 114,
+          "name": "get_path"
+        },
+        {
+          "async": false,
+          "line": 123,
+          "name": "validate_path"
+        },
+        {
+          "async": false,
+          "line": 128,
+          "name": "get_workflow"
+        },
+        {
+          "async": false,
+          "line": 135,
+          "name": "get_graph"
+        },
+        {
+          "async": false,
+          "line": 142,
+          "name": "__validate_storage_folders"
+        },
+        {
+          "async": false,
+          "line": 148,
+          "name": "__get_cache"
+        },
+        {
+          "async": false,
+          "line": 151,
+          "name": "__set_cache"
+        }
+      ],
+      "imports": [
+        "PIL",
+        "PIL.Image",
+        "invokeai.app.services.image_files.image_files_base",
+        "invokeai.app.services.image_files.image_files_common",
+        "invokeai.app.services.invoker",
+        "invokeai.app.util.thumbnails",
+        "pathlib",
+        "queue",
+        "typing"
+      ],
+      "parse_status": "ok"
+    }
+  },
+  "validation": {
+    "file_level_cwe_ground_truth": "not_established",
+    "security_status": "unknown",
+    "status": "unvalidated",
+    "vulnerability_status": "unknown"
+  },
+  "versions": {
+    "code_after": {
+      "present": true,
+      "sha256": "c49374b5c13b0f171139120f5fc5db4131d6b9b0658571cca465a04db2eb71e1",
+      "utf8_bytes": 6573
+    },
+    "code_before": {
+      "present": true,
+      "sha256": "5a77521441eed204d0780e468804dc621d1fc419f1d3aadefa6c6ec9886df421",
+      "utf8_bytes": 6026
+    },
+    "diff": {
+      "present": true,
+      "sha256": "b0bc42fbbe278f20f6b402d4a23222a7dc896993db7f468e60df89442a65890a",
+      "utf8_bytes": 1491
+    }
+  }
+}

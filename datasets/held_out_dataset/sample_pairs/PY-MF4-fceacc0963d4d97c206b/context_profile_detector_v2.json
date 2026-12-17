@@ -1,0 +1,78 @@
+{
+  "schema_version": "detector-context-v2",
+  "application_context": {
+    "purpose": [
+      "JSON-to-XML conversion"
+    ],
+    "workflows": [],
+    "components": [],
+    "roles": []
+  },
+  "sample_context": {
+    "functions": [
+      "Json2xml.__init__; to_xml"
+    ],
+    "inputs": [
+      "Data, wrapper and root/pretty-print options"
+    ],
+    "outputs": [
+      "XML or conversion exception; None for falsy data"
+    ],
+    "intended_behavior": [
+      "Malformed generated XML must be handled through the documented conversion error contract."
+    ]
+  },
+  "dependency_context": {
+    "imports": [],
+    "dependencies": [
+      "dicttoxml; defusedxml.minidom.parseString"
+    ],
+    "verified_relationships": []
+  },
+  "input_trust_context": {
+    "input_origins": [
+      "External API clients can influence data and wrapper settings through the integrating service."
+    ],
+    "input_controllability": [],
+    "trust_boundaries": [],
+    "entry_points": [],
+    "input_constraints": []
+  },
+  "resource_context": {
+    "sensitive_data": [],
+    "protected_assets": [],
+    "privileges": []
+  },
+  "security_controls": {
+    "sanitization_controls": [],
+    "validation_controls": [],
+    "authentication_controls": [],
+    "authorization_controls": [],
+    "control_coverage": []
+  },
+  "security_operations": {
+    "sensitive_operations": [],
+    "data_flows": [
+      "Conversion produces XML bytes, then optionally parses and pretty-prints them."
+    ],
+    "operation_targets": [],
+    "execution_conditions": []
+  },
+  "deployment_context": {
+    "runtime": [],
+    "network_exposure": [],
+    "configuration": [
+      "Constructed scenario: pretty printing is enabled; malformed generated XML can raise ExpatError; the request boundary catches InvalidDataError and returns a controlled client error while other exceptions are not handled by that boundary."
+    ],
+    "execution_identity": []
+  },
+  "cross_file_context": {
+    "static_import_relationships": [],
+    "call_relationships": [],
+    "shared_resources": [],
+    "cross_file_data_flows": [],
+    "unverified_relationships": [
+      "External dependency contracts and integration conditions are stipulated where stated, not historically verified."
+    ]
+  }
+}

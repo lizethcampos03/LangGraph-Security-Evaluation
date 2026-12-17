@@ -1,0 +1,122 @@
+{
+  "schema_version": "detector-context-v2",
+  "application_context": {
+    "purpose": [
+      "Legacy application-purpose description (not independently verified for both variants): Implements a Google OAuth 2.0 callback and initiation route for user authentication in a Next.js application"
+    ],
+    "workflows": [
+      null
+    ],
+    "components": [
+      null
+    ],
+    "roles": [
+      null
+    ]
+  },
+  "sample_context": {
+    "functions": [
+      null
+    ],
+    "inputs": [
+      null
+    ],
+    "outputs": [
+      null
+    ],
+    "intended_behavior": [
+      null
+    ]
+  },
+  "dependency_context": {
+    "imports": [
+      null
+    ],
+    "dependencies": [
+      null
+    ],
+    "verified_relationships": []
+  },
+  "input_trust_context": {
+    "entry_points": [
+      null
+    ],
+    "input_origins": [
+      "Constructed experimental scenario (not historically verified): OAuth initiation and callback requests arrive through a browser."
+    ],
+    "input_controllability": [
+      null
+    ],
+    "trust_boundaries": [
+      null
+    ],
+    "input_constraints": [
+      null
+    ]
+  },
+  "resource_context": {
+    "sensitive_data": [
+      null
+    ],
+    "protected_assets": [
+      null
+    ],
+    "privileges": [
+      null
+    ]
+  },
+  "security_controls": {
+    "authentication_controls": [
+      null
+    ],
+    "authorization_controls": [
+      null
+    ],
+    "validation_controls": [
+      null
+    ],
+    "sanitization_controls": [
+      null
+    ],
+    "control_coverage": [
+      null
+    ]
+  },
+  "security_operations": {
+    "sensitive_operations": [
+      null
+    ],
+    "data_flows": [
+      null
+    ],
+    "operation_targets": [
+      null
+    ],
+    "execution_conditions": [
+      "Constructed experimental scenario (not historically verified): A third party can induce browser navigation; no separate middleware binds authorization responses to the initiating browser session."
+    ]
+  },
+  "deployment_context": {
+    "runtime": [
+      null
+    ],
+    "configuration": [
+      null
+    ],
+    "network_exposure": [
+      null
+    ],
+    "execution_identity": [
+      null
+    ]
+  },
+  "cross_file_context": {
+    "static_import_relationships": [
+      null
+    ],
+    "call_relationships": [],
+    "shared_resources": [],
+    "cross_file_data_flows": [],
+    "unverified_relationships": []
+  }
+}

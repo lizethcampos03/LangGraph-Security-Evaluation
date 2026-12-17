@@ -1,0 +1,107 @@
+{
+  "associated_cve_ids": [
+    "CVE-2023-46740"
+  ],
+  "associated_cwe_ids": [
+    "CWE-330"
+  ],
+  "association_warning": "",
+  "change_type": "ModificationType.MODIFY",
+  "collection_schema_version": "1.0",
+  "commit": {
+    "author": "true1064",
+    "author_date": "2023-10-23T02:00:13+00:00",
+    "author_timezone": -28800,
+    "committer": "Whale Tang",
+    "committer_date": "2023-10-23T02:53:38+00:00",
+    "committer_timezone": -28800,
+    "dmm_unit_complexity": 0,
+    "dmm_unit_interfacing": 0.6666666666666666,
+    "dmm_unit_size": 0,
+    "hash": "8555c6402794cabdf2cc025c8bea1576122c07ba",
+    "merge": false,
+    "msg": "[Enhancement]: Optimize insecure random number generation in function util/string.go:RandomString\nclose: #2696\nSigned-off-by: true1064 <tangjingyu@oppo.com>",
+    "num_lines_added": 9,
+    "num_lines_deleted": 6,
+    "parents": "{71cbf46aaecfe93f8cfe002ffed85783c3dfaa13}",
+    "repo_url": "https://github.com/cubefs/cubefs"
+  },
+  "commit_hash": "8555c6402794cabdf2cc025c8bea1576122c07ba",
+  "diff_parsed": "{'added': [(18, '\\t\"crypto/rand\"'), (19, '\\t\"math/big\"'), (62, '\\t\\tlenInt64 := int64(len(runs))'), (63, '\\t\\trandNumber, _ := rand.Int(rand.Reader, big.NewInt(lenInt64))'), (64, '\\t\\tresult += string(runs[randNumber.Uint64()])')], 'deleted': [(18, '\\t\"math/rand\"'), (20, '\\t\"time\"'), (62, '\\t\\trand.Seed(time.Now().UnixNano())'), (63, '\\t\\trandNumber := rand.Intn(len(runs))'), (64, '\\t\\tresult += string(runs[randNumber])')]}",
+  "file_change_metrics": {
+    "complexity": 9,
+    "nloc": 46,
+    "num_lines_added": 5,
+    "num_lines_deleted": 5,
+    "token_count": 230
+  },
+  "fix_associations": [
+    {
+      "cwe_classifications": [
+        {
+          "cve_id": "CVE-2023-46740",
+          "cwe_id": "CWE-330"
+        }
+      ],
+      "fix": {
+        "cve_id": "CVE-2023-46740",
+        "extraction_status": "COMPLETED",
+        "hash": "8555c6402794cabdf2cc025c8bea1576122c07ba",
+        "rel_type": "NVD_DIRECT_COMMIT",
+        "repo_url": "https://github.com/cubefs/cubefs",
+        "score": 1337
+      }
+    }
+  ],
+  "method_change_count": null,
+  "paths": {
+    "filename": "string.go",
+    "new_path": "util/string.go",
+    "old_path": "util/string.go"
+  },
+  "programming_language_label": "Go",
+  "repo_url": "https://github.com/cubefs/cubefs",
+  "repository": {
+    "commits_count": 6189,
+    "date_created": "2019-02-19T03:15:04",
+    "date_last_push": "2026-06-11T09:32:53",
+    "description": "cloud-native distributed storage",
+    "forks_count": 703,
+    "homepage": "https://cubefs.io",
+    "owner": "cubefs",
+    "repo_language": "Go",
+    "repo_name": "cubefs/cubefs",
+    "repo_url": "https://github.com/cubefs/cubefs",
+    "stars_count": 5585
+  },
+  "sample_id": "GO-MF4-8dfa184c9a4b3414640b",
+  "source_dataset": "MoreFixes v4",
+  "source_file_change_id": "234333752073678",
+  "static_analysis": {
+    "after": null,
+    "before": null
+  },
+  "validation": {
+    "file_level_cwe_ground_truth": "not_established",
+    "security_status": "unknown",
+    "status": "unvalidated",
+    "vulnerability_status": "unknown"
+  },
+  "versions": {
+    "code_after": {
+      "present": true,
+      "sha256": "47002dc35f86307b574fbe0fbcc033d6ae940c63eb65d3212f7937179b390462",
+      "utf8_bytes": 1622
+    },
+    "code_before": {
+      "present": true,
+      "sha256": "bdcf9d599a52e61bffcb7d8630dd7992c66777bb8368a90b5ff014abd34728f6",
+      "utf8_bytes": 1585
+    },
+    "diff": {
+      "present": true,
+      "sha256": "a993155e2c440da3266cc460d12b2e55466c409e2e46b2eee8530804fecd7a57",
+      "utf8_bytes": 597
+    }
+  }
+}

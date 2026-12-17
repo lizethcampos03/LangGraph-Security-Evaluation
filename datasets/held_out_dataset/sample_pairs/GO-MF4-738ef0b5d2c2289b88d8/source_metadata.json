@@ -1,0 +1,107 @@
+{
+  "associated_cve_ids": [
+    "CVE-2026-42300"
+  ],
+  "associated_cwe_ids": [
+    "CWE-288"
+  ],
+  "association_warning": "",
+  "change_type": "ModificationType.MODIFY",
+  "collection_schema_version": "1.0",
+  "commit": {
+    "author": "Tim Bastin",
+    "author_date": "2026-04-20T10:42:06+00:00",
+    "author_timezone": -7200,
+    "committer": "Tim Bastin",
+    "committer_date": "2026-04-20T10:42:06+00:00",
+    "committer_timezone": -7200,
+    "dmm_unit_complexity": 0.796875,
+    "dmm_unit_interfacing": 0.21875,
+    "dmm_unit_size": 0.953125,
+    "hash": "6f38310bf93b2a63df3055038f4da82b1f4e6d9a",
+    "merge": false,
+    "msg": "removes admin token implementation",
+    "num_lines_added": 12,
+    "num_lines_deleted": 109,
+    "parents": "{7846fae1c000e1098e6315d3921b8609cf2fdbca}",
+    "repo_url": "https://github.com/l3montree-dev/devguard"
+  },
+  "commit_hash": "6f38310bf93b2a63df3055038f4da82b1f4e6d9a",
+  "diff_parsed": "{'added': [], 'deleted': [(64, '\\t\\t\\tadminTokenHeader := ctx.Request().Header.Get(\"X-Admin-Token\")'), (65, ''), (80, '\\t\\t\\t} else if adminTokenHeader != \"\" {'), (81, '\\t\\t\\t\\tslog.Warn(\"admin token header is set, using it to create session\")'), (82, '\\t\\t\\t\\tctx.Set(\"session\", accesscontrol.NewSession(adminTokenHeader, []string{}))'), (83, '\\t\\t\\t\\treturn next(ctx)')]}",
+  "file_change_metrics": {
+    "complexity": 13,
+    "nloc": 68,
+    "num_lines_added": 0,
+    "num_lines_deleted": 6,
+    "token_count": 439
+  },
+  "fix_associations": [
+    {
+      "cwe_classifications": [
+        {
+          "cve_id": "CVE-2026-42300",
+          "cwe_id": "CWE-288"
+        }
+      ],
+      "fix": {
+        "cve_id": "CVE-2026-42300",
+        "extraction_status": "COMPLETED",
+        "hash": "6f38310bf93b2a63df3055038f4da82b1f4e6d9a",
+        "rel_type": "NVD_DIRECT_COMMIT",
+        "repo_url": "https://github.com/l3montree-dev/devguard",
+        "score": 1337
+      }
+    }
+  ],
+  "method_change_count": null,
+  "paths": {
+    "filename": "session_middleware.go",
+    "new_path": "middlewares/session_middleware.go",
+    "old_path": "middlewares/session_middleware.go"
+  },
+  "programming_language_label": "Go",
+  "repo_url": "https://github.com/l3montree-dev/devguard",
+  "repository": {
+    "commits_count": 4990,
+    "date_created": "2023-07-20T07:47:53",
+    "date_last_push": "2026-06-19T08:27:55",
+    "description": "DevGuard Backend - Secure your Software Supply Chain - Attestation-based compliance as Code, manage your CVEs seamlessly, Integrate your Vulnerability Scanners, Security Framework Documentation made easy - OWASP Incubating Project",
+    "forks_count": 31,
+    "homepage": "https://devguard.org/",
+    "owner": "l3montree-dev",
+    "repo_language": "Go",
+    "repo_name": "l3montree-dev/devguard",
+    "repo_url": "https://github.com/l3montree-dev/devguard",
+    "stars_count": 141
+  },
+  "sample_id": "GO-MF4-738ef0b5d2c2289b88d8",
+  "source_dataset": "MoreFixes v4",
+  "source_file_change_id": "183828924262909",
+  "static_analysis": {
+    "after": null,
+    "before": null
+  },
+  "validation": {
+    "file_level_cwe_ground_truth": "not_established",
+    "security_status": "unknown",
+    "status": "unvalidated",
+    "vulnerability_status": "unknown"
+  },
+  "versions": {
+    "code_after": {
+      "present": true,
+      "sha256": "a36b756e425bd76ca3d409b243daece38637d7b0e4647b4cf8e298b69a862d15",
+      "utf8_bytes": 3325
+    },
+    "code_before": {
+      "present": true,
+      "sha256": "777c6616257669d30a3c9dbfa8be50e480d7e4ebf5dd0e297cb1ef841f7e490f",
+      "utf8_bytes": 3600
+    },
+    "diff": {
+      "present": true,
+      "sha256": "53470fb02598912e692bd2267ad55fca4d75308245c8f7bcaa80687864850d37",
+      "utf8_bytes": 953
+    }
+  }
+}

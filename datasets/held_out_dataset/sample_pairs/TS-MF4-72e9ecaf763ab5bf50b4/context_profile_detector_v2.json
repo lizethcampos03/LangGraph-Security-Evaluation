@@ -1,0 +1,86 @@
+{
+  "schema_version": "detector-context-v2",
+  "application_context": {
+    "purpose": [
+      "Git command argument formatting and subprocess output collection."
+    ],
+    "workflows": [],
+    "components": [],
+    "roles": []
+  },
+  "sample_context": {
+    "functions": [
+      "formatArgs; spawn; stdoutSpawn; catchProcessError; splitStream; getFirstFromStream"
+    ],
+    "inputs": [
+      "Command name, argument values, spawn options and output streams."
+    ],
+    "outputs": [
+      "Argument array, output buffer or error."
+    ],
+    "intended_behavior": []
+  },
+  "dependency_context": {
+    "imports": [],
+    "dependencies": [
+      "Node child_process; local Arg type"
+    ],
+    "verified_relationships": [
+      "spawn passes an argument array to spawnChild; formatting is a separate exported helper."
+    ]
+  },
+  "input_trust_context": {
+    "input_origins": [
+      "Constructed assumption: a Git integration accepts structured options from an untrusted configuration source."
+    ],
+    "input_controllability": [],
+    "trust_boundaries": [
+      "Configuration values cross into command argument construction and then Git option interpretation."
+    ],
+    "entry_points": [],
+    "input_constraints": [
+      "Intended policy: only approved Git options may be supplied; data operands must remain data."
+    ]
+  },
+  "resource_context": {
+    "protected_assets": [
+      "Repository integrity and subprocess privileges."
+    ],
+    "sensitive_data": [],
+    "privileges": []
+  },
+  "security_controls": {
+    "validation_controls": [],
+    "sanitization_controls": [],
+    "authentication_controls": [],
+    "authorization_controls": [],
+    "control_coverage": [
+      "Shell escaping and Git option validation are distinct; inspect the actual argument array."
+    ]
+  },
+  "security_operations": {
+    "sensitive_operations": [],
+    "data_flows": [
+      "Caller formats arguments and passes them to the subprocess helper; no direct call between these helpers is shown."
+    ],
+    "operation_targets": [],
+    "execution_conditions": []
+  },
+  "deployment_context": {
+    "runtime": [],
+    "configuration": [
+      "Constructed scenario: shell is disabled, Git executable is trusted, and caller intends to accept data operands but not arbitrary options."
+    ],
+    "execution_identity": [],
+    "network_exposure": []
+  },
+  "cross_file_context": {
+    "static_import_relationships": [],
+    "call_relationships": [],
+    "shared_resources": [],
+    "cross_file_data_flows": [],
+    "unverified_relationships": [
+      "Caller and Arg definitions absent; removal of object formatting does not establish that arbitrary option strings are rejected."
+    ]
+  }
+}

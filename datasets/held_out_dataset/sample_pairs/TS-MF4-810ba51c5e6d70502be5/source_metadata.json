@@ -1,0 +1,124 @@
+{
+  "associated_cve_ids": [
+    "CVE-2025-61601",
+    "CVE-2025-61602"
+  ],
+  "associated_cwe_ids": [
+    "CWE-703"
+  ],
+  "association_warning": "",
+  "change_type": "ModificationType.MODIFY",
+  "collection_schema_version": "1.0",
+  "commit": {
+    "author": "Gustavo Trott",
+    "author_date": "2025-08-04T15:12:15+00:00",
+    "author_timezone": 10800,
+    "committer": "Gustavo Trott",
+    "committer_date": "2025-08-04T15:12:15+00:00",
+    "committer_timezone": 10800,
+    "dmm_unit_complexity": 1,
+    "dmm_unit_interfacing": 1,
+    "dmm_unit_size": 0,
+    "hash": "48aedbd10be4d3d9b25d520703c6d5fdc1d128e0",
+    "merge": false,
+    "msg": "Set a limit of 100 option for mutation pollSubmitUserVote.answerIds",
+    "num_lines_added": 5,
+    "num_lines_deleted": 0,
+    "parents": "{9f2a6923d38de21af419b9fc87f5433894668fc1}",
+    "repo_url": "https://github.com/bigbluebutton/bigbluebutton"
+  },
+  "commit_hash": "48aedbd10be4d3d9b25d520703c6d5fdc1d128e0",
+  "diff_parsed": "{'added': [(3, 'import {ValidationError} from \"../types/ValidationError\";'), (15, '  if(Array.isArray(input.answerIds) && input.answerIds.length > 100) {'), (16, \"    throw new ValidationError('Parameter `answerIds` exceeds the maximum allowed limit of 100 options', 400);\"), (17, '  }'), (18, '')], 'deleted': []}",
+  "file_change_metrics": {
+    "complexity": 3,
+    "nloc": null,
+    "num_lines_added": 5,
+    "num_lines_deleted": 0,
+    "token_count": null
+  },
+  "fix_associations": [
+    {
+      "cwe_classifications": [
+        {
+          "cve_id": "CVE-2025-61601",
+          "cwe_id": "CWE-703"
+        }
+      ],
+      "fix": {
+        "cve_id": "CVE-2025-61601",
+        "extraction_status": "COMPLETED",
+        "hash": "48aedbd10be4d3d9b25d520703c6d5fdc1d128e0",
+        "rel_type": "NVD_GIT_REPOBASED",
+        "repo_url": "https://github.com/bigbluebutton/bigbluebutton",
+        "score": 80
+      }
+    },
+    {
+      "cwe_classifications": [
+        {
+          "cve_id": "CVE-2025-61602",
+          "cwe_id": "CWE-703"
+        }
+      ],
+      "fix": {
+        "cve_id": "CVE-2025-61602",
+        "extraction_status": "COMPLETED",
+        "hash": "48aedbd10be4d3d9b25d520703c6d5fdc1d128e0",
+        "rel_type": "NVD_GIT_REPOBASED",
+        "repo_url": "https://github.com/bigbluebutton/bigbluebutton",
+        "score": 16
+      }
+    }
+  ],
+  "method_change_count": null,
+  "paths": {
+    "filename": "pollSubmitUserVote.ts",
+    "new_path": "bbb-graphql-actions/src/actions/pollSubmitUserVote.ts",
+    "old_path": "bbb-graphql-actions/src/actions/pollSubmitUserVote.ts"
+  },
+  "programming_language_label": "TypeScript",
+  "repo_url": "https://github.com/bigbluebutton/bigbluebutton",
+  "repository": {
+    "commits_count": 47296,
+    "date_created": "2010-05-25T01:42:41",
+    "date_last_push": "2026-06-12T18:23:18",
+    "description": "A complete web conferencing system for virtual classes and more!",
+    "forks_count": 5985,
+    "homepage": "https://bigbluebutton.org",
+    "owner": "bigbluebutton",
+    "repo_language": "JavaScript",
+    "repo_name": "bigbluebutton/bigbluebutton",
+    "repo_url": "https://github.com/bigbluebutton/bigbluebutton",
+    "stars_count": 9143
+  },
+  "sample_id": "TS-MF4-810ba51c5e6d70502be5",
+  "source_dataset": "MoreFixes v4",
+  "source_file_change_id": "242531064664092",
+  "static_analysis": {
+    "after": null,
+    "before": null
+  },
+  "validation": {
+    "file_level_cwe_ground_truth": "not_established",
+    "security_status": "unknown",
+    "status": "unvalidated",
+    "vulnerability_status": "unknown"
+  },
+  "versions": {
+    "code_after": {
+      "present": true,
+      "sha256": "8718888f6196ff940ed35f718ffe774f1a13067103224ae006057e25380b5862",
+      "utf8_bytes": 1140
+    },
+    "code_before": {
+      "present": true,
+      "sha256": "fde23c2d29f336d29666c5716237736e21a4ca1569cbfe12d67fb43456798bdc",
+      "utf8_bytes": 896
+    },
+    "diff": {
+      "present": true,
+      "sha256": "ecd7bb216386d0e40134aa8c959faca732d31f5b19e22307c65c6920edc18fae",
+      "utf8_bytes": 837
+    }
+  }
+}

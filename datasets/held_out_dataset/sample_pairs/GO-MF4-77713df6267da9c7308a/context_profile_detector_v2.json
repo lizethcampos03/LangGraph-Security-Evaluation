@@ -1,0 +1,100 @@
+{
+  "schema_version": "detector-context-v2",
+  "application_context": {
+    "purpose": [],
+    "workflows": [],
+    "components": [
+      null
+    ],
+    "roles": [
+      null
+    ]
+  },
+  "sample_context": {
+    "functions": [
+      null
+    ],
+    "inputs": [],
+    "outputs": [
+      null
+    ],
+    "intended_behavior": []
+  },
+  "dependency_context": {
+    "imports": [
+      null
+    ],
+    "dependencies": [
+      null
+    ],
+    "verified_relationships": []
+  },
+  "input_trust_context": {
+    "input_origins": [
+      "Constructed experimental scenario (not historically verified): Variable-field descriptors and buffers originate in received protocol messages."
+    ],
+    "input_controllability": [],
+    "trust_boundaries": [
+      null
+    ],
+    "entry_points": [
+      null
+    ],
+    "input_constraints": [
+      null
+    ]
+  },
+  "resource_context": {
+    "protected_assets": [
+      null
+    ],
+    "sensitive_data": [],
+    "privileges": [
+      null
+    ]
+  },
+  "security_controls": {
+    "validation_controls": [
+      null
+    ],
+    "sanitization_controls": [
+      null
+    ],
+    "authentication_controls": [
+      null
+    ],
+    "authorization_controls": [
+      null
+    ],
+    "control_coverage": [
+      null
+    ]
+  },
+  "security_operations": {
+    "sensitive_operations": [],
+    "data_flows": [
+      null
+    ],
+    "operation_targets": [],
+    "execution_conditions": [
+      "Constructed experimental scenario (not historically verified): Sender-controlled length fields are not independently range checked before the reader is called."
+    ]
+  },
+  "deployment_context": {
+    "runtime": [
+      null
+    ],
+    "configuration": [],
+    "execution_identity": [],
+    "network_exposure": []
+  },
+  "cross_file_context": {
+    "static_import_relationships": [],
+    "call_relationships": [],
+    "shared_resources": [],
+    "cross_file_data_flows": [],
+    "unverified_relationships": [
+      null
+    ]
+  }
+}

@@ -1,0 +1,86 @@
+{
+  "schema_version": "detector-context-v2",
+  "application_context": {
+    "purpose": [
+      "Resolve Mastodon account handles and retrieve status feeds."
+    ],
+    "workflows": [],
+    "components": [],
+    "roles": []
+  },
+  "sample_context": {
+    "functions": [
+      "getAccountIdByAcct; getAccountStatuses; apiHeaders; parseStatuses; mediaParse"
+    ],
+    "inputs": [
+      "Account handle, site, account ID, media flag, configured API host and token."
+    ],
+    "outputs": [
+      "Resolved site/account ID and RSS-compatible status items."
+    ],
+    "intended_behavior": []
+  },
+  "dependency_context": {
+    "imports": [],
+    "dependencies": [
+      "got wrapper; cache; config; parseDate"
+    ],
+    "verified_relationships": [
+      "Account lookup builds HTTPS search URL and uses cache; status retrieval uses resolved site."
+    ]
+  },
+  "input_trust_context": {
+    "input_origins": [
+      "Constructed assumption: unauthenticated feed consumer controls account handle including domain."
+    ],
+    "input_controllability": [],
+    "trust_boundaries": [
+      "User-provided domain crosses into server-side outbound HTTP request destination."
+    ],
+    "entry_points": [],
+    "input_constraints": [
+      "Only configured or approved Mastodon hosts should be reachable unless operator explicitly opts in."
+    ]
+  },
+  "resource_context": {
+    "protected_assets": [
+      "Internal network resources, server network identity and configured API token."
+    ],
+    "sensitive_data": [],
+    "privileges": []
+  },
+  "security_controls": {
+    "authentication_controls": [],
+    "authorization_controls": [],
+    "sanitization_controls": [],
+    "validation_controls": [],
+    "control_coverage": [
+      "Token forwarding policy is separate from destination authorization; cache does not validate destination."
+    ]
+  },
+  "security_operations": {
+    "sensitive_operations": [],
+    "data_flows": [
+      "Handle domain contributes to site and search URL; got performs request on cache miss."
+    ],
+    "operation_targets": [],
+    "execution_conditions": []
+  },
+  "deployment_context": {
+    "runtime": [],
+    "configuration": [
+      "Constructed scenario: API host unset, unsafe-domain opt-in disabled, cache miss, server can reach restricted network destinations and HTTP wrapper has no independent destination filter."
+    ],
+    "execution_identity": [],
+    "network_exposure": []
+  },
+  "cross_file_context": {
+    "static_import_relationships": [],
+    "call_relationships": [],
+    "shared_resources": [],
+    "cross_file_data_flows": [],
+    "unverified_relationships": [
+      "Actual DNS resolution, redirect behavior and network restrictions absent; allowlisted hosts may still redirect, depending on wrapper."
+    ]
+  }
+}

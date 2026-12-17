@@ -1,0 +1,172 @@
+{
+  "schema_version": "detector-context-v2",
+  "application_context": {
+    "components": [
+      "The Django portal web application hosts the supplied set_location_header view and serves as the central component of the internal employee portal.",
+      "An SSO gateway authenticates employees and establishes portal sessions before protected resources are served.",
+      "An internal directory service provides employee identity, group, and role attributes to the SSO gateway and portal.",
+      "An internal document storage service holds business documents and team reports accessible through the portal.",
+      "A reverse proxy terminates TLS and forwards internal HTTP requests to the Django application, and enforces request-size and header-count limits.",
+      "An internal logging service receives portal request metadata and application events.",
+      "An internal database is used by the portal for application data, accessible to the svc-portal service account."
+    ],
+    "purpose": [
+      "The portal's primary purpose is to provide authenticated internal access for employees, managers, and administrators to HR, IT, reporting, and document resources within the enterprise.",
+      "A secondary purpose of the portal is to support post-SSO login completion by redirecting the authenticated employee to the internal page originally requested, using the 'next' query parameter."
+    ],
+    "roles": [
+      "Employee role: an authenticated staff member who may access assigned internal resources through the portal.",
+      "Manager role: an authenticated employee who may access team-level reports through the portal's reporting area.",
+      "Administrator role: an authenticated staff member who may manage portal configuration through a dedicated administrative area.",
+      "Service account role: a non-human identity (svc-portal) used by the portal to call approved internal services with scoped permissions."
+    ],
+    "workflows": [
+      "Login completion workflow: after SSO authentication, the login completion component redirects the employee to the internal page originally requested, using the 'next' query parameter when present.",
+      "Reporting workflow: managers open team-level reports from the portal's reporting area.",
+      "Administrative configuration workflow: administrators change portal configuration through an administrative area separate from ordinary employee pages.",
+      "Document access workflow: employees and managers access business documents through the portal's document storage integration."
+    ]
+  },
+  "sample_context": {
+    "functions": [
+      "The function set_location_header(request) is. Its docstring (lines 5-7) states it gets the 'next' value from the request and redirects to it using the 'Location' header.",
+      "At line 8, set_location_header reads the 'next' query parameter from the GET request with a default of '/' via `url = request.GET.get(\"next\", \"/\")`; at line 9 it constructs an HttpResponse with status 302; at line 10 it assigns url to response['Location']; at line 11 it returns the response."
+    ],
+    "inputs": [
+      "The primary input to set_location_header is the 'next' query parameter from the HTTP GET request, read at line 8 via `request.GET.get(\"next\", \"/\")`. The value is a string supplied by the HTTP client. If absent, the default value '/' is used."
+    ],
+    "intended_behavior": [
+      "The intended behavior of set_location_header is to redirect an authenticated employee to the internal page originally requested, as stated in the docstring at lines 5-7: 'Get the \"next\" value from the request and redirect it to it using the Location header.'",
+      "When the 'next' parameter is absent from the request, the function is intended to redirect to '/' as the default destination, established by the default argument in `request.GET.get(\"next\", \"/\")` at line 8."
+    ],
+    "outputs": [
+      "The function returns an HttpResponse object with HTTP status 302 (line 9) and a 'Location' header set to the value of the 'next' query parameter (line 10), returned."
+    ]
+  },
+  "dependency_context": {
+    "dependencies": [
+      "Django 4.2 LTS supplies the django.http module used by the source file, including HttpResponse and HttpResponseRedirect.",
+      "The portal depends on an internal directory service for identity and group data, an internal document storage service for reports and business documents, an internal logging service for request metadata and events, and an internal database for application data."
+    ],
+    "imports": [
+      "The supplied file imports HttpResponseRedirect and HttpResponse from django.http at line 1: `from django.http import HttpResponseRedirect, HttpResponse`."
+    ],
+    "verified_relationships": [
+      "The only source-verified dependency relationship is the static import of HttpResponseRedirect and HttpResponse from django.http at line 1 of the supplied file; runtime availability of Django and all other services is a synthetic deployment stipulation."
+    ]
+  },
+  "input_trust_context": {
+    "entry_points": [
+      "The HTTP GET endpoint /portal/redirect/ is routed to the set_location_header view and is the entry point through which the 'next' query parameter reaches the function.",
+      "Within the view, the request.GET mapping at line 8 (`request.GET.get(\"next\", \"/\")`) is the specific code-level entry point where the externally supplied 'next' query parameter enters the function's data flow."
+    ],
+    "input_constraints": [
+      "When the 'next' parameter is absent, the function defaults to '/' (line 8: `request.GET.get(\"next\", \"/\")`). The reverse proxy enforces request-size and header-count limits before forwarding requests to the Django application.",
+      "The supplied function (lines 8-10) shows no conditional branch, normalization call, or allowlist lookup between reading the 'next' value and assigning it to the Location header. No upstream allowlist enforcement is established by the source."
+    ],
+    "input_controllability": [
+      "The 'next' query-string value is caller-supplied and is not constrained by the function signature or by a type annotation; the function defined at line 4 accepts only a generic 'request' parameter with no type restriction on query parameters.",
+      "The 'next' value may be absent from the request; in that case the source default '/' is used, as shown by `request.GET.get(\"next\", \"/\")` at line 8. When present, the value is an arbitrary string from the HTTP client."
+    ],
+    "input_origins": [
+      "The 'next' value originates from the HTTP client's GET query string, read at line 8 via `request.GET.get(\"next\", \"/\")`. The HTTP client is outside the portal trust boundary.",
+      "During login completion, the SSO gateway preserves the originally requested internal path as the 'next' query parameter, which is then forwarded by the reverse proxy to the Django application."
+    ],
+    "trust_boundaries": [
+      "The browser or HTTP client is outside the portal trust boundary and communicates with the reverse proxy; the client is not trusted to supply validated internal paths.",
+      "The reverse proxy forwards requests to the Django application across an internal service boundary; the proxy enforces request-size and header-count limits but forwards the query string unchanged.",
+      "The portal consults the SSO gateway and directory service across an internal identity boundary for authentication and role attributes.",
+      "The portal accesses document storage across an internal service boundary using the svc-portal identity."
+    ]
+  },
+  "resource_context": {
+    "privileges": [
+      "Administrators can change portal configuration through the administrative area; employees and managers do not have this privilege.",
+      "The svc-portal service account uses scoped credentials for database, directory, document storage, and logging access; it has no interactive shell and no write access to host system directories.",
+      "Employees and managers receive role-scoped access to internal resources and team reports respectively; neither role has administrative configuration privileges."
+    ],
+    "protected_assets": [
+      "Employee records held in the internal HR database are a protected asset of the portal.",
+      "Internal reports stored in the document storage service are a protected asset of the portal.",
+      "Business documents used by employees and managers are a protected asset of the portal.",
+      "Administrative credentials and session material used to manage the portal are a protected asset."
+    ],
+    "sensitive_data": [
+      "Authenticated session cookies, employee identifiers, report metadata, and administrative credentials are present in the portal environment and constitute sensitive data."
+    ]
+  },
+  "security_controls": {
+    "authentication_controls": [
+      "The SSO gateway authenticates employees before the portal issues an authenticated session; this is the primary authentication control for the portal.",
+      "Django session middleware enforces authentication for protected portal routes; the supplied set_location_header view itself contains no authentication check in its source code."
+    ],
+    "authorization_controls": [
+      "Role and team authorization governs access to reports and administrative functions; employees and managers receive role-scoped access to internal resources.",
+      "Redirect destinations are governed by the portal's approved-internal-path policy, which requires that Location header values be approved internal paths."
+    ],
+    "control_coverage": [
+      "The redirect allowlist policy exists as a portal requirement, but the source (lines 8-10) shows no call from the supplied function to an allowlist service; whether an upstream caller enforces the policy before invoking the view is not established by the source or scenario.",
+      "Authentication covers protected portal routes via Django session middleware; the redirect view is part of the login completion flow and is invoked after SSO authentication has been established."
+    ],
+    "sanitization_controls": [
+      "The supplied function shows no normalization, encoding, or allowlist transformation between reading the 'next' value at line 8 and assigning it to the Location header; the three consecutive statements (lines 8-10) contain no intervening sanitization call.",
+      "Portal policy states that redirect destinations must be approved internal paths, but this policy is not enforced within the supplied function's code."
+    ],
+    "validation_controls": [
+      "The reverse proxy enforces request-size and header-count limits before forwarding requests to the Django application, providing a coarse upstream constraint on request content.",
+      "The portal policy requires redirect destinations to be approved internal paths, but the supplied function (lines 8-10) contains no visible call to an allowlist service or validation function; whether an upstream caller applies such a check is not established by the source."
+    ]
+  },
+  "security_operations": {
+    "data_flows": [
+      "The 'next' query parameter flows from the HTTP client into local variable 'url' at line 8, then into the response 'Location' header, and the returned 302 response causes the client to navigate to that URL.",
+      "During login completion, the SSO gateway preserves the originally requested internal path as the 'next' query parameter, which passes through the reverse proxy into the view's data flow."
+    ],
+    "execution_conditions": [
+      "The set_location_header view executes when Django dispatches an HTTP request matching the /portal/redirect/ route and the request object exposes GET parameters.",
+      "The view is invoked during login completion after successful SSO authentication; it is not part of ordinary report or document browsing workflows."
+    ],
+    "operation_targets": [
+      "The HTTP response 'Location' header (set at line 10: `response['Location'] = url`) is the operation target; its value determines the URL to which the client's browser navigates after receiving the 302 response."
+    ],
+    "sensitive_operations": [
+      "The view reads the externally supplied 'next' query parameter at line 8 (`url = request.GET.get(\"next\", \"/\")`) and writes its value directly into the HTTP response Location header at line 10 (`response['Location'] = url`) without any intervening validation or transformation.",
+      "The view constructs a 302 HTTP redirect response at line 9 (`response = HttpResponse(status=302)`) that directs client navigation to the URL specified in the Location header."
+    ]
+  },
+  "deployment_context": {
+    "configuration": [
+      "The URL path /portal/redirect/ is routed to the supplied set_location_header view in the Django URL configuration.",
+      "The SSO gateway sets an authenticated session cookie and preserves the originally requested internal path as the 'next' query parameter during login completion.",
+      "The reverse proxy forwards the GET query string to the Django application and enforces request-size and header-count limits.",
+      "Application secrets are supplied through environment variables rather than stored in the source file."
+    ],
+    "execution_identity": [
+      "The Django process runs as non-root service identity svc-portal, which has no interactive shell and no write access to host system directories."
+    ],
+    "network_exposure": [
+      "The portal is reachable only from the internal enterprise network through the reverse proxy; it is not directly exposed to the public internet."
+    ],
+    "runtime": [
+      "The application runtime is Python 3.11 with Django 4.2 LTS served by Gunicorn, running on Linux containers managed by the internal platform team."
+    ]
+  },
+  "cross_file_context": {
+    "call_relationships": [
+      "A login completion component is stipulated (as a synthetic scenario condition) to invoke set_location_header through Django URL dispatch at /portal/redirect/; this relationship is not verified in the original repository."
+    ],
+    "cross_file_data_flows": [
+      "The SSO gateway preserves the originally requested path as the 'next' query parameter; the login completion component passes it into the set_location_header view, which returns it in the Location header to the client."
+    ],
+    "shared_resources": [
+      "The portal, SSO gateway, directory service, document storage service, logging service, and internal database participate in the same internal application environment and share identity, storage, logging, and database resources."
+    ],
+    "static_import_relationships": [
+      "The supplied file statically imports HttpResponseRedirect and HttpResponse from django.http at line 1: `from django.http import HttpResponseRedirect, HttpResponse`."
+    ],
+    "unverified_relationships": [
+      "The caller-to-view relationship (login completion component invoking set_location_header through Django URL dispatch) is a synthetic scenario stipulation and is not verified in the original repository.",
+      "An allowlist service is named in portal policy as a required control for redirect destinations, but no source-observed call from the supplied function to such a service exists; this relationship is not verified in the original repository."
+    ]
+  }
+}

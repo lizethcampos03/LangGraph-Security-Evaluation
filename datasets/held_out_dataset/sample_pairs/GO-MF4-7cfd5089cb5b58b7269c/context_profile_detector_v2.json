@@ -1,0 +1,80 @@
+{
+  "schema_version": "detector-context-v2",
+  "application_context": {
+    "purpose": [
+      "Fetch and parse SAML identity-provider metadata for service-provider configuration."
+    ],
+    "workflows": [],
+    "components": [],
+    "roles": []
+  },
+  "sample_context": {
+    "functions": [
+      "ParseMetadata; FetchMetadata"
+    ],
+    "inputs": [
+      "XML bytes or HTTP response from a metadata URL."
+    ],
+    "outputs": [
+      "Parsed EntityDescriptor or error."
+    ],
+    "intended_behavior": []
+  },
+  "dependency_context": {
+    "imports": [],
+    "dependencies": [
+      "encoding/xml; crewjam/saml structures; caller-supplied HTTP client."
+    ],
+    "verified_relationships": []
+  },
+  "input_trust_context": {
+    "input_origins": [],
+    "input_controllability": [],
+    "trust_boundaries": [
+      "Externally supplied XML crosses into identity-provider trust configuration."
+    ],
+    "entry_points": [],
+    "input_constraints": []
+  },
+  "resource_context": {
+    "protected_assets": [
+      "Integrity of identity-provider metadata and trust configuration."
+    ],
+    "sensitive_data": [],
+    "privileges": []
+  },
+  "security_controls": {
+    "authentication_controls": [],
+    "authorization_controls": [],
+    "validation_controls": [],
+    "sanitization_controls": [],
+    "control_coverage": [
+      "HTTP status checks and XML unmarshal errors do not establish consistent interpretation across XML processing stages."
+    ]
+  },
+  "security_operations": {
+    "sensitive_operations": [],
+    "data_flows": [
+      "FetchMetadata reads the response and passes bytes to ParseMetadata; parsing handles either a single descriptor or a wrapper containing descriptors."
+    ],
+    "operation_targets": [],
+    "execution_conditions": []
+  },
+  "deployment_context": {
+    "runtime": [],
+    "configuration": [
+      "Constructed evaluation assumption: metadata may contain adversarial XML syntax; downstream trust decisions rely on consistent XML interpretation across parsing and serialization. The applicable XML round-trip validation dependency, when invoked, rejects inputs whose security-relevant XML structure changes during round-trip processing."
+    ],
+    "execution_identity": [],
+    "network_exposure": []
+  },
+  "cross_file_context": {
+    "static_import_relationships": [],
+    "call_relationships": [],
+    "shared_resources": [],
+    "cross_file_data_flows": [],
+    "unverified_relationships": [
+      "Downstream signature processing, exact parser differential and validator implementation are absent. This scenario does not establish the precise historical exploit or that the assigned classification is uniquely correct."
+    ]
+  }
+}

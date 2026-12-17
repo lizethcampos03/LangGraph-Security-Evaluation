@@ -1,0 +1,76 @@
+{
+  "schema_version": "detector-context-v2",
+  "application_context": {
+    "purpose": [
+      "NATS account import validation"
+    ],
+    "workflows": [],
+    "components": [],
+    "roles": []
+  },
+  "sample_context": {
+    "functions": [
+      "Import.Validate; Imports.Validate"
+    ],
+    "inputs": [
+      "Import account, token, subject, type and account public key"
+    ],
+    "outputs": [
+      "Validation results containing errors and warnings"
+    ],
+    "intended_behavior": []
+  },
+  "dependency_context": {
+    "imports": [],
+    "dependencies": [
+      "Activation claim decoder and subject containment methods"
+    ],
+    "verified_relationships": []
+  },
+  "input_trust_context": {
+    "input_origins": [],
+    "input_controllability": [],
+    "trust_boundaries": [
+      "Account-controlled import declarations to cross-account authorization"
+    ],
+    "entry_points": [],
+    "input_constraints": []
+  },
+  "resource_context": {
+    "protected_assets": [],
+    "sensitive_data": [],
+    "privileges": []
+  },
+  "security_controls": {
+    "authentication_controls": [],
+    "authorization_controls": [],
+    "validation_controls": [],
+    "sanitization_controls": [],
+    "control_coverage": []
+  },
+  "security_operations": {
+    "sensitive_operations": [],
+    "data_flows": [
+      "Token decoding and claim checks populate validation results; list validation also checks overlapping service subjects."
+    ],
+    "operation_targets": [],
+    "execution_conditions": []
+  },
+  "deployment_context": {
+    "runtime": [],
+    "configuration": [
+      "Constructed evaluation assumption: account administrators can submit import declarations containing malformed nonempty activation tokens or missing account identifiers. The integrating service rejects declarations with validation errors but accepts warnings, and relies on this validator to reject invalid supplied activation claims before activating imports. A malformed token produces a decoding error and no usable claims."
+    ],
+    "execution_identity": [],
+    "network_exposure": []
+  },
+  "cross_file_context": {
+    "static_import_relationships": [],
+    "call_relationships": [],
+    "shared_resources": [],
+    "cross_file_data_flows": [],
+    "unverified_relationships": [
+      "Caller enforcement and decoder behavior are stipulated, not observed. The exact classification of exceptional-condition handling versus authorization remains conditional."
+    ]
+  }
+}

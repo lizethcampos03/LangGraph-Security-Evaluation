@@ -1,0 +1,199 @@
+{
+  "associated_cve_ids": [
+    "CVE-2020-7245"
+  ],
+  "associated_cwe_ids": [
+    "CWE-640"
+  ],
+  "association_warning": "CVE/CWE associations apply to fixing commits, not necessarily this file; code_after is not verified safe.",
+  "change_type": "ModificationType.MODIFY",
+  "collection_schema_version": "1.0",
+  "commit": {
+    "author": "Kevin Chung",
+    "author_date": "2020-01-20T19:22:06+00:00",
+    "author_timezone": 18000,
+    "committer": "GitHub",
+    "committer_date": "2020-01-20T19:22:06+00:00",
+    "committer_timezone": 18000,
+    "dmm_unit_complexity": 0.4864864864864865,
+    "dmm_unit_interfacing": 1,
+    "dmm_unit_size": 0.05405405405405406,
+    "hash": "f660ed1fb769126a2d149c26645bbde457a5c616",
+    "merge": false,
+    "msg": "Strip spaces on registration and have reset password use email address instead of names (#1218)\n\n* Usernames are now properly stripped before being used in registration checks\r\n* Reset password function now uses email addresses instead of user names for tokens\r\n* Prevent MLC users from resetting their password",
+    "num_lines_added": 71,
+    "num_lines_deleted": 33,
+    "parents": "['fe85fdf1e5561e9f04c1c80c72e894dcd7ea3ad7']",
+    "repo_url": "https://github.com/CTFd/CTFd"
+  },
+  "commit_hash": "f660ed1fb769126a2d149c26645bbde457a5c616",
+  "diff_parsed": "{'added': [(19, 'def forgot_password(email):'), (20, '    token = serialize(email)'), (21, '    text = \"\"\"Did you initiate a password reset?  If you didn\\'t initiate this request you can ignore this email.'), (23, 'Click the following link to reset your password:'), (28, '    subject = \"Password Reset Request from {ctf_name}\"'), (29, '    return sendmail(addr=email, text=text, subject=subject)'), (39, '    subject = \"Confirm your account for {ctf_name}\"'), (40, '    return sendmail(addr=addr, text=text, subject=subject)')], 'deleted': [(19, 'def forgot_password(email, team_name):'), (20, '    token = serialize(team_name)'), (21, '    text = \"\"\"Did you initiate a password reset? Click the following link to reset your password:'), (24, ''), (28, ''), (29, '    return sendmail(email, text)'), (39, '    return sendmail(addr, text)')]}",
+  "file_change_metrics": {
+    "complexity": 10,
+    "nloc": null,
+    "num_lines_added": 8,
+    "num_lines_deleted": 7,
+    "token_count": null
+  },
+  "fix_associations": [
+    {
+      "cve_id": "CVE-2020-7245",
+      "extraction_status": "COMPLETED",
+      "hash": "f660ed1fb769126a2d149c26645bbde457a5c616",
+      "rel_type": "NVD_GIT_REPOBASED",
+      "repo_url": "https://github.com/CTFd/CTFd",
+      "score": 122
+    }
+  ],
+  "method_change_count": 4,
+  "paths": {
+    "filename": "__init__.py",
+    "new_path": "CTFd/utils/email/__init__.py",
+    "old_path": "CTFd/utils/email/__init__.py"
+  },
+  "programming_language_label": "Python",
+  "repo_url": "https://github.com/CTFd/CTFd",
+  "repository": {
+    "commits_count": 1710,
+    "date_created": "2015-01-01T05:36:55",
+    "date_last_push": "2026-06-09T21:34:12",
+    "description": "CTFs as you need them",
+    "forks_count": 2693,
+    "homepage": "https://ctfd.io",
+    "owner": "CTFd",
+    "repo_language": "Python",
+    "repo_name": "CTFd/CTFd",
+    "repo_url": "https://github.com/CTFd/CTFd",
+    "stars_count": 6696
+  },
+  "sample_id": "PY-MF4-a73b3d257609c1924e1d",
+  "source_dataset": "MoreFixes v4",
+  "source_file_change_id": "126816338018136",
+  "static_analysis": {
+    "after": {
+      "call_name_candidates": [
+        "format",
+        "get_config",
+        "get_mail_provider",
+        "partition",
+        "safe_format",
+        "sendmail",
+        "serialize",
+        "split",
+        "strip",
+        "url_for"
+      ],
+      "classes": [],
+      "functions": [
+        {
+          "async": false,
+          "line": 9,
+          "name": "sendmail"
+        },
+        {
+          "async": false,
+          "line": 19,
+          "name": "forgot_password"
+        },
+        {
+          "async": false,
+          "line": 32,
+          "name": "verify_email_address"
+        },
+        {
+          "async": false,
+          "line": 43,
+          "name": "user_created_notification"
+        },
+        {
+          "async": false,
+          "line": 53,
+          "name": "check_email_is_whitelisted"
+        }
+      ],
+      "imports": [
+        "CTFd.utils",
+        "CTFd.utils.config",
+        "CTFd.utils.email",
+        "CTFd.utils.formatters",
+        "CTFd.utils.security.signing",
+        "flask"
+      ],
+      "parse_status": "ok"
+    },
+    "before": {
+      "call_name_candidates": [
+        "format",
+        "get_config",
+        "get_mail_provider",
+        "partition",
+        "safe_format",
+        "sendmail",
+        "serialize",
+        "split",
+        "strip",
+        "url_for"
+      ],
+      "classes": [],
+      "functions": [
+        {
+          "async": false,
+          "line": 9,
+          "name": "sendmail"
+        },
+        {
+          "async": false,
+          "line": 19,
+          "name": "forgot_password"
+        },
+        {
+          "async": false,
+          "line": 32,
+          "name": "verify_email_address"
+        },
+        {
+          "async": false,
+          "line": 42,
+          "name": "user_created_notification"
+        },
+        {
+          "async": false,
+          "line": 52,
+          "name": "check_email_is_whitelisted"
+        }
+      ],
+      "imports": [
+        "CTFd.utils",
+        "CTFd.utils.config",
+        "CTFd.utils.email",
+        "CTFd.utils.formatters",
+        "CTFd.utils.security.signing",
+        "flask"
+      ],
+      "parse_status": "ok"
+    }
+  },
+  "validation": {
+    "file_level_cwe_ground_truth": "not_established",
+    "security_status": "unknown",
+    "status": "unvalidated",
+    "vulnerability_status": "unknown"
+  },
+  "versions": {
+    "code_after": {
+      "present": true,
+      "sha256": "31db42505a0685f24a2dfd01f527b669412dc443d9b93e2853328010aad0717e",
+      "utf8_bytes": 2167
+    },
+    "code_before": {
+      "present": true,
+      "sha256": "a16b85f8fce49b77f4ead3a921617665ea88b924b5097e8382f108b386ec5b5e",
+      "utf8_bytes": 1959
+    },
+    "diff": {
+      "present": true,
+      "sha256": "543eb6415b999fa61b80123ba9678691dc9a95c7dfbb77ee8d791245b4adf539",
+      "utf8_bytes": 1153
+    }
+  }
+}

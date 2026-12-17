@@ -1,0 +1,76 @@
+{
+  "schema_version": "detector-context-v2",
+  "application_context": {
+    "purpose": [
+      "Go wrapper for native GPGME data buffers"
+    ],
+    "workflows": [],
+    "components": [],
+    "roles": []
+  },
+  "sample_context": {
+    "functions": [
+      "newData; Close; Read; Write; Seek; Name"
+    ],
+    "inputs": [
+      "Native handle, byte slices and offsets"
+    ],
+    "outputs": [
+      "Native operation results and released resources"
+    ],
+    "intended_behavior": []
+  },
+  "dependency_context": {
+    "imports": [],
+    "dependencies": [
+      "cgo, GPGME and Go runtime finalizers"
+    ],
+    "verified_relationships": []
+  },
+  "input_trust_context": {
+    "input_origins": [],
+    "input_controllability": [],
+    "trust_boundaries": [
+      "Go object lifetime to native resource lifetime"
+    ],
+    "entry_points": [],
+    "input_constraints": []
+  },
+  "resource_context": {
+    "protected_assets": [],
+    "sensitive_data": [],
+    "privileges": []
+  },
+  "security_controls": {
+    "authentication_controls": [],
+    "authorization_controls": [],
+    "validation_controls": [],
+    "sanitization_controls": [],
+    "control_coverage": []
+  },
+  "security_operations": {
+    "sensitive_operations": [],
+    "data_flows": [
+      "newData registers Close as a finalizer; Close releases the native handle; operations pass the handle into native functions."
+    ],
+    "operation_targets": [],
+    "execution_conditions": []
+  },
+  "deployment_context": {
+    "runtime": [],
+    "configuration": [
+      "Constructed evaluation assumption: a non-callback-backed Data instance is used for a final operation with a valid nonempty buffer where the caller retains no later live reference. Garbage collection and finalizer execution may overlap native execution. The native handle must remain allocated until the call and any immediate copying of its result finish. Passing the handle value does not itself keep its Go owner live; runtime.KeepAlive preserves reachability through its call site. No explicit concurrent Close occurs."
+    ],
+    "execution_identity": [],
+    "network_exposure": []
+  },
+  "cross_file_context": {
+    "static_import_relationships": [],
+    "call_relationships": [],
+    "shared_resources": [],
+    "cross_file_data_flows": [],
+    "unverified_relationships": [
+      "Actual scheduling is nondeterministic; callback-backed objects may have additional roots. No runtime reproduction or native library audit was performed."
+    ]
+  }
+}

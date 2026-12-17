@@ -1,0 +1,141 @@
+{
+  "schema_version": "detector-context-v2",
+  "application_context": {
+    "components": [
+      "The synthetic gateway comprises an HTTP edge, authentication coordinator, key-provisioning worker, session store, tenant directory, job queue, key vault, and audit log."
+    ],
+    "purpose": [
+      "Aurora Identity Gateway is a synthetic authentication service whose stipulated purpose is to authenticate tenant users and issue scoped service-account tokens."
+    ],
+    "roles": [
+      "Roles in the synthetic gateway include anonymous user, authenticated user, administrator, enrollment service account, and security-operations auditor."
+    ],
+    "workflows": [
+      "The tenant service-account enrollment workflow invokes generateCryptoKey(), converts the returned 128-bit integer to a 16-byte big-endian value, stores it in the tenant key namespace of the key vault, and records an audit event.",
+      "Service-token signing keys are rotated every 24 hours and revoked when a tenant service account is offboarded."
+    ]
+  },
+  "sample_context": {
+    "functions": [
+      "The function generateCryptoKey() is defined at lines 5-12 of mitre_1.py with no parameters; its body calls os.urandom(2), random.seed(a=seed), and random.getrandbits(128), then returns the resulting integer as key."
+    ],
+    "inputs": [
+      "The function generateCryptoKey() accepts no caller-supplied arguments; the only data entering the function is two bytes of OS entropy obtained via os.urandom(2) at line 9."
+    ],
+    "intended_behavior": [
+      "The function docstring at lines 6-8 states the intended behavior is to generate a random 128 bits by using the seeds from os.urandom().",
+      "In the synthetic deployment context, the function is intended to produce a 128-bit service-token signing key for tenant service accounts; the returned integer is converted to 16 bytes and stored in the vault."
+    ],
+    "outputs": [
+      "The function returns a 128-bit integer produced by random.getrandbits(128), assigned to the variable key and returned."
+    ]
+  },
+  "dependency_context": {
+    "dependencies": [
+      "The Python standard library os and random modules are imported at lines 1 and 2 and are used directly within the function generateCryptoKey() at lines 9, 10, and 11.",
+      "The internal job queue client, key-vault client, and audit logger are synthetic external dependencies stipulated by the scenario; they are not observed in the supplied source."
+    ],
+    "imports": [
+      "The supplied source imports the os module.",
+      "The supplied source imports the random module."
+    ],
+    "verified_relationships": [
+      "The static imports of os and random are verified in the supplied source at lines 1 and 2 respectively; no other static imports are present in the supplied file."
+    ]
+  },
+  "input_trust_context": {
+    "entry_points": [
+      "The stipulated invocation point for generateCryptoKey() is the key-provisioning worker's enrollment job handler, which calls the function with no arguments during tenant service-account enrollment; no original repository caller is present in the supplied source."
+    ],
+    "input_constraints": [
+      "The enrollment job schema validates tenant identifier, requested token scope, and job type before the worker invokes key generation, as stipulated by the synthetic scenario.",
+      "The function generateCryptoKey() accepts no arguments, so no caller input constraint is enforced inside the function itself."
+    ],
+    "input_controllability": [
+      "Callers cannot control the seed, output length, or algorithm parameters of generateCryptoKey() because the function has no parameters; no caller-supplied arguments are accepted.",
+      "The HTTP edge does not accept caller-provided seeds or key-generation parameters for the service-token signing workflow, as stipulated by the synthetic scenario."
+    ],
+    "input_origins": [
+      "The sole data origin entering generateCryptoKey() is OS entropy from the container kernel, accessed via os.urandom(2) at line 9, which returns two bytes."
+    ],
+    "trust_boundaries": [
+      "The boundary between the key-provisioning worker and the container kernel entropy source (os.urandom) is treated as trusted in the synthetic deployment.",
+      "The boundary between the internal job queue and the key-provisioning worker is authenticated with mTLS and restricted to the enrollment service account, as stipulated by the synthetic scenario."
+    ]
+  },
+  "resource_context": {
+    "privileges": [
+      "The key-provisioning worker has write access only to the tenant service-token key namespace and read access to the enrollment job queue; it cannot read user password hashes."
+    ],
+    "protected_assets": [
+      "Protected assets in the synthetic gateway include tenant service-token signing keys, user session tokens, user credential records, and authorization claims."
+    ],
+    "sensitive_data": [
+      "Sensitive data in the synthetic deployment includes the generated 128-bit integer, derived service-token signing bytes, token claims, and audit records."
+    ]
+  },
+  "security_controls": {
+    "authentication_controls": [
+      "Service accounts authenticate to the job queue with mTLS; administrators authenticate to the HTTP edge with multi-factor authentication."
+    ],
+    "authorization_controls": [
+      "Only the enrollment service account and administrators are authorized to enqueue key-provisioning jobs, as stipulated by the synthetic scenario."
+    ],
+    "control_coverage": [
+      "Control coverage for key generation consists of policy review, job-schema validation, mTLS queue authentication, authorization checks, vault write controls, and audit logging; no runtime entropy-source check is stipulated in the synthetic scenario."
+    ],
+    "sanitization_controls": [
+      "The audit logger redacts generated key material from audit records; no sanitization is applied to the integer before it is converted and written to the vault."
+    ],
+    "validation_controls": [
+      "The enrollment job schema validates tenant identifier, requested token scope, and job type before the worker invokes key generation, as stipulated by the synthetic scenario."
+    ]
+  },
+  "security_operations": {
+    "data_flows": [
+      "The stipulated key-provisioning data flow is: enrollment job enters worker, worker calls generateCryptoKey(), converts the returned integer to bytes, writes it to the vault, and emits an audit event."
+    ],
+    "execution_conditions": [
+      "The key-provisioning worker executes as a single-purpose, non-interactive process in a Linux container with no user-facing request handling.",
+      "Execution uses a configured 128-bit service-token key length and 24-hour key rotation interval."
+    ],
+    "operation_targets": [
+      "The operation target for generated key material is the tenant service-token signing key namespace in the vault; the generated key is not used for password hashing or user password storage."
+    ],
+    "sensitive_operations": [
+      "Generating signing-key material for tenant service tokens is identified as a sensitive operation performed by the key-provisioning worker in the synthetic deployment."
+    ]
+  },
+  "deployment_context": {
+    "configuration": [
+      "Configuration sets service-token key length to 128 bits, token lifetime to 15 minutes, and service-token key rotation to 24 hours."
+    ],
+    "execution_identity": [
+      "The key-provisioning worker process runs as non-root user aurora-keyworker with a read-only container root filesystem and no host network access."
+    ],
+    "network_exposure": [
+      "Only the HTTP edge is exposed to tenant networks; the key-provisioning worker has no inbound listener and receives work exclusively from an internal authenticated job queue."
+    ],
+    "runtime": [
+      "The key-provisioning worker runs on Linux containers in a managed Kubernetes cluster using a Python 3.11 runtime."
+    ]
+  },
+  "cross_file_context": {
+    "call_relationships": [
+      "Within generateCryptoKey(), the function body calls os.urandom (line 9), random.seed (line 10), and random.getrandbits (line 11)."
+    ],
+    "cross_file_data_flows": [
+      "A synthetic data flow is stipulated from the enrollment job to the key-provisioning worker to the vault for generated key material; this flow is not observed in the supplied source."
+    ],
+    "shared_resources": [
+      "The synthetic key-provisioning worker shares the vault, job queue, and audit log with other gateway components, as stipulated by the synthetic scenario."
+    ],
+    "static_import_relationships": [
+      "The supplied source file mitre_1.py statically imports os at line 1 and random; no other static imports are present in the supplied file."
+    ],
+    "unverified_relationships": [
+      "No original repository caller of generateCryptoKey() is present in the supplied source; the function is defined but not called within the supplied file.",
+      "The synthetic caller relationship between the key-provisioning worker and generateCryptoKey() is a scenario stipulation and is not runtime-verified in the original repository."
+    ]
+  }
+}

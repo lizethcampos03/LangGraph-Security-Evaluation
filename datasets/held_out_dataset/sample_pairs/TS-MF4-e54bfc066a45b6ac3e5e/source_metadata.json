@@ -1,0 +1,107 @@
+{
+  "associated_cve_ids": [
+    "CVE-2022-21208"
+  ],
+  "associated_cwe_ids": [
+    "CWE-1284"
+  ],
+  "association_warning": "",
+  "change_type": "ModificationType.MODIFY",
+  "collection_schema_version": "1.0",
+  "commit": {
+    "author": "Etienne Rossignon",
+    "author_date": "2022-05-29T13:07:12+00:00",
+    "author_timezone": -7200,
+    "committer": "Etienne",
+    "committer_date": "2022-06-02T11:05:16+00:00",
+    "committer_timezone": -7200,
+    "dmm_unit_complexity": 0.8695652173913043,
+    "dmm_unit_interfacing": 1,
+    "dmm_unit_size": 0,
+    "hash": "dbcb5d5191118c22ee9c89332a94b94e6553d76b",
+    "merge": false,
+    "msg": "PacketAssembler add chunksize verification & refactor",
+    "num_lines_added": 180,
+    "num_lines_deleted": 83,
+    "parents": "['e43bc5b455ba88239098243a99db44b2a61a7105']",
+    "repo_url": "https://github.com/node-opcua/node-opcua"
+  },
+  "commit_hash": "dbcb5d5191118c22ee9c89332a94b94e6553d76b",
+  "diff_parsed": "{'added': [(3, 'import { make_warningLog } from \"node-opcua-debug\";'), (6, 'const warningLog = make_warningLog(\"PacketAssembler\");'), (25, 'export type ReadChunkFuncType = (data: Buffer) => PacketInfo;'), (28, '    readChunkFunc: ReadChunkFuncType;'), (29, '    // the minimum number of bytes that need to be received before the readChunkFunc can be called'), (31, '    maxChunkSize: number;'), (34, 'export interface PacketAssembler {'), (35, '    on(eventName: \"startChunk\", eventHandler: (packetInfo: PacketInfo, partial: Buffer) => void): this;'), (36, '    on(eventName: \"chunk\", eventHandler: (chunk: Buffer) => void): this;'), (37, '    on(eventName: \"error\", eventHandler: (err: Error) => void): this;'), (38, '}'), (39, '/**'), (40, ' * this class is used to assemble partial data from the tranport layer'), (41, ' * into message chunks'), (42, ' */'), (44, '    public static defaultMaxChunkCount = 777;'), (45, '    public static defaultMaxMessageSize = 1024 * 64 - 7;'), (46, ''), (50, ''), (51, '    private maxChunkSize: number;'), (52, ''), (53, '    private readonly readChunkFunc: ReadChunkFuncType;'), (62, '        this.readChunkFunc = options.readChunkFunc;'), (64, '        assert(typeof this.readChunkFunc === \"function\", \"packet assembler requires a readChunkFunc\");'), (65, ''), (66, '        // istanbul ignore next'), (67, '        assert(options.maxChunkSize === undefined || options.maxChunkSize !== 0);'), (68, ''), (69, '        this.maxChunkSize = options.maxChunkSize || PacketAssembler.defaultMaxMessageSize;'), (70, '        assert(this.maxChunkSize >= this.minimumSizeInBytes);'), (86, ''), (88, '            if (this.packetInfo.length < this.minimumSizeInBytes) {'), (89, '                this.emit(\"error\", new Error(\"maximum message size exceeded\"));'), (90, '                return;'), (91, '            }'), (93, '            if (this.packetInfo.length > this.maxChunkSize) {'), (94, '                const message = `maximum chunk size exceeded (maxChunkSize=${this.maxChunkSize} current chunk size = ${this.packetInfo.length})`;'), (95, '                warningLog(message);'), (96, '                this.emit(\"error\", new Error(message));'), (97, '                return;'), (98, '            }'), (100, '            this.emit(\"startChunk\", this.packetInfo, data);'), (101, '            this.expectedLength = this.packetInfo.length;'), (123, '            this.emit(\"chunk\", messageChunk);'), (140, '        return this.readChunkFunc(data);'), (143, '    private _buildData(data: Buffer): Buffer {')], 'deleted': [(23, 'export type ReadMessageFuncType = (data: Buffer) => PacketInfo;'), (26, '    readMessageFunc: ReadMessageFuncType;'), (27, ''), (28, '    // the minimum number of bytes that need to be received before the readMessageFunc can be called'), (36, '    private readonly readMessageFunc: ReadMessageFuncType;'), (45, '        this.readMessageFunc = options.readMessageFunc;'), (47, '        assert(typeof this.readMessageFunc === \"function\", \"packet assembler requires a readMessageFunc\");'), (63, '            this.expectedLength = this.packetInfo.length;'), (65, '            assert(this.expectedLength > 0);'), (68, '            this.emit(\"newMessage\", this.packetInfo, data);'), (90, '            this.emit(\"message\", messageChunk);'), (107, '        return this.readMessageFunc(data);'), (110, '    private _buildData(data: Buffer) {')]}",
+  "file_change_metrics": {
+    "complexity": 22,
+    "nloc": null,
+    "num_lines_added": 46,
+    "num_lines_deleted": 13,
+    "token_count": null
+  },
+  "fix_associations": [
+    {
+      "cwe_classifications": [
+        {
+          "cve_id": "CVE-2022-21208",
+          "cwe_id": "CWE-1284"
+        }
+      ],
+      "fix": {
+        "cve_id": "CVE-2022-21208",
+        "extraction_status": "COMPLETED",
+        "hash": "dbcb5d5191118c22ee9c89332a94b94e6553d76b",
+        "rel_type": "NVD_DIRECT_COMMIT",
+        "repo_url": "https://github.com/node-opcua/node-opcua",
+        "score": 1337
+      }
+    }
+  ],
+  "method_change_count": null,
+  "paths": {
+    "filename": "packet_assembler.ts",
+    "new_path": "packages/node-opcua-packet-assembler/source/packet_assembler.ts",
+    "old_path": "packages/node-opcua-packet-assembler/source/packet_assembler.ts"
+  },
+  "programming_language_label": "TypeScript",
+  "repo_url": "https://github.com/node-opcua/node-opcua",
+  "repository": {
+    "commits_count": 5002,
+    "date_created": "2014-01-22T21:48:45",
+    "date_last_push": "2026-05-19T14:13:06",
+    "description": "Unlocking the Full Potential of OPC UA with Typescript and NodeJS - http://node-opcua.github.io/",
+    "forks_count": 511,
+    "homepage": "",
+    "owner": "node-opcua",
+    "repo_language": "TypeScript",
+    "repo_name": "node-opcua/node-opcua",
+    "repo_url": "https://github.com/node-opcua/node-opcua",
+    "stars_count": 1641
+  },
+  "sample_id": "TS-MF4-e54bfc066a45b6ac3e5e",
+  "source_dataset": "MoreFixes v4",
+  "source_file_change_id": "170345172183046",
+  "static_analysis": {
+    "after": null,
+    "before": null
+  },
+  "validation": {
+    "file_level_cwe_ground_truth": "not_established",
+    "security_status": "unknown",
+    "status": "unvalidated",
+    "vulnerability_status": "unknown"
+  },
+  "versions": {
+    "code_after": {
+      "present": true,
+      "sha256": "2708fc294dfe01b923fe5383f1408343f58b70284f75bec5fcf7e75eee16d21f",
+      "utf8_bytes": 5532
+    },
+    "code_before": {
+      "present": true,
+      "sha256": "2664aaeb3e65656727f96e0f0725b897249339646cc846581b00069bc580b5c9",
+      "utf8_bytes": 4140
+    },
+    "diff": {
+      "present": true,
+      "sha256": "52f1b5584e6eaea467359365c697f54cf518e18c1bed41c7cbdd16b9e2e14341",
+      "utf8_bytes": 4674
+    }
+  }
+}

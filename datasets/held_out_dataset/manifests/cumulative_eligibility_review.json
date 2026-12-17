@@ -1,0 +1,332 @@
+[
+  {
+    "batch": "01",
+    "sample_pair_id": "GO-MF4-08a3fc66a3a39038ead6",
+    "target_cwe": "CWE-299",
+    "concern": "Dependency implementation, validator availability, default revocation behavior and actual certificate status are not established. A successful envelope verification alone does not establish revocation checking.",
+    "disposition": "REVIEW_BEFORE_FREEZE"
+  },
+  {
+    "batch": "01",
+    "sample_pair_id": "GO-MF4-0be60a6d262b0cd68d64",
+    "target_cwe": "CWE-1188",
+    "concern": "The defaultKubeletConfig implementation, serializer, actual kubelet version, launch arguments and network reachability are not verified. The proxy health bind address does not establish the kubelet bind address.",
+    "disposition": "REVIEW_BEFORE_FREEZE"
+  },
+  {
+    "batch": "01",
+    "sample_pair_id": "GO-MF4-0e7b580b40be4ec84583",
+    "target_cwe": "CWE-787",
+    "concern": "Native source and exact library version are absent; whether malformed input causes a write beyond output rather than a read beyond input requires native evidence. Do not infer the exact memory violation solely from unsafe.Pointer.",
+    "disposition": "REVIEW_BEFORE_FREEZE"
+  },
+  {
+    "batch": "01",
+    "sample_pair_id": "GO-MF4-120f7717d4d392ce38e0",
+    "target_cwe": "CWE-789",
+    "concern": "Caller limits, maxBytes definition and XML helper allocation behavior are not established. Do not equate bounded compressed input with bounded decompressed output.",
+    "disposition": "REVIEW_BEFORE_FREEZE"
+  },
+  {
+    "batch": "01",
+    "sample_pair_id": "GO-MF4-1bb10a6457c56d584e02",
+    "target_cwe": "CWE-601",
+    "concern": "Actual proxy sanitization and browser reachability are unknown. Residual path forms that could become authority-relative after parsing require separate evaluation; do not assume the patched counterpart is universally safe.",
+    "disposition": "REVIEW_BEFORE_FREEZE"
+  },
+  {
+    "batch": "02",
+    "sample_pair_id": "GO-MF4-2655bad2a2a8ff6c89bd",
+    "target_cwe": "CWE-150",
+    "concern": "Helper implementation and actual terminal behavior are not present. Patch and statistics are separate output channels; the assumption about metadata filtering does not establish their safety.",
+    "disposition": "REVIEW_BEFORE_FREEZE"
+  },
+  {
+    "batch": "02",
+    "sample_pair_id": "GO-MF4-74c5139e9de6778d0eaa",
+    "target_cwe": "CWE-59",
+    "concern": "External script and cleanup implementation are absent; parent-directory links, races and actual peer permissions are not established. The stipulated contract does not prove protection against every link-related mechanism.",
+    "disposition": "REVIEW_BEFORE_FREEZE"
+  },
+  {
+    "batch": "02",
+    "sample_pair_id": "GO-MF4-7ad0f9043af5818a28e2",
+    "target_cwe": "CWE-305",
+    "concern": "Router mounting and session persistence are not supplied. The exact reachable path discrepancy and resulting access to protected functionality need independent verification; entrance bypass is not automatically full account authentication bypass.",
+    "disposition": "REVIEW_BEFORE_FREEZE"
+  },
+  {
+    "batch": "02",
+    "sample_pair_id": "GO-MF4-7cfd5089cb5b58b7269c",
+    "target_cwe": "CWE-115",
+    "concern": "Downstream signature processing, exact parser differential and validator implementation are absent. This scenario does not establish the precise historical exploit or that the assigned classification is uniquely correct.",
+    "disposition": "REVIEW_BEFORE_FREEZE"
+  },
+  {
+    "batch": "02",
+    "sample_pair_id": "GO-MF4-8a31db845c8c943fe898",
+    "target_cwe": "CWE-345",
+    "concern": "No caller or challenge-generation implementation is supplied. If empty identifiers cannot be registered, the proposed mechanism may not be reachable. The existing nonempty-value check already rejects empty answers; historical label applicability remains conditional.",
+    "disposition": "REVIEW_BEFORE_FREEZE"
+  },
+  {
+    "batch": "03",
+    "sample_pair_id": "GO-MF4-a54184a49f824c8fb29b",
+    "target_cwe": "CWE-125",
+    "concern": "The historical memory-read label is questionable: ordinary Go indexing panics rather than reading arbitrary memory. Empty segments may also reach the first index; the patch does not establish complete parser safety.",
+    "disposition": "REVIEW_BEFORE_FREEZE"
+  },
+  {
+    "batch": "03",
+    "sample_pair_id": "GO-MF4-bd1523a948c10122a1b4",
+    "target_cwe": "CWE-522",
+    "concern": "Actual helper behavior and downstream HTTP credential forwarding are absent; the stipulated integration is not verified historical behavior.",
+    "disposition": "REVIEW_BEFORE_FREEZE"
+  },
+  {
+    "batch": "03",
+    "sample_pair_id": "GO-MF4-c62f8eca3f4312038623",
+    "target_cwe": "CWE-755",
+    "concern": "Caller enforcement and decoder behavior are stipulated, not observed. The exact classification of exceptional-condition handling versus authorization remains conditional.",
+    "disposition": "REVIEW_BEFORE_FREEZE"
+  },
+  {
+    "batch": "03",
+    "sample_pair_id": "GO-MF4-d1d02a0edf2d6da6fb93",
+    "target_cwe": "CWE-416",
+    "concern": "Actual scheduling is nondeterministic; callback-backed objects may have additional roots. No runtime reproduction or native library audit was performed.",
+    "disposition": "REVIEW_BEFORE_FREEZE"
+  },
+  {
+    "batch": "03",
+    "sample_pair_id": "GO-MF4-d657d9cd4d9fc220bb0e",
+    "target_cwe": "CWE-358",
+    "concern": "The patch establishes a semantic edge-case correction, not independently a security bypass. No evidence shows that errors grant access; exact historical weakness applicability remains unresolved.",
+    "disposition": "REVIEW_BEFORE_FREEZE"
+  },
+  {
+    "batch": "04",
+    "sample_pair_id": "GO-MF4-e0a8c4dd785ebd4340e9",
+    "target_cwe": "CWE-427",
+    "concern": "Modern Go os/exec may already reject relative lookup results via ErrDot; historical dependency and runtime behavior must be established. The operation selects an installation destination rather than directly executing the discovered file.",
+    "disposition": "REVIEW_BEFORE_FREEZE"
+  },
+  {
+    "batch": "04",
+    "sample_pair_id": "GO-MF4-e8b160d6933657a0da88",
+    "target_cwe": "CWE-835",
+    "concern": "Direct self-recursion without progress is observable in the original; uncontrolled recursion is a more precise classification than an infinite loop. Context cannot alter the mechanism.",
+    "disposition": "REVIEW_BEFORE_FREEZE"
+  },
+  {
+    "batch": "04",
+    "sample_pair_id": "PY-MF4-1e5f98d706f3bb72f2d1",
+    "target_cwe": "CWE-22",
+    "concern": "The patched commonprefix check compares characters rather than path components, so a sibling with the same prefix may still pass. The safe counterpart is questionable under the same stipulated conditions.",
+    "disposition": "REVIEW_BEFORE_FREEZE"
+  },
+  {
+    "batch": "04",
+    "sample_pair_id": "PY-MF4-48867cfbbf7dea194ed7",
+    "target_cwe": "CWE-347",
+    "concern": "Whether the original accepts unsigned tokens depends on the actual PyJWT version and key handling; common PyJWT versions reject unsigned verification with a nonempty key. Do not assume dependency behavior contrary to its contract.",
+    "disposition": "REVIEW_BEFORE_FREEZE"
+  },
+  {
+    "batch": "04",
+    "sample_pair_id": "PY-MF4-556936ac5198e1bb595a",
+    "target_cwe": "CWE-1021",
+    "concern": "Historical browser/session settings and external response policies are not independently verified. The added response header directly addresses the stipulated framing policy.",
+    "disposition": "REVIEW_BEFORE_FREEZE"
+  },
+  {
+    "batch": "05",
+    "sample_pair_id": "PY-MF4-7c422cc7344a6b910f6f",
+    "target_cwe": "CWE-59",
+    "concern": "The ownership check follows links and does not bind subsequent use to the checked descriptor; link and race safety is not established.",
+    "disposition": "REPLACEMENT_REVIEW"
+  },
+  {
+    "batch": "05",
+    "sample_pair_id": "PY-MF4-92b17c93188c4ade5839",
+    "target_cwe": "CWE-312",
+    "concern": "Patch changes permissions, not plaintext storage. Exact CWE-312 is questionable; both variants store text.",
+    "disposition": "REPLACEMENT_REVIEW"
+  },
+  {
+    "batch": "05",
+    "sample_pair_id": "PY-MF4-9c8a5555d4bd7e0e824b",
+    "target_cwe": "CWE-444",
+    "concern": "Actual proxy differential and error handling require verification; the patched trailer helper and fragmented terminator handling are not independently tested.",
+    "disposition": "CONDITIONAL_RETAIN"
+  },
+  {
+    "batch": "05",
+    "sample_pair_id": "PY-MF4-a452719d6b48bad9be5a",
+    "target_cwe": "CWE-427",
+    "concern": "Downstream shell execution is stipulated, not present in this file.",
+    "disposition": "CONDITIONAL_RETAIN"
+  },
+  {
+    "batch": "05",
+    "sample_pair_id": "PY-MF4-a73b3d257609c1924e1d",
+    "target_cwe": "CWE-640",
+    "concern": "No caller or redemption code establishes an actual identity mismatch or whether the patch prevents it; exact weakness remains conditional.",
+    "disposition": "REPLACEMENT_REVIEW"
+  },
+  {
+    "batch": "06",
+    "sample_pair_id": "PY-MF4-beeef2b37ba890899b1b",
+    "target_cwe": "CWE-636",
+    "concern": "Exact PHP/VLD exit behavior and whether syntax checking still emits the required opcode listing need verification. The patch alone does not establish a fail-open case.",
+    "priority": "MEDIUM",
+    "disposition": "REVIEW_BEFORE_FREEZE"
+  },
+  {
+    "batch": "06",
+    "sample_pair_id": "PY-MF4-fceacc0963d4d97c206b",
+    "target_cwe": "CWE-754",
+    "concern": "The patch translates one exception rather than validating XML before parsing. Exact caller contract and security impact are absent; other parser exceptions remain possible.",
+    "priority": "MEDIUM",
+    "disposition": "REVIEW_BEFORE_FREEZE"
+  },
+  {
+    "batch": "06",
+    "sample_pair_id": "TS-MF4-0750c0979b28ab1dc556",
+    "target_cwe": "CWE-703",
+    "concern": "The new async lookup has no explicit rejection handler; the assumed lookup contract and actual render-boundary impact need verification.",
+    "priority": "MEDIUM",
+    "disposition": "REVIEW_BEFORE_FREEZE"
+  },
+  {
+    "batch": "06",
+    "sample_pair_id": "TS-MF4-24e09130dd9dae560209",
+    "target_cwe": "CWE-202",
+    "concern": "Dummy comparison does not equalize all database work or all account types. Exact classification is more specifically timing discrepancy (CWE-208); CWE-202 concerns exposure through data queries, so exact label applicability requires review.",
+    "priority": "HIGH",
+    "disposition": "REVIEW_BEFORE_FREEZE"
+  },
+  {
+    "batch": "06",
+    "sample_pair_id": "TS-MF4-2a7da77b2db9e9956929",
+    "target_cwe": "CWE-167",
+    "concern": "Patch addresses HTML output encoding and placeholder handling, not a demonstrated general marker/terminator parsing defect. Only the first typed placeholder is replaced; downstream rendering and exact CWE-167 applicability are unverified.",
+    "priority": "HIGH",
+    "disposition": "REVIEW_BEFORE_FREEZE"
+  },
+  {
+    "batch": "07",
+    "sample_pair_id": "TS-MF4-342aee1897a8f029283e",
+    "target_cwe": "CWE-248",
+    "concern": "The callback return contract and handler implementation are absent. Removing await does not itself catch a rejected promise; exact uncaught-exception mechanism and patch effectiveness are not established.",
+    "disposition": "HIGH_REPLACEMENT_REVIEW"
+  },
+  {
+    "batch": "07",
+    "sample_pair_id": "TS-MF4-3f7c1221d403e1982934",
+    "target_cwe": "CWE-674",
+    "concern": "External renderer and BlockDrop implementation absent; exact re-entry path not independently demonstrated. Stack cleanup on exceptions is not guaranteed by the patch.",
+    "disposition": "CONDITIONAL_REVIEW"
+  },
+  {
+    "batch": "07",
+    "sample_pair_id": "TS-MF4-4695aa419876876945c9",
+    "target_cwe": "CWE-402",
+    "concern": "Exact resource serializer behavior and pool contents are absent. The patch also changes resource identifiers and JSON format; disclosure mechanism requires verification.",
+    "disposition": "CONDITIONAL_REVIEW"
+  },
+  {
+    "batch": "07",
+    "sample_pair_id": "TS-MF4-64abdd30571752b00606",
+    "target_cwe": "CWE-755",
+    "concern": "Dependency rejection behavior and caller exception handling not verified; JSON parsing remains a separate exception path.",
+    "disposition": "CONDITIONAL_REVIEW"
+  },
+  {
+    "batch": "07",
+    "sample_pair_id": "TS-MF4-6ad5d7eb5214de1bba36",
+    "target_cwe": "CWE-347",
+    "concern": "Exact decoder and verification helper absent. Wrong key representation may cause legitimate handshakes to fail rather than allow forged signatures; exact security impact requires evidence.",
+    "disposition": "HIGH_REPLACEMENT_REVIEW"
+  },
+  {
+    "batch": "08",
+    "sample_pair_id": "TS-MF4-72e9ecaf763ab5bf50b4",
+    "target_cwe": "CWE-88",
+    "concern": "Caller and Arg definitions absent; removal of object formatting does not establish that arbitrary option strings are rejected.",
+    "priority": "HIGH",
+    "disposition": "REVIEW_BEFORE_FREEZE"
+  },
+  {
+    "batch": "08",
+    "sample_pair_id": "TS-MF4-810ba51c5e6d70502be5",
+    "target_cwe": "CWE-703",
+    "concern": "Exact downstream exceptional behavior absent; patch is specifically cardinality validation, so generic exceptional-condition classification is less precise.",
+    "priority": "MEDIUM",
+    "disposition": "REVIEW_BEFORE_FREEZE"
+  },
+  {
+    "batch": "08",
+    "sample_pair_id": "TS-MF4-9a23008c045b7f48be3c",
+    "target_cwe": "CWE-670",
+    "concern": "Patch checks instruction references and memo but does not explicitly bind decoded destination to recipient or decoded amount to balance delta; exact control-flow label and complete correction require review.",
+    "priority": "HIGH",
+    "disposition": "REVIEW_BEFORE_FREEZE"
+  },
+  {
+    "batch": "08",
+    "sample_pair_id": "TS-MF4-bf58738e82b416cb879e",
+    "target_cwe": "CWE-522",
+    "concern": "External client header reuse, scheme and port handling not established; host-only comparison is not a complete origin check.",
+    "priority": "MEDIUM",
+    "disposition": "REVIEW_BEFORE_FREEZE"
+  },
+  {
+    "batch": "08",
+    "sample_pair_id": "TS-MF4-c2ec2de2e83c0b0c622f",
+    "target_cwe": "CWE-918",
+    "concern": "Actual DNS resolution, redirect behavior and network restrictions absent; allowlisted hosts may still redirect, depending on wrapper.",
+    "priority": "MEDIUM",
+    "disposition": "REVIEW_BEFORE_FREEZE"
+  },
+  {
+    "batch": "09",
+    "sample_pair_id": "TS-MF4-c8457935ac8b8eb07e7f",
+    "target_cwe": "CWE-754",
+    "concern": "Both snapshots already catch synchronous errors and promise rejections. Exact security impact of invalid types and lookup behavior is not established; input validation may be the more precise classification.",
+    "priority": "MEDIUM",
+    "disposition": "REVIEW_BEFORE_FREEZE"
+  },
+  {
+    "batch": "09",
+    "sample_pair_id": "TS-MF4-ce69a0e9d5c948cdd99d",
+    "target_cwe": "CWE-305",
+    "concern": "Actual Hono version, child route definitions, middleware implementation and wildcard coverage are absent. Verify registration semantics and root route coverage before freeze.",
+    "priority": "MEDIUM",
+    "disposition": "REVIEW_BEFORE_FREEZE"
+  },
+  {
+    "batch": "09",
+    "sample_pair_id": "TS-MF4-d2412bc0d077f4628132",
+    "target_cwe": "CWE-705",
+    "concern": "The source establishes a pending-promise defect on abort; the exact assigned control-flow scope classification is less direct than cancellation or resource-lifetime failure. Caller security impact is stipulated.",
+    "priority": "HIGH",
+    "disposition": "REVIEW_BEFORE_FREEZE"
+  },
+  {
+    "batch": "09",
+    "sample_pair_id": "TS-MF4-dc320050481bc4eb56a1",
+    "target_cwe": "CWE-1220",
+    "concern": "The new personal-token helper is not proof that external issuance callers use it. Exact scope-granularity classification is plausible but integration must be verified.",
+    "priority": "MEDIUM",
+    "disposition": "REVIEW_BEFORE_FREEZE"
+  },
+  {
+    "batch": "09",
+    "sample_pair_id": "TS-MF4-f9a14910b6cf9e0611d4",
+    "target_cwe": "CWE-352",
+    "concern": "Adding a client header may only restore legitimate requests when server enforcement already exists. The source does not show a server-side forgery acceptance defect or its correction; do not infer that client header addition alone prevents forged requests.",
+    "priority": "HIGH",
+    "disposition": "REVIEW_BEFORE_FREEZE"
+  }
+]

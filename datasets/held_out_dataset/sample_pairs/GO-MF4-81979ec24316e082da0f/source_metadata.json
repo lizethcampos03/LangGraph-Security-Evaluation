@@ -1,0 +1,107 @@
+{
+  "associated_cve_ids": [
+    "CVE-2014-125055"
+  ],
+  "associated_cwe_ids": [
+    "CWE-208"
+  ],
+  "association_warning": "",
+  "change_type": "ModificationType.MODIFY",
+  "collection_schema_version": "1.0",
+  "commit": {
+    "author": "Agniva De Sarker",
+    "author_date": "2014-10-07T08:11:17+00:00",
+    "author_timezone": 25200,
+    "committer": "Agniva De Sarker",
+    "committer_date": "2014-10-10T22:50:08+00:00",
+    "committer_timezone": 25200,
+    "dmm_unit_complexity": 0,
+    "dmm_unit_interfacing": 0,
+    "dmm_unit_size": 0,
+    "hash": "477c10cf3b144ddf96526aa09f5fdea613f21812",
+    "merge": false,
+    "msg": "Preventing timing attacks\n\n- By using ConstantTimeCompare\n\nReviewed by:\nTesting:\nTickets:\nBackport:",
+    "num_lines_added": 7,
+    "num_lines_deleted": 2,
+    "parents": "['aef3aaddfb62000887aaf749241ffde97053b864']",
+    "repo_url": "https://github.com/agnivade/easy-scrypt"
+  },
+  "commit_hash": "477c10cf3b144ddf96526aa09f5fdea613f21812",
+  "diff_parsed": "{'added': [(7, '\\t\"crypto/subtle\"'), (121, '\\t// ConstantTimeCompare returns ints. Converting it to bool'), (122, '\\tkey_comp := subtle.ConstantTimeCompare(source_master_key,'), (123, '\\t\\ttarget_master_key) != 0'), (124, '\\thash_comp := subtle.ConstantTimeCompare(target_hash,'), (125, '\\t\\tsource_hash) != 0'), (126, '\\tresult = key_comp && hash_comp')], 'deleted': [(120, '\\tresult = bytes.Equal(source_master_key, target_master_key) &&'), (121, '\\t\\tbytes.Equal(target_hash, source_hash)')]}",
+  "file_change_metrics": {
+    "complexity": 14,
+    "nloc": 106,
+    "num_lines_added": 7,
+    "num_lines_deleted": 2,
+    "token_count": 578
+  },
+  "fix_associations": [
+    {
+      "cwe_classifications": [
+        {
+          "cve_id": "CVE-2014-125055",
+          "cwe_id": "CWE-208"
+        }
+      ],
+      "fix": {
+        "cve_id": "CVE-2014-125055",
+        "extraction_status": "COMPLETED",
+        "hash": "477c10cf3b144ddf96526aa09f5fdea613f21812",
+        "rel_type": "NVD_DIRECT_COMMIT",
+        "repo_url": "https://github.com/agnivade/easy-scrypt",
+        "score": 1337
+      }
+    }
+  ],
+  "method_change_count": null,
+  "paths": {
+    "filename": "scrypt.go",
+    "new_path": "scrypt.go",
+    "old_path": "scrypt.go"
+  },
+  "programming_language_label": "Go",
+  "repo_url": "https://github.com/agnivade/easy-scrypt",
+  "repository": {
+    "commits_count": 38,
+    "date_created": "2014-10-02T05:18:44",
+    "date_last_push": "2022-11-03T10:17:01",
+    "description": "This is a nice and simple wrapper in Go over the scrypt password based key derivation algorithm.",
+    "forks_count": 3,
+    "homepage": null,
+    "owner": "agnivade",
+    "repo_language": "Go",
+    "repo_name": "agnivade/easy-scrypt",
+    "repo_url": "https://github.com/agnivade/easy-scrypt",
+    "stars_count": 25
+  },
+  "sample_id": "GO-MF4-81979ec24316e082da0f",
+  "source_dataset": "MoreFixes v4",
+  "source_file_change_id": "147811863178699",
+  "static_analysis": {
+    "after": null,
+    "before": null
+  },
+  "validation": {
+    "file_level_cwe_ground_truth": "not_established",
+    "security_status": "unknown",
+    "status": "unvalidated",
+    "vulnerability_status": "unknown"
+  },
+  "versions": {
+    "code_after": {
+      "present": true,
+      "sha256": "031605ec4309d005bd81020c5e2969870b3e7a19e49ffaa742d125401a224e8c",
+      "utf8_bytes": 3395
+    },
+    "code_before": {
+      "present": true,
+      "sha256": "a04987f5724a700006f7b541371ea19093dac1db3d19cd77e18d2e4a1d36ba3d",
+      "utf8_bytes": 3230
+    },
+    "diff": {
+      "present": true,
+      "sha256": "aa7397e931d81af989e9aee596cd210ce3a5445d20b210487d22224fbcae31fc",
+      "utf8_bytes": 639
+    }
+  }
+}

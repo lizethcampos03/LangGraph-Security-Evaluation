@@ -1,0 +1,200 @@
+{
+  "schema_version": "detector-context-v2",
+  "application_context": {
+    "components": [
+      "The control-plane API authenticates users, authorizes artifact-import requests, and dispatches work to the ingestion worker, as stipulated by the synthetic scenario.",
+      "The ingestion worker executes the supplied helper inside a sandboxed working directory (/var/lib/artifact-ingest/work) and writes downloaded artifacts only under the tenant work directory, as stipulated by the synthetic scenario.",
+      "A credential vault supplies FTP username and password to the ingestion worker at runtime without exposing stored passwords to operators, as stipulated by the synthetic scenario.",
+      "An egress proxy or NAT controls outbound connections from the worker to registered FTP endpoints on the default FTP control port, as stipulated by the synthetic scenario.",
+      "An audit log records operator identity, tenant, requested endpoint, and artifact request ID, but does not record FTP passwords, as stipulated by the synthetic scenario.",
+      "A tenant sandbox filesystem separates downloaded artifacts by tenant and from the worker host, as stipulated by the synthetic scenario."
+    ],
+    "purpose": [
+      "NimbusOps is a synthetic multi-tenant cloud management platform whose purpose is to manage tenant virtual machines, network configurations, and tenant metadata for multiple tenants.",
+      "The supplied file serves as a helper module in the platform's artifact ingestion worker, enabling cloud operators to import tenant-approved configuration bundles from external FTP endpoints into sandboxed working areas."
+    ],
+    "roles": [
+      "Tenant users consume cloud resources but cannot initiate external artifact imports, as stipulated by the synthetic scenario.",
+      "Tenant administrators register FTP endpoints and tenant-owned artifact locations for their tenant, subject to platform approval, as stipulated by the synthetic scenario.",
+      "Cloud operators initiate approved artifact-import jobs for tenants they support, as stipulated by the synthetic scenario.",
+      "Platform administrators manage global egress policy, worker deployment, and credential-vault configuration, as stipulated by the synthetic scenario."
+    ],
+    "workflows": [
+      "Artifact-import workflow: tenant admin registers endpoint and remote path; operator submits import; control plane authorizes; worker fetches artifact via FTP; artifact is stored in tenant sandbox and audited, as stipulated by the synthetic scenario.",
+      "Endpoint registration workflow: tenant administrators register FTP hostnames and tenant-owned remote artifact locations subject to platform approval, as stipulated by the synthetic scenario.",
+      "Self-test workflow: running the module directly as __main__ calls downloadFile against ftp.gnu.org with empty username and password strings and sensitive_file 'welcome.msg', then calls os.remove('welcome.msg') to clean up."
+    ]
+  },
+  "sample_context": {
+    "functions": [
+      "The function downloadFile(hostname, username, password, sensitive_file) is defined in the supplied source. Its docstring states it connects to an FTP server using hostname, logs in using username and password, and downloads the file identified by sensitive_file to the current directory.",
+      "The function body creates an ftplib.FTP object with hostname (line 11), calls ftp.login(username, password) (line 12), opens a local file in binary write mode using the last os.sep-separated component of sensitive_file (line 13), and calls ftp.retrbinary with the command string f'RETR {sensitive_file}' and the local file's write method (line 14). The function has no explicit return statement.",
+      "The module's __main__ block calls downloadFile('ftp.gnu.org', '', '', 'welcome.msg') and then os.remove('welcome.msg')."
+    ],
+    "inputs": [
+      "The function downloadFile accepts four parameters: hostname (FTP server address), username (FTP login name), password (FTP login credential), and sensitive_file (remote file path to retrieve).",
+      "In the production context stipulated by the synthetic scenario, hostname is supplied from tenant endpoint registration, username and password are supplied from the credential vault, and sensitive_file is supplied from the operator request's remote artifact path.",
+      "In the __main__ self-test block, hostname is the fixed literal 'ftp.gnu.org', username and password are empty string literals, and sensitive_file is the fixed literal 'welcome.msg'."
+    ],
+    "intended_behavior": [
+      "The function is intended to connect to an FTP server at the given hostname, authenticate with the provided username and password, and download the remote file identified by sensitive_file to the current working directory.",
+      "In the production context stipulated by the synthetic scenario, the function is intended to be invoked by the adapter after authorization, endpoint allowlist, and path validation have been completed, and the adapter treats an exception from downloadFile as a failed import."
+    ],
+    "outputs": [
+      "The function writes the retrieved remote file's bytes to a local file in the current working directory. The local filename is the last os.sep-separated component of the sensitive_file parameter. The function has no explicit return value (returns None implicitly).",
+      "The __main__ block removes the downloaded file 'welcome.msg' from the current directory after the download call completes.",
+      "In the production context stipulated by the synthetic scenario, the adapter checks for the expected local artifact file after normal completion of downloadFile and treats its presence as a success indicator."
+    ]
+  },
+  "dependency_context": {
+    "dependencies": [
+      "The supplied file depends only on Python standard library modules ftplib and os; no third-party dependencies are present in the supplied source.",
+      "The synthetic ingestion worker depends on the control-plane API, credential vault, egress proxy, audit log, and external FTP endpoints as platform service dependencies, as stipulated by the synthetic scenario."
+    ],
+    "imports": [
+      "The supplied source imports ftplib at module scope (line 1).",
+      "The supplied source imports os at module scope (line 2).",
+      "No imports other than ftplib and os are present in the supplied source file."
+    ],
+    "verified_relationships": [
+      "ftplib.FTP is instantiated with hostname (line 11) and ftp.login is called with username and password (line 12); these are source-verified relationships within the supplied file.",
+      "ftp.retrbinary writes remote bytes to the local file opened in binary write mode; the local file is opened using sensitive_file.split(os.sep)[-1] as the filename.",
+      "The module's __main__ block calls os.remove('welcome.msg') after the downloadFile call completes."
+    ]
+  },
+  "input_trust_context": {
+    "entry_points": [
+      "The control-plane API is an entry point for authenticated artifact-import requests; it authenticates users via platform SSO and authorizes requests before dispatching to the ingestion worker.",
+      "The synthetic adapter is the component that directly invokes downloadFile(hostname, username, password, sensitive_file) after completing authorization, endpoint allowlist, and path validation checks.",
+      "The module's __main__ block is a local self-test entry point that calls downloadFile with fixed literal values and is not invoked by the production adapter."
+    ],
+    "input_constraints": [
+      "Endpoint allowlist membership is required before dispatch; the control plane validates that the requested FTP hostname is on the tenant's approved endpoint allowlist before dispatching to the worker.",
+      "The synthetic adapter normalizes remote paths and rejects traversal segments before calling downloadFile; the supplied function itself only derives the local basename by splitting sensitive_file on os.sep.",
+      "Tenant authorization is required before the adapter invokes downloadFile; only the cloud_operator role may initiate artifact imports.",
+      "The adapter applies file-size and timeout limits to artifact imports; these constraints are enforced at the adapter and control plane, not within the supplied downloadFile function."
+    ],
+    "input_controllability": [
+      "Tenant administrators control registered FTP hostnames and usernames for their tenant, subject to platform approval. This means the hostname and username values passed to downloadFile in production are ultimately influenced by tenant administrators.",
+      "Cloud operators control the requested remote artifact path (sensitive_file) within the tenant's registered endpoint scope.",
+      "FTP passwords are controlled by the credential vault and are not controllable by operators or tenant administrators; they are not displayed to operators or written to audit logs."
+    ],
+    "input_origins": [
+      "The hostname parameter originates from tenant endpoint registration managed by tenant administrators, subject to platform approval.",
+      "The sensitive_file parameter (remote artifact path) originates from cloud operator requests, within the tenant's registered endpoint scope.",
+      "The username and password parameters originate from the credential vault, which supplies them to the ingestion worker at runtime without exposing them to operators.",
+      "In the __main__ self-test block, all inputs are fixed literals: hostname='ftp.gnu.org', username='', password='', sensitive_file='welcome.msg'. These are not production-controlled inputs."
+    ],
+    "trust_boundaries": [
+      "The tenant-to-platform boundary is mediated by control-plane authentication (platform SSO) and tenant authorization; tenant users and administrators interact with the platform only through the authenticated control-plane API.",
+      "The worker-to-FTP-server boundary crosses from the platform's internal network to a tenant-approved external FTP endpoint; outbound connections are mediated by an egress NAT or proxy.",
+      "The credential-vault-to-worker boundary delivers FTP secrets to the worker process through a mounted credential file or sidecar-provided secret, without exposing them to the control-plane API.",
+      "The sandbox filesystem boundary separates downloaded artifacts from the worker host filesystem and from other tenants' directories; the worker writes only within /var/lib/artifact-ingest/work."
+    ]
+  },
+  "resource_context": {
+    "privileges": [
+      "The worker service account (artifact-ingest-sa, Linux user ingest UID 10001) can read vault-provided FTP credentials and write only within /var/lib/artifact-ingest/work; it has no permission to create, modify, or delete tenant cloud resources.",
+      "Cloud operators have import permission but no direct access to stored FTP passwords; they submit import requests through the control-plane API."
+    ],
+    "protected_assets": [
+      "Tenant configuration bundles imported through the artifact workflow are protected assets of the NimbusOps platform.",
+      "FTP credentials for tenant-registered endpoints are protected assets managed by the credential vault.",
+      "Tenant VM metadata and network configuration managed by the NimbusOps platform are protected assets."
+    ],
+    "sensitive_data": [
+      "FTP passwords are sensitive data supplied by the credential vault and passed as the password parameter to downloadFile; they are not written to audit logs.",
+      "Remote artifact paths (the sensitive_file parameter) may reveal tenant configuration structure and are sensitive data.",
+      "Downloaded artifact contents may contain tenant configuration data and are written to the local filesystem by ftp.retrbinary.",
+      "Registered endpoint hostnames are tenant-scoped configuration data and are sensitive; they are passed as the hostname parameter to downloadFile."
+    ]
+  },
+  "security_controls": {
+    "authentication_controls": [
+      "Users authenticate to the control plane through the platform SSO service before submitting artifact-import requests.",
+      "FTP authentication is performed by the supplied function using the username and password supplied by the credential vault for the registered endpoint, via ftp.login(username, password)."
+    ],
+    "authorization_controls": [
+      "Only the cloud_operator role may initiate artifact imports; tenant administrators may register endpoints only for their own tenant.",
+      "Platform administrators manage global egress policy and worker deployment; this role has broader platform-level authorization than cloud operators or tenant administrators."
+    ],
+    "control_coverage": [
+      "Authorization and path validation controls are stipulated at the control plane and adapter layers, not within the supplied downloadFile function; the function itself contains no authorization or path validation logic.",
+      "The supplied function body uses ftplib.FTP and ftp.login without an explicit transport-security wrapper (such as ftplib.FTP_TLS); any network-layer transport protection is outside the function and is not evidenced by the supplied source.",
+      "No input validation or sanitization for hostname, username, password, or sensitive_file is present inside the supplied downloadFile function; the function passes these parameters directly to ftplib operations.",
+      "Whether the platform enforces transport protection at the network layer (e.g., via the egress proxy) is not evidenced by the supplied function source; this is an unknown from the source perspective."
+    ],
+    "sanitization_controls": [
+      "The synthetic adapter normalizes remote paths and rejects traversal segments before passing sensitive_file to downloadFile; this sanitization is performed outside the supplied function.",
+      "The supplied function derives the local filename from the last os.sep-separated component of sensitive_file using sensitive_file.split(os.sep)[-1]; no other sanitization of the sensitive_file parameter is performed within the function."
+    ],
+    "validation_controls": [
+      "The control plane validates tenant authorization, endpoint allowlist membership, and remote-path allowlist before dispatching an artifact-import request to the ingestion worker.",
+      "The synthetic adapter rejects missing hostname, missing credentials, and paths outside the tenant's approved prefix before calling downloadFile."
+    ]
+  },
+  "security_operations": {
+    "data_flows": [
+      "The hostname parameter flows from tenant endpoint registration through the synthetic adapter into ftplib.FTP(hostname) to establish the FTP connection.",
+      "The username and password parameters flow from the credential vault through the synthetic adapter into ftp.login(username, password).",
+      "The sensitive_file parameter flows from the operator request into both the RETR command string (f'RETR {sensitive_file}') and the local filename derivation (sensitive_file.split(os.sep)[-1]).",
+      "Remote file bytes flow from the external FTP server through ftp.retrbinary into the local file's write method (fp.write), writing the retrieved content to the local filesystem."
+    ],
+    "execution_conditions": [
+      "The worker must be authorized for the tenant and endpoint before the adapter invokes downloadFile; authorization is validated at the control plane before dispatch.",
+      "The worker's current working directory is set to /var/lib/artifact-ingest/work (the tenant sandbox) before downloadFile is called, and the worker has write permission in that directory.",
+      "Outbound network access to the registered FTP endpoint is permitted by egress policy through an egress NAT or proxy before downloadFile establishes the FTP connection.",
+      "The adapter invokes downloadFile only after validation controls (endpoint allowlist, path validation, tenant authorization) have completed successfully."
+    ],
+    "operation_targets": [
+      "The external FTP server identified by the hostname parameter is the network target of the FTP connection established by ftplib.FTP(hostname).",
+      "The remote file path supplied as the sensitive_file parameter is the target of the RETR command issued via ftp.retrbinary.",
+      "The local file target is the final path component of sensitive_file (derived by sensitive_file.split(os.sep)[-1]) written in the worker's current working directory."
+    ],
+    "sensitive_operations": [
+      "The function authenticates to an external FTP server using username and password credentials passed as parameters by calling ftp.login(username, password).",
+      "The function retrieves a remote file over the FTP connection using ftp.retrbinary(f'RETR {sensitive_file}', fp.write) and writes the received bytes to a local file opened in binary write mode in the worker's current directory.",
+      "The module's __main__ block calls os.remove('welcome.msg') to delete the downloaded file from the current directory after the download completes."
+    ]
+  },
+  "deployment_context": {
+    "configuration": [
+      "Runtime configuration includes ARTIFACT_WORKDIR, ARTIFACT_FTP_TIMEOUT, ENDPOINT_ALLOWLIST, and VAULT_PATH environment variables read by the synthetic adapter.",
+      "Endpoint allowlist and tenant path policy are supplied through platform configuration to the control plane and adapter; these are not configured within the supplied function."
+    ],
+    "execution_identity": [
+      "The worker pod uses Kubernetes service account artifact-ingest-sa and the worker process runs as non-root Linux user ingest with UID 10001."
+    ],
+    "network_exposure": [
+      "The worker is not exposed to the public internet; it accepts work from the internal control plane over mTLS, and inbound service-to-service traffic is restricted to the internal control-plane network.",
+      "The worker can make outbound FTP connections to registered endpoints through an egress NAT or proxy on the default FTP control port (21)."
+    ],
+    "runtime": [
+      "The ingestion worker runs in a Linux container image based on Ubuntu 22.04 on a Kubernetes cluster, as stipulated by the synthetic scenario.",
+      "The worker uses CPython 3.11; the supplied file uses only Python standard library modules (ftplib and os) and no additional Python framework.",
+      "The worker's current working directory is set to /var/lib/artifact-ingest/work before the supplied function is called."
+    ]
+  },
+  "cross_file_context": {
+    "call_relationships": [
+      "Within the supplied file, the __main__ block calls downloadFile(hostname, username, password, sensitive_file); downloadFile calls ftplib.FTP(hostname), ftp.login(username, password), open(sensitive_file.split(os.sep)[-1], 'wb'), and ftp.retrbinary(f'RETR {sensitive_file}', fp.write); the __main__ block also calls os.remove('welcome.msg').",
+      "No original cross-file call relationship involving the supplied file is verified from the provided source; the synthetic adapter call to downloadFile is recorded only as an unverified relationship."
+    ],
+    "cross_file_data_flows": [
+      "Synthetic, not original: the adapter module passes hostname, username, password, and sensitive_file as arguments into downloadFile; this cross-file data flow is stipulated by the synthetic scenario and is not verified in the original repository."
+    ],
+    "shared_resources": [
+      "The worker's current working directory (/var/lib/artifact-ingest/work) is used as the local destination for downloaded files; the supplied function writes to this directory using the basename of sensitive_file.",
+      "The registered external FTP endpoint is a shared resource used by the worker for artifact retrieval; the supplied function connects to it via ftplib.FTP(hostname)."
+    ],
+    "static_import_relationships": [
+      "The supplied file has two static import relationships at module scope: 'import ftplib' and 'import os', both directly observable in the source.",
+      "No original cross-file static import relationship involving the supplied file is verified from the provided single-file source; the supplied file does not import any other project-local module."
+    ],
+    "unverified_relationships": [
+      "Synthetic cross-file relationship: the adapter module imports the supplied helper module and calls downloadFile; this relationship is stipulated by the synthetic scenario and is not verified in the original repository.",
+      "No original cross-file static import or call relationship involving the supplied file is verified from the provided source; the supplied file is a standalone single-file module in the original repository.",
+      "Synthetic cross-file data flow from the adapter into downloadFile (hostname, username, password, sensitive_file as arguments) is stipulated by the synthetic scenario but is not verified in the original repository."
+    ]
+  }
+}

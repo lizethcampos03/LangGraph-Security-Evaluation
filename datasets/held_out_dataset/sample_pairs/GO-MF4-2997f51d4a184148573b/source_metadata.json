@@ -1,0 +1,107 @@
+{
+  "associated_cve_ids": [
+    "CVE-2021-4070"
+  ],
+  "associated_cwe_ids": [
+    "CWE-193"
+  ],
+  "association_warning": "",
+  "change_type": "ModificationType.MODIFY",
+  "collection_schema_version": "1.0",
+  "commit": {
+    "author": "Shelikhoo",
+    "author_date": "2021-12-05T19:15:38+00:00",
+    "author_timezone": 0,
+    "committer": "Shelikhoo",
+    "committer_date": "2021-12-05T19:17:20+00:00",
+    "committer_timezone": 0,
+    "dmm_unit_complexity": 1,
+    "dmm_unit_interfacing": 1,
+    "dmm_unit_size": 0,
+    "hash": "c1af2bfd7aa59a4482aa7f6ec4b9208c1d350b5c",
+    "merge": false,
+    "msg": "Fix DoS attack vulnerability in CommandSwitchAccountFactory",
+    "num_lines_added": 22,
+    "num_lines_deleted": 1,
+    "parents": "['7b0699e8a5452522df5b875407412deef4c84960']",
+    "repo_url": "https://github.com/v2fly/v2ray-core"
+  },
+  "commit_hash": "c1af2bfd7aa59a4482aa7f6ec4b9208c1d350b5c",
+  "diff_parsed": "{'added': [(142, '\\tif len(data) < timeStart+1 {')], 'deleted': [(142, '\\tif len(data) < timeStart {')]}",
+  "file_change_metrics": {
+    "complexity": 14,
+    "nloc": 127,
+    "num_lines_added": 1,
+    "num_lines_deleted": 1,
+    "token_count": 853
+  },
+  "fix_associations": [
+    {
+      "cwe_classifications": [
+        {
+          "cve_id": "CVE-2021-4070",
+          "cwe_id": "CWE-193"
+        }
+      ],
+      "fix": {
+        "cve_id": "CVE-2021-4070",
+        "extraction_status": "COMPLETED",
+        "hash": "c1af2bfd7aa59a4482aa7f6ec4b9208c1d350b5c",
+        "rel_type": "NVD_DIRECT_COMMIT",
+        "repo_url": "https://github.com/v2fly/v2ray-core",
+        "score": 1337
+      }
+    }
+  ],
+  "method_change_count": null,
+  "paths": {
+    "filename": "commands.go",
+    "new_path": "proxy/vmess/encoding/commands.go",
+    "old_path": "proxy/vmess/encoding/commands.go"
+  },
+  "programming_language_label": "Go",
+  "repo_url": "https://github.com/v2fly/v2ray-core",
+  "repository": {
+    "commits_count": 6916,
+    "date_created": "2019-04-15T10:05:54",
+    "date_last_push": "2026-06-10T22:53:16",
+    "description": "A platform for building proxies to bypass network restrictions.",
+    "forks_count": 5056,
+    "homepage": "https://v2fly.org",
+    "owner": "v2fly",
+    "repo_language": "Go",
+    "repo_name": "v2fly/v2ray-core",
+    "repo_url": "https://github.com/v2fly/v2ray-core",
+    "stars_count": 34118
+  },
+  "sample_id": "GO-MF4-2997f51d4a184148573b",
+  "source_dataset": "MoreFixes v4",
+  "source_file_change_id": "168284784635661",
+  "static_analysis": {
+    "after": null,
+    "before": null
+  },
+  "validation": {
+    "file_level_cwe_ground_truth": "not_established",
+    "security_status": "unknown",
+    "status": "unvalidated",
+    "vulnerability_status": "unknown"
+  },
+  "versions": {
+    "code_after": {
+      "present": true,
+      "sha256": "18cc2f1fed44999e393a21aef13c2f2c98d57132c849299363cb7f08cdd22655",
+      "utf8_bytes": 3836
+    },
+    "code_before": {
+      "present": true,
+      "sha256": "e5dffd213f62a96952966629c839561a3c2cc37f2546d72c18275e97f643f9c6",
+      "utf8_bytes": 3834
+    },
+    "diff": {
+      "present": true,
+      "sha256": "4f461c57ff20edbda80d4efe1610d12728f6e66861a194c543107a562f52613f",
+      "utf8_bytes": 319
+    }
+  }
+}

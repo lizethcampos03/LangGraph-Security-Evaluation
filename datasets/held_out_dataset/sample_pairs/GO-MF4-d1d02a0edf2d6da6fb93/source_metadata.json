@@ -1,0 +1,107 @@
+{
+  "associated_cve_ids": [
+    "CVE-2020-8945"
+  ],
+  "associated_cwe_ids": [
+    "CWE-416"
+  ],
+  "association_warning": "",
+  "change_type": "ModificationType.MODIFY",
+  "collection_schema_version": "1.0",
+  "commit": {
+    "author": "Miloslav Trmač",
+    "author_date": "2020-01-10T15:40:46+00:00",
+    "author_timezone": -3600,
+    "committer": "Miloslav Trmač",
+    "committer_date": "2020-01-10T16:25:44+00:00",
+    "committer_timezone": -3600,
+    "dmm_unit_complexity": 0,
+    "dmm_unit_interfacing": 0.48148148148148145,
+    "dmm_unit_size": 0.7037037037037037,
+    "hash": "d43d199046c30db9bef90de20c09843bb8b45737",
+    "merge": false,
+    "msg": "Ensure Data is not dellocated while C code is still using it\n\nAs far as Go is concerned, Data.dh and Data.cbc are just values, so it is\nOK to implement\n> cgo_call(d.dh)\nas\n> tmp := d.dh\n> dropReferenceTo(d)\n> // d's finalizer can be called at any point from now on, possibly deallocating d.dh\n> cgo_call(tmp) // possibly using free memory\n\nTo fix this, explicitly extend the lifetime of Data:\n> cgo_call(d.dh)\n> runtime.KeepAlive(d)\nbecomes\n> tmp := d.dh\n> cgo_call(tmp) // d.dh is certainly still valid\n> dropReferenceTo(d)\n> // d's finalizer can be called from now on, possibly deallocating d.dh\n\nSigned-off-by: Miloslav Trmač <mitr@redhat.com>",
+    "num_lines_added": 34,
+    "num_lines_deleted": 7,
+    "parents": "['e5586b79c357de7cff85f2a8d412796e0454491b']",
+    "repo_url": "https://github.com/proglottis/gpgme"
+  },
+  "commit_hash": "d43d199046c30db9bef90de20c09843bb8b45737",
+  "diff_parsed": "{'added': [(65, '\\tdh  C.gpgme_data_t // WARNING: Call runtime.KeepAlive(d) after ANY passing of d.dh to C'), (71, '\\tcbc uintptr // WARNING: Call runtime.KeepAlive(d) after ANY use of d.cbc in C (typically via d.dh)'), (157, '\\truntime.KeepAlive(d)'), (164, '\\truntime.KeepAlive(d)'), (176, '\\truntime.KeepAlive(d)'), (188, '\\truntime.KeepAlive(d)'), (194, '\\tres := C.GoString(C.gpgme_data_get_file_name(d.dh))'), (195, '\\truntime.KeepAlive(d)'), (196, '\\treturn res')], 'deleted': [(65, '\\tdh  C.gpgme_data_t'), (71, '\\tcbc uintptr'), (190, '\\treturn C.GoString(C.gpgme_data_get_file_name(d.dh))')]}",
+  "file_change_metrics": {
+    "complexity": 30,
+    "nloc": 160,
+    "num_lines_added": 9,
+    "num_lines_deleted": 3,
+    "token_count": 1304
+  },
+  "fix_associations": [
+    {
+      "cwe_classifications": [
+        {
+          "cve_id": "CVE-2020-8945",
+          "cwe_id": "CWE-416"
+        }
+      ],
+      "fix": {
+        "cve_id": "CVE-2020-8945",
+        "extraction_status": "COMPLETED",
+        "hash": "d43d199046c30db9bef90de20c09843bb8b45737",
+        "rel_type": "CPE_GIT_REPOBASED",
+        "repo_url": "https://github.com/proglottis/gpgme",
+        "score": 68
+      }
+    }
+  ],
+  "method_change_count": null,
+  "paths": {
+    "filename": "data.go",
+    "new_path": "data.go",
+    "old_path": "data.go"
+  },
+  "programming_language_label": "Go",
+  "repo_url": "https://github.com/proglottis/gpgme",
+  "repository": {
+    "commits_count": 88,
+    "date_created": "2015-10-28T04:25:17",
+    "date_last_push": "2025-11-25T02:43:42",
+    "description": "Go wrapper for the GPGME library",
+    "forks_count": 17,
+    "homepage": "https://godoc.org/github.com/proglottis/gpgme",
+    "owner": "proglottis",
+    "repo_language": "Go",
+    "repo_name": "proglottis/gpgme",
+    "repo_url": "https://github.com/proglottis/gpgme",
+    "stars_count": 16
+  },
+  "sample_id": "GO-MF4-d1d02a0edf2d6da6fb93",
+  "source_dataset": "MoreFixes v4",
+  "source_file_change_id": "153639538081362",
+  "static_analysis": {
+    "after": null,
+    "before": null
+  },
+  "validation": {
+    "file_level_cwe_ground_truth": "not_established",
+    "security_status": "unknown",
+    "status": "unvalidated",
+    "vulnerability_status": "unknown"
+  },
+  "versions": {
+    "code_after": {
+      "present": true,
+      "sha256": "0294165d77da3439b524d70dcde790933073a7ec4dd454651b3295f289eafb50",
+      "utf8_bytes": 5041
+    },
+    "code_before": {
+      "present": true,
+      "sha256": "8d51d6ce6e8ca5d7e07c03856bb4ef0623951c9b5016fc9d4917570a765f5a3f",
+      "utf8_bytes": 4763
+    },
+    "diff": {
+      "present": true,
+      "sha256": "2ad78ade0490c2e71bb61f134703b88a84bcd1b34beaeb6650a1902a407db2f5",
+      "utf8_bytes": 1622
+    }
+  }
+}

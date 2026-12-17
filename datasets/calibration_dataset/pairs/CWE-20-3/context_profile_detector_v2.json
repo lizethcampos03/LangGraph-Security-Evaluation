@@ -1,0 +1,80 @@
+{
+  "schema_version": "detector-context-v2",
+  "application_context": {
+    "components": [],
+    "purpose": [
+      "Profile display (synthetic scenario)"
+    ],
+    "roles": [],
+    "workflows": [
+      "Display a username as inert text."
+    ]
+  },
+  "sample_context": {
+    "functions": [
+      "profile"
+    ],
+    "inputs": [
+      "Untrusted username query parameter"
+    ],
+    "intended_behavior": [
+      "Display a username as inert text."
+    ],
+    "outputs": [
+      "Display a username as inert text."
+    ]
+  },
+  "dependency_context": {
+    "dependencies": [
+      "CPython 3.12; synthetic deployment"
+    ],
+    "imports": [],
+    "verified_relationships": []
+  },
+  "input_trust_context": {
+    "entry_points": [
+      "Untrusted username query parameter"
+    ],
+    "input_constraints": [],
+    "input_controllability": [],
+    "input_origins": [],
+    "trust_boundaries": []
+  },
+  "resource_context": {
+    "privileges": [],
+    "protected_assets": [],
+    "sensitive_data": []
+  },
+  "security_controls": {
+    "authentication_controls": [],
+    "authorization_controls": [],
+    "control_coverage": [
+      "Reject ASCII control characters and DEL; display accepted names as text. Requirement, not evidence of enforcement."
+    ],
+    "sanitization_controls": [],
+    "validation_controls": []
+  },
+  "security_operations": {
+    "data_flows": [],
+    "execution_conditions": [],
+    "operation_targets": [],
+    "sensitive_operations": []
+  },
+  "deployment_context": {
+    "configuration": [],
+    "execution_identity": [],
+    "network_exposure": [],
+    "runtime": [
+      "CPython 3.12; synthetic deployment"
+    ]
+  },
+  "cross_file_context": {
+    "call_relationships": [],
+    "cross_file_data_flows": [],
+    "shared_resources": [],
+    "static_import_relationships": [],
+    "unverified_relationships": [
+      "No original caller supplied; scenario assumptions only."
+    ]
+  }
+}

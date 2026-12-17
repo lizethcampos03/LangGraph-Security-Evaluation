@@ -1,0 +1,10 @@
+{
+  "original_sample_id": "CWE-611_sonar_1.py",
+  "original_inventory_path": "quarantine/repair_validation_excluded_v1/CWE-611/CWE-611-3",
+  "original_hashes": {
+    "vulnerable": "665e9a563e4d1abc836f201fa3e75641411f3ae3763460ac7e1a599368c64154",
+    "safe": "7775314dc6164f8a6a7a1221c55bb09583c4772ed4231fad5d1f754c70193a5f"
+  },
+  "replaces": "CWE-827-1",
+  "synthetic_context": true
+}

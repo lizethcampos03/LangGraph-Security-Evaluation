@@ -1,0 +1,126 @@
+{
+  "schema_version": "detector-context-v2",
+  "application_context": {
+    "purpose": [
+      "Legacy application-purpose description (not independently verified for both variants): Provides Jinja2 template filter functions and environment configuration for a document merge service, supporting date/time formatting, string handling, multiline text, and inline image embedding in DOCX templates"
+    ],
+    "workflows": [
+      null
+    ],
+    "components": [
+      null
+    ],
+    "roles": [
+      null
+    ]
+  },
+  "sample_context": {
+    "functions": [
+      null
+    ],
+    "inputs": [
+      null
+    ],
+    "outputs": [
+      null
+    ],
+    "intended_behavior": [
+      null
+    ]
+  },
+  "dependency_context": {
+    "imports": [
+      null
+    ],
+    "dependencies": [
+      null
+    ],
+    "verified_relationships": [
+      "Source-observed in both implementations: the image filter accesses a template object through its filter context. The exact framework context injection, template-author visibility of that object, callable methods and dependency patch levels are not established by the supplied file."
+    ]
+  },
+  "input_trust_context": {
+    "input_origins": [
+      "Constructed experimental scenario (not historically verified): Document templates can be authored by users who are not trusted with server execution privileges."
+    ],
+    "input_controllability": [
+      null
+    ],
+    "trust_boundaries": [
+      null
+    ],
+    "entry_points": [
+      null
+    ],
+    "input_constraints": [
+      null
+    ]
+  },
+  "resource_context": {
+    "protected_assets": [
+      null
+    ],
+    "sensitive_data": [
+      null
+    ],
+    "privileges": [
+      null
+    ]
+  },
+  "security_controls": {
+    "validation_controls": [
+      null
+    ],
+    "sanitization_controls": [
+      null
+    ],
+    "authentication_controls": [
+      null
+    ],
+    "authorization_controls": [
+      null
+    ],
+    "control_coverage": [
+      null
+    ]
+  },
+  "security_operations": {
+    "sensitive_operations": [
+      null
+    ],
+    "data_flows": [
+      null
+    ],
+    "operation_targets": [
+      null
+    ],
+    "execution_conditions": [
+      "Constructed experimental scenario (not historically verified): The rendering worker has access to application resources; configured extensions and filters are trusted administrative configuration."
+    ]
+  },
+  "deployment_context": {
+    "runtime": [
+      null
+    ],
+    "configuration": [
+      null
+    ],
+    "execution_identity": [
+      null
+    ],
+    "network_exposure": [
+      null
+    ]
+  },
+  "cross_file_context": {
+    "static_import_relationships": [
+      null
+    ],
+    "call_relationships": [],
+    "shared_resources": [],
+    "cross_file_data_flows": [],
+    "unverified_relationships": [
+      null
+    ]
+  }
+}

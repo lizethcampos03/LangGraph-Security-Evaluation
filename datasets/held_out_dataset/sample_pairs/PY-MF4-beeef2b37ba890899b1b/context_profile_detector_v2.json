@@ -1,0 +1,78 @@
+{
+  "schema_version": "detector-context-v2",
+  "application_context": {
+    "purpose": [
+      "PHP upload opcode screening"
+    ],
+    "workflows": [],
+    "components": [],
+    "roles": []
+  },
+  "sample_context": {
+    "functions": [
+      "check; command-line entry point"
+    ],
+    "inputs": [
+      "Uploaded PHP file path; PHP/VLD stdout"
+    ],
+    "outputs": [
+      "Exit status consumed by upload admission service"
+    ],
+    "intended_behavior": [
+      "The upload gate must reject invalid or uninspectable programs, not merely disallowed opcodes."
+    ]
+  },
+  "dependency_context": {
+    "imports": [],
+    "dependencies": [
+      "PHP CLI and VLD extension; subprocess.check_output"
+    ],
+    "verified_relationships": []
+  },
+  "input_trust_context": {
+    "input_origins": [
+      "The caller supplies an uploaded file under a controlled filename; its PHP contents are untrusted."
+    ],
+    "input_controllability": [],
+    "trust_boundaries": [],
+    "entry_points": [],
+    "input_constraints": []
+  },
+  "resource_context": {
+    "protected_assets": [],
+    "sensitive_data": [],
+    "privileges": []
+  },
+  "security_controls": {
+    "validation_controls": [],
+    "sanitization_controls": [],
+    "authentication_controls": [],
+    "authorization_controls": [],
+    "control_coverage": []
+  },
+  "security_operations": {
+    "sensitive_operations": [],
+    "data_flows": [
+      "The subprocess output is split into rows; only rows with sufficient columns are checked against the opcode allowlist."
+    ],
+    "operation_targets": [],
+    "execution_conditions": []
+  },
+  "deployment_context": {
+    "runtime": [],
+    "configuration": [
+      "Constructed scenario: the admission service treats exit zero as approval; the installed PHP/VLD combination can emit diagnostics without usable opcode rows for invalid input unless syntax checking is requested. Nonzero syntax-check status is propagated by the subprocess API."
+    ],
+    "execution_identity": [],
+    "network_exposure": []
+  },
+  "cross_file_context": {
+    "static_import_relationships": [],
+    "call_relationships": [],
+    "shared_resources": [],
+    "cross_file_data_flows": [],
+    "unverified_relationships": [
+      "External dependency contracts and integration conditions are stipulated where stated, not historically verified."
+    ]
+  }
+}

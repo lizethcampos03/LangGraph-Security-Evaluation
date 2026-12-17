@@ -1,0 +1,107 @@
+{
+  "associated_cve_ids": [
+    "CVE-2024-52505"
+  ],
+  "associated_cwe_ids": [
+    "CWE-147"
+  ],
+  "association_warning": "",
+  "change_type": "ModificationType.MODIFY",
+  "collection_schema_version": "1.0",
+  "commit": {
+    "author": "Tadeusz Sośnierz",
+    "author_date": "2024-11-07T12:00:59+00:00",
+    "author_timezone": -3600,
+    "committer": "Tadeusz „tadzik” Sośnierz",
+    "committer_date": "2024-11-14T09:34:22+00:00",
+    "committer_timezone": -3600,
+    "dmm_unit_complexity": "NaN",
+    "dmm_unit_interfacing": "NaN",
+    "dmm_unit_size": "NaN",
+    "hash": "4a024eae1a992b1ea67e71a998e0b833b54221e2",
+    "merge": false,
+    "msg": "Disallow control characters in channel names sent via Provisioning API (#2)",
+    "num_lines_added": 6,
+    "num_lines_deleted": 2,
+    "parents": "{4eebb5f635f4fd818f39a726f49d7e8e5addee08}",
+    "repo_url": "https://github.com/matrix-org/matrix-appservice-irc"
+  },
+  "commit_hash": "4a024eae1a992b1ea67e71a998e0b833b54221e2",
+  "diff_parsed": "{'added': [(16, '    // According to https://www.rfc-editor.org/rfc/rfc1459#section-1.3'), (17, '    // eslint-disable-next-line no-control-regex'), (18, '    pattern: \"^#([^:\\\\\\\\x00-\\\\\\\\x1F\\\\\\\\s,]){1,199}$\",')], 'deleted': [(16, '    pattern: \"^([#+&]|(![A-Z0-9]{5}))[^\\\\\\\\s:,]+$\",')]}",
+  "file_change_metrics": {
+    "complexity": 2,
+    "nloc": null,
+    "num_lines_added": 3,
+    "num_lines_deleted": 1,
+    "token_count": null
+  },
+  "fix_associations": [
+    {
+      "cwe_classifications": [
+        {
+          "cve_id": "CVE-2024-52505",
+          "cwe_id": "CWE-147"
+        }
+      ],
+      "fix": {
+        "cve_id": "CVE-2024-52505",
+        "extraction_status": "COMPLETED",
+        "hash": "4a024eae1a992b1ea67e71a998e0b833b54221e2",
+        "rel_type": "NVD_DIRECT_COMMIT",
+        "repo_url": "https://github.com/matrix-org/matrix-appservice-irc",
+        "score": 1337
+      }
+    }
+  ],
+  "method_change_count": null,
+  "paths": {
+    "filename": "Schema.ts",
+    "new_path": "src/provisioning/Schema.ts",
+    "old_path": "src/provisioning/Schema.ts"
+  },
+  "programming_language_label": "TypeScript",
+  "repo_url": "https://github.com/matrix-org/matrix-appservice-irc",
+  "repository": {
+    "commits_count": 4251,
+    "date_created": "2015-03-10T14:42:06",
+    "date_last_push": "2026-04-02T15:31:38",
+    "description": "Node.js IRC bridge for Matrix",
+    "forks_count": 153,
+    "homepage": null,
+    "owner": "matrix-org",
+    "repo_language": "TypeScript",
+    "repo_name": "matrix-org/matrix-appservice-irc",
+    "repo_url": "https://github.com/matrix-org/matrix-appservice-irc",
+    "stars_count": 501
+  },
+  "sample_id": "TS-MF4-8519b042d75e2fd083dd",
+  "source_dataset": "MoreFixes v4",
+  "source_file_change_id": "170422706685178",
+  "static_analysis": {
+    "after": null,
+    "before": null
+  },
+  "validation": {
+    "file_level_cwe_ground_truth": "not_established",
+    "security_status": "unknown",
+    "status": "unvalidated",
+    "vulnerability_status": "unknown"
+  },
+  "versions": {
+    "code_after": {
+      "present": true,
+      "sha256": "e580e494aa0e85822b0c40702d256cc13d806650144a4b05978479183418c34a",
+      "utf8_bytes": 5345
+    },
+    "code_before": {
+      "present": true,
+      "sha256": "1198b1ed344440b88e650587950845fec3f173136bf6a53bc8df8975ec4a94d3",
+      "utf8_bytes": 5227
+    },
+    "diff": {
+      "present": true,
+      "sha256": "03737cbc74f232c69211aaf58a539e94168a6b3fd4382c27c369064065433a38",
+      "utf8_bytes": 439
+    }
+  }
+}

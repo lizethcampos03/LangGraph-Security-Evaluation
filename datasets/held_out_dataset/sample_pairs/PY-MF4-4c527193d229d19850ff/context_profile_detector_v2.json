@@ -1,0 +1,80 @@
+{
+  "schema_version": "detector-context-v2",
+  "application_context": {
+    "purpose": [
+      "JSON scanner"
+    ],
+    "workflows": [
+      "scan_once delegates to _scan_once, which indexes the string and dispatches parsing."
+    ],
+    "components": [],
+    "roles": []
+  },
+  "sample_context": {
+    "functions": [],
+    "inputs": [
+      "String and starting index"
+    ],
+    "outputs": [
+      "Parsed value and end position or JSONDecodeError"
+    ],
+    "intended_behavior": [
+      "Stipulated experimental contract: An integrating parser exposes scan_once to caller-controlled offsets and uses the pure Python scanner. Valid offsets are nonnegative and within the string; negative offsets must not be interpreted relative to the end."
+    ]
+  },
+  "dependency_context": {
+    "imports": [],
+    "dependencies": [],
+    "verified_relationships": []
+  },
+  "input_trust_context": {
+    "input_origins": [
+      "String and starting index"
+    ],
+    "input_controllability": [],
+    "trust_boundaries": [
+      "Stipulated experimental contract: An integrating parser exposes scan_once to caller-controlled offsets and uses the pure Python scanner. Valid offsets are nonnegative and within the string; negative offsets must not be interpreted relative to the end."
+    ],
+    "entry_points": [],
+    "input_constraints": []
+  },
+  "resource_context": {
+    "protected_assets": [],
+    "sensitive_data": [],
+    "privileges": []
+  },
+  "security_controls": {
+    "authentication_controls": [],
+    "authorization_controls": [],
+    "validation_controls": [],
+    "sanitization_controls": [],
+    "control_coverage": [
+      "Assess controls in supplied implementation against the stipulated contract; no external control is assumed beyond that contract."
+    ]
+  },
+  "security_operations": {
+    "sensitive_operations": [],
+    "data_flows": [
+      "scan_once delegates to _scan_once, which indexes the string and dispatches parsing."
+    ],
+    "operation_targets": [],
+    "execution_conditions": []
+  },
+  "deployment_context": {
+    "runtime": [],
+    "configuration": [
+      "Constructed scenario, not verified historical deployment: An integrating parser exposes scan_once to caller-controlled offsets and uses the pure Python scanner. Valid offsets are nonnegative and within the string; negative offsets must not be interpreted relative to the end."
+    ],
+    "execution_identity": [],
+    "network_exposure": []
+  },
+  "cross_file_context": {
+    "static_import_relationships": [],
+    "call_relationships": [],
+    "shared_resources": [],
+    "cross_file_data_flows": [],
+    "unverified_relationships": [
+      "Security impact depends on caller relying on offset validation; Python negative indexing is defined behavior."
+    ]
+  }
+}

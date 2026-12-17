@@ -1,0 +1,123 @@
+{
+  "associated_cve_ids": [
+    "CVE-2017-1000070"
+  ],
+  "associated_cwe_ids": [
+    "CWE-601"
+  ],
+  "association_warning": "repository_association_mismatch",
+  "change_type": "ModificationType.MODIFY",
+  "collection_schema_version": "1.0",
+  "commit": {
+    "author": "Colin Arnott",
+    "author_date": "2017-03-28T01:11:15+00:00",
+    "author_timezone": 14400,
+    "committer": "Jehiah Czebotar",
+    "committer_date": "2017-03-29T01:12:33+00:00",
+    "committer_timezone": 14400,
+    "dmm_unit_complexity": null,
+    "dmm_unit_interfacing": null,
+    "dmm_unit_size": null,
+    "hash": "289a6ccf463a425c7606178c510fc5eeb9c8b050",
+    "merge": false,
+    "msg": "add check for //.* to prevent open redirect during oauth",
+    "num_lines_added": 2,
+    "num_lines_deleted": 2,
+    "parents": "['712739f7775378d39b8a6f6c8051188962062e9b']",
+    "repo_url": "https://github.com/bitly/oauth2_proxy"
+  },
+  "commit_hash": "289a6ccf463a425c7606178c510fc5eeb9c8b050",
+  "diff_parsed": "{'added': [(91, '\\tif strings.HasPrefix(finalRedirect, \"/\") && !strings.HasPrefix(finalRedirect,\"//\") {')], 'deleted': [(91, '\\tif strings.HasPrefix(finalRedirect, \"/\") {')]}",
+  "file_change_metrics": {
+    "complexity": 20,
+    "nloc": null,
+    "num_lines_added": 1,
+    "num_lines_deleted": 1,
+    "token_count": null
+  },
+  "fix_associations": [
+    {
+      "cwe_classifications": [
+        {
+          "cve_id": "CVE-2017-1000070",
+          "cwe_id": "CWE-601"
+        }
+      ],
+      "fix": {
+        "cve_id": "CVE-2017-1000070",
+        "extraction_status": "COMPLETED",
+        "hash": "289a6ccf463a425c7606178c510fc5eeb9c8b050",
+        "rel_type": "GHSD_DIRECT_COMMIT",
+        "repo_url": "https://github.com/bitly/oauth2_proxy",
+        "score": 1337
+      }
+    },
+    {
+      "cwe_classifications": [
+        {
+          "cve_id": "CVE-2017-1000070",
+          "cwe_id": "CWE-601"
+        }
+      ],
+      "fix": {
+        "cve_id": "CVE-2017-1000070",
+        "extraction_status": "COMPLETED",
+        "hash": "289a6ccf463a425c7606178c510fc5eeb9c8b050",
+        "rel_type": "CPE_GIT_REPOBASED",
+        "repo_url": "https://github.com/oauth2-proxy/oauth2-proxy",
+        "score": 68
+      }
+    }
+  ],
+  "method_change_count": null,
+  "paths": {
+    "filename": "provider_default.go",
+    "new_path": "providers/provider_default.go",
+    "old_path": "providers/provider_default.go"
+  },
+  "programming_language_label": "Go",
+  "repo_url": "https://github.com/bitly/oauth2_proxy",
+  "repository": {
+    "commits_count": 386,
+    "date_created": "2012-12-17T18:01:53",
+    "date_last_push": "2019-02-04T22:22:35",
+    "description": "A reverse proxy that provides authentication with Google, Github or other provider",
+    "forks_count": 1221,
+    "homepage": "",
+    "owner": "bitly",
+    "repo_language": "Go",
+    "repo_name": "bitly/oauth2_proxy",
+    "repo_url": "https://github.com/bitly/oauth2_proxy",
+    "stars_count": 5088
+  },
+  "sample_id": "GO-MF4-d29f00fde706886f0c53",
+  "source_dataset": "MoreFixes v4",
+  "source_file_change_id": "159381903258034",
+  "static_analysis": {
+    "after": null,
+    "before": null
+  },
+  "validation": {
+    "file_level_cwe_ground_truth": "not_established",
+    "security_status": "unknown",
+    "status": "unvalidated",
+    "vulnerability_status": "unknown"
+  },
+  "versions": {
+    "code_after": {
+      "present": true,
+      "sha256": "b12144760b5133a1d478dbf8a568b8b527472e34419deb673aea2ceb8c9803c0",
+      "utf8_bytes": 3228
+    },
+    "code_before": {
+      "present": true,
+      "sha256": "df4e5f62930dc821c711cce7927bf80ca7fa3363773a3a47d3527a8cd5283bd3",
+      "utf8_bytes": 3186
+    },
+    "diff": {
+      "present": true,
+      "sha256": "fb9970f9d8d4e88acf6ff11ad8e3b7e64b33f13efe1d4ef1e69e6233a6eb29d0",
+      "utf8_bytes": 409
+    }
+  }
+}

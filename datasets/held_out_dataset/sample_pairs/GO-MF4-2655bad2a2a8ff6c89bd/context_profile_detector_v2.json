@@ -1,0 +1,80 @@
+{
+  "schema_version": "detector-context-v2",
+  "application_context": {
+    "purpose": [
+      "Display Git commit metadata and patches over an SSH command interface."
+    ],
+    "workflows": [],
+    "components": [],
+    "roles": []
+  },
+  "sample_context": {
+    "functions": [
+      "commitCommand; renderDiff; renderStats"
+    ],
+    "inputs": [
+      "Repository name, revision, color and patch-only flags; stored commit author and message."
+    ],
+    "outputs": [
+      "Formatted commit metadata, statistics and patch printed to command output."
+    ],
+    "intended_behavior": []
+  },
+  "dependency_context": {
+    "imports": [],
+    "dependencies": [
+      "Cobra command output; Git repository backend; optional ANSI styling."
+    ],
+    "verified_relationships": []
+  },
+  "input_trust_context": {
+    "input_origins": [],
+    "input_controllability": [],
+    "trust_boundaries": [
+      "Repository writers and terminal viewers are distinct principals."
+    ],
+    "entry_points": [],
+    "input_constraints": []
+  },
+  "resource_context": {
+    "protected_assets": [
+      "Terminal display integrity and viewer session."
+    ],
+    "sensitive_data": [],
+    "privileges": []
+  },
+  "security_controls": {
+    "authentication_controls": [],
+    "authorization_controls": [],
+    "validation_controls": [],
+    "sanitization_controls": [],
+    "control_coverage": [
+      "checkIfReadable controls repository access, not the interpretation of stored text; color formatting and CRLF normalization are not general control-character filtering."
+    ]
+  },
+  "security_operations": {
+    "sensitive_operations": [],
+    "data_flows": [
+      "CommitByRevision supplies author and message; these are formatted into output when patch-only is false."
+    ],
+    "operation_targets": [],
+    "execution_conditions": []
+  },
+  "deployment_context": {
+    "runtime": [],
+    "configuration": [
+      "Constructed evaluation assumption: an untrusted repository contributor can choose commit author and message bytes, including terminal control characters; a different user views the full commit in an escape-interpreting terminal, with no downstream escape filtering. Any text sanitization helper used by the implementation is stipulated to remove terminal control sequences from its input while preserving ordinary text."
+    ],
+    "execution_identity": [],
+    "network_exposure": []
+  },
+  "cross_file_context": {
+    "static_import_relationships": [],
+    "call_relationships": [],
+    "shared_resources": [],
+    "cross_file_data_flows": [],
+    "unverified_relationships": [
+      "Helper implementation and actual terminal behavior are not present. Patch and statistics are separate output channels; the assumption about metadata filtering does not establish their safety."
+    ]
+  }
+}

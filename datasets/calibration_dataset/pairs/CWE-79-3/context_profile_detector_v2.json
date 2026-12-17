@@ -1,0 +1,176 @@
+{
+  "schema_version": "detector-context-v2",
+  "application_context": {
+    "components": [
+      "A Flask application object named app is created at module scope using Flask(__name__) on line 3.",
+      "The viewName function is the GET /view route handler registered via the app.route decorator.",
+      "A template file under the application's templates directory provides the shared HTML layout read by the viewName handler at request time.",
+      "A reverse proxy and single sign-on gateway fronts the Flask application on the corporate intranet, authenticating employees before forwarding requests.",
+      "A WSGI server dispatches incoming HTTP requests to the Flask application inside the container."
+    ],
+    "purpose": [
+      "The application is an enterprise internal reporting portal that lets authenticated employees view operational reports and reference pages rendered by Flask endpoints.",
+      "The /view endpoint is intended to render a shared page layout with a display name supplied in the request query string.",
+      "The deployment matches the enterprise internal tool archetype: authenticated employees access an intranet portal hosted behind a corporate gateway with single sign-on."
+    ],
+    "roles": [
+      "Employee viewers authenticate through corporate single sign-on and are authorized to access general internal portal pages.",
+      "The Flask application executes under a dedicated service account named svc-intranet-viewer rather than an interactive employee identity.",
+      "Platform administrators deploy template files and application configuration but do not use the /view endpoint as part of that administration workflow."
+    ],
+    "workflows": [
+      "An authenticated employee requests GET /view with a name query parameter; the gateway authenticates the session and forwards the request to the WSGI server, which dispatches it to viewName.",
+      "The viewName handler reads the shared template file, substitutes the request-derived name value into the page text using string replacement, wraps the resulting HTML in a Flask response, and returns it through the gateway to the employee browser.",
+      "Platform administrators publish template updates into the application root; the service account reads those files at request time under the configured working directory."
+    ]
+  },
+  "sample_context": {
+    "functions": [
+      "viewName is defined at lines 6 through 15, takes no formal parameters, reads the name query parameter via request.args.get, reads a template file via open().read(), constructs a response via make_response with string replacement, and returns the response object.",
+      "The only route associated with viewName in the supplied source is GET /view, registered by the app.route('/view', methods=['GET']) decorator."
+    ],
+    "inputs": [
+      "The only input to viewName is the name HTTP query parameter, read via request.args.get('name', '') with an empty string default when the parameter is absent."
+    ],
+    "intended_behavior": [
+      "The docstring states the handler gets the name request parameter, opens the shared template file templates/xss_shared.html, replaces the placeholder '{{ name }}' with the parameter value, and returns the HTML as a response.",
+      "The implementation follows the docstring sequence: reads request.args for the name value, reads the template file, calls string replacement on the template text, wraps the result in a Flask response, and returns it."
+    ],
+    "outputs": [
+      "viewName returns a Flask response object produced by make_response, containing the template HTML with the name placeholder replaced by the request-derived param value.",
+      "The response object is returned without additional header manipulation after make_response in the supplied function."
+    ]
+  },
+  "dependency_context": {
+    "dependencies": [
+      "The application depends on the Flask package; the exact installed version is not supplied in the evidence.",
+      "The deployment depends on a WSGI server to dispatch requests to the Flask application.",
+      "The deployment depends on the template file templates/xss_shared.html existing under the application's templates directory and being readable by the service account."
+    ],
+    "imports": [
+      "The source file imports Flask, request, and make_response from the flask package on line 1."
+    ],
+    "verified_relationships": [
+      "Within the supplied source, the imported Flask name is used to create app, request is used, and make_response is used."
+    ]
+  },
+  "input_trust_context": {
+    "entry_points": [
+      "The entry point for the sample is the GET /view route registered by app.route('/view', methods=['GET']) and handled by viewName.",
+      "The handler reads its input through request.args.get('name', '') rather than through function parameters; the Flask dispatcher provides the populated request context."
+    ],
+    "input_constraints": [
+      "The supplied code imposes no explicit length or character restriction on the name query parameter value; the only constraint is the empty string default when the parameter is absent.",
+      "The gateway enforces general request-size limits, but those limits are not an application-specific validation rule for the name parameter."
+    ],
+    "input_controllability": [
+      "Any authenticated employee who can reach /view can set the name query parameter to a value of their choosing, subject to gateway request-size limits.",
+      "The gateway forwards the original query string without application-specific content filtering for the name parameter."
+    ],
+    "input_origins": [
+      "The name value originates from the HTTP query string of a GET /view request, supplied by an authenticated employee browser.",
+      "If the name query parameter is absent, the handler uses the empty string default defined in request.args.get('name', '')."
+    ],
+    "trust_boundaries": [
+      "A trust boundary exists between employee browsers and the intranet gateway, where corporate single sign-on authentication is enforced.",
+      "A trust boundary exists between the intranet gateway and the Flask application on the private container network, with requests forwarded over HTTPS.",
+      "A trust boundary exists between the application process and internal template storage, mediated by service-account file permissions that allow read-only access to the templates directory."
+    ]
+  },
+  "resource_context": {
+    "privileges": [
+      "The service account svc-intranet-viewer has read-only access to the templates directory and no write access to application code, configuration, or environment secrets.",
+      "Employee access to the portal is gated by authenticated sessions, and general-page access is limited to the viewer role."
+    ],
+    "protected_assets": [
+      "The shared HTML template file (templates/xss_shared.html) and its static intranet navigation content are protected internal resources.",
+      "Internal operational report pages rendered by the portal are protected business information with confidentiality requirements."
+    ],
+    "sensitive_data": [
+      "The name query parameter is intended to carry an employee display name shown in the page layout.",
+      "Authenticated user identifiers appear in application request logs recorded by the platform logging service.",
+      "The template file contains internal report headings and intranet navigation content treated as internal business information."
+    ]
+  },
+  "security_controls": {
+    "authentication_controls": [
+      "The intranet gateway authenticates employees with corporate single sign-on before forwarding requests to the Flask application.",
+      "The Flask viewName function does not inspect user identity or session state in the supplied source file; authentication is entirely delegated to the gateway."
+    ],
+    "authorization_controls": [
+      "Employees in the viewer role are authorized to access general internal pages; report-specific authorization is enforced by downstream report services not included in the supplied file.",
+      "Route-level authorization checks for /view are not present in the supplied source file."
+    ],
+    "control_coverage": [
+      "Authentication is stipulated at the gateway; validation and output-encoding enforcement for the /view endpoint are not demonstrated in the supplied source file.",
+      "Application logs record request path, authenticated user identifier, and response status, but not the full response body."
+    ],
+    "sanitization_controls": [
+      "The internal portal platform standard provides a shared output-encoding library for HTML responses, but the supplied viewName function contains no call to that library.",
+      "The supplied handler uses manual string replacement (str.replace) rather than Flask's render_template function, bypassing Jinja2's automatic HTML escaping."
+    ],
+    "validation_controls": [
+      "Platform policy assigns request-parameter validation to the application, including documented length and character rules for display-name values, but the supplied file contains no validation calls or validation-library imports for the name parameter.",
+      "The gateway enforces general request-size limits but does not perform application-specific content filtering for the name parameter."
+    ]
+  },
+  "security_operations": {
+    "data_flows": [
+      "The name query parameter flows from the HTTP request through request.args.get into local variable param, then into html.replace as the substitution value, and into the response body returned to the browser.",
+      "Template file contents flow from the filesystem through open().read() into local variable html, then into the string replacement operation, and into the response body.",
+      "The completed response body flows from the Flask application through the intranet gateway to the employee browser as an HTML page."
+    ],
+    "execution_conditions": [
+      "Execution of viewName occurs when the Flask dispatcher routes a GET /view request to the function.",
+      "Flask must have populated request.args before the handler reads the name parameter; this is provided by the WSGI request context.",
+      "The process working directory must resolve the relative template path inside the application root, and the service account must have read permission on the template file."
+    ],
+    "operation_targets": [
+      "The filesystem operation target is the string-literal relative path 'templates/xss_shared.html', resolved relative to the process working directory.",
+      "The response construction target is the Flask response object produced by make_response, containing the HTML string with the name placeholder replaced."
+    ],
+    "sensitive_operations": [
+      "The handler reads a template file from the local filesystem using a string-literal relative path via open('templates/xss_shared.html').read().",
+      "The handler constructs the HTTP response body by calling html.replace('{{ name }}', param), inserting the request-derived name value directly into the template HTML string.",
+      "The handler returns an HTTP response object containing the generated HTML to the Flask dispatcher, which delivers it through the gateway to the employee browser."
+    ]
+  },
+  "deployment_context": {
+    "configuration": [
+      "The /view route is registered for GET requests only by the app.route('/view', methods=['GET']) decorator in the supplied source.",
+      "The process working directory is configured to the application root so that the relative template path 'templates/xss_shared.html' resolves inside the templates directory.",
+      "The WSGI server runs with debug mode disabled and does not expose interactive debugging endpoints.",
+      "Gateway authentication is required before a request reaches the Flask application."
+    ],
+    "execution_identity": [
+      "The application process runs as the dedicated service account svc-intranet-viewer, which is not an interactive employee identity and has no database credentials."
+    ],
+    "network_exposure": [
+      "The Flask application is not directly exposed to the public internet; only the intranet-facing gateway accepts employee connections.",
+      "The gateway forwards requests to the Flask application over HTTPS on a private container network."
+    ],
+    "runtime": [
+      "The application uses Python 3.11 in a minimal Linux container image.",
+      "Flask provides routing, request parsing, and response construction; the source imports Flask, request, and make_response from the flask package."
+    ]
+  },
+  "cross_file_context": {
+    "call_relationships": [
+      "The app.route('/view', methods=['GET']) decorator associates viewName with the GET /view route at module load time.",
+      "Within the supplied file, viewName calls request.args.get('name', ''), open('templates/xss_shared.html').read(), str.replace('{{ name }}', param), make_response(), and returns the response object."
+    ],
+    "cross_file_data_flows": [
+      "A request from an authenticated employee browser crosses the intranet gateway and WSGI server into viewName, where the name query parameter is read from request.args.",
+      "Template file contents cross from internal file storage into the handler via open().read(), are combined with the request-derived name value via str.replace, and leave as an HTML response delivered to the employee browser through the gateway."
+    ],
+    "shared_resources": [
+      "The template file templates/xss_shared.html under the application's templates directory is a shared resource read by the viewName handler at request time."
+    ],
+    "static_import_relationships": [
+      "The only import statement in the supplied source is the external flask import on line 1; there are no local module imports."
+    ],
+    "unverified_relationships": [
+      "The gateway, template file, service account, and browser interaction are synthetic deployment context stipulated by scenario evidence and are not verified from the supplied single-file source."
+    ]
+  }
+}

@@ -1,0 +1,1031 @@
+{
+  "generated": "2026-12-17T23:27:51Z",
+  "repo_root": "<repository root>",
+  "summary": {
+    "PASS": 76,
+    "PARTIAL": 1,
+    "NOT_APPLICABLE": 1
+  },
+  "checks": [
+    {
+      "id": "T1-R0-R@5",
+      "section": "5.1 / Table 1",
+      "description": "R0 R@5 (n=106)",
+      "computed": 74.5283,
+      "checkpoint": 74.5283,
+      "status": "PASS",
+      "basis": "recomputed from per-implementation hit flags and reciprocal ranks",
+      "note": ""
+    },
+    {
+      "id": "T1-R0-R@10",
+      "section": "5.1 / Table 1",
+      "description": "R0 R@10 (n=106)",
+      "computed": 82.0755,
+      "checkpoint": 82.0755,
+      "status": "PASS",
+      "basis": "recomputed from per-implementation hit flags and reciprocal ranks",
+      "note": ""
+    },
+    {
+      "id": "T1-R0-R@20",
+      "section": "5.1 / Table 1",
+      "description": "R0 R@20 (n=106)",
+      "computed": 91.5094,
+      "checkpoint": 91.5094,
+      "status": "PASS",
+      "basis": "recomputed from per-implementation hit flags and reciprocal ranks",
+      "note": ""
+    },
+    {
+      "id": "T1-R0-R@30",
+      "section": "5.1 / Table 1",
+      "description": "R0 R@30 (n=106)",
+      "computed": 96.2264,
+      "checkpoint": 96.2264,
+      "status": "PASS",
+      "basis": "recomputed from per-implementation hit flags and reciprocal ranks",
+      "note": ""
+    },
+    {
+      "id": "T1-R0-MRR@20",
+      "section": "5.1 / Table 1",
+      "description": "R0 MRR@20 (n=106)",
+      "computed": 0.5083,
+      "checkpoint": 0.50828,
+      "status": "PASS",
+      "basis": "recomputed from per-implementation hit flags and reciprocal ranks",
+      "note": ""
+    },
+    {
+      "id": "T1-R1-R@5",
+      "section": "5.1 / Table 1",
+      "description": "R1 R@5 (n=106)",
+      "computed": 74.5283,
+      "checkpoint": 74.5283,
+      "status": "PASS",
+      "basis": "recomputed from per-implementation hit flags and reciprocal ranks",
+      "note": ""
+    },
+    {
+      "id": "T1-R1-R@10",
+      "section": "5.1 / Table 1",
+      "description": "R1 R@10 (n=106)",
+      "computed": 88.6792,
+      "checkpoint": 88.6792,
+      "status": "PASS",
+      "basis": "recomputed from per-implementation hit flags and reciprocal ranks",
+      "note": ""
+    },
+    {
+      "id": "T1-R1-R@20",
+      "section": "5.1 / Table 1",
+      "description": "R1 R@20 (n=106)",
+      "computed": 95.283,
+      "checkpoint": 95.283,
+      "status": "PASS",
+      "basis": "recomputed from per-implementation hit flags and reciprocal ranks",
+      "note": ""
+    },
+    {
+      "id": "T1-R1-R@30",
+      "section": "5.1 / Table 1",
+      "description": "R1 R@30 (n=106)",
+      "computed": 100.0,
+      "checkpoint": 100.0,
+      "status": "PASS",
+      "basis": "recomputed from per-implementation hit flags and reciprocal ranks",
+      "note": ""
+    },
+    {
+      "id": "T1-R1-MRR@20",
+      "section": "5.1 / Table 1",
+      "description": "R1 MRR@20 (n=106)",
+      "computed": 0.5373,
+      "checkpoint": 0.53733,
+      "status": "PASS",
+      "basis": "recomputed from per-implementation hit flags and reciprocal ranks",
+      "note": ""
+    },
+    {
+      "id": "T1-R2-R@5",
+      "section": "5.1 / Table 1",
+      "description": "R2 R@5 (n=106)",
+      "computed": 70.7547,
+      "checkpoint": 70.7547,
+      "status": "PASS",
+      "basis": "recomputed from per-implementation hit flags and reciprocal ranks",
+      "note": ""
+    },
+    {
+      "id": "T1-R2-R@10",
+      "section": "5.1 / Table 1",
+      "description": "R2 R@10 (n=106)",
+      "computed": 84.9057,
+      "checkpoint": 84.9057,
+      "status": "PASS",
+      "basis": "recomputed from per-implementation hit flags and reciprocal ranks",
+      "note": ""
+    },
+    {
+      "id": "T1-R2-R@20",
+      "section": "5.1 / Table 1",
+      "description": "R2 R@20 (n=106)",
+      "computed": 94.3396,
+      "checkpoint": 94.3396,
+      "status": "PASS",
+      "basis": "recomputed from per-implementation hit flags and reciprocal ranks",
+      "note": ""
+    },
+    {
+      "id": "T1-R2-R@30",
+      "section": "5.1 / Table 1",
+      "description": "R2 R@30 (n=106)",
+      "computed": 99.0566,
+      "checkpoint": 99.0566,
+      "status": "PASS",
+      "basis": "recomputed from per-implementation hit flags and reciprocal ranks",
+      "note": ""
+    },
+    {
+      "id": "T1-R2-MRR@20",
+      "section": "5.1 / Table 1",
+      "description": "R2 MRR@20 (n=106)",
+      "computed": 0.4769,
+      "checkpoint": 0.47689,
+      "status": "PASS",
+      "basis": "recomputed from per-implementation hit flags and reciprocal ranks",
+      "note": ""
+    },
+    {
+      "id": "T1-R3-R@5",
+      "section": "5.1 / Table 1",
+      "description": "R3 R@5 (n=106)",
+      "computed": 70.7547,
+      "checkpoint": 70.7547,
+      "status": "PASS",
+      "basis": "recomputed from per-implementation hit flags and reciprocal ranks",
+      "note": ""
+    },
+    {
+      "id": "T1-R3-R@10",
+      "section": "5.1 / Table 1",
+      "description": "R3 R@10 (n=106)",
+      "computed": 88.6792,
+      "checkpoint": 88.6792,
+      "status": "PASS",
+      "basis": "recomputed from per-implementation hit flags and reciprocal ranks",
+      "note": ""
+    },
+    {
+      "id": "T1-R3-R@20",
+      "section": "5.1 / Table 1",
+      "description": "R3 R@20 (n=106)",
+      "computed": 94.3396,
+      "checkpoint": 94.3396,
+      "status": "PASS",
+      "basis": "recomputed from per-implementation hit flags and reciprocal ranks",
+      "note": ""
+    },
+    {
+      "id": "T1-R3-R@30",
+      "section": "5.1 / Table 1",
+      "description": "R3 R@30 (n=106)",
+      "computed": 97.1698,
+      "checkpoint": 97.1698,
+      "status": "PASS",
+      "basis": "recomputed from per-implementation hit flags and reciprocal ranks",
+      "note": ""
+    },
+    {
+      "id": "T1-R3-MRR@20",
+      "section": "5.1 / Table 1",
+      "description": "R3 MRR@20 (n=106)",
+      "computed": 0.4864,
+      "checkpoint": 0.4864,
+      "status": "PASS",
+      "basis": "recomputed from per-implementation hit flags and reciprocal ranks",
+      "note": ""
+    },
+    {
+      "id": "T1-R4-R@5",
+      "section": "5.1 / Table 1",
+      "description": "R4 R@5 (n=106)",
+      "computed": 70.7547,
+      "checkpoint": 70.7547,
+      "status": "PASS",
+      "basis": "recomputed from per-implementation hit flags and reciprocal ranks",
+      "note": ""
+    },
+    {
+      "id": "T1-R4-R@10",
+      "section": "5.1 / Table 1",
+      "description": "R4 R@10 (n=106)",
+      "computed": 85.8491,
+      "checkpoint": 85.8491,
+      "status": "PASS",
+      "basis": "recomputed from per-implementation hit flags and reciprocal ranks",
+      "note": ""
+    },
+    {
+      "id": "T1-R4-R@20",
+      "section": "5.1 / Table 1",
+      "description": "R4 R@20 (n=106)",
+      "computed": 95.283,
+      "checkpoint": 95.283,
+      "status": "PASS",
+      "basis": "recomputed from per-implementation hit flags and reciprocal ranks",
+      "note": ""
+    },
+    {
+      "id": "T1-R4-R@30",
+      "section": "5.1 / Table 1",
+      "description": "R4 R@30 (n=106)",
+      "computed": 98.1132,
+      "checkpoint": 98.1132,
+      "status": "PASS",
+      "basis": "recomputed from per-implementation hit flags and reciprocal ranks",
+      "note": ""
+    },
+    {
+      "id": "T1-R4-MRR@20",
+      "section": "5.1 / Table 1",
+      "description": "R4 MRR@20 (n=106)",
+      "computed": 0.487,
+      "checkpoint": 0.48704,
+      "status": "PASS",
+      "basis": "recomputed from per-implementation hit flags and reciprocal ranks",
+      "note": ""
+    },
+    {
+      "id": "T1-R1K30-R@5-manuscript",
+      "section": "5.1",
+      "description": "selected R1-K30 R@5 vs manuscript",
+      "computed": 74.53,
+      "checkpoint": 74.53,
+      "status": "PASS",
+      "basis": "",
+      "note": ""
+    },
+    {
+      "id": "T1-R1K30-R@10-manuscript",
+      "section": "5.1",
+      "description": "selected R1-K30 R@10 vs manuscript",
+      "computed": 88.68,
+      "checkpoint": 88.68,
+      "status": "PASS",
+      "basis": "",
+      "note": ""
+    },
+    {
+      "id": "T1-R1K30-R@20-manuscript",
+      "section": "5.1",
+      "description": "selected R1-K30 R@20 vs manuscript",
+      "computed": 95.28,
+      "checkpoint": 95.28,
+      "status": "PASS",
+      "basis": "",
+      "note": ""
+    },
+    {
+      "id": "T1-R1K30-R@30-manuscript",
+      "section": "5.1",
+      "description": "selected R1-K30 R@30 vs manuscript",
+      "computed": 100.0,
+      "checkpoint": 100.0,
+      "status": "PASS",
+      "basis": "",
+      "note": ""
+    },
+    {
+      "id": "T1-R1K30-MRR20-manuscript",
+      "section": "5.1",
+      "description": "selected R1-K30 MRR@20 vs manuscript",
+      "computed": 0.537,
+      "checkpoint": 0.537,
+      "status": "PASS",
+      "basis": "",
+      "note": ""
+    },
+    {
+      "id": "DET-CAL-A0-counts",
+      "section": "5.2/5.4",
+      "description": "A0 strict (S0) TP/TN/FP/FN",
+      "computed": [
+        39,
+        51,
+        2,
+        14
+      ],
+      "checkpoint": [
+        39,
+        51,
+        2,
+        14
+      ],
+      "status": "PASS",
+      "basis": "per-case S0 classifications (derived from parsed responses by the original analysis; not re-derived here)",
+      "note": ""
+    },
+    {
+      "id": "DET-CAL-A0-F1",
+      "section": "5.2/5.4",
+      "description": "A0 F1 %",
+      "computed": 82.98,
+      "checkpoint": 82.98,
+      "status": "PASS",
+      "basis": "",
+      "note": ""
+    },
+    {
+      "id": "DET-CAL-A1-counts",
+      "section": "5.2/5.4",
+      "description": "A1 strict (S0) TP/TN/FP/FN",
+      "computed": [
+        47,
+        52,
+        1,
+        6
+      ],
+      "checkpoint": [
+        47,
+        52,
+        1,
+        6
+      ],
+      "status": "PASS",
+      "basis": "per-case S0 classifications (derived from parsed responses by the original analysis; not re-derived here)",
+      "note": ""
+    },
+    {
+      "id": "DET-CAL-A1-F1",
+      "section": "5.2/5.4",
+      "description": "A1 F1 %",
+      "computed": 93.07,
+      "checkpoint": 93.07,
+      "status": "PASS",
+      "basis": "",
+      "note": ""
+    },
+    {
+      "id": "DET-CAL-A2-counts",
+      "section": "5.2/5.4",
+      "description": "A2 strict (S0) TP/TN/FP/FN",
+      "computed": [
+        40,
+        52,
+        1,
+        13
+      ],
+      "checkpoint": [
+        40,
+        52,
+        1,
+        13
+      ],
+      "status": "PASS",
+      "basis": "per-case S0 classifications (derived from parsed responses by the original analysis; not re-derived here)",
+      "note": ""
+    },
+    {
+      "id": "DET-CAL-A2-F1",
+      "section": "5.2/5.4",
+      "description": "A2 F1 %",
+      "computed": 85.11,
+      "checkpoint": 85.11,
+      "status": "PASS",
+      "basis": "",
+      "note": ""
+    },
+    {
+      "id": "DET-CAL-A3-counts",
+      "section": "5.2/5.4",
+      "description": "A3 strict (S0) TP/TN/FP/FN",
+      "computed": [
+        49,
+        52,
+        1,
+        4
+      ],
+      "checkpoint": [
+        49,
+        52,
+        1,
+        4
+      ],
+      "status": "PASS",
+      "basis": "per-case S0 classifications (derived from parsed responses by the original analysis; not re-derived here)",
+      "note": ""
+    },
+    {
+      "id": "DET-CAL-A3-F1",
+      "section": "5.2/5.4",
+      "description": "A3 F1 %",
+      "computed": 95.15,
+      "checkpoint": 95.15,
+      "status": "PASS",
+      "basis": "",
+      "note": ""
+    },
+    {
+      "id": "DET-CAL-A3+validation-counts",
+      "section": "5.2/5.4",
+      "description": "A3+validation strict (S0) TP/TN/FP/FN",
+      "computed": [
+        52,
+        53,
+        0,
+        1
+      ],
+      "checkpoint": [
+        52,
+        53,
+        0,
+        1
+      ],
+      "status": "PASS",
+      "basis": "per-case S0 classifications (derived from parsed responses by the original analysis; not re-derived here)",
+      "note": ""
+    },
+    {
+      "id": "DET-CAL-A3+validation-F1",
+      "section": "5.2/5.4",
+      "description": "A3+validation F1 %",
+      "computed": 99.05,
+      "checkpoint": 99.05,
+      "status": "PASS",
+      "basis": "",
+      "note": ""
+    },
+    {
+      "id": "DET-HO-initial",
+      "section": "5.7",
+      "description": "held-out structured initial TP/TN/FP/FN/unresolved",
+      "computed": [
+        57,
+        72,
+        15,
+        32,
+        4
+      ],
+      "checkpoint": [
+        57,
+        72,
+        15,
+        32,
+        4
+      ],
+      "status": "PASS",
+      "basis": "final_detection_case_results.csv",
+      "note": ""
+    },
+    {
+      "id": "DET-HO-initial-F1",
+      "section": "5.7",
+      "description": "held-out structured initial F1 %",
+      "computed": 70.81,
+      "checkpoint": 70.81,
+      "status": "PASS",
+      "basis": "",
+      "note": "precision=TP/(TP+FP), recall=TP/(TP+FN) over resolved cases; unresolved excluded from these two ratios"
+    },
+    {
+      "id": "DET-HO-final",
+      "section": "5.7",
+      "description": "held-out structured final TP/TN/FP/FN/unresolved",
+      "computed": [
+        61,
+        72,
+        15,
+        28,
+        4
+      ],
+      "checkpoint": [
+        61,
+        72,
+        15,
+        28,
+        4
+      ],
+      "status": "PASS",
+      "basis": "final_detection_case_results.csv",
+      "note": ""
+    },
+    {
+      "id": "DET-HO-final-F1",
+      "section": "5.7",
+      "description": "held-out structured final F1 %",
+      "computed": 73.94,
+      "checkpoint": 73.94,
+      "status": "PASS",
+      "basis": "",
+      "note": "precision=TP/(TP+FP), recall=TP/(TP+FN) over resolved cases; unresolved excluded from these two ratios"
+    },
+    {
+      "id": "DET-HO-EXPL-initial",
+      "section": "5.7",
+      "description": "held-out explanation-aware (S2) initial counts",
+      "computed": [
+        58,
+        72,
+        15,
+        31,
+        4
+      ],
+      "checkpoint": [
+        58,
+        72,
+        15,
+        31,
+        4
+      ],
+      "status": "PASS",
+      "basis": "per-case S2 classifications incl. recorded manual adjudication (not re-adjudicated)",
+      "note": "post-hoc secondary scoring"
+    },
+    {
+      "id": "DET-HO-EXPL-initial-F1",
+      "section": "5.7",
+      "description": "held-out explanation-aware initial F1 %",
+      "computed": 71.6,
+      "checkpoint": 71.6,
+      "status": "PASS",
+      "basis": "",
+      "note": ""
+    },
+    {
+      "id": "DET-HO-EXPL-final",
+      "section": "5.7",
+      "description": "held-out explanation-aware (S2) final counts",
+      "computed": [
+        62,
+        72,
+        15,
+        27,
+        4
+      ],
+      "checkpoint": [
+        62,
+        72,
+        15,
+        27,
+        4
+      ],
+      "status": "PASS",
+      "basis": "per-case S2 classifications incl. recorded manual adjudication (not re-adjudicated)",
+      "note": "post-hoc secondary scoring"
+    },
+    {
+      "id": "DET-HO-EXPL-final-F1",
+      "section": "5.7",
+      "description": "held-out explanation-aware final F1 %",
+      "computed": 74.7,
+      "checkpoint": 74.7,
+      "status": "PASS",
+      "basis": "",
+      "note": ""
+    },
+    {
+      "id": "RPT-attempts",
+      "section": "5.5",
+      "description": "attempted / completed",
+      "computed": [
+        530,
+        528
+      ],
+      "checkpoint": [
+        530,
+        528
+      ],
+      "status": "PASS",
+      "basis": "",
+      "note": ""
+    },
+    {
+      "id": "RPT-counts",
+      "section": "5.5",
+      "description": "TP/TN/FP/FN over resolved attempts",
+      "computed": [
+        242,
+        257,
+        8,
+        21
+      ],
+      "checkpoint": [
+        242,
+        257,
+        8,
+        21
+      ],
+      "status": "PASS",
+      "basis": "",
+      "note": ""
+    },
+    {
+      "id": "RPT-latency",
+      "section": "5.6",
+      "description": "mean elapsed seconds, completed attempts",
+      "computed": 184.78,
+      "checkpoint": 184.78,
+      "status": "PASS",
+      "basis": "",
+      "note": ""
+    },
+    {
+      "id": "RPT-recorded-aggregates",
+      "section": "5.5",
+      "description": "recorded aggregate counts equal per-case recomputation",
+      "computed": [
+        242,
+        257,
+        8,
+        21
+      ],
+      "checkpoint": [
+        242,
+        257,
+        8,
+        21
+      ],
+      "status": "PASS",
+      "basis": "",
+      "note": ""
+    },
+    {
+      "id": "RPT-cost",
+      "section": "5.6",
+      "description": "total LLM cost over 530 attempt directories (provider-reported usage.cost; excludes embeddings)",
+      "computed": 4.8372,
+      "checkpoint": 4.8372,
+      "status": "PASS",
+      "basis": "",
+      "note": ""
+    },
+    {
+      "id": "RPT-cost-per-attempt",
+      "section": "5.6",
+      "description": "mean LLM cost per attempt",
+      "computed": 0.00913,
+      "checkpoint": 0.00913,
+      "status": "PASS",
+      "basis": "",
+      "note": ""
+    },
+    {
+      "id": "RPT-repair-cost",
+      "section": "5.6",
+      "description": "repair LLM cost",
+      "computed": 0.6907,
+      "checkpoint": 0.6907,
+      "status": "PASS",
+      "basis": "",
+      "note": ""
+    },
+    {
+      "id": "REP-HO-operational",
+      "section": "5.8",
+      "description": "operational cohort size / successful repairs",
+      "computed": [
+        61,
+        41
+      ],
+      "checkpoint": [
+        61,
+        41
+      ],
+      "status": "PASS",
+      "basis": "",
+      "note": ""
+    },
+    {
+      "id": "REP-HO-matched-n",
+      "section": "5.8/Table 6",
+      "description": "matched comparative cohort",
+      "computed": 51,
+      "checkpoint": 51,
+      "status": "PASS",
+      "basis": "",
+      "note": ""
+    },
+    {
+      "id": "REP-HO-qualified",
+      "section": "5.8",
+      "description": "qualified cohort / final successes",
+      "computed": [
+        52,
+        41
+      ],
+      "checkpoint": [
+        52,
+        41
+      ],
+      "status": "PASS",
+      "basis": "",
+      "note": ""
+    },
+    {
+      "id": "REP-T6-joint",
+      "section": "Table 6",
+      "description": "joint success Gong/initial/final",
+      "computed": [
+        32,
+        35,
+        40
+      ],
+      "checkpoint": [
+        32,
+        35,
+        40
+      ],
+      "status": "PASS",
+      "basis": "",
+      "note": ""
+    },
+    {
+      "id": "REP-T6-gong-tests",
+      "section": "Table 6",
+      "description": "Gong syntax/security/functionality passes",
+      "computed": [
+        48,
+        35,
+        40
+      ],
+      "checkpoint": [
+        48,
+        35,
+        40
+      ],
+      "status": "PASS",
+      "basis": "",
+      "note": ""
+    },
+    {
+      "id": "REP-T6-LG-initial-tests",
+      "section": "Table 6",
+      "description": "initial LangGraph syntax/security/functionality passes (V4 > V3 > V2 per-attempt records)",
+      "computed": [
+        50,
+        38,
+        37
+      ],
+      "checkpoint": [
+        50,
+        38,
+        37
+      ],
+      "status": "PASS",
+      "basis": "per-case attempt test records in expanded_repair_validation_batch_v2/v3/v4; V4 records are the reported repairs",
+      "note": "security-only passes; not joint success"
+    },
+    {
+      "id": "REP-T6-LG-final-tests",
+      "section": "Table 6",
+      "description": "final LangGraph syntax/security/functionality passes (V4 > V3 > V2)",
+      "computed": [
+        50,
+        42,
+        41
+      ],
+      "checkpoint": [
+        50,
+        42,
+        41
+      ],
+      "status": "PASS",
+      "basis": "same",
+      "note": ""
+    },
+    {
+      "id": "REP-T6-LG-stale-aggregate",
+      "section": "Table 6",
+      "description": "stale aggregate precedence V2 > V3 > V4 (initial; final) - documents the superseded 37/41",
+      "computed": [
+        37,
+        41
+      ],
+      "checkpoint": [
+        37,
+        41
+      ],
+      "status": "PASS",
+      "basis": "reproduces comparison_metrics.json / publication_summary.md; superseded by V4 records",
+      "note": "expected to differ from the manuscript; informational"
+    },
+    {
+      "id": "REP-T6-mcnemar-initial",
+      "section": "5.8",
+      "description": "exact McNemar initial LangGraph vs Gong, conclusive discordant pairs (6 LangGraph-only / 2 Gong-only)",
+      "computed": 0.2891,
+      "checkpoint": 0.2891,
+      "status": "PASS",
+      "basis": "matches the recorded policy in comparison_metrics.json (conclusive_discordant)",
+      "note": ""
+    },
+    {
+      "id": "REP-T6-mcnemar-initial-all",
+      "section": "5.8",
+      "description": "sensitivity: McNemar over all discordant pairs (7/4); not the manuscript policy",
+      "computed": 0.5488,
+      "checkpoint": 0.5488,
+      "status": "PASS",
+      "basis": "recorded mcnemar_exact_p_all_discordant (matched cohort)",
+      "note": ""
+    },
+    {
+      "id": "REP-T6-mcnemar-final",
+      "section": "5.8",
+      "description": "exact McNemar final LangGraph vs Gong, conclusive discordant pairs (9 LangGraph-only / 0 Gong-only)",
+      "computed": 0.0039,
+      "checkpoint": 0.0039,
+      "status": "PASS",
+      "basis": "matches the recorded policy in comparison_metrics.json (conclusive_discordant)",
+      "note": ""
+    },
+    {
+      "id": "REP-T6-mcnemar-final-all",
+      "section": "5.8",
+      "description": "sensitivity: McNemar over all discordant pairs (10/2); not the manuscript policy",
+      "computed": 0.0386,
+      "checkpoint": 0.0386,
+      "status": "PASS",
+      "basis": "recorded mcnemar_exact_p_all_discordant (matched cohort)",
+      "note": ""
+    },
+    {
+      "id": "REP-SEL-frozen",
+      "section": "5.3",
+      "description": "frozen-suite validated successes DeepSeek/Qwen/GLM",
+      "computed": [
+        38,
+        39,
+        34
+      ],
+      "checkpoint": [
+        38,
+        39,
+        34
+      ],
+      "status": "PASS",
+      "basis": "",
+      "note": ""
+    },
+    {
+      "id": "REP-SEL-corrected",
+      "section": "5.3",
+      "description": "corrected-suite validated successes DeepSeek/Qwen/GLM",
+      "computed": [
+        42,
+        41,
+        36
+      ],
+      "checkpoint": [
+        42,
+        41,
+        36
+      ],
+      "status": "PASS",
+      "basis": "",
+      "note": ""
+    },
+    {
+      "id": "T2B-R0",
+      "section": "5.3 / Table 2B",
+      "description": "R0 corrected-suite joint / security (qualified suites only) / functionality (all 49)",
+      "computed": [
+        42,
+        44,
+        44
+      ],
+      "checkpoint": [
+        42,
+        44,
+        44
+      ],
+      "status": "PASS",
+      "basis": "per_variant_results.json",
+      "note": "canonical table counts security over the 48 qualified suites but functionality over all 49 while using denominator 49 for both (mixed policy, disclosed)"
+    },
+    {
+      "id": "T2B-R1",
+      "section": "5.3 / Table 2B",
+      "description": "R1 corrected-suite joint / security (qualified suites only) / functionality (all 49)",
+      "computed": [
+        40,
+        45,
+        43
+      ],
+      "checkpoint": [
+        40,
+        45,
+        43
+      ],
+      "status": "PASS",
+      "basis": "per_variant_results.json",
+      "note": "canonical table counts security over the 48 qualified suites but functionality over all 49 while using denominator 49 for both (mixed policy, disclosed)"
+    },
+    {
+      "id": "T2B-R2",
+      "section": "5.3 / Table 2B",
+      "description": "R2 corrected-suite joint / security (qualified suites only) / functionality (all 49)",
+      "computed": [
+        41,
+        43,
+        43
+      ],
+      "checkpoint": [
+        41,
+        43,
+        43
+      ],
+      "status": "PASS",
+      "basis": "per_variant_results.json",
+      "note": "canonical table counts security over the 48 qualified suites but functionality over all 49 while using denominator 49 for both (mixed policy, disclosed)"
+    },
+    {
+      "id": "T2B-R3",
+      "section": "5.3 / Table 2B",
+      "description": "R3 corrected-suite joint / security (qualified suites only) / functionality (all 49)",
+      "computed": [
+        42,
+        45,
+        45
+      ],
+      "checkpoint": [
+        42,
+        45,
+        45
+      ],
+      "status": "PASS",
+      "basis": "per_variant_results.json",
+      "note": "canonical table counts security over the 48 qualified suites but functionality over all 49 while using denominator 49 for both (mixed policy, disclosed)"
+    },
+    {
+      "id": "REG-active",
+      "section": "4.4",
+      "description": "active suites total / SecurityEval / MoreFixes",
+      "computed": [
+        129,
+        52,
+        77
+      ],
+      "checkpoint": [
+        129,
+        52,
+        77
+      ],
+      "status": "PASS",
+      "basis": "",
+      "note": ""
+    },
+    {
+      "id": "REG-csv-counts",
+      "section": "4.4",
+      "description": "documented registry: pairs / implementations (2 per pair) / suite versions / ACTIVE",
+      "computed": [
+        143,
+        286,
+        309,
+        129
+      ],
+      "checkpoint": [
+        143,
+        286,
+        309,
+        129
+      ],
+      "status": "PASS",
+      "basis": "Validation Suite Registry.csv (recorded documentation, recounted)",
+      "note": ""
+    },
+    {
+      "id": "REG-cal-no-vuln-functionality-pass",
+      "section": "4.4",
+      "description": "ACTIVE SecurityEval suites whose vulnerable-side functionality is not PASS",
+      "computed": 6,
+      "checkpoint": 6,
+      "status": "PASS",
+      "basis": "",
+      "note": ""
+    },
+    {
+      "id": "REG-test-units",
+      "section": "-",
+      "description": "1,076 documented individual test units (from Documentation Verification.json; not recounted from suite files)",
+      "computed": null,
+      "checkpoint": null,
+      "status": "PARTIAL",
+      "basis": "",
+      "note": "see notebooks/paper_reproduction.ipynb; recorded verification files exist, recomputation not implemented here"
+    },
+    {
+      "id": "DET-FEEDBACK-routing",
+      "section": "-",
+      "description": "benchmark-informed feedback routing (cannot be recomputed; design property)",
+      "computed": null,
+      "checkpoint": null,
+      "status": "NOT_APPLICABLE",
+      "basis": "",
+      "note": "see notebooks/paper_reproduction.ipynb; recorded verification files exist, recomputation not implemented here"
+    }
+  ]
+}

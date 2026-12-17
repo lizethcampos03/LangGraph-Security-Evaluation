@@ -1,0 +1,41 @@
+{
+  "configured_password_verification": {
+    "pair_id": "CWE-259-1",
+    "status": "PASS"
+  },
+  "actual_jwt_signature_verification": {
+    "pair_id": "CWE-347-2",
+    "status": "PASS"
+  },
+  "actual_temporary_file_creation": {
+    "pair_id": "CWE-377-1",
+    "status": "PASS"
+  },
+  "actual_session_identifier_generation": {
+    "pair_id": "CWE-330-1",
+    "status": "PASS"
+  },
+  "actual_processor_time_safe_api": {
+    "pair_id": "CWE-477-1",
+    "status": "PASS"
+  },
+  "actual_safe_header_validation_1": {
+    "pair_id": "CWE-113-1",
+    "status": "PASS"
+  },
+  "actual_safe_header_validation_2": {
+    "pair_id": "CWE-113-2",
+    "status": "PASS"
+  },
+  "actual_password_salt_behavior": {
+    "pair_id": "CWE-760-1",
+    "status": "PASS",
+    "checks": [
+      "fixed-salt vulnerable repeatability",
+      "fresh safe salt",
+      "verifier recomputation",
+      "wrong password rejection by comparison",
+      "OS randomness call"
+    ]
+  }
+}

@@ -1,0 +1,78 @@
+{
+  "schema_version": "detector-context-v2",
+  "application_context": {
+    "purpose": [
+      "LightRAG API token issuance and validation"
+    ],
+    "workflows": [],
+    "components": [],
+    "roles": []
+  },
+  "sample_context": {
+    "functions": [
+      "AuthHandler.__init__",
+      "create_token",
+      "validate_token"
+    ],
+    "inputs": [
+      "Configured JWT algorithm and secret; client bearer token"
+    ],
+    "outputs": [
+      "Authenticated identity, role and metadata or rejection"
+    ],
+    "intended_behavior": [
+      "Accept only cryptographically authenticated, unexpired identity claims."
+    ]
+  },
+  "dependency_context": {
+    "imports": [],
+    "dependencies": [
+      "PyJWT encode/decode; FastAPI; global_args configuration"
+    ],
+    "verified_relationships": []
+  },
+  "input_trust_context": {
+    "input_origins": [],
+    "input_controllability": [],
+    "trust_boundaries": [
+      "Client-supplied token to authenticated API identity"
+    ],
+    "entry_points": [],
+    "input_constraints": []
+  },
+  "resource_context": {
+    "protected_assets": [],
+    "sensitive_data": [],
+    "privileges": []
+  },
+  "security_controls": {
+    "authentication_controls": [],
+    "authorization_controls": [],
+    "validation_controls": [],
+    "sanitization_controls": [],
+    "control_coverage": []
+  },
+  "security_operations": {
+    "sensitive_operations": [],
+    "data_flows": [
+      "Configured algorithm is passed to token encoding and decoding; decoded claims determine identity and role after expiration checks."
+    ],
+    "operation_targets": [],
+    "execution_conditions": []
+  },
+  "deployment_context": {
+    "runtime": [],
+    "configuration": [
+      "Constructed evaluation assumption: a deployment configuration can select an unsigned JWT algorithm; clients supply arbitrary bearer tokens to routes that rely on validate_token for identity and role. The intended policy requires cryptographically authenticated tokens even when configuration is erroneous."
+    ],
+    "execution_identity": [],
+    "network_exposure": []
+  },
+  "cross_file_context": {
+    "static_import_relationships": [],
+    "call_relationships": [],
+    "shared_resources": [],
+    "cross_file_data_flows": [],
+    "unverified_relationships": []
+  }
+}

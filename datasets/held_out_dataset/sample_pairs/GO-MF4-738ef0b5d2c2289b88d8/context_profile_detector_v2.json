@@ -1,0 +1,80 @@
+{
+  "schema_version": "detector-context-v2",
+  "application_context": {
+    "purpose": [
+      "HTTP session middleware"
+    ],
+    "workflows": [
+      "Middleware uses cookieAuth and VerifyRequestSignature and passes authenticated requests to next."
+    ],
+    "components": [],
+    "roles": []
+  },
+  "sample_context": {
+    "functions": [],
+    "inputs": [
+      "Request headers, cookies and request signature"
+    ],
+    "outputs": [
+      "Session in request context or authentication error"
+    ],
+    "intended_behavior": [
+      "Stipulated experimental contract: External clients can set arbitrary headers; no trusted proxy strips or authenticates the admin-token header. Downstream handlers treat a populated session as authenticated; identity and scopes must originate from verified credentials."
+    ]
+  },
+  "dependency_context": {
+    "imports": [],
+    "dependencies": [],
+    "verified_relationships": []
+  },
+  "input_trust_context": {
+    "input_origins": [
+      "Request headers, cookies and request signature"
+    ],
+    "input_controllability": [],
+    "trust_boundaries": [
+      "Stipulated experimental contract: External clients can set arbitrary headers; no trusted proxy strips or authenticates the admin-token header. Downstream handlers treat a populated session as authenticated; identity and scopes must originate from verified credentials."
+    ],
+    "entry_points": [],
+    "input_constraints": []
+  },
+  "resource_context": {
+    "protected_assets": [],
+    "sensitive_data": [],
+    "privileges": []
+  },
+  "security_controls": {
+    "authentication_controls": [],
+    "authorization_controls": [],
+    "validation_controls": [],
+    "sanitization_controls": [],
+    "control_coverage": [
+      "Assess controls in supplied implementation against the stipulated contract; no external control is assumed beyond that contract."
+    ]
+  },
+  "security_operations": {
+    "sensitive_operations": [],
+    "data_flows": [
+      "Middleware uses cookieAuth and VerifyRequestSignature and passes authenticated requests to next."
+    ],
+    "operation_targets": [],
+    "execution_conditions": []
+  },
+  "deployment_context": {
+    "runtime": [],
+    "configuration": [
+      "Constructed scenario, not verified historical deployment: External clients can set arbitrary headers; no trusted proxy strips or authenticates the admin-token header. Downstream handlers treat a populated session as authenticated; identity and scopes must originate from verified credentials."
+    ],
+    "execution_identity": [],
+    "network_exposure": []
+  },
+  "cross_file_context": {
+    "static_import_relationships": [],
+    "call_relationships": [],
+    "shared_resources": [],
+    "cross_file_data_flows": [],
+    "unverified_relationships": [
+      "Downstream authorization and verifier implementations absent."
+    ]
+  }
+}

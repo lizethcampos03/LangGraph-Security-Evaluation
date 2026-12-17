@@ -1,0 +1,185 @@
+{
+  "schema_version": "detector-context-v2",
+  "application_context": {
+    "components": [
+      "The supplied Flask application module creates the app instance using Flask(__name__) and defines the name view function as the sole request handler.",
+      "The Flask route /showName is the sole entry point defined in the supplied module; it dispatches to the name view function.",
+      "The response builder component is make_response, which receives the concatenated greeting string 'Your name is ' + name and returns a response object.",
+      "The intranet reverse proxy is a synthetic component that enforces corporate SSO and forwards GET requests to the Flask service; it is not present in the supplied source.",
+      "The employee browser portal is a synthetic caller component that requests and displays the greeting response in the intranet portal.",
+      "The internal logging service is a synthetic destination for service logs; the Flask route does not directly interact with it in the supplied source."
+    ],
+    "purpose": [
+      "The application provides a read-only personalized greeting banner inside the corporate intranet portal for authenticated employees; it is not exposed to the public internet.",
+      "The supplied Flask module handles only the /showName greeting route and is kept separate from administrative or data-management functions.",
+      "The route returns a response object to the intranet caller for display in the employee's browser as the greeting banner."
+    ],
+    "roles": [
+      "Employee: an authenticated intranet user who opens the greeting page and may supply a display-name query value; this is the primary user role for the /showName route.",
+      "Manager: an authenticated intranet user with the same access to the greeting route as employees; the route reads no team-specific or role-specific data.",
+      "Administrator: manages deployment configuration; the supplied /showName route has no administrative action and administrators do not use this route for administrative purposes.",
+      "Service account svc-intranet-greeting: the low-privilege runtime identity under which the Flask/Gunicorn worker processes execute."
+    ],
+    "workflows": [
+      "An authenticated employee opens the intranet greeting page; the browser sends GET /showName with a name query parameter to the intranet reverse proxy.",
+      "The intranet reverse proxy authenticates the employee via corporate SSO and forwards the GET /showName request to the Flask service.",
+      "Flask invokes the name view function, which reads the name query parameter with an empty-string default, concatenates it into the greeting string 'Your name is ' + name, calls make_response, and returns the response object.",
+      "The browser receives the response body from Flask (via the reverse proxy) and renders it in the employee greeting banner."
+    ]
+  },
+  "sample_context": {
+    "functions": [
+      "The function name is a Flask view function defined at line 6 with no formal parameters; it is registered to handle GET /showName via the app.route decorator.",
+      "The docstring of name states: 'Get \"name\" from the request, validate it, make a response with it, and return the response object.'",
+      "The function body of name reads request.args.get('name',''), assigns to local variable name, calls make_response('Your name is '+name), assigns to local variable response, and returns response."
+    ],
+    "inputs": [
+      "The function reads the HTTP query parameter named 'name' via request.args.get('name', ''); when the parameter is absent, the value defaults to an empty string.",
+      "The name query parameter value is supplied by the authenticated employee and is not restricted to server-generated content; the employee controls its value."
+    ],
+    "intended_behavior": [
+      "The intended behavior, as stated in the docstring, is to get the name from the request, validate it, make a response with it, and return the response object.",
+      "The docstring states an intention to validate the name, but the supplied function body contains no validation call or conditional branch between the request.args.get call and the make_response call."
+    ],
+    "outputs": [
+      "The function produces a Flask response object created by make_response with the body string 'Your name is ' concatenated with the name query value."
+    ]
+  },
+  "dependency_context": {
+    "dependencies": [
+      "Flask is the source-verified runtime dependency; the module uses Flask for application creation (line 3), route registration (line 5), request parsing (line 11), and response construction (line 12).",
+      "Gunicorn WSGI server and the intranet reverse proxy are synthetic deployment dependencies; they are not present in the supplied source.",
+      "The internal logging service is a synthetic dependency; the Flask route does not directly call it in the supplied source."
+    ],
+    "imports": [
+      "The supplied source imports Flask, request, and make_response from the flask package; this is the only import statement in the module."
+    ],
+    "verified_relationships": [
+      "The only source-verified dependency relationship is the import of Flask, request, and make_response from the flask package at line 1 of the supplied module.",
+      "No original cross-file dependency relationships beyond the flask import are verified; all other component relationships are synthetic scenario stipulations."
+    ]
+  },
+  "input_trust_context": {
+    "entry_points": [
+      "GET /showName is the only route defined in the supplied module; it is the sole entry point for external HTTP requests.",
+      "Flask dispatches to the name view function when the /showName route matches an incoming GET request forwarded by the reverse proxy."
+    ],
+    "input_constraints": [
+      "The only source-level constraint on the name query parameter is the empty-string default when the parameter is absent; no length, charset, or content validation is present in the function body.",
+      "The intranet reverse proxy applies a 16 KiB request-size limit before forwarding requests to the Flask service; this is the only externally stipulated size constraint."
+    ],
+    "input_controllability": [
+      "The authenticated employee can choose any value for the name query parameter; it is not restricted to server-generated content and is not validated before use.",
+      "The name value is read directly from request.args and used in response construction at line 12 without any intervening source-level validation branch or sanitization call."
+    ],
+    "input_origins": [
+      "The name query parameter originates from an authenticated employee browser that sends GET /showName through the intranet reverse proxy to the Flask service.",
+      "At the source level, the query value is read by request.args.get('name', '') at line 11; this is the point at which external input enters the function."
+    ],
+    "trust_boundaries": [
+      "Trust boundary between the employee browser and the intranet reverse proxy: corporate SSO is enforced at the proxy before any request reaches the Flask service.",
+      "Trust boundary between the intranet reverse proxy and the Flask service: the proxy forwards only GET requests for /showName and applies a 16 KiB request-size limit before forwarding.",
+      "Trust boundary between request data and response construction inside the name function: the request query value flows directly into the response body via string concatenation at line 12 without source-level sanitization.",
+      "The supplied function contains no explicit authentication or authorization check; access control is stipulated to reside entirely at the reverse proxy boundary."
+    ]
+  },
+  "resource_context": {
+    "privileges": [
+      "The Flask service runs as the dedicated service account svc-intranet-greeting, which has no database credentials, no write access to persistent storage, and no permission to modify application files.",
+      "The container filesystem is read-only except for a small temporary directory used by the WSGI server; the Flask route does not write to disk.",
+      "The service has outbound network access only to the internal logging endpoint and cannot reach the public internet."
+    ],
+    "protected_assets": [
+      "The internal greeting response body displayed in the intranet portal is a protected asset; it is treated as non-public internal content.",
+      "Employee display-name query values used in the greeting are protected assets; they are internal portal content and not public data.",
+      "The availability and integrity of the /showName greeting service are protected assets within the intranet portal."
+    ],
+    "sensitive_data": [
+      "Employee display names are internal portal content; the route does not read credentials, role records, or other sensitive personal data beyond the display name.",
+      "Request query strings may contain user-chosen text; logging of request content is limited to the internal logging service and does not reach the public internet."
+    ]
+  },
+  "security_controls": {
+    "authentication_controls": [
+      "Corporate SSO is enforced by the intranet reverse proxy before forwarding requests to the Flask service; this is the sole authentication control in the stipulated deployment.",
+      "The supplied name function contains no authentication check; there is no token validation, session check, or credential verification in the function body."
+    ],
+    "authorization_controls": [
+      "All authenticated employees may use the greeting route; no role-specific authorization check exists in the supplied function body.",
+      "Administrative configuration changes are outside the scope of the /showName route and require administrator privileges; the supplied function has no administrative action."
+    ],
+    "control_coverage": [
+      "Authentication coverage is provided at the proxy boundary via corporate SSO; authorization is route-wide for all authenticated employees with no function-level role check.",
+      "Validation and sanitization are not enforced in the supplied function body; any proxy or browser controls are not source-evidenced and are not asserted as covering the function's response construction.",
+      "Logging is external to the function and is handled by the internal logging endpoint; the Flask route does not perform logging directly."
+    ],
+    "sanitization_controls": [
+      "No sanitization, escaping, or templating helper is called in the function body; the response is constructed by passing a concatenated string directly to make_response without any encoding step.",
+      "Proxy or browser-side response-content handling is outside the supplied source and is not asserted as a sanitization control for the function's output."
+    ],
+    "validation_controls": [
+      "The function docstring states an intention to validate the name parameter, but no validation call, conditional branch, or helper invocation is present in the function body between the request.args.get call and the make_response call.",
+      "No validation control is stipulated inside the supplied function; any controls at the proxy or browser are outside the function body and are not source-evidenced."
+    ]
+  },
+  "security_operations": {
+    "data_flows": [
+      "Data flow step 1: HTTP query string name parameter -> request.args.get('name','') -> local variable name.",
+      "Data flow step 2: local variable name -> string concatenation with literal 'Your name is ' -> argument to make_response.",
+      "Data flow step 3: response object from make_response -> return statement at line 13 -> Flask response transmission -> browser greeting banner display."
+    ],
+    "execution_conditions": [
+      "The name view function executes when Flask matches an incoming GET request to the /showName route.",
+      "The name parameter may be present or absent in the query string; when absent, the function uses an empty string as the default value.",
+      "The request reaches the Flask service only after passing through the intranet reverse proxy with corporate SSO authentication; direct access is blocked by network policy."
+    ],
+    "operation_targets": [
+      "The HTTP response body generated by make_response is the primary operation target; it contains the concatenated greeting string with the request-controlled name value.",
+      "The Flask route /showName and its view function name are the operation targets for the request dispatch mechanism.",
+      "The employee browser greeting banner is the synthetic end-target where the response body is rendered and displayed."
+    ],
+    "sensitive_operations": [
+      "Reading the request-controlled name query value via request.args.get('name', '') at line 11 is a sensitive operation because the value originates from an employee-controlled input.",
+      "Constructing the HTTP response body by string concatenation 'Your name is ' + name at line 12 is a sensitive operation because the request-controlled value is embedded directly into the response.",
+      "Returning the response object to Flask at line 13 for transmission to the caller is a sensitive operation because the response body contains the unmodified request-controlled value."
+    ]
+  },
+  "deployment_context": {
+    "configuration": [
+      "The Flask route is configured at path /showName; the name query parameter uses an empty-string default when absent, as observed in the source.",
+      "The Flask app configuration sets no custom response content type or template engine for the /showName route; the route returns the response object created by make_response with the default content type."
+    ],
+    "execution_identity": [
+      "The Flask application worker processes run as the dedicated service account svc-intranet-greeting under Gunicorn WSGI management."
+    ],
+    "network_exposure": [
+      "The Flask service listens on an internal container port behind the intranet reverse proxy; direct access from employee workstations or the public internet is blocked by network policy.",
+      "The reverse proxy forwards only GET requests for /showName to the Flask service and applies a corporate request-size limit of 16 KiB before forwarding."
+    ],
+    "runtime": [
+      "The Python runtime is CPython 3.11 with Flask 3.x and its standard WSGI dependencies; exact package versions are fixed by the internal deployment manifest.",
+      "The Flask application is served by a Gunicorn WSGI worker managed by the internal platform; this is a synthetic deployment stipulation."
+    ]
+  },
+  "cross_file_context": {
+    "call_relationships": [
+      "The app.route('/showName') decorator at line 5 associates the name view function with the /showName route; this is a source-observed call relationship within the supplied module.",
+      "Flask/WSGI dispatch invokes the name function when GET /showName is matched; this runtime dispatch is a synthetic deployment behavior, not a source-observed call site."
+    ],
+    "cross_file_data_flows": [
+      "The HTTP request query string flows from the intranet reverse proxy to Flask's request.args in the name function; this cross-boundary data flow is partially source-observed (request.args.get at line 11) and partially a synthetic stipulation (proxy forwarding).",
+      "The response body flows from make_response and the return statement in the name function back through Flask to the browser; the source-level return is directly observed and the browser rendering is a synthetic stipulation."
+    ],
+    "shared_resources": [
+      "The intranet reverse proxy is a shared ingress boundary for portal routes including /showName; it is a synthetic component not present in the supplied source.",
+      "The internal logging endpoint is a shared service destination for logs from the Flask/Gunicorn service; it is a synthetic component not present in the supplied source."
+    ],
+    "static_import_relationships": [
+      "The only static import relationship in the supplied source is: from flask import Flask, request, make_response."
+    ],
+    "unverified_relationships": [
+      "The reverse proxy, corporate SSO/directory service, internal logging service, and employee browser are synthetic components; no original repository files verify these relationships.",
+      "No original cross-file call or import relationships beyond the flask package import are asserted; the supplied module is a single self-contained file."
+    ]
+  }
+}

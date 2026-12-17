@@ -1,0 +1,166 @@
+{
+  "schema_version": "detector-context-v2",
+  "application_context": {
+    "components": [
+      "The Key Provisioning Service is a Python component that hosts the supplied generate_private_key function and invokes it during approved provisioning requests, as stipulated by the synthetic scenario.",
+      "The platform includes an API gateway, policy decision point, identity database, crypto-profile registry, audit logger, key exporter, and key store as additional components, as stipulated by the synthetic scenario.",
+      "The API gateway forwards approved requests over mTLS to the Key Provisioning Service, which communicates with the key store and audit logger over separate internal channels, as stipulated by the synthetic scenario."
+    ],
+    "purpose": [
+      "The Helio Authentication Platform is an internal authentication and credential-lifecycle service for managed service accounts, as stipulated by the synthetic scenario.",
+      "The platform exposes an internal key-provisioning workflow used when a managed service account requires a legacy SSH credential, as stipulated by the synthetic scenario."
+    ],
+    "roles": [
+      "Service-account operators may request credential provisioning but cannot read generated private key material, as stipulated by the synthetic scenario.",
+      "The svc-keyprovision service identity performs key generation and key-store writes, as stipulated by the synthetic scenario.",
+      "Platform administrators manage service-account records and approve high-risk provisioning requests, as stipulated by the synthetic scenario.",
+      "Anonymous users are not permitted to invoke key provisioning, as stipulated by the synthetic scenario."
+    ],
+    "workflows": [
+      "A provisioning request is authenticated by the API gateway, authorized by the policy decision point, and then handled by the Key Provisioning Service, as stipulated by the synthetic scenario.",
+      "During an approved request, the Key Provisioning Service calls generate_private_key with no arguments and receives the returned DSA key object; this caller interaction is stipulated by the synthetic scenario and is not verified in the original repository.",
+      "A separate exporter component serializes the returned DSA key object for the requested credential format; the supplied function body does not perform that serialization, as stipulated by the synthetic scenario and corroborated by source observation.",
+      "Production provisioning requests require two-person approval recorded in the audit log, as stipulated by the synthetic scenario.",
+      "After key generation, the exporter stores the credential and the audit logger records the provisioning event, as stipulated by the synthetic scenario."
+    ]
+  },
+  "sample_context": {
+    "functions": [
+      "The supplied source defines the function generate_private_key at lines 3-9 of author_2.py with no parameters; its body contains a docstring and a single return statement.",
+      "The function body at line 9 returns the result of DSA.generate(1024), passing the integer 1024 as the sole argument to DSA.generate."
+    ],
+    "inputs": [
+      "The function generate_private_key accepts no parameters; callers cannot supply algorithm, key size, format, or service-account identifier through its signature."
+    ],
+    "intended_behavior": [
+      "The function is intended to generate a DSA private key for the provisioning workflow, as stated in the docstring at lines 4-8 and corroborated by the synthetic scenario.",
+      "The docstring at lines 4-8 describes exporting the key using OpenSSH format and returning it, but the observable function body at line 9 only returns DSA.generate(1024) with no export call present; the export behavior is not implemented in the supplied code."
+    ],
+    "outputs": [
+      "The function returns the DSA key object produced by DSA.generate(1024); the function body contains no serialization or export step, so the returned value is a raw DSA key object."
+    ]
+  },
+  "dependency_context": {
+    "dependencies": [
+      "The platform depends on the PyCryptodome package providing Crypto.PublicKey.DSA, as stipulated by the synthetic scenario and corroborated by the source import.",
+      "The platform depends on the Python 3.11 runtime, a gRPC key-store client, an audit logger, and a crypto-profile registry, as stipulated by the synthetic scenario."
+    ],
+    "imports": [
+      "The supplied source file author_2.py imports DSA from Crypto.PublicKey."
+    ],
+    "verified_relationships": [
+      "The only statically verifiable dependency relationship in the supplied source is the import of DSA from Crypto.PublicKey."
+    ]
+  },
+  "input_trust_context": {
+    "entry_points": [
+      "The provisioning entry point is an internal administration API handled by the API gateway and forwarded to the Key Provisioning Service; it is reachable only from the internal administration network and requires mTLS, as stipulated by the synthetic scenario.",
+      "The generate_private_key function is executed only within the approved key-provisioning workflow and is not exposed directly to end users, as stipulated by the synthetic scenario."
+    ],
+    "input_constraints": [
+      "The function generate_private_key accepts no arguments, so there are no function-level input constraints; the key-size argument to DSA.generate is the hardcoded integer 1024.",
+      "The API gateway validates request schema, service-account identifier, requested credential format, and approval token before forwarding the request to the Key Provisioning Service, as stipulated by the synthetic scenario."
+    ],
+    "input_controllability": [
+      "Callers cannot supply algorithm, key size, format, or service-account identifier to generate_private_key through its signature because the function accepts no parameters.",
+      "Callers control request metadata such as service-account identifier and requested credential format at the API gateway level, but these do not reach the function as arguments, as stipulated by the synthetic scenario."
+    ],
+    "input_origins": [
+      "Provisioning requests originate from authenticated service-account operators or automation systems within the internal administration network, as stipulated by the synthetic scenario.",
+      "The API gateway authenticates and authorizes the request before the Key Provisioning Service invokes generate_private_key, so the function receives no direct external input, as stipulated by the synthetic scenario."
+    ],
+    "trust_boundaries": [
+      "The trust boundary between the administration network and the Key Provisioning Service is enforced by the API gateway using mTLS client certificates and role-based checks, as stipulated by the synthetic scenario.",
+      "A second internal trust boundary separates the Key Provisioning Service from the key store and audit logger, which are accessed over separate internal channels, as stipulated by the synthetic scenario."
+    ]
+  },
+  "resource_context": {
+    "privileges": [
+      "The svc-keyprovision service identity (UID 2107) has least-privilege access limited to crypto-profile configuration reads, key-store writes, and audit-log appends; it has no shell or package-management privileges, as stipulated by the synthetic scenario."
+    ],
+    "protected_assets": [
+      "Service-account private keys and their exported credential forms are protected assets of the Helio Authentication Platform, as stipulated by the synthetic scenario.",
+      "The audit trail for key provisioning and the key store are protected assets of the platform, as stipulated by the synthetic scenario."
+    ],
+    "sensitive_data": [
+      "Private key material generated by the function is sensitive and must not be logged or exposed to operators; only key identifiers and audit metadata may be logged, as stipulated by the synthetic scenario.",
+      "The returned value of generate_private_key is handled by the synthetic caller as private key material; the supplied source does not show a serialization step within the function body."
+    ]
+  },
+  "security_controls": {
+    "authentication_controls": [
+      "The API gateway authenticates administration clients using mTLS client certificates and a signed service token before forwarding requests to the Key Provisioning Service, as stipulated by the synthetic scenario."
+    ],
+    "authorization_controls": [
+      "The policy decision point authorizes only identities with the key_provisioner role and required approval to invoke provisioning, as stipulated by the synthetic scenario.",
+      "Production provisioning requests require two-person approval recorded in the audit log before the Key Provisioning Service is invoked, as stipulated by the synthetic scenario."
+    ],
+    "control_coverage": [
+      "Authentication, authorization, validation, and log redaction controls are enforced outside the supplied function by the gateway, policy decision point, exporter, and logger; the supplied function body contains only the DSA.generate(1024) return statement.",
+      "The supplied source does not show profile-parameter validation within the function; the key-size argument 1024 is a hardcoded literal, and enforcement of the approved cryptographic profile, if any, must occur outside the function.",
+      "Key-generation parameters are required by platform policy to be selected from a versioned approved cryptographic profile maintained by the platform crypto team, as stipulated by the synthetic scenario."
+    ],
+    "sanitization_controls": [
+      "Generated private key material must not be written to application logs; only key identifiers and audit metadata may be logged, as stipulated by the synthetic scenario policy.",
+      "The exporter and audit logger redact private key material and log only key identifiers and profile metadata, as stipulated by the synthetic scenario."
+    ],
+    "validation_controls": [
+      "The API gateway validates request schema, service-account identifier, requested credential format, and approval token before forwarding the request to the Key Provisioning Service, as stipulated by the synthetic scenario.",
+      "The Key Provisioning Service checks that the active crypto-profile version is present in configuration before calling generate_private_key, as stipulated by the synthetic scenario."
+    ]
+  },
+  "security_operations": {
+    "data_flows": [
+      "The generated DSA key object flows from generate_private_key to the synthetic caller in the Key Provisioning Service, then to the exporter and key store; this downstream flow is stipulated by the synthetic scenario and is not observed in the supplied source.",
+      "Key generation is performed in the Key Provisioning Service process memory before the key is exported and stored; the generated key object is not persisted in plaintext logs, as stipulated by the synthetic scenario."
+    ],
+    "execution_conditions": [
+      "The generate_private_key function is executed only within the approved key-provisioning workflow after API gateway authentication and policy decision point authorization, as stipulated by the synthetic scenario.",
+      "Execution occurs within the internal administration network with no public internet exposure; the service is reachable only via mTLS from the internal network, as stipulated by the synthetic scenario."
+    ],
+    "operation_targets": [
+      "The operation targets service-account private key material and its exported credential form, which are protected assets of the platform, as stipulated by the synthetic scenario.",
+      "The generated key is targeted for storage in the key store after export by the exporter component, as stipulated by the synthetic scenario."
+    ],
+    "sensitive_operations": [
+      "The sensitive operation in the supplied code is the generation of a DSA private key by calling DSA.generate with the fixed integer argument 1024."
+    ]
+  },
+  "deployment_context": {
+    "configuration": [
+      "The crypto-profile registry stores approved algorithm and parameter profiles with version identifiers; the Key Provisioning Service reads the active profile at startup, as stipulated by the synthetic scenario.",
+      "The service configuration records the key-store endpoint, audit endpoint, approved-profile version, and allowed credential formats, as stipulated by the synthetic scenario.",
+      "The runtime configuration includes an approved-profile version identifier, while the supplied source call at line 9 uses the literal integer 1024 as the DSA key-size argument rather than a value read from the configuration."
+    ],
+    "execution_identity": [
+      "The Key Provisioning Service process executes as the non-root service account svc-keyprovision with UID 2107, as stipulated by the synthetic scenario.",
+      "The svc-keyprovision identity may read crypto-profile configuration, write to the key store through its client, and append to the audit log; it has no shell or package-management privileges, as stipulated by the synthetic scenario."
+    ],
+    "network_exposure": [
+      "The key-provisioning API is reachable only from the internal administration network and requires mTLS client certificates; the service has no public internet exposure, as stipulated by the synthetic scenario."
+    ],
+    "runtime": [
+      "The Key Provisioning Service runs in a Linux container based on Debian 12 under Python 3.11, as stipulated by the synthetic scenario.",
+      "The service exposes an internal FastAPI/ASGI HTTP interface and uses a gRPC key-store client, as stipulated by the synthetic scenario."
+    ]
+  },
+  "cross_file_context": {
+    "call_relationships": [
+      "Within the supplied function body, generate_private_key calls DSA.generate with the integer argument 1024.",
+      "A synthetic caller in the Key Provisioning Service invokes generate_private_key with no arguments; this caller relationship is a scenario stipulation and is not verified in the original repository."
+    ],
+    "cross_file_data_flows": [
+      "The generated DSA key object flows from generate_private_key to the synthetic caller and then to the exporter and key store; this cross-file data flow is stipulated by the synthetic scenario and is not observed in the supplied source."
+    ],
+    "shared_resources": [
+      "The Key Provisioning Service, exporter, and audit logger share the generated key identifier and audit correlation ID; private key material is not shared in logs, as stipulated by the synthetic scenario.",
+      "The Key Provisioning Service communicates with the key store and audit logger over separate internal channels, as stipulated by the synthetic scenario."
+    ],
+    "static_import_relationships": [
+      "The supplied file author_2.py statically imports DSA from Crypto.PublicKey; this is the only import statement in the file."
+    ],
+    "unverified_relationships": [
+      "The caller, exporter, key store, and configuration relationships are synthetic scenario stipulations; original repository files for these components are not supplied and their relationships are unverified."
+    ]
+  }
+}

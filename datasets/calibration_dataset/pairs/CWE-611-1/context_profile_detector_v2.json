@@ -1,0 +1,80 @@
+{
+  "schema_version": "detector-context-v2",
+  "application_context": {
+    "components": [],
+    "purpose": [
+      "XML credential upload (synthetic scenario)"
+    ],
+    "roles": [],
+    "workflows": [
+      "Parse XML and check credentials."
+    ]
+  },
+  "sample_context": {
+    "functions": [
+      "upload"
+    ],
+    "inputs": [
+      "Untrusted XML upload"
+    ],
+    "intended_behavior": [
+      "Parse XML and check credentials."
+    ],
+    "outputs": [
+      "Parse XML and check credentials."
+    ]
+  },
+  "dependency_context": {
+    "dependencies": [
+      "Flask and lxml 4.9.x stipulated historical parser defaults; not verified in installed lxml 6.x"
+    ],
+    "imports": [],
+    "verified_relationships": []
+  },
+  "input_trust_context": {
+    "entry_points": [
+      "Untrusted XML upload"
+    ],
+    "input_constraints": [],
+    "input_controllability": [],
+    "input_origins": [],
+    "trust_boundaries": []
+  },
+  "resource_context": {
+    "privileges": [],
+    "protected_assets": [],
+    "sensitive_data": []
+  },
+  "security_controls": {
+    "authentication_controls": [],
+    "authorization_controls": [],
+    "control_coverage": [
+      "Do not resolve external entities from uploaded XML. Requirement, not evidence of enforcement."
+    ],
+    "sanitization_controls": [],
+    "validation_controls": []
+  },
+  "security_operations": {
+    "data_flows": [],
+    "execution_conditions": [],
+    "operation_targets": [],
+    "sensitive_operations": []
+  },
+  "deployment_context": {
+    "configuration": [],
+    "execution_identity": [],
+    "network_exposure": [],
+    "runtime": [
+      "Flask and lxml 4.9.x stipulated historical parser defaults; not verified in installed lxml 6.x"
+    ]
+  },
+  "cross_file_context": {
+    "call_relationships": [],
+    "cross_file_data_flows": [],
+    "shared_resources": [],
+    "static_import_relationships": [],
+    "unverified_relationships": [
+      "Credential check is a stub; parsing precedes it. Historical runtime not executed."
+    ]
+  }
+}

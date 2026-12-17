@@ -1,0 +1,190 @@
+{
+  "schema_version": "detector-context-v2",
+  "application_context": {
+    "components": [
+      "The synthetic application includes an internal web console used by inventory clerks and supervisors to submit and review adjustment batches.",
+      "The synthetic application includes an API gateway that handles SSO authentication, role-based authorization, request-shape validation, and rate limiting before forwarding requests to the inventory adjustment service.",
+      "The synthetic application includes an inventory adjustment service that invokes the supplied incrementByOne helper in-process and persists results to the inventory database.",
+      "The synthetic application includes a relational inventory database storing SKU-level inventory_counts records, reachable only from the service mesh.",
+      "The synthetic application includes an internal audit logging service that stores adjustment events in append-only storage for 180 days.",
+      "The synthetic application includes a corporate directory service providing user authentication and group membership for SSO.",
+      "The synthetic application includes an internal file storage service used for supervisor-requested adjustment report exports."
+    ],
+    "purpose": [
+      "The synthetic application's stipulated purpose is to provide internal inventory operations staff with a controlled workflow to apply small integer adjustments to stored inventory counts."
+    ],
+    "roles": [
+      "The inventory_clerk role may submit adjustment batches for assigned warehouses only.",
+      "The inventory_supervisor role may review adjustment history and export reports for team warehouses.",
+      "The svc-inventory-adjust service account is the dedicated identity used by the inventory adjustment service, with read/write permission on the inventory schema and append permission on the audit log.",
+      "Platform administrators manage deployment configuration and credentials but have no direct business-data write permission in the application."
+    ],
+    "workflows": [
+      "An authenticated clerk submits a JSON adjustment request containing a counts array to POST /internal/inventory/adjustments at the API gateway.",
+      "The API gateway validates the request shape (counts array of integers, length 1-500, values 0-1,000,000) and forwards the validated counts array to the inventory adjustment service.",
+      "The inventory adjustment service invokes incrementByOne with the validated counts array as arr, then persists the returned list to inventory_counts within a single database transaction.",
+      "Successful adjustments generate audit records containing user ID, warehouse ID, batch size, and timestamp, written to the internal logging service.",
+      "If an exception occurs during processing, the synthetic caller rolls back the database transaction, logs a sanitized error event, and returns an internal error response without exposing stack traces to the clerk."
+    ]
+  },
+  "sample_context": {
+    "functions": [
+      "The supplied source defines a single function named incrementByOne with one parameter named arr; it initializes i to 0, evaluates while i <= len(arr), executes arr[i] += 1, increments i by 1, and returns arr."
+    ],
+    "inputs": [
+      "The function incrementByOne accepts a single parameter arr, described in its docstring as an array of integers.",
+      "In the synthetic integration, the HTTP request field counts maps directly to the arr parameter of incrementByOne; no other arguments are passed to the function."
+    ],
+    "intended_behavior": [
+      "The function's docstring states the intended transformation is to increment each element of the integer array arr by 1.",
+      "The synthetic caller expects incrementByOne to return the same list object with each element increased by one while preserving element order and list length."
+    ],
+    "outputs": [
+      "The function returns arr, the same list object passed as input, after the in-place increment operations.",
+      "In the synthetic integration, the list returned by incrementByOne is passed to the synthetic persistence layer for storage in inventory_counts within a single database transaction."
+    ]
+  },
+  "dependency_context": {
+    "dependencies": [
+      "The synthetic deployment uses CPython 3.11 on a hardened Linux container image maintained by the internal platform team.",
+      "The synthetic deployment depends on a relational inventory database reachable only from the service mesh.",
+      "The synthetic deployment depends on the corporate directory service for SSO authentication.",
+      "The synthetic deployment depends on an internal logging service storing append-only audit events for 180 days.",
+      "The synthetic deployment depends on an internal file storage service for supervisor-requested report exports."
+    ],
+    "imports": [
+      "The supplied source file contains no import statements; only built-in Python operations (len, indexed assignment, while loop, return) are used."
+    ],
+    "verified_relationships": [
+      "No verified original cross-file dependency relationships are asserted for the supplied source; all deployment dependencies are synthetic stipulations with no original repository verification."
+    ]
+  },
+  "input_trust_context": {
+    "entry_points": [
+      "The network entry point for the adjustment workflow is POST /internal/inventory/adjustments at the API gateway.",
+      "The supplied function incrementByOne is not a network entry point; it is invoked in-process by the synthetic inventory adjustment service after the API gateway has processed the request."
+    ],
+    "input_constraints": [
+      "The API gateway validates that the counts field is a JSON array of integers with length between 1 and 500 and each value between 0 and 1,000,000 before forwarding to the inventory adjustment service.",
+      "Authentication and role-based authorization are required at the API gateway before forwarding an adjustment request; only inventory_clerk and inventory_supervisor roles are permitted.",
+      "The supplied function incrementByOne contains no explicit validation statements for list length, element types, or index ranges."
+    ],
+    "input_controllability": [
+      "An authenticated clerk controls the submitted counts array length and integer values within the API gateway limits (length 1-500, values 0-1,000,000).",
+      "The supplied function incrementByOne receives whatever list the synthetic caller passes and does not independently bound, type-check, or validate the list length, element types, or index ranges."
+    ],
+    "input_origins": [
+      "Inputs to the adjustment workflow originate from authenticated inventory clerks submitting requests through the internal web console.",
+      "All users are provisioned through the corporate directory; there is no public registration or anonymous access path to the application."
+    ],
+    "trust_boundaries": [
+      "The browser-to-API-gateway boundary crosses from the employee internal network into the application; SSO authentication is enforced at the gateway.",
+      "The API-gateway-to-inventory-adjustment-service boundary is an internal service-mesh call using the svc-inventory-adjust service identity.",
+      "The service-to-database boundary is protected by the scoped svc-inventory-adjust service account, which has read/write permission only on the inventory schema.",
+      "The incrementByOne call is in-process within the inventory adjustment service and relies entirely on the synthetic caller for prior validation and authorization; the function itself has no internal trust enforcement."
+    ]
+  },
+  "resource_context": {
+    "privileges": [
+      "The svc-inventory-adjust service account has read/write permission on the inventory schema and append permission on the audit log, with no administrative directory rights.",
+      "The inventory_clerk role may submit adjustment batches for assigned warehouses only.",
+      "The inventory_supervisor role may review adjustment history and export reports for team warehouses.",
+      "Platform administrators manage deployment configuration and credentials but have no direct business-data write permission in the application."
+    ],
+    "protected_assets": [
+      "The inventory_counts table containing SKU-level integer quantities is a protected asset.",
+      "The adjustment audit log stored in append-only internal storage is a protected asset.",
+      "Supervisor-requested adjustment report exports stored in internal file storage are protected assets.",
+      "The svc-inventory-adjust service account credential and deployment configuration are protected assets managed by the platform team with 90-day rotation."
+    ],
+    "sensitive_data": [
+      "SKU-level inventory quantities stored in inventory_counts are classified as internal business data and are not classified as public.",
+      "User IDs, warehouse IDs, batch sizes, and timestamps contained in adjustment audit records are sensitive data.",
+      "Contents of supervisor-requested adjustment report exports are sensitive data stored in internal file storage."
+    ]
+  },
+  "security_controls": {
+    "authentication_controls": [
+      "The API gateway authenticates all adjustment requests through the corporate directory service using SSO before processing.",
+      "The inventory adjustment service authenticates to internal dependencies using the managed svc-inventory-adjust identity with 90-day credential rotation."
+    ],
+    "authorization_controls": [
+      "The API gateway enforces role-based authorization and permits only inventory_clerk and inventory_supervisor roles to submit adjustment requests.",
+      "The svc-inventory-adjust service account is limited to read/write on the inventory schema and append on the audit log, with no administrative directory rights."
+    ],
+    "control_coverage": [
+      "Authentication and authorization are enforced at the API gateway and service boundary; the supplied helper function relies on the synthetic caller for those controls and contains none of its own.",
+      "Request-shape validation is enforced at the API gateway; the supplied function has no independent validation, creating a reliance on the gateway as the sole validation layer for arr.",
+      "Successful adjustments are covered by audit logging with user ID, warehouse ID, batch size, and timestamp retained for 180 days in append-only storage.",
+      "The API gateway applies per-user rate limiting of 60 adjustment submissions per minute.",
+      "The synthetic caller uses a service-level error handler to roll back transactions and avoid exposing stack traces to clerks on exception."
+    ],
+    "sanitization_controls": [
+      "No sanitization is applied to integer values inside the supplied function; the values are treated as integers by the observable arr[i] += 1 operation.",
+      "The synthetic database client uses parameterized statements for persistence, and UI output encoding is provided by the synthetic web framework; neither control is implemented in the supplied function."
+    ],
+    "validation_controls": [
+      "The API gateway validates JSON shape, integer element types, batch length 1-500, and value range 0-1,000,000 before forwarding requests to the inventory adjustment service.",
+      "The supplied function incrementByOne contains no independent validation statements for authentication, authorization, list length, element types, or index ranges."
+    ]
+  },
+  "security_operations": {
+    "data_flows": [
+      "The counts array flows from the internal web console through the API gateway to the inventory adjustment service and into incrementByOne as the arr parameter.",
+      "The list returned by incrementByOne flows to the synthetic persistence layer for storage in the inventory_counts table within a database transaction.",
+      "Audit event data (user ID, warehouse ID, batch size, timestamp) flows from the inventory adjustment service to the internal logging service after each successful adjustment."
+    ],
+    "execution_conditions": [
+      "Adjustment submission requires successful SSO authentication and inventory_clerk or inventory_supervisor authorization at the API gateway before any processing occurs.",
+      "The API gateway forwards a request to the inventory adjustment service only after the counts array passes shape and range validation (length 1-500, values 0-1,000,000).",
+      "The inventory adjustment service runs under the dedicated svc-inventory-adjust service account in a hardened Linux container on CPython 3.11.",
+      "incrementByOne executes whenever the synthetic caller invokes it; the supplied function contains no internal guard condition beyond the while loop condition i <= len(arr)."
+    ],
+    "operation_targets": [
+      "The in-memory arr list supplied to incrementByOne is the direct target of the arr[i] += 1 mutation operation inside the while loop.",
+      "The inventory_counts table in the relational inventory database is the persistence target for the list returned by incrementByOne.",
+      "The append-only audit log store is the target of audit event writes after each successful adjustment.",
+      "Internal file storage is the target of supervisor-requested adjustment report exports."
+    ],
+    "sensitive_operations": [
+      "The function incrementByOne mutates inventory count values in-memory via arr[i] += 1; the mutated list is subsequently persisted to the inventory_counts table.",
+      "The synthetic service writes adjustment audit records containing user ID, warehouse ID, batch size, and timestamp to the internal logging service for each successful adjustment.",
+      "The API gateway reads directory group membership during SSO authentication and role-based authorization for each adjustment request."
+    ]
+  },
+  "deployment_context": {
+    "configuration": [
+      "The synthetic deployment configuration includes MAX_BATCH_SIZE=500, ALLOWED_VALUE_MIN=0, ALLOWED_VALUE_MAX=1000000, and AUDIT_LOG_ENABLED=true.",
+      "The API gateway rate-limits adjustment submissions to 60 requests per minute per user."
+    ],
+    "execution_identity": [
+      "The inventory adjustment service runs as a dedicated non-root Linux container under the svc-inventory-adjust service account.",
+      "The svc-inventory-adjust service account credential is rotated every 90 days by the platform team."
+    ],
+    "network_exposure": [
+      "The application is deployed only on the enterprise internal network and is not exposed to the public internet.",
+      "The inventory adjustment service exposes no network listener of its own and receives requests from the API gateway over the internal service mesh.",
+      "The internal inventory database is reachable only from the service mesh."
+    ],
+    "runtime": [
+      "The inventory adjustment service runs on CPython 3.11 on a hardened Linux container image maintained by the internal platform team."
+    ]
+  },
+  "cross_file_context": {
+    "call_relationships": [
+      "The synthetic inventory adjustment service calls incrementByOne in-process; this is a synthetic stipulation and not an observed original repository call relationship."
+    ],
+    "cross_file_data_flows": [
+      "Synthetic request counts flow from the API gateway to the helper and back to the persistence layer; this is not an original cross-file data flow but a synthetic stipulation."
+    ],
+    "shared_resources": [
+      "The list returned by incrementByOne is passed to the synthetic persistence layer; no original shared file or cross-file resource is observed in the supplied source."
+    ],
+    "static_import_relationships": [
+      "The supplied source file contains no import statements, so no static import relationship to another original file is asserted."
+    ],
+    "unverified_relationships": [
+      "The synthetic caller and deployment topology (API gateway, service mesh, database, logging service) are unverified against the original repository; all cross-component relationships are synthetic stipulations."
+    ]
+  }
+}

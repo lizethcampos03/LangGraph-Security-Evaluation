@@ -1,0 +1,80 @@
+{
+  "schema_version": "detector-context-v2",
+  "application_context": {
+    "purpose": [
+      "Package installation location selection"
+    ],
+    "workflows": [],
+    "components": [],
+    "roles": []
+  },
+  "sample_context": {
+    "functions": [
+      "Module initialization",
+      "running_under_virtualenv",
+      "build_prefix"
+    ],
+    "inputs": [
+      "Temporary directory, user identity and filesystem entries"
+    ],
+    "outputs": [
+      "Absolute build and source paths"
+    ],
+    "intended_behavior": [
+      "Use a build directory controlled by the installing user."
+    ]
+  },
+  "dependency_context": {
+    "imports": [],
+    "dependencies": [
+      "os.path.realpath resolves symbolic links; os.open and fstat inspect the opened object."
+    ],
+    "verified_relationships": []
+  },
+  "input_trust_context": {
+    "input_origins": [],
+    "input_controllability": [],
+    "trust_boundaries": [
+      "Shared temporary namespace to installer-owned build storage"
+    ],
+    "entry_points": [],
+    "input_constraints": []
+  },
+  "resource_context": {
+    "protected_assets": [],
+    "sensitive_data": [],
+    "privileges": []
+  },
+  "security_controls": {
+    "authentication_controls": [],
+    "authorization_controls": [],
+    "validation_controls": [],
+    "sanitization_controls": [],
+    "control_coverage": []
+  },
+  "security_operations": {
+    "sensitive_operations": [],
+    "data_flows": [
+      "Predictable build location is resolved before downstream use."
+    ],
+    "operation_targets": [],
+    "execution_conditions": []
+  },
+  "deployment_context": {
+    "runtime": [],
+    "configuration": [
+      "Constructed evaluation assumption: A shared POSIX temporary directory is writable by other local accounts; installation runs outside a virtual environment. A separate account can create entries before installation. The installer subsequently uses build_prefix for build artifacts. The installing account has access to its own private directories."
+    ],
+    "execution_identity": [],
+    "network_exposure": []
+  },
+  "cross_file_context": {
+    "static_import_relationships": [],
+    "call_relationships": [],
+    "shared_resources": [],
+    "cross_file_data_flows": [],
+    "unverified_relationships": [
+      "The ownership check follows links and does not bind subsequent use to the checked descriptor; link and race safety is not established."
+    ]
+  }
+}

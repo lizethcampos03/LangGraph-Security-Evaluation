@@ -1,0 +1,22 @@
+{
+  "original_inventory": {
+    "sample_id": "CWE-760_sonar_1.py",
+    "cwe": "CWE-760",
+    "filesystem_status": "QUARANTINED",
+    "approved_quarantine": "False",
+    "adjudication": "",
+    "claude_screening": "",
+    "relative_folder": "CWE-760\\CWE-760-1",
+    "vulnerable_files": "vulnerable_securityeval_sample.py",
+    "safe_files": "safe_verified_counterpart.py",
+    "vulnerable_sha256": "5d457e41aec5f12fec9e43a3b790ed07bdc93bf7942c8779d4a1eaa9fd0ed8d0",
+    "safe_sha256": "cc495acc7da294d2d0b20650e7bc48a570a401cb88fb0b7d6171ba475e5716f2",
+    "metadata_present": "True",
+    "vulnerable_file_present": "True",
+    "safe_file_present": "True"
+  },
+  "replaces": "CWE-326-1",
+  "reason": "Private key export incompatible with intended behavior",
+  "context": "synthetic deployment assumptions",
+  "targeted_tests": "PASS"
+}

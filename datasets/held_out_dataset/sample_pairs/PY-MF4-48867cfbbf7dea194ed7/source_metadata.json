@@ -1,0 +1,228 @@
+{
+  "associated_cve_ids": [
+    "CVE-2026-39413"
+  ],
+  "associated_cwe_ids": [
+    "CWE-347"
+  ],
+  "association_warning": "CVE/CWE associations apply to fixing commits, not necessarily this file; code_after is not verified safe.",
+  "change_type": "ModificationType.MODIFY",
+  "collection_schema_version": "1.0",
+  "commit": {
+    "author": "yangdx",
+    "author_date": "2026-04-07T05:14:37+00:00",
+    "author_timezone": -28800,
+    "committer": "yangdx",
+    "committer_date": "2026-04-07T05:14:37+00:00",
+    "committer_timezone": -28800,
+    "dmm_unit_complexity": 0.5,
+    "dmm_unit_interfacing": 1,
+    "dmm_unit_size": 0,
+    "hash": "728f2e54509d93e0a44f929c7f83f2c88d6d291b",
+    "merge": false,
+    "msg": "fix(auth): prevent JWT algorithm confusion attack (GHSA-8ffj-4hx4-9pgf)\n\nReject 'none' as a valid JWT algorithm both at initialization and during\ntoken validation to prevent algorithm confusion attacks where an attacker\ncould forge unsigned tokens by setting alg=none in the JWT header.\n\nCo-Authored-By: Claude Sonnet 4.6 <noreply@anthropic.com>",
+    "num_lines_added": 15,
+    "num_lines_deleted": 2,
+    "parents": "{9944ce1cd1b3c3a951db3ac4c907169358004fca}",
+    "repo_url": "https://github.com/HKUDS/LightRAG"
+  },
+  "commit_hash": "728f2e54509d93e0a44f929c7f83f2c88d6d291b",
+  "diff_parsed": "{'added': [(39, '        algorithm = global_args.jwt_algorithm'), (40, '        if not algorithm or algorithm.lower() == \"none\":'), (41, '            raise ValueError('), (42, '                \"JWT_ALGORITHM must be set to a secure algorithm (e.g. HS256). \"'), (43, '                \"The \\'none\\' algorithm is not permitted.\"'), (44, '            )'), (45, '        self.algorithm = algorithm'), (134, \"            # Explicitly exclude 'none' to prevent algorithm confusion attacks\"), (135, '            allowed_algorithms = [self.algorithm]'), (136, '            if \"none\" in (a.lower() for a in allowed_algorithms):'), (137, '                raise HTTPException('), (138, '                    status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,'), (139, '                    detail=\"Insecure JWT algorithm configuration\",'), (140, '                )'), (141, '            payload = jwt.decode(token, self.secret, algorithms=allowed_algorithms)')], 'deleted': [(39, '        self.algorithm = global_args.jwt_algorithm'), (128, '            payload = jwt.decode(token, self.secret, algorithms=[self.algorithm])')]}",
+  "file_change_metrics": {
+    "complexity": 22,
+    "nloc": 138,
+    "num_lines_added": 15,
+    "num_lines_deleted": 2,
+    "token_count": 582
+  },
+  "fix_associations": [
+    {
+      "cve_id": "CVE-2026-39413",
+      "extraction_status": "COMPLETED",
+      "hash": "728f2e54509d93e0a44f929c7f83f2c88d6d291b",
+      "rel_type": "GHSD_DIRECT_COMMIT",
+      "repo_url": "https://github.com/HKUDS/LightRAG",
+      "score": 1337
+    }
+  ],
+  "method_change_count": 4,
+  "paths": {
+    "filename": "auth.py",
+    "new_path": "lightrag/api/auth.py",
+    "old_path": "lightrag/api/auth.py"
+  },
+  "programming_language_label": "Python",
+  "repo_url": "https://github.com/HKUDS/LightRAG",
+  "repository": {
+    "commits_count": 8515,
+    "date_created": "2024-10-02T11:57:54",
+    "date_last_push": "2026-06-18T18:05:25",
+    "description": "[EMNLP2025] \"LightRAG: Simple and Fast Retrieval-Augmented Generation\"",
+    "forks_count": 5186,
+    "homepage": "https://arxiv.org/abs/2410.05779",
+    "owner": "HKUDS",
+    "repo_language": "Python",
+    "repo_name": "HKUDS/LightRAG",
+    "repo_url": "https://github.com/HKUDS/LightRAG",
+    "stars_count": 36760
+  },
+  "sample_id": "PY-MF4-48867cfbbf7dea194ed7",
+  "source_dataset": "MoreFixes v4",
+  "source_file_change_id": "255304380934492",
+  "static_analysis": {
+    "after": {
+      "call_name_candidates": [
+        "AuthHandler",
+        "HTTPException",
+        "TokenPayload",
+        "ValueError",
+        "append",
+        "decode",
+        "encode",
+        "error",
+        "fromtimestamp",
+        "get",
+        "join",
+        "load_dotenv",
+        "lower",
+        "model_dump",
+        "now",
+        "split",
+        "timedelta",
+        "verify_password",
+        "warning"
+      ],
+      "classes": [
+        {
+          "line": 18,
+          "name": "TokenPayload"
+        },
+        {
+          "line": 25,
+          "name": "AuthHandler"
+        }
+      ],
+      "functions": [
+        {
+          "async": false,
+          "line": 26,
+          "name": "__init__"
+        },
+        {
+          "async": false,
+          "line": 66,
+          "name": "verify_password"
+        },
+        {
+          "async": false,
+          "line": 83,
+          "name": "create_token"
+        },
+        {
+          "async": false,
+          "line": 120,
+          "name": "validate_token"
+        }
+      ],
+      "imports": [
+        "..utils",
+        ".config",
+        ".passwords",
+        "datetime",
+        "dotenv",
+        "fastapi",
+        "jwt",
+        "pydantic"
+      ],
+      "parse_status": "ok"
+    },
+    "before": {
+      "call_name_candidates": [
+        "AuthHandler",
+        "HTTPException",
+        "TokenPayload",
+        "ValueError",
+        "append",
+        "decode",
+        "encode",
+        "error",
+        "fromtimestamp",
+        "get",
+        "join",
+        "load_dotenv",
+        "model_dump",
+        "now",
+        "split",
+        "timedelta",
+        "verify_password",
+        "warning"
+      ],
+      "classes": [
+        {
+          "line": 18,
+          "name": "TokenPayload"
+        },
+        {
+          "line": 25,
+          "name": "AuthHandler"
+        }
+      ],
+      "functions": [
+        {
+          "async": false,
+          "line": 26,
+          "name": "__init__"
+        },
+        {
+          "async": false,
+          "line": 60,
+          "name": "verify_password"
+        },
+        {
+          "async": false,
+          "line": 77,
+          "name": "create_token"
+        },
+        {
+          "async": false,
+          "line": 114,
+          "name": "validate_token"
+        }
+      ],
+      "imports": [
+        "..utils",
+        ".config",
+        ".passwords",
+        "datetime",
+        "dotenv",
+        "fastapi",
+        "jwt",
+        "pydantic"
+      ],
+      "parse_status": "ok"
+    }
+  },
+  "validation": {
+    "file_level_cwe_ground_truth": "not_established",
+    "security_status": "unknown",
+    "status": "unvalidated",
+    "vulnerability_status": "unknown"
+  },
+  "versions": {
+    "code_after": {
+      "present": true,
+      "sha256": "408deb29b6189cf49259748f5e3feb1db33a05abbbd9f025b2110200bb88f154",
+      "utf8_bytes": 5804
+    },
+    "code_before": {
+      "present": true,
+      "sha256": "2a3e88aa02a50cc4acf2f8b107fd495c404fd003742a5e489251a06e6273a23d",
+      "utf8_bytes": 5145
+    },
+    "diff": {
+      "present": true,
+      "sha256": "5a4cbacf3ef5e4473d284c7d030505bbe7fc4ffd4726539321126c78ce77ce7f",
+      "utf8_bytes": 1561
+    }
+  }
+}

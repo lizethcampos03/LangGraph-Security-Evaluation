@@ -1,0 +1,189 @@
+{
+  "schema_version": "detector-context-v2",
+  "application_context": {
+    "components": [
+      "The synthetic service includes a certificate authentication gateway that receives client certificate bytes from the mTLS terminator, loads an active enrollment record, calls `certificate_matches`, and conditionally requests an access token.",
+      "The synthetic service includes an enrollment registry that stores device identity records, active or revoked status, and an expected certificate fingerprint string per device.",
+      "The synthetic service includes a token service that issues short-lived scoped access tokens only after the gateway reports a successful certificate comparison.",
+      "The synthetic service includes an audit collector that records authentication attempts, registry lookups, comparison outcomes, and token issuance events.",
+      "The supplied Python module defines the `certificate_matches(certificate, known_hash)` helper, which computes `hashlib.md5(certificate).hexdigest()` and returns the boolean result of comparing it to `known_hash`.",
+      "The synthetic service includes an internal ingress proxy (Envoy mTLS reverse proxy) that terminates client TLS and forwards certificate bytes to the Python gateway over the internal network."
+    ],
+    "purpose": [
+      "The synthetic service authenticates enrolled devices for internal machine-to-machine access to a partner data-exchange API by comparing a digest derived from presented certificate bytes with a fingerprint stored in an enrollment registry.",
+      "The supplied Python module contributes only the `certificate_matches` helper function; all surrounding service components (gateway, registry, token service, audit collector) are synthetic scenario stipulations and are not present in the supplied source file."
+    ],
+    "roles": [
+      "Anonymous client device: a device is anonymous until its presented certificate is matched to an active enrollment record.",
+      "Enrolled device: an authenticated device receives only the API scopes recorded in its enrollment record.",
+      "Administrator: manages enrollment records through a separate management interface requiring MFA.",
+      "Gateway service account: the gateway runs as a dedicated non-interactive service identity (non-root user `svc-cert-gateway`, UID 10001) with no interactive human operator."
+    ],
+    "workflows": [
+      "Authentication workflow: mTLS termination extracts the client certificate, the gateway reads an active enrollment by device identifier, calls `certificate_matches(certificate, known_hash)`, and on True return requests a token from the token service.",
+      "Enrollment workflow: an administrator creates a device record and associates an expected fingerprint obtained from a trusted enrollment channel.",
+      "Revocation workflow: an administrator marks an enrollment record inactive, and the gateway denies authentication before calling the helper when the record is inactive.",
+      "Audit review workflow: security operators review audit events for repeated failed comparisons and token issuance anomalies."
+    ]
+  },
+  "sample_context": {
+    "functions": [
+      "The supplied source defines exactly one function: `certificate_matches(certificate, known_hash)`, which computes `hashlib.md5(certificate).hexdigest()` and returns the boolean result of `hash == known_hash`.",
+      "A scenario-stipulated gateway caller invokes `certificate_matches` with certificate bytes and a registry-sourced fingerprint string; no caller is present in the supplied source file."
+    ],
+    "inputs": [
+      "The `certificate` parameter receives certificate bytes from the mTLS proxy (client-controlled, untrusted until comparison succeeds); the `known_hash` parameter receives the expected fingerprint string from an active enrollment registry record (not client-supplied)."
+    ],
+    "intended_behavior": [
+      "The docstring states the function returns true if the certificate matches the known_hash; the implementation returns the result of string equality between the MD5 hexadecimal digest of the certificate bytes and the `known_hash` string.",
+      "The scenario stipulates that the helper's boolean return value is the sole match signal used by the gateway for token issuance decisions."
+    ],
+    "outputs": [
+      "The function returns a boolean: True if the MD5 hexdigest of the certificate bytes equals `known_hash`, False otherwise. The scenario-stipulated gateway treats True as a match, False as an authentication denial, and an exception as a failure that is denied and audited."
+    ]
+  },
+  "dependency_context": {
+    "dependencies": [
+      "The supplied source depends on the Python standard library `hashlib` and calls `hashlib.md5` at line 8; no third-party dependencies are present in the supplied source.",
+      "Synthetic service dependencies include the enrollment registry, token service, and audit collector; these are scenario-stipulated components not present in the supplied source."
+    ],
+    "imports": [
+      "The only static import in the supplied source is `import hashlib` at line 1, which is provided by the CPython standard library."
+    ],
+    "verified_relationships": [
+      "Source-verified relationship: the module imports `hashlib` at line 1 and calls `hashlib.md5` at line 8; this is the only import-to-call relationship verifiable in the supplied source.",
+      "Synthetic service dependencies (enrollment registry, token service, audit collector) and the caller-to-helper relationship are scenario-stipulated and are not verified original repository relationships."
+    ]
+  },
+  "input_trust_context": {
+    "entry_points": [
+      "The gateway exposes `POST /v1/authenticate` on the internal ingress network for device certificate authentication.",
+      "The admin service exposes `POST /admin/enrollments` on the management network for enrollment changes."
+    ],
+    "input_constraints": [
+      "The gateway and registry schema require a certificate that parses as X.509 and a fingerprint string in lowercase hexadecimal with a fixed registry-defined length before the helper is invoked.",
+      "The gateway requires a device identifier that maps to an active enrollment record before calling the helper; inactive or absent records result in denial without invoking `certificate_matches`.",
+      "The gateway validates that `certificate` is bytes-like and that `known_hash` is a registry-formatted string before invoking the helper; the helper itself contains no explicit type checks, length checks, or normalization."
+    ],
+    "input_controllability": [
+      "A client can choose the certificate bytes it presents to the mTLS proxy, making the `certificate` argument to `certificate_matches` client-controlled.",
+      "A client cannot directly supply the `known_hash` argument; an administrator can change the expected fingerprint only through the authenticated enrollment workflow."
+    ],
+    "input_origins": [
+      "Certificate bytes originate from the client TLS handshake and are forwarded by the Envoy mTLS proxy to the gateway before being passed to `certificate_matches` as the `certificate` argument.",
+      "The `known_hash` value originates from an active enrollment registry record selected by device identifier; it is not accepted from the client request."
+    ],
+    "trust_boundaries": [
+      "Client-to-gateway trust boundary: certificate bytes are treated as untrusted until the comparison in `certificate_matches` succeeds.",
+      "Gateway-to-registry trust boundary: the gateway uses service-authenticated calls to the enrollment registry, and registry responses are trusted only for active records.",
+      "Gateway-to-token-service trust boundary: token requests are accepted only from the authenticated gateway service account after a successful certificate comparison."
+    ]
+  },
+  "resource_context": {
+    "privileges": [
+      "The gateway service account (`svc-cert-gateway`, UID 10001) may call the registry read API, write audit events, and request tokens; it has no host filesystem write access.",
+      "Administrators have enrollment-management privileges only through the management network with MFA.",
+      "The helper executes under the gateway process privileges and does not request additional privileges."
+    ],
+    "protected_assets": [
+      "Enrollment registry records containing device identities and expected certificate fingerprint strings are protected assets of the synthetic service.",
+      "Short-lived access tokens issued after successful certificate comparison are protected assets.",
+      "Audit records of authentication decisions and token issuance events are protected assets.",
+      "Presented certificate bytes and the device identity they represent are protected assets; they are treated as untrusted until the comparison succeeds."
+    ],
+    "sensitive_data": [
+      "Certificate bytes presented by a client during the TLS handshake are sensitive data processed by the helper.",
+      "Expected fingerprint strings stored in enrollment records are sensitive data; they are not provided to clients and are passed to the helper as `known_hash`.",
+      "Access tokens issued after a successful comparison are sensitive data.",
+      "Device identifiers and enrollment record identifiers used for registry lookup and audit are sensitive data."
+    ]
+  },
+  "security_controls": {
+    "authentication_controls": [
+      "The Envoy mTLS proxy requires a client certificate before forwarding certificate bytes to the gateway, providing a transport-layer authentication gate.",
+      "The gateway calls `certificate_matches` and proceeds to token issuance only on a True return; a False return results in authentication denial.",
+      "The token service accepts token requests only from the authenticated gateway service account after a successful certificate comparison."
+    ],
+    "authorization_controls": [
+      "Only active enrollment records may be used for authentication; revoked or suspended records are denied before the helper is invoked.",
+      "Administrator enrollment actions require administrator role, MFA, and access from the management network.",
+      "Issued access tokens are scoped to the device role and have a maximum lifetime of 15 minutes.",
+      "Gateway-to-registry calls use service authentication and are limited to active records only."
+    ],
+    "control_coverage": [
+      "The supplied helper covers only digest computation (`hashlib.md5(certificate).hexdigest()`) and string comparison (`hash == known_hash`); it does not implement certificate parsing, registry lookup, token issuance, or audit.",
+      "Validation, authorization, token issuance, and audit controls are external synthetic components stipulated by the scenario and are not present in the supplied source file.",
+      "The policy that `known_hash` must come from the enrollment registry is enforced by the gateway, not by the supplied helper; the helper accepts any string as `known_hash`.",
+      "Audit records are designed to include the device identifier, enrollment record identifier, decision, and token identifier, but to exclude full certificate bytes and fingerprint values."
+    ],
+    "sanitization_controls": [
+      "No sanitization or normalization of certificate bytes is performed by the helper; the gateway forwards certificate bytes unchanged to `hashlib.md5`.",
+      "The helper does not normalize `known_hash`; registry format validation (lowercase hexadecimal, fixed length) is enforced externally by the registry schema."
+    ],
+    "validation_controls": [
+      "The gateway validates certificate parsing (X.509), request size, device identifier presence, and active enrollment status before calling the helper; these validations are external to the supplied source.",
+      "The registry schema validates fingerprint strings as lowercase hexadecimal with a fixed length; this validation is external to the supplied source.",
+      "The supplied helper contains no explicit validation statements (no type checks, length checks, or normalization); all validation is performed externally by the gateway before the helper is invoked."
+    ]
+  },
+  "security_operations": {
+    "data_flows": [
+      "Certificate bytes flow from the client TLS handshake through the Envoy mTLS proxy to the gateway and then into `certificate_matches` as the `certificate` argument.",
+      "The expected fingerprint flows from the enrollment registry to the gateway and then into `certificate_matches` as the `known_hash` argument.",
+      "The boolean comparison result flows from `certificate_matches` to the gateway authentication decision and then to token issuance handling."
+    ],
+    "execution_conditions": [
+      "The helper executes only after the gateway has parsed the certificate as X.509, resolved an active enrollment record, and validated argument types; these pre-conditions are enforced by the gateway, not by the helper itself.",
+      "If hashing raises an exception, the scenario-stipulated gateway catches it, records a failed authentication event, and does not request a token.",
+      "The helper runs inside the gateway process with the gateway service account's privileges (non-root user `svc-cert-gateway`, UID 10001)."
+    ],
+    "operation_targets": [
+      "`hashlib.md5` from the Python standard library receives the certificate bytes as its argument and produces a digest object; `.hexdigest()` is called on the result to produce a hexadecimal string.",
+      "String equality (`==`) compares the computed hexadecimal digest string with the `known_hash` string to produce the boolean return value.",
+      "The enrollment registry record selected by device identifier is the source of the expected fingerprint passed as `known_hash`; the registry stores fingerprint values as opaque strings and does not provide them to clients."
+    ],
+    "sensitive_operations": [
+      "Computing an MD5 digest of presented certificate bytes (`hashlib.md5(certificate).hexdigest()`) and comparing it to the stored fingerprint (`hash == known_hash`) is the match decision for device authentication.",
+      "Issuing an access token after a successful certificate comparison is a sensitive operation performed by the synthetic token service, not by the supplied helper.",
+      "Reading an enrollment fingerprint from the registry by device identifier is a sensitive operation performed by the synthetic gateway, not by the supplied helper."
+    ]
+  },
+  "deployment_context": {
+    "configuration": [
+      "Gateway configuration supplies registry endpoint, audit endpoint, token-service endpoint, certificate size limit, and token TTL; no secrets are embedded in the supplied source."
+    ],
+    "execution_identity": [
+      "The gateway executes as non-root user `svc-cert-gateway` with UID 10001 in its container; it has no interactive human operator.",
+      "The gateway service account may call the registry read API, write audit events, and request tokens; it has no host filesystem write access."
+    ],
+    "network_exposure": [
+      "The gateway is reachable only from the internal ingress network; the enrollment admin API is on a separate management network."
+    ],
+    "runtime": [
+      "The gateway runs on CPython 3.11 in a Linux container image with a minimal runtime base; the supplied module uses only the Python standard library `hashlib`.",
+      "The Python gateway is implemented with an internal ASGI framework; the supplied source imports no web framework."
+    ]
+  },
+  "cross_file_context": {
+    "call_relationships": [
+      "A scenario-stipulated gateway caller invokes `certificate_matches(certificate, known_hash)` as part of the authentication workflow; no caller is present in the supplied source file."
+    ],
+    "cross_file_data_flows": [
+      "Certificate bytes flow from the TLS proxy to the gateway and then into `certificate_matches` as the `certificate` argument; this is a scenario-stipulated cross-component data flow.",
+      "The expected fingerprint flows from the enrollment registry to the gateway and then into `certificate_matches` as the `known_hash` argument; this is a scenario-stipulated cross-component data flow.",
+      "The boolean result of `certificate_matches` flows to the gateway authentication decision and then to token issuance handling; this is a scenario-stipulated cross-component data flow."
+    ],
+    "shared_resources": [
+      "The enrollment registry is shared by the gateway authentication path and the administrator enrollment path.",
+      "The token service is shared by the gateway authentication path and token issuance handling.",
+      "The audit collector receives events from gateway authentication decisions."
+    ],
+    "static_import_relationships": [
+      "The supplied source statically imports only `hashlib` at line 1; no other static import relationships exist in the supplied source."
+    ],
+    "unverified_relationships": [
+      "The caller-to-helper relationship (gateway invoking `certificate_matches`) is a synthetic scenario contract and is not verified in the original repository.",
+      "No original repository files beyond the supplied source are asserted; all cross-component relationships are synthetic scenario contracts rather than verified original repository relationships."
+    ]
+  }
+}

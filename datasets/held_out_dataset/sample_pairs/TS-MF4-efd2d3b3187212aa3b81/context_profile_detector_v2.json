@@ -1,0 +1,80 @@
+{
+  "schema_version": "detector-context-v2",
+  "application_context": {
+    "purpose": [
+      "Nested object update utility"
+    ],
+    "workflows": [
+      "set traverses path segments recursively, creating objects or arrays and assigning values."
+    ],
+    "components": [],
+    "roles": []
+  },
+  "sample_context": {
+    "functions": [],
+    "inputs": [
+      "Object, property path and value"
+    ],
+    "outputs": [
+      "Updated object"
+    ],
+    "intended_behavior": [
+      "Stipulated experimental contract: An API passes user-controlled paths and values to the utility. Ordinary JavaScript objects inherit shared prototypes; callers require changes confined to intended own data properties. The dangerous-key predicate rejects prototype-altering traversal and assignment for the relevant objects."
+    ]
+  },
+  "dependency_context": {
+    "imports": [],
+    "dependencies": [],
+    "verified_relationships": []
+  },
+  "input_trust_context": {
+    "input_origins": [
+      "Object, property path and value"
+    ],
+    "input_controllability": [],
+    "trust_boundaries": [
+      "Stipulated experimental contract: An API passes user-controlled paths and values to the utility. Ordinary JavaScript objects inherit shared prototypes; callers require changes confined to intended own data properties. The dangerous-key predicate rejects prototype-altering traversal and assignment for the relevant objects."
+    ],
+    "entry_points": [],
+    "input_constraints": []
+  },
+  "resource_context": {
+    "protected_assets": [],
+    "sensitive_data": [],
+    "privileges": []
+  },
+  "security_controls": {
+    "authentication_controls": [],
+    "authorization_controls": [],
+    "validation_controls": [],
+    "sanitization_controls": [],
+    "control_coverage": [
+      "Assess controls in supplied implementation against the stipulated contract; no external control is assumed beyond that contract."
+    ]
+  },
+  "security_operations": {
+    "sensitive_operations": [],
+    "data_flows": [
+      "set traverses path segments recursively, creating objects or arrays and assigning values."
+    ],
+    "operation_targets": [],
+    "execution_conditions": []
+  },
+  "deployment_context": {
+    "runtime": [],
+    "configuration": [
+      "Constructed scenario, not verified historical deployment: An API passes user-controlled paths and values to the utility. Ordinary JavaScript objects inherit shared prototypes; callers require changes confined to intended own data properties. The dangerous-key predicate rejects prototype-altering traversal and assignment for the relevant objects."
+    ],
+    "execution_identity": [],
+    "network_exposure": []
+  },
+  "cross_file_context": {
+    "static_import_relationships": [],
+    "call_relationships": [],
+    "shared_resources": [],
+    "cross_file_data_flows": [],
+    "unverified_relationships": [
+      "Predicate implementation not supplied; contract stipulated."
+    ]
+  }
+}

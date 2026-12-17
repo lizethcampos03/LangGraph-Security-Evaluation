@@ -1,0 +1,78 @@
+{
+  "schema_version": "detector-context-v2",
+  "application_context": {
+    "purpose": [
+      "Feathers socket transport dispatches service calls and channel events."
+    ],
+    "workflows": [],
+    "components": [],
+    "roles": []
+  },
+  "sample_context": {
+    "functions": [
+      "runMethod, normalizeError, getDispatcher"
+    ],
+    "inputs": [
+      "Service path, method name, argument array and connection object."
+    ],
+    "outputs": [
+      "Callback receives normalized error or service result."
+    ],
+    "intended_behavior": [
+      "Only valid string service paths and permitted method names may reach service dispatch; malformed requests should fail in a controlled manner."
+    ]
+  },
+  "dependency_context": {
+    "imports": [],
+    "dependencies": [
+      "app.lookup, Feathers errors, service methods, lodash/isEqual"
+    ],
+    "verified_relationships": []
+  },
+  "input_trust_context": {
+    "input_origins": [],
+    "input_controllability": [
+      "Constructed experimental scenario: Remote socket messages can supply non-string path and method values despite TypeScript annotations. The adapter forwards decoded values without runtime type checks. For this scenario app.lookup(null) returns null, whereas arbitrary non-string objects are outside its supported contract; malformed values must not invoke services or disrupt other connections."
+    ],
+    "trust_boundaries": [],
+    "entry_points": [],
+    "input_constraints": []
+  },
+  "resource_context": {
+    "protected_assets": [],
+    "sensitive_data": [],
+    "privileges": []
+  },
+  "security_controls": {
+    "authentication_controls": [],
+    "authorization_controls": [],
+    "validation_controls": [],
+    "sanitization_controls": [],
+    "control_coverage": [
+      "Intended security contract (not an assertion of implemented controls): Only valid string service paths and permitted method names may reach service dispatch; malformed requests should fail in a controlled manner."
+    ]
+  },
+  "security_operations": {
+    "sensitive_operations": [],
+    "data_flows": [],
+    "operation_targets": [],
+    "execution_conditions": [
+      "Constructed experimental scenario: Remote socket messages can supply non-string path and method values despite TypeScript annotations. The adapter forwards decoded values without runtime type checks. For this scenario app.lookup(null) returns null, whereas arbitrary non-string objects are outside its supported contract; malformed values must not invoke services or disrupt other connections."
+    ]
+  },
+  "deployment_context": {
+    "runtime": [],
+    "configuration": [],
+    "network_exposure": [],
+    "execution_identity": []
+  },
+  "cross_file_context": {
+    "static_import_relationships": [],
+    "call_relationships": [],
+    "shared_resources": [],
+    "cross_file_data_flows": [],
+    "unverified_relationships": [
+      "External integration and dependency behavior are stipulated for assessment, not independently recovered historical facts."
+    ]
+  }
+}

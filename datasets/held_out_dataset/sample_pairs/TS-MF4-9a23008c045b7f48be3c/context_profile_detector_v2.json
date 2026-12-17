@@ -1,0 +1,86 @@
+{
+  "schema_version": "detector-context-v2",
+  "application_context": {
+    "purpose": [
+      "Validate a Solana Pay transaction against payment request fields."
+    ],
+    "workflows": [],
+    "components": [],
+    "roles": []
+  },
+  "sample_context": {
+    "functions": [
+      "validateTransfer; validateSystemTransfer; validateSPLTokenTransfer"
+    ],
+    "inputs": [
+      "Transaction signature, recipient, amount, optional token, references and memo."
+    ],
+    "outputs": [
+      "Transaction response or validation error."
+    ],
+    "intended_behavior": []
+  },
+  "dependency_context": {
+    "imports": [],
+    "dependencies": [
+      "Solana web3.js; spl-token; BigNumber"
+    ],
+    "verified_relationships": [
+      "Fetches transaction and checks metadata and recipient balance delta; token path derives associated account."
+    ]
+  },
+  "input_trust_context": {
+    "input_origins": [
+      "Constructed assumption: payer controls submitted transaction signature and transaction contents; merchant supplies expected fields."
+    ],
+    "input_controllability": [],
+    "entry_points": [],
+    "input_constraints": [
+      "Payment must correspond to expected transfer, reference keys and memo when supplied."
+    ],
+    "trust_boundaries": [
+      "Untrusted transaction contents cross into merchant payment acceptance decision."
+    ]
+  },
+  "resource_context": {
+    "protected_assets": [
+      "Merchant payment integrity and order fulfillment."
+    ],
+    "sensitive_data": [],
+    "privileges": []
+  },
+  "security_controls": {
+    "validation_controls": [],
+    "sanitization_controls": [],
+    "authentication_controls": [],
+    "authorization_controls": [],
+    "control_coverage": [
+      "Transaction success and balance increase alone do not establish binding to a particular payment request."
+    ]
+  },
+  "security_operations": {
+    "sensitive_operations": [],
+    "data_flows": [
+      "RPC response is interpreted by validator; caller uses successful return as payment acceptance."
+    ],
+    "operation_targets": [],
+    "execution_conditions": []
+  },
+  "deployment_context": {
+    "runtime": [],
+    "network_exposure": [],
+    "configuration": [
+      "Constructed scenario: merchant requires nonempty reference list and memo; transaction may contain multiple instructions; decoded instruction keys and memo bytes are available through SDK."
+    ],
+    "execution_identity": []
+  },
+  "cross_file_context": {
+    "static_import_relationships": [],
+    "call_relationships": [],
+    "shared_resources": [],
+    "cross_file_data_flows": [],
+    "unverified_relationships": [
+      "Patch checks instruction references and memo but does not explicitly bind decoded destination to recipient or decoded amount to balance delta; exact control-flow label and complete correction require review."
+    ]
+  }
+}

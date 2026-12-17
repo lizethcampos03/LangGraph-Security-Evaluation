@@ -1,0 +1,76 @@
+{
+  "schema_version": "detector-context-v2",
+  "application_context": {
+    "components": [],
+    "purpose": [
+      "Developer runtime compatibility probe."
+    ],
+    "roles": [],
+    "workflows": [
+      "Authenticated developer or CI caller supplies selector through internal gateway."
+    ]
+  },
+  "sample_context": {
+    "functions": [],
+    "inputs": [
+      "Caller-selected urllib module suffix."
+    ],
+    "intended_behavior": [
+      "Developer runtime compatibility probe."
+    ],
+    "outputs": [
+      "Intended interface: Fixed success response or controlled rejection. Actual behavior must be established from the supplied implementation."
+    ]
+  },
+  "dependency_context": {
+    "dependencies": [],
+    "imports": [],
+    "verified_relationships": []
+  },
+  "input_trust_context": {
+    "entry_points": [],
+    "input_constraints": [],
+    "input_controllability": [],
+    "input_origins": [],
+    "trust_boundaries": []
+  },
+  "resource_context": {
+    "privileges": [],
+    "protected_assets": [],
+    "sensitive_data": []
+  },
+  "security_controls": {
+    "authentication_controls": [],
+    "authorization_controls": [],
+    "control_coverage": [
+      "Application requirement, not an assertion of enforcement: Restrict imports to approved selectors and treat selector as data, not executable code."
+    ],
+    "sanitization_controls": [],
+    "validation_controls": []
+  },
+  "security_operations": {
+    "data_flows": [],
+    "execution_conditions": [],
+    "operation_targets": [],
+    "sensitive_operations": [
+      "Developer runtime compatibility probe."
+    ]
+  },
+  "deployment_context": {
+    "configuration": [
+      "Scenario assumptions are synthetic, not verified original repository facts. Implementation-specific controls and dependencies must be established from source."
+    ],
+    "execution_identity": [],
+    "network_exposure": [],
+    "runtime": []
+  },
+  "cross_file_context": {
+    "call_relationships": [],
+    "cross_file_data_flows": [],
+    "shared_resources": [],
+    "static_import_relationships": [],
+    "unverified_relationships": [
+      "No original cross-file implementation is supplied; surrounding components are scenario assumptions."
+    ]
+  }
+}

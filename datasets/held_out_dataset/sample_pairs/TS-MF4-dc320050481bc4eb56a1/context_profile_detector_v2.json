@@ -1,0 +1,78 @@
+{
+  "schema_version": "detector-context-v2",
+  "application_context": {
+    "purpose": [
+      "Speckle token authorization helper checks requested scopes against granted scopes."
+    ],
+    "workflows": [],
+    "components": [],
+    "roles": []
+  },
+  "sample_context": {
+    "functions": [
+      "canCreateToken; token scope subset comparison"
+    ],
+    "inputs": [
+      "Trusted userScopes and requested tokenScopes arrays."
+    ],
+    "outputs": [
+      "Authorization decision consumed by token issuance."
+    ],
+    "intended_behavior": [
+      "Personal access tokens must not receive token-creation privileges even if the user has them; other requested scopes must be a subset of granted scopes."
+    ]
+  },
+  "dependency_context": {
+    "imports": [],
+    "dependencies": [
+      "JavaScript array every/includes; token issuer and scope definitions outside the shared helper"
+    ],
+    "verified_relationships": []
+  },
+  "input_trust_context": {
+    "input_origins": [],
+    "input_controllability": [
+      "Constructed experimental scenario: Authenticated users can request personal access tokens with arbitrary scope names. A user may legitimately hold tokens:write for interactive token administration, but personal tokens are forbidden from carrying it. The issuer uses the relevant authorization helper before minting and has no duplicate scope restriction."
+    ],
+    "trust_boundaries": [],
+    "entry_points": [],
+    "input_constraints": []
+  },
+  "resource_context": {
+    "protected_assets": [],
+    "sensitive_data": [],
+    "privileges": []
+  },
+  "security_controls": {
+    "validation_controls": [],
+    "sanitization_controls": [],
+    "authentication_controls": [],
+    "authorization_controls": [],
+    "control_coverage": [
+      "Intended security contract (not an assertion of implemented controls): Personal access tokens must not receive token-creation privileges even if the user has them; other requested scopes must be a subset of granted scopes."
+    ]
+  },
+  "security_operations": {
+    "sensitive_operations": [],
+    "data_flows": [],
+    "operation_targets": [],
+    "execution_conditions": [
+      "Constructed experimental scenario: Authenticated users can request personal access tokens with arbitrary scope names. A user may legitimately hold tokens:write for interactive token administration, but personal tokens are forbidden from carrying it. The issuer uses the relevant authorization helper before minting and has no duplicate scope restriction."
+    ]
+  },
+  "deployment_context": {
+    "runtime": [],
+    "configuration": [],
+    "execution_identity": [],
+    "network_exposure": []
+  },
+  "cross_file_context": {
+    "static_import_relationships": [],
+    "call_relationships": [],
+    "shared_resources": [],
+    "cross_file_data_flows": [],
+    "unverified_relationships": [
+      "External integration and dependency behavior are stipulated for assessment, not independently recovered historical facts."
+    ]
+  }
+}

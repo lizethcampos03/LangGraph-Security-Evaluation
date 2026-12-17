@@ -1,0 +1,308 @@
+{
+  "associated_cve_ids": [
+    "CVE-2019-19702"
+  ],
+  "associated_cwe_ids": [
+    "CWE-611"
+  ],
+  "association_warning": "CVE/CWE associations apply to fixing commits, not necessarily this file; code_after is not verified safe.",
+  "change_type": "ModificationType.MODIFY",
+  "collection_schema_version": "1.0",
+  "commit": {
+    "author": "Antoine Nguyen",
+    "author_date": "2020-02-27T10:27:47+00:00",
+    "author_timezone": -3600,
+    "committer": "Antoine Nguyen",
+    "committer_date": "2020-02-27T10:27:47+00:00",
+    "committer_timezone": -3600,
+    "dmm_unit_complexity": 0,
+    "dmm_unit_interfacing": 1,
+    "dmm_unit_size": 0,
+    "hash": "14c29e0ad9487bdbe4cc0bd1f8bc711285bf9933",
+    "merge": false,
+    "msg": "Use defusedxml instead of lxml to parse reports.\n\nsee #38",
+    "num_lines_added": 38,
+    "num_lines_deleted": 32,
+    "parents": "['1b1472fc7ef168e19f981f8bb8827e9ed7888e46']",
+    "repo_url": "https://github.com/modoboa/modoboa-dmarc"
+  },
+  "commit_hash": "14c29e0ad9487bdbe4cc0bd1f8bc711285bf9933",
+  "diff_parsed": "{'added': [(12, 'from defusedxml.ElementTree import fromstring'), (37, '    row = xml_node.find(\"row\")'), (38, '    record.source_ip = row.find(\"source_ip\").text'), (39, '    record.count = int(row.find(\"count\").text)'), (40, ''), (41, '    policy_evaluated = row.find(\"policy_evaluated\")'), (42, '    record.disposition = policy_evaluated.find(\"disposition\").text'), (43, '    record.dkim_result = policy_evaluated.find(\"dkim\").text'), (44, '    record.spf_result = policy_evaluated.find(\"spf\").text'), (45, '    reason = policy_evaluated.find(\"reason\")'), (46, '    if reason:'), (47, '        record.reason_type = smart_text(reason.find(\"type\").text)[:14]'), (50, '        comment = reason.find(\"comment\").text or \"\"'), (51, '        record.reason_comment = comment'), (53, '    identifiers = xml_node.find(\"identifiers\")'), (54, '    header_from = identifiers.find(\"header_from\").text.split(\".\")'), (68, '    auth_results = xml_node.find(\"auth_results\")'), (70, '        rnode = auth_results.find(rtype)'), (71, '        if not rnode:'), (74, '            record=record, type=rtype, domain=rnode.find(\"domain\").text,'), (75, '            result=rnode.find(\"result\").text)'), (81, '    root = fromstring(content, forbid_dtd=True)'), (82, '    metadata = root.find(\"report_metadata\")'), (85, '            metadata.find(\"report_id\").text,'), (86, '            metadata.find(\"org_name\").text)'), (89, '        email=metadata.find(\"email\").text,'), (90, '        defaults={\"org_name\": metadata.find(\"org_name\").text}'), (93, '        reporter=reporter, report_id=metadata.find(\"report_id\").text)'), (99, '    report.report_id = metadata.find(\"report_id\").text'), (100, '    date_range = metadata.find(\"date_range\")'), (102, '        datetime.datetime.fromtimestamp(int(date_range.find(\"begin\").text))'), (103, '    )'), (105, '        datetime.datetime.fromtimestamp(int(date_range.find(\"end\").text))'), (106, '    )'), (108, '    policy_published = root.find(\"policy_published\")'), (113, '                policy_published.find(attr).text'), (122, '    for record in root.findall(\"record\"):')], 'deleted': [(3, 'from __future__ import print_function'), (4, ''), (14, 'from lxml import objectify'), (39, '    record.source_ip = xml_node.row.source_ip'), (40, '    record.count = int(xml_node.row.count)'), (41, ''), (42, '    record.disposition = xml_node.row.policy_evaluated.disposition'), (43, '    record.dkim_result = xml_node.row.policy_evaluated.dkim'), (44, '    record.spf_result = xml_node.row.policy_evaluated.spf'), (45, '    if hasattr(xml_node.row.policy_evaluated, \"reason\"):'), (46, '        record.reason_type = smart_text('), (47, '            xml_node.row.policy_evaluated.reason.type)[:14]'), (50, '        record.reason_comment = xml_node.row.policy_evaluated.reason.comment'), (52, '    header_from = xml_node.identifiers.header_from.text.split(\".\")'), (67, '        if not hasattr(xml_node.auth_results, rtype):'), (69, '        rnode = getattr(xml_node.auth_results, rtype)'), (71, '            record=record, type=rtype, domain=rnode.domain,'), (72, '            result=rnode.result)'), (78, '    feedback = objectify.fromstring(content)'), (81, '            feedback.report_metadata.report_id,'), (82, '            feedback.report_metadata.org_name)'), (85, '        email=feedback.report_metadata.email,'), (86, '        defaults={\"org_name\": feedback.report_metadata.org_name}'), (89, '        reporter=reporter, report_id=feedback.report_metadata.report_id)'), (95, '    report.report_id = feedback.report_metadata.report_id'), (97, '        datetime.datetime.fromtimestamp('), (98, '            feedback.report_metadata.date_range.begin))'), (100, '        datetime.datetime.fromtimestamp('), (101, '            feedback.report_metadata.date_range.end))'), (107, '                getattr(feedback.policy_published, attr)'), (116, '    for record in feedback.record:')]}",
+  "file_change_metrics": {
+    "complexity": 33,
+    "nloc": null,
+    "num_lines_added": 37,
+    "num_lines_deleted": 31,
+    "token_count": null
+  },
+  "fix_associations": [
+    {
+      "cve_id": "CVE-2019-19702",
+      "extraction_status": "COMPLETED",
+      "hash": "14c29e0ad9487bdbe4cc0bd1f8bc711285bf9933",
+      "rel_type": "NVD_GIT_REPOBASED",
+      "repo_url": "https://github.com/modoboa/modoboa-dmarc",
+      "score": 106
+    }
+  ],
+  "method_change_count": 4,
+  "paths": {
+    "filename": "lib.py",
+    "new_path": "modoboa_dmarc/lib.py",
+    "old_path": "modoboa_dmarc/lib.py"
+  },
+  "programming_language_label": "Python",
+  "repo_url": "https://github.com/modoboa/modoboa-dmarc",
+  "repository": {
+    "commits_count": 140,
+    "date_created": "2015-07-09T08:41:23",
+    "date_last_push": "2023-02-16T15:57:38",
+    "description": "A set of tools to use DMARC through Modoboa.",
+    "forks_count": 11,
+    "homepage": null,
+    "owner": "modoboa",
+    "repo_language": "Python",
+    "repo_name": "modoboa/modoboa-dmarc",
+    "repo_url": "https://github.com/modoboa/modoboa-dmarc",
+    "stars_count": 15
+  },
+  "sample_id": "PY-MF4-d81e6234fc77a9990853",
+  "source_dataset": "MoreFixes v4",
+  "source_file_change_id": "66670682699083",
+  "static_analysis": {
+    "after": {
+      "call_name_candidates": [
+        "BytesIO",
+        "GzipFile",
+        "Record",
+        "Report",
+        "StringIO",
+        "ZipFile",
+        "close",
+        "create",
+        "exists",
+        "exit",
+        "fetch",
+        "filter",
+        "find",
+        "findall",
+        "first",
+        "format",
+        "fromstring",
+        "fromtimestamp",
+        "get_content_type",
+        "get_or_create",
+        "get_payload",
+        "getpass",
+        "import_archive",
+        "import_record",
+        "import_report",
+        "import_report_from_email",
+        "input",
+        "int",
+        "isinstance",
+        "join",
+        "len",
+        "login",
+        "make_aware",
+        "message_from_file",
+        "message_from_string",
+        "namelist",
+        "obj",
+        "print",
+        "raw_input",
+        "read",
+        "save",
+        "search",
+        "seek",
+        "select",
+        "setattr",
+        "smart_text",
+        "split",
+        "walk",
+        "write"
+      ],
+      "classes": [],
+      "functions": [
+        {
+          "async": false,
+          "line": 34,
+          "name": "import_record"
+        },
+        {
+          "async": false,
+          "line": 79,
+          "name": "import_report"
+        },
+        {
+          "async": false,
+          "line": 126,
+          "name": "import_archive"
+        },
+        {
+          "async": false,
+          "line": 143,
+          "name": "import_report_from_email"
+        },
+        {
+          "async": false,
+          "line": 168,
+          "name": "import_report_from_stdin"
+        },
+        {
+          "async": false,
+          "line": 180,
+          "name": "import_from_imap"
+        }
+      ],
+      "imports": [
+        ".",
+        "datetime",
+        "defusedxml.ElementTree",
+        "django.db",
+        "django.utils",
+        "django.utils.encoding",
+        "email",
+        "fileinput",
+        "getpass",
+        "gzip",
+        "imaplib",
+        "modoboa.admin",
+        "pytz.exceptions",
+        "six",
+        "sys",
+        "zipfile"
+      ],
+      "parse_status": "ok"
+    },
+    "before": {
+      "call_name_candidates": [
+        "BytesIO",
+        "GzipFile",
+        "Record",
+        "Report",
+        "StringIO",
+        "ZipFile",
+        "close",
+        "create",
+        "exists",
+        "exit",
+        "fetch",
+        "filter",
+        "first",
+        "format",
+        "fromstring",
+        "fromtimestamp",
+        "get_content_type",
+        "get_or_create",
+        "get_payload",
+        "getattr",
+        "getpass",
+        "hasattr",
+        "import_archive",
+        "import_record",
+        "import_report",
+        "import_report_from_email",
+        "input",
+        "int",
+        "isinstance",
+        "join",
+        "len",
+        "login",
+        "make_aware",
+        "message_from_file",
+        "message_from_string",
+        "namelist",
+        "obj",
+        "print",
+        "raw_input",
+        "read",
+        "save",
+        "search",
+        "seek",
+        "select",
+        "setattr",
+        "smart_text",
+        "split",
+        "walk",
+        "write"
+      ],
+      "classes": [],
+      "functions": [
+        {
+          "async": false,
+          "line": 36,
+          "name": "import_record"
+        },
+        {
+          "async": false,
+          "line": 76,
+          "name": "import_report"
+        },
+        {
+          "async": false,
+          "line": 120,
+          "name": "import_archive"
+        },
+        {
+          "async": false,
+          "line": 137,
+          "name": "import_report_from_email"
+        },
+        {
+          "async": false,
+          "line": 162,
+          "name": "import_report_from_stdin"
+        },
+        {
+          "async": false,
+          "line": 174,
+          "name": "import_from_imap"
+        }
+      ],
+      "imports": [
+        ".",
+        "__future__",
+        "datetime",
+        "django.db",
+        "django.utils",
+        "django.utils.encoding",
+        "email",
+        "fileinput",
+        "getpass",
+        "gzip",
+        "imaplib",
+        "lxml",
+        "modoboa.admin",
+        "pytz.exceptions",
+        "six",
+        "sys",
+        "zipfile"
+      ],
+      "parse_status": "ok"
+    }
+  },
+  "validation": {
+    "file_level_cwe_ground_truth": "not_established",
+    "security_status": "unknown",
+    "status": "unvalidated",
+    "vulnerability_status": "unknown"
+  },
+  "versions": {
+    "code_after": {
+      "present": true,
+      "sha256": "92323adf4f14fbc9a7df6bdf25e050eae971f1cf1df2a9c0fabd11d2ef1d71a6",
+      "utf8_bytes": 6157
+    },
+    "code_before": {
+      "present": true,
+      "sha256": "33964602075f4bb68d5d8b53e4a388d33a9d7f9537b54ab3085de3c21d0d760e",
+      "utf8_bytes": 5926
+    },
+    "diff": {
+      "present": true,
+      "sha256": "7ca9ccc1381ac5646e8b978bd7c7f31b2c92bab5eac8ce6f162f740c834dcd4f",
+      "utf8_bytes": 5007
+    }
+  }
+}

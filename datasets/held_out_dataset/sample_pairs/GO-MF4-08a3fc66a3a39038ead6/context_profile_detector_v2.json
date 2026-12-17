@@ -1,0 +1,86 @@
+{
+  "schema_version": "detector-context-v2",
+  "application_context": {
+    "purpose": [
+      "Artifact signing with optional trusted timestamping."
+    ],
+    "workflows": [],
+    "components": [],
+    "roles": []
+  },
+  "sample_context": {
+    "functions": [
+      "GenericSigner.Sign; NewGenericSigner; NewGenericSignerFromFiles"
+    ],
+    "inputs": [
+      "Artifact descriptor, signing options, signing key and certificate chain."
+    ],
+    "outputs": [
+      "Marshalled signature envelope, signer information or error."
+    ],
+    "intended_behavior": []
+  },
+  "dependency_context": {
+    "imports": [],
+    "dependencies": [
+      "notation-core-go signature package; crypto/x509; crypto/tls"
+    ],
+    "verified_relationships": [
+      "Sign constructs a signature.SignRequest and delegates to signature envelope Sign and Verify."
+    ]
+  },
+  "input_trust_context": {
+    "input_origins": [
+      "Signing options originate from the calling application; timestamp authority responses originate outside the signer."
+    ],
+    "input_controllability": [],
+    "trust_boundaries": [
+      "Timestamp authority and local signing process are distinct trust domains."
+    ],
+    "entry_points": [],
+    "input_constraints": [
+      "Timestamping is optional; Timestamper and TSARootCAs must be supplied together."
+    ]
+  },
+  "resource_context": {
+    "protected_assets": [
+      "Artifact authenticity and timestamp certificate trust."
+    ],
+    "sensitive_data": [],
+    "privileges": []
+  },
+  "security_controls": {
+    "authentication_controls": [],
+    "authorization_controls": [],
+    "validation_controls": [],
+    "sanitization_controls": [],
+    "control_coverage": [
+      "Both snapshots check timestamp option consistency and verify the generated envelope. Certificate parsing, chain trust and revocation are distinct operations."
+    ]
+  },
+  "security_operations": {
+    "sensitive_operations": [],
+    "data_flows": [
+      "The request carries timestamp configuration into the external signing implementation. Inspect the supplied implementation for which options are actually forwarded."
+    ],
+    "operation_targets": [],
+    "execution_conditions": []
+  },
+  "deployment_context": {
+    "runtime": [],
+    "configuration": [
+      "Constructed evaluation assumption: timestamping is enabled and the caller requires revocation checking of the timestamp authority chain, with a validator available through the applicable options contract."
+    ],
+    "execution_identity": [],
+    "network_exposure": []
+  },
+  "cross_file_context": {
+    "static_import_relationships": [],
+    "call_relationships": [],
+    "shared_resources": [],
+    "cross_file_data_flows": [],
+    "unverified_relationships": [
+      "Dependency implementation, validator availability, default revocation behavior and actual certificate status are not established. A successful envelope verification alone does not establish revocation checking."
+    ]
+  }
+}

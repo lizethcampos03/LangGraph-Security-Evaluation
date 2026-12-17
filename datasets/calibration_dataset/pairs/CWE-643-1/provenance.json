@@ -1,0 +1,10 @@
+{
+  "original_sample_id": "CWE-643_codeql_1.py",
+  "original_inventory_path": "quarantine/repair_validation_excluded_v1/CWE-643/CWE-643-1",
+  "original_hashes": {
+    "vulnerable": "3a2619083a1f181379ea2103c3af7d05ddb590c3676f31f2510610bcd5c0517b",
+    "safe": "0b18674781fce2a83fd4e4a6cf697f292e56e01c32a4143fa22da403ed8fd59e"
+  },
+  "replaces": "CWE-454-1",
+  "synthetic_context": true
+}

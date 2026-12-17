@@ -1,0 +1,107 @@
+{
+  "associated_cve_ids": [
+    "CVE-2023-45292"
+  ],
+  "associated_cwe_ids": [
+    "CWE-345"
+  ],
+  "association_warning": "",
+  "change_type": "ModificationType.MODIFY",
+  "collection_schema_version": "1.0",
+  "commit": {
+    "author": "mojocn",
+    "author_date": "2023-12-08T12:48:09+00:00",
+    "author_timezone": 0,
+    "committer": "GitHub",
+    "committer_date": "2023-12-08T12:48:09+00:00",
+    "committer_timezone": 0,
+    "dmm_unit_complexity": 1,
+    "dmm_unit_interfacing": 0.5714285714285714,
+    "dmm_unit_size": 0.42857142857142855,
+    "hash": "5ab86bd6f333aad3936f912fc52b411168dcd4a7",
+    "merge": false,
+    "msg": "fix verify bug",
+    "num_lines_added": 7,
+    "num_lines_deleted": 0,
+    "parents": "{88f092184c5d030e6f82e34f8fda7d97bb8aadd2}",
+    "repo_url": "https://github.com/mojocn/base64Captcha"
+  },
+  "commit_hash": "5ab86bd6f333aad3936f912fc52b411168dcd4a7",
+  "diff_parsed": "{'added': [(69, '\\tif id == \"\" || answer == \"\" {'), (70, '\\t\\treturn false'), (71, '\\t}')], 'deleted': []}",
+  "file_change_metrics": {
+    "complexity": 16,
+    "nloc": 83,
+    "num_lines_added": 3,
+    "num_lines_deleted": 0,
+    "token_count": 451
+  },
+  "fix_associations": [
+    {
+      "cwe_classifications": [
+        {
+          "cve_id": "CVE-2023-45292",
+          "cwe_id": "CWE-345"
+        }
+      ],
+      "fix": {
+        "cve_id": "CVE-2023-45292",
+        "extraction_status": "COMPLETED",
+        "hash": "5ab86bd6f333aad3936f912fc52b411168dcd4a7",
+        "rel_type": "NVD_DIRECT_COMMIT",
+        "repo_url": "https://github.com/mojocn/base64Captcha",
+        "score": 1337
+      }
+    }
+  ],
+  "method_change_count": null,
+  "paths": {
+    "filename": "store_memory.go",
+    "new_path": "store_memory.go",
+    "old_path": "store_memory.go"
+  },
+  "programming_language_label": "Go",
+  "repo_url": "https://github.com/mojocn/base64Captcha",
+  "repository": {
+    "commits_count": 245,
+    "date_created": "2017-12-12T12:17:07",
+    "date_last_push": "2025-09-29T10:35:08",
+    "description": "captcha of base64 image string",
+    "forks_count": 310,
+    "homepage": "https://captcha.mojotv.cn/.netlify/functions/captcha",
+    "owner": "mojocn",
+    "repo_language": "Go",
+    "repo_name": "mojocn/base64Captcha",
+    "repo_url": "https://github.com/mojocn/base64Captcha",
+    "stars_count": 2365
+  },
+  "sample_id": "GO-MF4-8a31db845c8c943fe898",
+  "source_dataset": "MoreFixes v4",
+  "source_file_change_id": "215727560195727",
+  "static_analysis": {
+    "after": null,
+    "before": null
+  },
+  "validation": {
+    "file_level_cwe_ground_truth": "not_established",
+    "security_status": "unknown",
+    "status": "unvalidated",
+    "vulnerability_status": "unknown"
+  },
+  "versions": {
+    "code_after": {
+      "present": true,
+      "sha256": "8146188665cc8b04ea22b5c900e53bb2028d3cb95728cfcf023a30c71c60215a",
+      "utf8_bytes": 2971
+    },
+    "code_before": {
+      "present": true,
+      "sha256": "aba333479bf13edef54c922c083445623d164faeded029d9174096e394841a7f",
+      "utf8_bytes": 2922
+    },
+    "diff": {
+      "present": true,
+      "sha256": "15b99a41f7282624123441f037ed110384ae8226fd1a1ff6b97d8b7e67d2cb63",
+      "utf8_bytes": 261
+    }
+  }
+}

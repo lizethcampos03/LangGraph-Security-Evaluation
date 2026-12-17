@@ -1,0 +1,86 @@
+{
+  "schema_version": "detector-context-v2",
+  "application_context": {
+    "components": [],
+    "purpose": [
+      "Password credential enrollment service (synthetic scenario)."
+    ],
+    "roles": [],
+    "workflows": [
+      "Derive a password verifier for storage in a credential record."
+    ]
+  },
+  "sample_context": {
+    "functions": [
+      "getHash(password)"
+    ],
+    "inputs": [
+      "Password supplied as bytes."
+    ],
+    "intended_behavior": [
+      "Derive a PBKDF2-HMAC-SHA256 password verifier."
+    ],
+    "outputs": [
+      "Bytes containing derived key material; record serialization and salt extraction are caller responsibilities."
+    ]
+  },
+  "dependency_context": {
+    "dependencies": [
+      "CPython 3.12, standard library hashlib and os."
+    ],
+    "imports": [],
+    "verified_relationships": []
+  },
+  "input_trust_context": {
+    "entry_points": [],
+    "input_constraints": [],
+    "input_controllability": [],
+    "input_origins": [
+      "User password supplied by enrollment caller."
+    ],
+    "trust_boundaries": []
+  },
+  "resource_context": {
+    "privileges": [],
+    "protected_assets": [
+      "Stored password verifiers; assume an adversary may obtain a copy of credential records."
+    ],
+    "sensitive_data": []
+  },
+  "security_controls": {
+    "authentication_controls": [],
+    "authorization_controls": [],
+    "control_coverage": [
+      "Each enrollment must use an independently generated unpredictable salt and retain it for subsequent verification. Requirement, not evidence of enforcement."
+    ],
+    "sanitization_controls": [],
+    "validation_controls": []
+  },
+  "security_operations": {
+    "data_flows": [
+      "Password bytes are passed to password derivation and returned as verifier material."
+    ],
+    "execution_conditions": [],
+    "operation_targets": [],
+    "sensitive_operations": []
+  },
+  "deployment_context": {
+    "configuration": [
+      "Synthetic enrollment service; multiple accounts may choose identical passwords."
+    ],
+    "execution_identity": [],
+    "network_exposure": [],
+    "runtime": [
+      "CPython 3.12"
+    ]
+  },
+  "cross_file_context": {
+    "call_relationships": [],
+    "cross_file_data_flows": [],
+    "shared_resources": [],
+    "static_import_relationships": [],
+    "unverified_relationships": [
+      "Caller and credential storage not supplied; scenario assumes caller can store the returned bytes and interpret the record format."
+    ]
+  }
+}

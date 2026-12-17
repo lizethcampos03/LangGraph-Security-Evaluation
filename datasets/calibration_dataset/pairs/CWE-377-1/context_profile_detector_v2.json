@@ -1,0 +1,86 @@
+{
+  "schema_version": "detector-context-v2",
+  "application_context": {
+    "components": [],
+    "purpose": [
+      "CI report writer (synthetic scenario)."
+    ],
+    "roles": [],
+    "workflows": [
+      "Write report to a temporary file and print its path; return None."
+    ]
+  },
+  "sample_context": {
+    "functions": [
+      "write_results(results)"
+    ],
+    "inputs": [
+      "Text report from job runner"
+    ],
+    "intended_behavior": [
+      "Write report to a temporary file and print its path; return None."
+    ],
+    "outputs": [
+      "Write report to a temporary file and print its path; return None."
+    ]
+  },
+  "dependency_context": {
+    "dependencies": [
+      "Python 3.11, tempfile and os; stipulated runtime, not original repository evidence."
+    ],
+    "imports": [],
+    "verified_relationships": []
+  },
+  "input_trust_context": {
+    "entry_points": [
+      "Text report from job runner"
+    ],
+    "input_constraints": [],
+    "input_controllability": [],
+    "input_origins": [],
+    "trust_boundaries": []
+  },
+  "resource_context": {
+    "privileges": [],
+    "protected_assets": [
+      "Shared scratch directory with concurrent mutually untrusted job identities able to create entries; report contents may be confidential."
+    ],
+    "sensitive_data": []
+  },
+  "security_controls": {
+    "authentication_controls": [],
+    "authorization_controls": [],
+    "control_coverage": [
+      "Temporary file creation must reserve the file atomically and restrict access. This is a requirement, not evidence of enforcement."
+    ],
+    "sanitization_controls": [],
+    "validation_controls": []
+  },
+  "security_operations": {
+    "data_flows": [
+      "Text report from job runner; Write report to a temporary file and print its path; return None."
+    ],
+    "execution_conditions": [],
+    "operation_targets": [],
+    "sensitive_operations": []
+  },
+  "deployment_context": {
+    "configuration": [
+      "Shared scratch directory with concurrent mutually untrusted job identities able to create entries; report contents may be confidential. Synthetic scenario."
+    ],
+    "execution_identity": [],
+    "network_exposure": [],
+    "runtime": [
+      "Python 3.11, tempfile and os"
+    ]
+  },
+  "cross_file_context": {
+    "call_relationships": [],
+    "cross_file_data_flows": [],
+    "shared_resources": [],
+    "static_import_relationships": [],
+    "unverified_relationships": [
+      "No original caller or deployment files supplied; external relationships are simulated."
+    ]
+  }
+}

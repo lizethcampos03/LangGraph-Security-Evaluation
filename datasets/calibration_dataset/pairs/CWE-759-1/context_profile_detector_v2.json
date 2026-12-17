@@ -1,0 +1,188 @@
+{
+  "schema_version": "detector-context-v2",
+  "application_context": {
+    "components": [
+      "The public edge is a TLS-terminating API gateway that forwards account requests to the registration API service. This is a stipulated synthetic component.",
+      "The registration API service validates request shape, applies password policy, and invokes the credential-writer adapter. This is a stipulated synthetic component.",
+      "The credential-writer adapter contains the supplied storePassword implementation and calls the account-persistence gateway named updateUserLogin. The function definition is source-observed at line 4 and the updateUserLogin call.",
+      "The account-persistence gateway is a stipulated synthetic internal component that implements updateUserLogin and owns SQL access to the account database. No original repository file defining it was supplied.",
+      "The account database stores account identifiers and derived password representations and is reachable only through the account-persistence gateway. This is a stipulated synthetic component.",
+      "The token service issues sessions after successful authentication and is separate from the credential-writer path. This is a stipulated synthetic component.",
+      "The platform secret manager supplies database connection strings and service-account credentials at process start. This is a stipulated synthetic component."
+    ],
+    "purpose": [
+      "Northstar Identity Service manages account registration, password changes, and administrative credential resets for an enterprise SaaS product. This is a stipulated synthetic deployment condition.",
+      "The service authenticates users and issues sessions through a separate token service after credential workflows complete. This is a stipulated synthetic deployment condition.",
+      "The supplied storePassword function is the credential-writer adapter's transformation step before the account-persistence gateway is called, as stipulated by the synthetic scenario and grounded in the source-observed function definition and updateUserLogin call."
+    ],
+    "roles": [
+      "Anonymous users may submit registration requests but cannot change an existing account's credential. This is a stipulated synthetic role.",
+      "Authenticated account owners may request a password change for their own account after session verification. This is a stipulated synthetic role.",
+      "Administrators and support operators may initiate credential resets for managed accounts under role checks in the admin console. This is a stipulated synthetic role.",
+      "The credential-writer service account svc-identity-writer (UID 10001) performs scoped service-to-service calls to the account-persistence gateway. This is a stipulated synthetic role."
+    ],
+    "workflows": [
+      "Registration workflow: public request -> API gateway -> registration API -> credential-writer adapter (storePassword) -> account-persistence gateway (updateUserLogin) -> account database. This is a stipulated synthetic workflow.",
+      "Password-change workflow: authenticated request -> session validation -> registration API -> credential-writer adapter (storePassword) -> account-persistence gateway. This is a stipulated synthetic workflow.",
+      "Administrative reset workflow: admin console -> role check -> registration API -> credential-writer adapter (storePassword) -> account-persistence gateway. This is a stipulated synthetic workflow.",
+      "Session issuance occurs through the separate token service after credential workflows complete, not through the credential-writer adapter path. This is a stipulated synthetic workflow."
+    ]
+  },
+  "sample_context": {
+    "functions": [
+      "The supplied source defines one function: storePassword(userName, Password) at line 4 of mitre_1.py. It is the only function in the supplied source.",
+      "storePassword creates an MD5 hasher using hashlib.new('md5') at line 8, calls hasher.update(Password) at line 9, assigns hasher.digest() to hashed_password, and returns updateUserLogin(userName, hashed_password) at line 11."
+    ],
+    "inputs": [
+      "storePassword accepts two parameters: userName (an account identifier string) and Password (a bytes-like value). The caller encodes the submitted password as UTF-8 bytes before calling storePassword, as stipulated by the synthetic scenario.",
+      "An anonymous registrant controls the submitted userName and Password values within request-size and password-policy limits enforced upstream by the registration API before storePassword is called. This is a stipulated synthetic condition."
+    ],
+    "intended_behavior": [
+      "The function docstring states: 'Hash the password and update the database with username and hashed password by invoking the updateUserLogin() method.' This is directly observed at lines 5-7 of the supplied source.",
+      "The source implementation transforms Password into hashed_password via MD5 digest and passes it with userName to updateUserLogin, consistent with the docstring's stated intent. This is directly observed."
+    ],
+    "outputs": [
+      "storePassword returns the result of updateUserLogin(userName, hashed_password) unchanged, as directly observed at line 11 of the supplied source.",
+      "The registration API treats the return value of storePassword as the result of the account-persistence call and maps a successful return to an HTTP 201 or 204 response according to workflow. This is a stipulated synthetic condition."
+    ]
+  },
+  "dependency_context": {
+    "dependencies": [
+      "The supplied source depends on the Python standard-library hashlib module, which is available in the stipulated CPython 3.11 runtime.",
+      "The synthetic updateUserLogin provider is a scenario-defined dependency that is not defined or imported in the supplied source. No original repository file defining it was supplied.",
+      "The account-persistence gateway is a stipulated synthetic internal service dependency for the credential-writer adapter, and the account database is a downstream dependency reached through it."
+    ],
+    "imports": [
+      "The supplied source imports hashlib. This is the only static import in the supplied source."
+    ],
+    "verified_relationships": [
+      "hashlib is imported at module scope (line 1) and used by storePassword to create the hasher at line 8 and update it. This relationship is statically verified from the supplied source.",
+      "The call to updateUserLogin at line 11 is source-observed but is not a verified original cross-file relationship because no provider file is supplied; the provider is a synthetic component contract."
+    ]
+  },
+  "input_trust_context": {
+    "entry_points": [
+      "The public registration entry point is POST /v1/accounts/register through the API gateway, accessible to unauthenticated users. This is a stipulated synthetic entry point.",
+      "The authenticated password-change entry point is POST /v1/accounts/password, accessible after session validation. This is a stipulated synthetic entry point.",
+      "The administrative reset entry point is the admin console workflow that calls the registration API with a scoped service token after role verification. This is a stipulated synthetic entry point."
+    ],
+    "input_constraints": [
+      "The registration API enforces username syntax, request body size, and password policy before invoking the credential-writer adapter. These constraints are upstream of storePassword. This is a stipulated synthetic condition.",
+      "Password must be a bytes-like value because it is passed directly to hasher.update at line 9 of the supplied source; the caller encodes it as UTF-8 bytes as stipulated by the synthetic scenario.",
+      "The supplied storePassword function performs no input validation; its first operation is hasher creation. Input validation is assigned entirely to upstream components."
+    ],
+    "input_controllability": [
+      "An anonymous registrant controls the submitted userName and Password values within request-size and password-policy limits enforced by the registration API. This is a stipulated synthetic condition.",
+      "An authenticated account owner controls the new Password value for their own account; the target userName is derived from the verified session and is not directly controlled by the user. This is a stipulated synthetic condition.",
+      "An administrator controls the target account for a reset under administrator role checks enforced by the admin console. This is a stipulated synthetic condition."
+    ],
+    "input_origins": [
+      "Public registration requests originate from unauthenticated browsers through the API gateway. This is a stipulated synthetic condition.",
+      "Password-change requests originate from authenticated user sessions; administrative reset requests originate from the authenticated admin console. These are stipulated synthetic conditions."
+    ],
+    "trust_boundaries": [
+      "A trust boundary exists at the API gateway where untrusted client requests are terminated and forwarded as internal requests. This is a stipulated synthetic trust boundary.",
+      "A trust boundary exists between the credential-writer adapter and the account-persistence gateway, which accepts only the scoped svc-identity-writer service account. This is a stipulated synthetic trust boundary.",
+      "A trust boundary exists between the account-persistence gateway and the account database, where SQL access is restricted to the gateway service. This is a stipulated synthetic trust boundary.",
+      "A trust boundary exists between the admin console and the registration API, where administrative identity and role are asserted before the registration API is called. This is a stipulated synthetic trust boundary."
+    ]
+  },
+  "resource_context": {
+    "privileges": [
+      "svc-identity-writer has write permission only through the account-persistence gateway's updateUserLogin operation and has no interactive shell or direct filesystem access to the account database. This is a stipulated synthetic condition.",
+      "Administrator privileges are required for administrative credential resets, enforced by role checks in the admin console and the registration API. This is a stipulated synthetic condition."
+    ],
+    "protected_assets": [
+      "The account database is a protected asset containing account identifiers and derived password representations, reachable only through the account-persistence gateway. This is a stipulated synthetic condition.",
+      "Session tokens issued by the token service are protected authentication artifacts. This is a stipulated synthetic condition.",
+      "Credential-writer service account credentials are protected assets held in the platform secret manager and loaded at process start. This is a stipulated synthetic condition."
+    ],
+    "sensitive_data": [
+      "Plaintext password bytes are transient sensitive data passed to storePassword as the Password parameter and consumed by hasher.update. This is grounded in the source-observed hasher.update call and the synthetic scenario.",
+      "The derived password representation (hashed_password) is sensitive credential data produced by hasher.digest() at line 10 and passed to updateUserLogin. These are directly observed source operations.",
+      "The account identifier userName is sensitive account data passed to updateUserLogin. This is directly observed in the source."
+    ]
+  },
+  "security_controls": {
+    "authentication_controls": [
+      "The API gateway and session service authenticate password-change and admin-reset requests before the registration API invokes storePassword; registration is intentionally anonymous and does not require prior authentication. These are stipulated synthetic conditions.",
+      "Administrative console operators are individually authenticated before administrative reset requests are issued to the registration API. This is a stipulated synthetic condition."
+    ],
+    "authorization_controls": [
+      "The registration API authorizes password changes by matching the verified session account to userName and authorizes admin resets by administrator role. These are stipulated synthetic conditions.",
+      "Service-to-service calls to the account-persistence gateway use the scoped credential-writer service account svc-identity-writer. This is a stipulated synthetic condition."
+    ],
+    "control_coverage": [
+      "TLS termination, request-size limits, password policy, session authentication, role authorization, and audit logging are assigned to upstream components (API gateway, registration API, admin console), not to the supplied storePassword function. This is a stipulated synthetic condition.",
+      "Administrative resets are recorded in an audit log by the admin console. Security review of credential storage is performed by the identity platform team before production deployment. These are stipulated synthetic conditions."
+    ],
+    "sanitization_controls": [
+      "The account-persistence gateway uses parameterized SQL for the synthetic updateUserLogin contract; no SQL construction is present in the supplied source. This is a stipulated synthetic condition.",
+      "The supplied storePassword function does not construct SQL; it computes a digest at line 10 and calls updateUserLogin. These are directly observed source operations."
+    ],
+    "validation_controls": [
+      "The registration API performs request-schema validation, username syntax validation, request body size limits, and password-policy validation before calling the credential-writer adapter. These controls are upstream of storePassword. This is a stipulated synthetic condition.",
+      "The supplied storePassword function contains no input validation; its first operation is hashlib.new('md5') at line 8, directly observed in the source."
+    ]
+  },
+  "security_operations": {
+    "data_flows": [
+      "Password bytes flow from the registration API into storePassword, into hasher.update, and are transformed into hashed_password by hasher.digest() at line 10. The source operations are directly observed.",
+      "The derived password representation (hashed_password) and userName flow from storePassword into the synthetic updateUserLogin contract at line 11 and then to the account database. The updateUserLogin call is source-observed; the downstream flow to the database is stipulated.",
+      "The supplied function does not write plaintext password bytes to the account database; plaintext bytes are consumed by hasher.update and only the digest is passed to updateUserLogin. This is directly observed in the source."
+    ],
+    "execution_conditions": [
+      "storePassword executes only after the registration API has accepted the request and, for password changes, after session validation. Registration calls are intentionally anonymous and do not require a prior session. These are stipulated synthetic conditions.",
+      "Successful execution of storePassword requires the credential-writer service account svc-identity-writer and the account-persistence gateway to be available. This is a stipulated synthetic condition."
+    ],
+    "operation_targets": [
+      "The operation target is the credential record for the account identified by userName in the account database, reached through the account-persistence gateway. This is a stipulated synthetic condition.",
+      "The account database is reached only through the account-persistence gateway; the credential-writer adapter has no direct SQL access. This is a stipulated synthetic condition."
+    ],
+    "sensitive_operations": [
+      "storePassword creates an MD5 hasher using hashlib.new('md5') at line 8 and updates it with the supplied Password bytes. These are directly observed source operations.",
+      "storePassword derives a digest via hasher.digest() at line 10 and passes it with userName to updateUserLogin. These are directly observed source operations."
+    ]
+  },
+  "deployment_context": {
+    "configuration": [
+      "Database connection strings and service-account credentials are loaded from the platform secret manager at process start. This is a stipulated synthetic deployment condition.",
+      "The credential-writer adapter is configured with the account-persistence gateway endpoint and a request timeout of 5 seconds. This is a stipulated synthetic deployment condition.",
+      "The hashing algorithm is selected in the supplied source code as 'md5' via hashlib.new('md5') at line 8. This is a source-level observation, not a deployment configuration override."
+    ],
+    "execution_identity": [
+      "The registration API and credential-writer adapter run as non-root service account svc-identity-writer with UID 10001. This is a stipulated synthetic deployment condition.",
+      "Administrative console operators use individually authenticated accounts when issuing administrative reset requests. This is a stipulated synthetic deployment condition."
+    ],
+    "network_exposure": [
+      "The API gateway exposes HTTPS on port 443 for public sign-up and corporate account workflows; the credential-writer adapter is not directly routable from clients. This is a stipulated synthetic deployment condition.",
+      "A trust boundary exists at the API gateway where untrusted client requests are terminated and forwarded as internal requests to the registration API. This is a stipulated synthetic deployment condition."
+    ],
+    "runtime": [
+      "The Python runtime is CPython 3.11 with the standard-library hashlib module available. This is a stipulated synthetic deployment condition.",
+      "The service runs in an Ubuntu 22.04 LTS container image maintained by the platform team, using Flask 3.0 and Gunicorn for the public API. No framework behavior is implemented inside storePassword. These are stipulated synthetic deployment conditions."
+    ]
+  },
+  "cross_file_context": {
+    "call_relationships": [
+      "storePassword invokes hashlib.new('md5') at line 8, hasher.update(Password) at line 9, and hasher.digest() at line 10. These are directly observed intra-module calls to the hashlib standard library.",
+      "storePassword invokes updateUserLogin(userName, hashed_password) at line 11. The call is source-observed, but the provider is not defined or imported in the supplied source; the provider relationship is a synthetic component contract and is not statically verified."
+    ],
+    "cross_file_data_flows": [
+      "The synthetic cross-component data flow sends userName and hashed_password from the credential-writer adapter to the account-persistence gateway via the updateUserLogin call. The call is source-observed; the downstream flow to the gateway is stipulated.",
+      "The derived password representation reaches the account database through the account-persistence gateway after the updateUserLogin call. This is a stipulated synthetic data flow."
+    ],
+    "shared_resources": [
+      "The account database is shared by the account-persistence gateway (for credential writes) and administrative reporting through read-only views; the credential-writer adapter accesses it only via the gateway. This is a stipulated synthetic condition.",
+      "The account-persistence gateway is shared by registration, password-change, and administrative-reset workflows, all of which invoke updateUserLogin through the credential-writer adapter. This is a stipulated synthetic condition."
+    ],
+    "static_import_relationships": [
+      "The supplied source statically imports hashlib. This is the only static import in the supplied source, as confirmed by direct source observation."
+    ],
+    "unverified_relationships": [
+      "No original repository file defining updateUserLogin was supplied; the provider relationship is an explicit scenario stipulation rather than a verified original cross-file relationship. The call is source-observed at line 11 but the provider is unknown from the supplied source.",
+      "No original repository file for the account-persistence gateway was supplied; its existence and behavior are entirely stipulated by the synthetic scenario.",
+      "No verified original cross-file static relationship beyond the hashlib import is asserted. All other cross-file relationships are either synthetic stipulations or unverified."
+    ]
+  }
+}

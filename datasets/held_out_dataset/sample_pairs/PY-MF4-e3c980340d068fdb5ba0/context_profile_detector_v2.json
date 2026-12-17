@@ -1,0 +1,127 @@
+{
+  "schema_version": "detector-context-v2",
+  "application_context": {
+    "purpose": [
+      "Legacy description, not independently verified for both variants: Implements an HTTP server with optional basic authentication and WebSocket-based camera streaming, intended to serve a web interface for viewing webcam or Raspberry Pi camera output"
+    ],
+    "workflows": [
+      "Legacy description, not independently verified for both variants: On startup, the server reads a hashed password from password.txt, initializes the camera, registers URL routes, opens a browser tab, and starts the Tornado IOLoop; authenticated users can trigger camera streaming via WebSocket"
+    ],
+    "components": [
+      "Legacy description, not independently verified for both variants: IndexHandler (serves main page with optional login redirect), LoginHandler (renders login form and processes password submission), ErrorHandler (returns 403 for blocked static paths), WebSocket handler (streams camera frames), and argument-driven camera initialization (picamera or cv2)"
+    ],
+    "roles": [
+      "Legacy description, not independently verified for both variants: Unauthenticated visitor (redirected to login when --require-login is set) and authenticated user (can access index and trigger camera streaming)"
+    ]
+  },
+  "sample_context": {
+    "functions": [
+      "Identifiers present in both source snapshots (lexical extraction for Go/TypeScript): IndexHandler, LoginHandler, WebSocket, get, loop, on_message, post"
+    ],
+    "inputs": [
+      "Legacy description, not independently verified for both variants: HTTP GET/POST requests (including a 'password' form field in LoginHandler.post), WebSocket messages (string commands such as 'read_camera'), and command-line arguments (--port, --resolution, --require-login, --use-usb, --usb-id)"
+    ],
+    "outputs": [
+      "Legacy description, not independently verified for both variants: Rendered HTML pages (index.html, login.html), HTTP redirects, a 403 error response for /static/password.txt, and base64-encoded JPEG camera frames sent over WebSocket"
+    ],
+    "intended_behavior": [
+      "Legacy description, not independently verified for both variants: Serve a web UI for live camera viewing with optional password-gated access; stream camera frames as base64 JPEG over WebSocket; block direct access to the password file via a dedicated error handler"
+    ]
+  },
+  "dependency_context": {
+    "imports": [
+      "Legacy description, not independently verified for both variants: argparse, base64, hashlib, os, time, threading, webbrowser, cStringIO/io, tornado.web, tornado.websocket, tornado.ioloop.PeriodicCallback; conditionally: cv2, PIL.Image, picamera",
+      "Shared AST imports: from PIL import Image; from tornado.ioloop import PeriodicCallback; import argparse; import base64; import cStringIO as io; import cv2; import hashlib; import io; import os; import picamera; import time; import tornado.web; import tornado.websocket; import webbrowser"
+    ],
+    "dependencies": [
+      "Legacy description, not independently verified for both variants: tornado (web framework and WebSocket server), picamera (Raspberry Pi camera, optional), opencv-python/cv2 and Pillow/PIL (USB camera path, optional)"
+    ],
+    "verified_relationships": [
+      "Source evidence in both snapshots: Exception, Image.fromarray, PeriodicCallback, application.listen, argparse.ArgumentParser, base64.b64encode, camera.capture, camera.read, camera.set, camera.start_preview, cv2.VideoCapture, cv2.cvtColor, hashlib.sha512, img.save, in_file.read, in_file.read().strip, io.BytesIO, io.StringIO, open, os.path.dirname, os.path.join, os.path.normpath, parser.add_argument, parser.parse_args, picamera.PiCamera, print, self.camera_loop.start, self.camera_loop.stop, self.get_argument, self.get_secure_cookie, self.redirect, self.render, self.set_secure_cookie, self.write_message, sio.getvalue, str, time.sleep, time.time, tornado.ioloop.IOLoop.instance, tornado.ioloop.IOLoop.instance().start, tornado.web.Application, webbrowser.open. AST call expressions."
+    ]
+  },
+  "input_trust_context": {
+    "entry_points": [
+      "Legacy description, not independently verified for both variants: HTTP GET / (IndexHandler), HTTP GET+POST /login (LoginHandler), HTTP GET /static/* (StaticFileHandler), WebSocket /websocket (WebSocket handler)"
+    ],
+    "input_origins": [
+      "Legacy description, not independently verified for both variants: Network HTTP clients (browser form submissions and WebSocket connections) and the local command line (argparse arguments at startup)"
+    ],
+    "input_controllability": [
+      "Legacy description, not independently verified for both variants: The 'password' POST argument and WebSocket message content are fully controlled by the connecting network client"
+    ],
+    "trust_boundaries": [
+      "Legacy description, not independently verified for both variants: The secure cookie (COOKIE_NAME='camp') signed with the hashed password as cookie_secret is the declared trust boundary between unauthenticated and authenticated access when --require-login is active"
+    ],
+    "input_constraints": [
+      "Legacy description, not independently verified for both variants: No explicit input length, format, or character-set validation is applied to the password argument before hashing; WebSocket messages are compared by string equality only"
+    ]
+  },
+  "resource_context": {
+    "sensitive_data": [
+      "Legacy description, not independently verified for both variants: The SHA-512 hashed password stored in password.txt and loaded into the PASSWORD global; the cookie_secret is set to this same hash value"
+    ],
+    "protected_assets": [
+      "Legacy description, not independently verified for both variants: password.txt is explicitly protected by routing /static/password.txt to ErrorHandler (403); camera hardware access is conditionally protected by the secure cookie check"
+    ],
+    "privileges": [
+      null
+    ]
+  },
+  "security_controls": {
+    "authentication_controls": [
+      "Legacy description, not independently verified for both variants: Password-based authentication: submitted password is SHA-512 hashed and compared to a pre-stored hash read from password.txt; on success a Tornado secure cookie is set"
+    ],
+    "authorization_controls": [
+      "Legacy description, not independently verified for both variants: Access to the index page and camera WebSocket stream is conditionally gated on the presence of a valid secure cookie when --require-login is passed; /static/password.txt is blocked by ErrorHandler returning 403"
+    ],
+    "sanitization_controls": [
+      "Legacy description, not independently verified for both variants: No explicit sanitization of the password input or WebSocket message content is observed in the candidate source"
+    ],
+    "validation_controls": [
+      "Legacy description, not independently verified for both variants: Resolution argument is validated against a known set of keys; no other input validation is observed"
+    ],
+    "control_coverage": [
+      "Legacy description, not independently verified for both variants: Authentication and basic authorization controls are present but optional (gated on --require-login flag); the server can be run without any authentication"
+    ]
+  },
+  "security_operations": {
+    "sensitive_operations": [
+      "Legacy description, not independently verified for both variants: Password hash comparison (SHA-512), secure cookie issuance, and reading a hashed password from a local file (password.txt) at startup"
+    ],
+    "data_flows": [
+      "Legacy description, not independently verified for both variants: Camera frames are captured into an in-memory BytesIO/StringIO buffer, base64-encoded, and written to the WebSocket connection; the password string flows from the HTTP POST body into SHA-512 hashing"
+    ],
+    "operation_targets": [
+      "Legacy description, not independently verified for both variants: Local camera hardware (picamera.PiCamera or cv2.VideoCapture), local filesystem (password.txt, static files, HTML templates), and network WebSocket clients"
+    ],
+    "execution_conditions": [
+      "Legacy description, not independently verified for both variants: Camera streaming begins only when a 'read_camera' WebSocket message is received; authentication enforcement depends on the --require-login CLI flag being set at startup"
+    ]
+  },
+  "deployment_context": {
+    "runtime": [
+      "Legacy description, not independently verified for both variants: Python (supports both Python 2 and Python 3 via cStringIO/io compatibility shim); intended for Raspberry Pi hardware (picamera) or a system with a USB webcam"
+    ],
+    "configuration": [
+      "Legacy description, not independently verified for both variants: Server port (default 8000), video resolution (high/medium/low), --require-login flag, --use-usb flag, and --usb-id are all configured via command-line arguments; hashed password is read from password.txt at startup"
+    ],
+    "network_exposure": [
+      "Legacy description, not independently verified for both variants: Listens on a configurable TCP port (default 8000) on all interfaces; opens a browser tab to http://localhost:<port>/ at startup"
+    ],
+    "execution_identity": [
+      null
+    ]
+  },
+  "cross_file_context": {
+    "static_import_relationships": [
+      null
+    ],
+    "call_relationships": [],
+    "shared_resources": [],
+    "cross_file_data_flows": [],
+    "unverified_relationships": [
+      "External callers, dependency versions, deployment settings and controls outside the supplied snapshots are not independently established."
+    ]
+  }
+}

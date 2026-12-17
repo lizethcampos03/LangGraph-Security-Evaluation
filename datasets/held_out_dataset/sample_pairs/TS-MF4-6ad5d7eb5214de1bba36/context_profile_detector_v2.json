@@ -1,0 +1,80 @@
+{
+  "schema_version": "detector-context-v2",
+  "application_context": {
+    "purpose": [
+      "libp2p Noise XX authenticated handshake"
+    ],
+    "workflows": [],
+    "components": [],
+    "roles": []
+  },
+  "sample_context": {
+    "functions": [
+      "propose, exchange and finish exchange encoded messages; verifySignedPayload binds peer identity to static key; cipher state supports subsequent traffic."
+    ],
+    "inputs": [
+      "Remote handshake messages, local static keypair, optional expected peer identity and payload."
+    ],
+    "outputs": [
+      "Authenticated peer identity, early data and encrypted channel."
+    ],
+    "intended_behavior": [
+      "Signature verification must bind identity to the actual remote static key established by the handshake."
+    ]
+  },
+  "dependency_context": {
+    "imports": [],
+    "dependencies": [
+      "Noise XX recvMessage; decodePayload; verifySignedPayload; peer-id."
+    ],
+    "verified_relationships": []
+  },
+  "input_trust_context": {
+    "input_origins": [
+      "Network peers supply handshake messages; local session maintains authenticated handshake state."
+    ],
+    "input_controllability": [],
+    "trust_boundaries": [
+      "Remote message representation crosses into cryptographic identity verification."
+    ],
+    "entry_points": [],
+    "input_constraints": []
+  },
+  "resource_context": {
+    "sensitive_data": [],
+    "protected_assets": [
+      "Peer authentication, early data and channel integrity."
+    ],
+    "privileges": []
+  },
+  "security_controls": {
+    "authentication_controls": [],
+    "validation_controls": [],
+    "sanitization_controls": [],
+    "authorization_controls": [],
+    "control_coverage": []
+  },
+  "security_operations": {
+    "sensitive_operations": [],
+    "data_flows": [],
+    "operation_targets": [],
+    "execution_conditions": []
+  },
+  "deployment_context": {
+    "runtime": [],
+    "network_exposure": [],
+    "configuration": [
+      "Constructed evaluation assumption: the wire ns field represents encrypted static-key material while session.hs.rs is the decoded remote static key; verifySignedPayload expects the latter and validates identity binding to that key."
+    ],
+    "execution_identity": []
+  },
+  "cross_file_context": {
+    "static_import_relationships": [],
+    "call_relationships": [],
+    "shared_resources": [],
+    "cross_file_data_flows": [],
+    "unverified_relationships": [
+      "Exact decoder and verification helper absent. Wrong key representation may cause legitimate handshakes to fail rather than allow forged signatures; exact security impact requires evidence."
+    ]
+  }
+}

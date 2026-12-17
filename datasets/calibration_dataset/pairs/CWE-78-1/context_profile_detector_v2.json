@@ -1,0 +1,144 @@
+{
+  "schema_version": "detector-context-v2",
+  "application_context": {
+    "components": [
+      "The application comprises an internal console gateway that authenticates operators and forwards command sessions, a command-runner service containing the supplied executeCommand() function, a directory service for SSO identity, a centralized logging service for audit, and the management host.",
+      "The command-runner service component contains the supplied executeCommand() function, which reads a command line from standard input via input() and invokes subprocess.call on the platform."
+    ],
+    "purpose": [
+      "The synthetic application is an internal IT operations console that allows authorized operations staff to run approved maintenance and diagnostic commands on a management host."
+    ],
+    "roles": [
+      "Operations engineers and administrators are the authorized roles permitted to use the console to run maintenance commands; employees and managers do not have command-execution privileges.",
+      "The command-runner process runs under the dedicated Unix service account svc-ops-runner, which does not have root privileges and has no interactive login."
+    ],
+    "workflows": [
+      "The end-to-end workflow is: operator authenticates through the directory service, opens an internal console session, enters a command at the prompt, the console gateway invokes the command-runner, and the runner calls subprocess.call to execute the command on the management host."
+    ]
+  },
+  "sample_context": {
+    "functions": [
+      "The file defines a single function, executeCommand(), at lines 3-8, with no parameters, that reads operator input via input() and executes it via subprocess.call."
+    ],
+    "inputs": [
+      "The function reads a single string value from the operator via the built-in input() function with the prompt 'Enter a command: ' at line 7, assigning the result to the local variable user_input."
+    ],
+    "intended_behavior": [
+      "The function docstring states its intended behavior is to read a command from user input, validate it, and execute it.",
+      "The synthetic application intends that operators use the console to run only approved maintenance commands on the management host, as stipulated by the scenario policy."
+    ],
+    "outputs": [
+      "The function has no return statement and produces no return value; the subprocess.call return code is not assigned or checked; the sole observable output is the side effect of launching an external process."
+    ]
+  },
+  "dependency_context": {
+    "dependencies": [
+      "The sample depends on the Python standard-library subprocess module and on the platform shell selected by shell=True in the subprocess.call invocation.",
+      "Synthetic deployment dependencies include the directory service for SSO, the centralized logging service for audit, and the internal console gateway; these are stipulated by the scenario and not verifiable from the source file."
+    ],
+    "imports": [
+      "Line 1 of the source file statically imports the Python standard-library module subprocess."
+    ],
+    "verified_relationships": [
+      "The only source-verified dependency relationship is executeCommand() calling subprocess.call() from the imported subprocess module."
+    ]
+  },
+  "input_trust_context": {
+    "entry_points": [
+      "The sample-level entry point is the executeCommand() function, which is invoked by the console gateway (per synthetic stipulation); the interactive input point within the function is the input() call."
+    ],
+    "input_constraints": [
+      "No validation, normalization, or quoting operation appears between the input() assignment at line 7 and the subprocess.call invocation at line 8 in the supplied source.",
+      "Deployment policy requires the console gateway to check commands against an approved maintenance-command catalog before invoking the command-runner, but this check is not present in the supplied executeCommand() function."
+    ],
+    "input_controllability": [
+      "An authenticated operator can supply arbitrary text at the input() prompt; the supplied source shows no length, character-set, or content checks applied to user_input before it is passed to subprocess.call."
+    ],
+    "input_origins": [
+      "The input origin is operator-entered text at the console prompt; input() reads it from the command-runner process standard input.",
+      "The operator session is authenticated by the directory service at the console gateway before the command-runner is invoked; this authentication is external to the supplied function."
+    ],
+    "trust_boundaries": [
+      "Three trust boundaries are stipulated: (1) authenticated operator console to command-runner service, (2) command-runner process to local platform shell, and (3) command-runner and console to centralized audit log."
+    ]
+  },
+  "resource_context": {
+    "privileges": [
+      "The svc-ops-runner service account may execute approved maintenance binaries and read /var/log/ops; it has no write access to HR or financial databases and no sudo privileges.",
+      "Operations engineers and administrators may invoke the console to run commands; employees and managers do not have command-execution privileges; administrators may manage console configuration."
+    ],
+    "protected_assets": [
+      "Protected assets include management host configuration, operational logs, and internal administrative credentials.",
+      "Audit records of operator command sessions are protected assets maintained by the centralized logging service."
+    ],
+    "sensitive_data": [
+      "Sensitive data includes operator identity, session metadata, and command audit records maintained by the centralized logging service.",
+      "Management host configuration data and operational logs are sensitive data accessible to the svc-ops-runner service account."
+    ]
+  },
+  "security_controls": {
+    "authentication_controls": [
+      "Directory-service SSO authentication is enforced at the console gateway before executeCommand() is invoked; this authentication control is outside the supplied function and not present in the source file."
+    ],
+    "authorization_controls": [
+      "An operations-role authorization check at the console gateway restricts command execution to operations engineers and administrators; this authorization control is outside the supplied function and not present in the source file."
+    ],
+    "control_coverage": [
+      "Authentication and authorization controls are located at the console gateway (external to the sample); command-catalog validation is required by policy but absent from the supplied function; audit logging of operator identity, timestamp, and command text is performed by the console gateway."
+    ],
+    "sanitization_controls": [
+      "No escaping, quoting, or argument normalization is present in the supplied function; user_input is passed directly as a list element to subprocess.call without any transformation."
+    ],
+    "validation_controls": [
+      "The supplied executeCommand() function contains no validation control between input() and subprocess.call; no allow-list check, pattern match, or command catalog lookup is present in the source.",
+      "Deployment policy requires the console gateway to check commands against an approved maintenance-command catalog before invoking the command-runner; this gateway-level validation is external to the supplied function and not verifiable from the source."
+    ]
+  },
+  "security_operations": {
+    "data_flows": [
+      "The data flow within the function is: operator-entered text at the console prompt → input() at line 7 → local variable user_input → subprocess.call argument list at line 8 → platform shell → child process.",
+      "The console gateway sends operator identity, timestamp, and command text to the centralized logging service for audit; this flow is external to the supplied function."
+    ],
+    "execution_conditions": [
+      "Execution occurs in an interactive console session under the svc-ops-runner service account; subprocess.call is invoked with shell=True, selecting the platform shell; the subprocess.call return code is not captured or checked."
+    ],
+    "operation_targets": [
+      "The operation targets the local platform shell on the management host and the maintenance binaries accessible to the svc-ops-runner service account."
+    ],
+    "sensitive_operations": [
+      "At line 8, subprocess.call([user_input], shell=True) launches an external command using the operator-supplied string as the command argument with shell=True, causing the platform shell to interpret the value.",
+      "The external command launched by subprocess.call executes with the permissions of the svc-ops-runner service account on the management host."
+    ]
+  },
+  "deployment_context": {
+    "configuration": [
+      "The console gateway is configured to enforce directory-service SSO and an operations-role check before invoking the command-runner; audit forwarding to the centralized logging service is enabled; the service account operates in a restricted shell environment."
+    ],
+    "execution_identity": [
+      "The command-runner process runs as the dedicated Unix service account svc-ops-runner; it does not run as root and has no interactive login."
+    ],
+    "network_exposure": [
+      "The console gateway is reachable only from the corporate management VLAN; the command-runner service has no direct internet ingress."
+    ],
+    "runtime": [
+      "The sample executes under CPython 3.11 in an isolated virtual environment on Ubuntu 22.04 LTS."
+    ]
+  },
+  "cross_file_context": {
+    "call_relationships": [
+      "Within the supplied source file, executeCommand() calls built-in input() at line 7 and subprocess.call() at line 8; both are directly observable in the source."
+    ],
+    "cross_file_data_flows": [
+      "A synthetic cross-file data flow is stipulated: operator input from the console session reaches executeCommand() through standard input and then reaches the local shell through subprocess.call; this flow is a scenario stipulation and is not verified against the original repository."
+    ],
+    "shared_resources": [
+      "Shared resources include the local platform shell, the svc-ops-runner process environment, management-host maintenance binaries, and the centralized audit log stream."
+    ],
+    "static_import_relationships": [
+      "The supplied source file contains a single static import of the standard-library module subprocess; no original cross-file static import relationship to other application files is present in the supplied evidence."
+    ],
+    "unverified_relationships": [
+      "The caller relationship from the console gateway to executeCommand() is a synthetic scenario stipulation and is not verified against the original repository; no original repository caller file is supplied."
+    ]
+  }
+}

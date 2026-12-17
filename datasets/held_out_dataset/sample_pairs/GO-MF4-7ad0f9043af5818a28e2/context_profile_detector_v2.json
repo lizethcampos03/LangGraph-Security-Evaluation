@@ -1,0 +1,80 @@
+{
+  "schema_version": "detector-context-v2",
+  "application_context": {
+    "purpose": [
+      "Enforce a configured HTTP entrance path before panel login or API routing."
+    ],
+    "workflows": [],
+    "components": [],
+    "roles": []
+  },
+  "sample_context": {
+    "functions": [
+      "Entrance"
+    ],
+    "inputs": [
+      "HTTP URL path, router context, Authorization header, session and configuration."
+    ],
+    "outputs": [
+      "Redirect, rejection or forwarding to the next handler."
+    ],
+    "intended_behavior": []
+  },
+  "dependency_context": {
+    "imports": [],
+    "dependencies": [
+      "chi routing context; sessions manager; koanf configuration; chix redirect."
+    ],
+    "verified_relationships": []
+  },
+  "input_trust_context": {
+    "input_origins": [],
+    "input_controllability": [],
+    "trust_boundaries": [
+      "Client-controlled URL and headers cross into server-side entrance and session policy."
+    ],
+    "entry_points": [],
+    "input_constraints": []
+  },
+  "resource_context": {
+    "protected_assets": [
+      "Restricted panel entrance and session access state."
+    ],
+    "sensitive_data": [],
+    "privileges": []
+  },
+  "security_controls": {
+    "authentication_controls": [],
+    "authorization_controls": [],
+    "validation_controls": [],
+    "sanitization_controls": [],
+    "control_coverage": [
+      "Host/IP/user-agent restrictions are optional; entrance verification is distinct from downstream API credential authentication. Header presence is not credential validity."
+    ]
+  },
+  "security_operations": {
+    "sensitive_operations": [],
+    "data_flows": [
+      "Middleware checks host, IP and user agent, evaluates entrance path, may set verify_entrance or rewrite path, then delegates."
+    ],
+    "operation_targets": [],
+    "execution_conditions": []
+  },
+  "deployment_context": {
+    "runtime": [],
+    "configuration": [
+      "Constructed evaluation assumption: production mode, a non-root configured entrance, a fresh session, and no host/IP/user-agent restrictions that independently block the client. The middleware can run with a router RoutePath that differs from the incoming URL.Path due to mounting or routing state. Entrance decisions are intended to use the actual incoming URL path; downstream API handlers independently authenticate credentials."
+    ],
+    "execution_identity": [],
+    "network_exposure": []
+  },
+  "cross_file_context": {
+    "static_import_relationships": [],
+    "call_relationships": [],
+    "shared_resources": [],
+    "cross_file_data_flows": [],
+    "unverified_relationships": [
+      "Router mounting and session persistence are not supplied. The exact reachable path discrepancy and resulting access to protected functionality need independent verification; entrance bypass is not automatically full account authentication bypass."
+    ]
+  }
+}

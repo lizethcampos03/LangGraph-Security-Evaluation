@@ -1,0 +1,270 @@
+{
+  "associated_cve_ids": [
+    "CVE-2024-37301"
+  ],
+  "associated_cwe_ids": [
+    "CWE-1336"
+  ],
+  "association_warning": "CVE/CWE associations apply to fixing commits, not necessarily this file; code_after is not verified safe.",
+  "change_type": "ModificationType.MODIFY",
+  "collection_schema_version": "1.0",
+  "commit": {
+    "author": "Arthur D",
+    "author_date": "2024-06-12T06:51:07+00:00",
+    "author_timezone": -7200,
+    "committer": "GitHub",
+    "committer_date": "2024-06-12T06:51:07+00:00",
+    "committer_timezone": -7200,
+    "dmm_unit_complexity": null,
+    "dmm_unit_interfacing": null,
+    "dmm_unit_size": null,
+    "hash": "a1edd39d33d1bdf75c31ea01c317547be90ca074",
+    "merge": false,
+    "msg": "fix: use a sandboxed environment (#763)",
+    "num_lines_added": 3,
+    "num_lines_deleted": 2,
+    "parents": "{696f920a66c7c9d45638f97c62f6480506d87fdb}",
+    "repo_url": "https://github.com/adfinis/document-merge-service"
+  },
+  "commit_hash": "a1edd39d33d1bdf75c31ea01c317547be90ca074",
+  "diff_parsed": "{'added': [(9, 'from jinja2 import pass_context'), (10, 'from jinja2.sandbox import SandboxedEnvironment'), (102, '    jinja_env = SandboxedEnvironment(extensions=settings.DOCXTEMPLATE_JINJA_EXTENSIONS)')], 'deleted': [(9, 'from jinja2 import Environment, pass_context'), (101, '    jinja_env = Environment(extensions=settings.DOCXTEMPLATE_JINJA_EXTENSIONS)')]}",
+  "file_change_metrics": {
+    "complexity": 23,
+    "nloc": 71,
+    "num_lines_added": 3,
+    "num_lines_deleted": 2,
+    "token_count": 447
+  },
+  "fix_associations": [
+    {
+      "cve_id": "CVE-2024-37301",
+      "extraction_status": "COMPLETED",
+      "hash": "a1edd39d33d1bdf75c31ea01c317547be90ca074",
+      "rel_type": "NVD_DIRECT_COMMIT",
+      "repo_url": "https://github.com/adfinis/document-merge-service",
+      "score": 1337
+    }
+  ],
+  "method_change_count": 2,
+  "paths": {
+    "filename": "jinja.py",
+    "new_path": "document_merge_service/api/jinja.py",
+    "old_path": "document_merge_service/api/jinja.py"
+  },
+  "programming_language_label": "Python",
+  "repo_url": "https://github.com/adfinis/document-merge-service",
+  "repository": {
+    "commits_count": 940,
+    "date_created": "2018-12-31T08:05:27",
+    "date_last_push": "2026-06-12T10:05:46",
+    "description": "Merge Document Template Service",
+    "forks_count": 15,
+    "homepage": null,
+    "owner": "adfinis",
+    "repo_language": "Python",
+    "repo_name": "adfinis/document-merge-service",
+    "repo_url": "https://github.com/adfinis/document-merge-service",
+    "stars_count": 16
+  },
+  "sample_id": "PY-MF4-07a83650d9e07f3b55cd",
+  "source_dataset": "MoreFixes v4",
+  "source_file_change_id": "39689793637394",
+  "static_analysis": {
+    "after": {
+      "call_name_candidates": [
+        "InlineImage",
+        "Listing",
+        "Mm",
+        "SandboxedEnvironment",
+        "ValidationError",
+        "format_date",
+        "format_datetime",
+        "format_time",
+        "get",
+        "get_jinja_filters",
+        "parse",
+        "parse_string",
+        "seek",
+        "str",
+        "to_locale",
+        "update",
+        "what"
+      ],
+      "classes": [],
+      "functions": [
+        {
+          "async": false,
+          "line": 14,
+          "name": "parse_string"
+        },
+        {
+          "async": false,
+          "line": 18,
+          "name": "dateformat"
+        },
+        {
+          "async": false,
+          "line": 29,
+          "name": "datetimeformat"
+        },
+        {
+          "async": false,
+          "line": 40,
+          "name": "timeformat"
+        },
+        {
+          "async": false,
+          "line": 51,
+          "name": "emptystring"
+        },
+        {
+          "async": false,
+          "line": 57,
+          "name": "getwithdefault"
+        },
+        {
+          "async": false,
+          "line": 63,
+          "name": "multiline"
+        },
+        {
+          "async": false,
+          "line": 68,
+          "name": "image"
+        },
+        {
+          "async": false,
+          "line": 89,
+          "name": "get_jinja_filters"
+        },
+        {
+          "async": false,
+          "line": 101,
+          "name": "get_jinja_env"
+        }
+      ],
+      "imports": [
+        "babel.dates",
+        "dateutil.parser",
+        "django.conf",
+        "django.utils.translation",
+        "docx.shared",
+        "docxtpl",
+        "imghdr",
+        "jinja2",
+        "jinja2.sandbox",
+        "rest_framework.exceptions"
+      ],
+      "parse_status": "ok"
+    },
+    "before": {
+      "call_name_candidates": [
+        "Environment",
+        "InlineImage",
+        "Listing",
+        "Mm",
+        "ValidationError",
+        "format_date",
+        "format_datetime",
+        "format_time",
+        "get",
+        "get_jinja_filters",
+        "parse",
+        "parse_string",
+        "seek",
+        "str",
+        "to_locale",
+        "update",
+        "what"
+      ],
+      "classes": [],
+      "functions": [
+        {
+          "async": false,
+          "line": 13,
+          "name": "parse_string"
+        },
+        {
+          "async": false,
+          "line": 17,
+          "name": "dateformat"
+        },
+        {
+          "async": false,
+          "line": 28,
+          "name": "datetimeformat"
+        },
+        {
+          "async": false,
+          "line": 39,
+          "name": "timeformat"
+        },
+        {
+          "async": false,
+          "line": 50,
+          "name": "emptystring"
+        },
+        {
+          "async": false,
+          "line": 56,
+          "name": "getwithdefault"
+        },
+        {
+          "async": false,
+          "line": 62,
+          "name": "multiline"
+        },
+        {
+          "async": false,
+          "line": 67,
+          "name": "image"
+        },
+        {
+          "async": false,
+          "line": 88,
+          "name": "get_jinja_filters"
+        },
+        {
+          "async": false,
+          "line": 100,
+          "name": "get_jinja_env"
+        }
+      ],
+      "imports": [
+        "babel.dates",
+        "dateutil.parser",
+        "django.conf",
+        "django.utils.translation",
+        "docx.shared",
+        "docxtpl",
+        "imghdr",
+        "jinja2",
+        "rest_framework.exceptions"
+      ],
+      "parse_status": "ok"
+    }
+  },
+  "validation": {
+    "file_level_cwe_ground_truth": "not_established",
+    "security_status": "unknown",
+    "status": "unvalidated",
+    "vulnerability_status": "unknown"
+  },
+  "versions": {
+    "code_after": {
+      "present": true,
+      "sha256": "bac2d9a32711ae4f9acd9b8280d6a9f6c66b7e7887ad8bb1dd10062dc44cffce",
+      "utf8_bytes": 2590
+    },
+    "code_before": {
+      "present": true,
+      "sha256": "42db9e63b34e734bf3d95341da72ddb52b4ad03ef760488a1480854c8533a625",
+      "utf8_bytes": 2546
+    },
+    "diff": {
+      "present": true,
+      "sha256": "68d154ed59abf5d4c6932b6f9ee33b46fd7dc67c077c4f1a368069fddc0e92e0",
+      "utf8_bytes": 665
+    }
+  }
+}

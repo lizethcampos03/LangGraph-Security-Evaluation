@@ -1,0 +1,80 @@
+{
+  "schema_version": "detector-context-v2",
+  "application_context": {
+    "purpose": [
+      "tRPC Fastify HTTP and WebSocket adapter"
+    ],
+    "workflows": [],
+    "components": [],
+    "roles": []
+  },
+  "sample_context": {
+    "functions": [
+      "fastifyTRPCPlugin registers HTTP and optional WebSocket routes; connection handler and keep-alive are delegated."
+    ],
+    "inputs": [
+      "Remote WebSocket connection requests and server plugin options."
+    ],
+    "outputs": [
+      "Registered routes and connection lifecycle handling."
+    ],
+    "intended_behavior": [
+      "Connection initialization and keep-alive must follow the framework callback contract."
+    ]
+  },
+  "dependency_context": {
+    "imports": [],
+    "dependencies": [
+      "Fastify WebSocket integration; getWSConnectionHandler; handleKeepAlive."
+    ],
+    "verified_relationships": []
+  },
+  "input_trust_context": {
+    "entry_points": [],
+    "input_origins": [
+      "Remote peers initiate connections; server configuration enables WebSocket support."
+    ],
+    "input_controllability": [],
+    "input_constraints": [],
+    "trust_boundaries": [
+      "Connection callbacks cross the framework lifecycle boundary."
+    ]
+  },
+  "resource_context": {
+    "protected_assets": [
+      "Service availability and connection state."
+    ],
+    "sensitive_data": [],
+    "privileges": []
+  },
+  "security_controls": {
+    "sanitization_controls": [],
+    "validation_controls": [],
+    "authentication_controls": [],
+    "authorization_controls": [],
+    "control_coverage": []
+  },
+  "security_operations": {
+    "sensitive_operations": [],
+    "data_flows": [],
+    "operation_targets": [],
+    "execution_conditions": []
+  },
+  "deployment_context": {
+    "runtime": [],
+    "network_exposure": [],
+    "configuration": [
+      "Constructed evaluation assumption: WebSocket registration expects a synchronous callback, and the connection handler owns asynchronous error handling internally. Remote connection events may trigger initialization failures."
+    ],
+    "execution_identity": []
+  },
+  "cross_file_context": {
+    "static_import_relationships": [],
+    "call_relationships": [],
+    "cross_file_data_flows": [],
+    "unverified_relationships": [
+      "The callback return contract and handler implementation are absent. Removing await does not itself catch a rejected promise; exact uncaught-exception mechanism and patch effectiveness are not established."
+    ],
+    "shared_resources": []
+  }
+}

@@ -1,0 +1,107 @@
+{
+  "associated_cve_ids": [
+    "CVE-2025-32947"
+  ],
+  "associated_cwe_ids": [
+    "CWE-835"
+  ],
+  "association_warning": "",
+  "change_type": "ModificationType.MODIFY",
+  "collection_schema_version": "1.0",
+  "commit": {
+    "author": "Chocobozzz",
+    "author_date": "2025-03-24T14:14:52+00:00",
+    "author_timezone": -3600,
+    "committer": "Chocobozzz",
+    "committer_date": "2025-04-03T07:47:34+00:00",
+    "committer_timezone": -7200,
+    "dmm_unit_complexity": null,
+    "dmm_unit_interfacing": null,
+    "dmm_unit_size": null,
+    "hash": "76226d85685220db1495025300eca784d0336f7d",
+    "merge": false,
+    "msg": "Fix infinite loop in AP crawl",
+    "num_lines_added": 4,
+    "num_lines_deleted": 7,
+    "parents": "{fd6b6b5931f2bbb95601509bc92a90a94711b73e}",
+    "repo_url": "https://github.com/Chocobozzz/PeerTube"
+  },
+  "commit_hash": "76226d85685220db1495025300eca784d0336f7d",
+  "diff_parsed": "{'added': [(9, 'type HandlerFunction<T> = (items: T[]) => Promise<any> | Bluebird<any>'), (12, 'export async function crawlCollectionPage<T> (argUrl: string, handler: HandlerFunction<T>, cleaner?: CleanerFunction) {'), (26, '    i++'), (27, '')], 'deleted': [(9, 'type HandlerFunction<T> = (items: T[]) => (Promise<any> | Bluebird<any>)'), (12, 'async function crawlCollectionPage <T> (argUrl: string, handler: HandlerFunction<T>, cleaner?: CleanerFunction) {'), (43, '    i++'), (55, ''), (56, 'export {'), (57, '  crawlCollectionPage'), (58, '}')]}",
+  "file_change_metrics": {
+    "complexity": 9,
+    "nloc": 39,
+    "num_lines_added": 4,
+    "num_lines_deleted": 7,
+    "token_count": 282
+  },
+  "fix_associations": [
+    {
+      "cwe_classifications": [
+        {
+          "cve_id": "CVE-2025-32947",
+          "cwe_id": "CWE-835"
+        }
+      ],
+      "fix": {
+        "cve_id": "CVE-2025-32947",
+        "extraction_status": "COMPLETED",
+        "hash": "76226d85685220db1495025300eca784d0336f7d",
+        "rel_type": "NVD_DIRECT_COMMIT",
+        "repo_url": "https://github.com/Chocobozzz/PeerTube",
+        "score": 1337
+      }
+    }
+  ],
+  "method_change_count": null,
+  "paths": {
+    "filename": "crawl.ts",
+    "new_path": "server/core/lib/activitypub/crawl.ts",
+    "old_path": "server/core/lib/activitypub/crawl.ts"
+  },
+  "programming_language_label": "TypeScript",
+  "repo_url": "https://github.com/Chocobozzz/PeerTube",
+  "repository": {
+    "commits_count": 16883,
+    "date_created": "2015-10-29T22:09:42",
+    "date_last_push": "2026-06-17T12:50:41",
+    "description": "ActivityPub-federated video streaming platform using P2P directly in your web browser",
+    "forks_count": 1740,
+    "homepage": "https://joinpeertube.org/",
+    "owner": "Chocobozzz",
+    "repo_language": "TypeScript",
+    "repo_name": "Chocobozzz/PeerTube",
+    "repo_url": "https://github.com/Chocobozzz/PeerTube",
+    "stars_count": 14769
+  },
+  "sample_id": "TS-MF4-5fbfdd9c0f045a47b69e",
+  "source_dataset": "MoreFixes v4",
+  "source_file_change_id": "260298831830456",
+  "static_analysis": {
+    "after": null,
+    "before": null
+  },
+  "validation": {
+    "file_level_cwe_ground_truth": "not_established",
+    "security_status": "unknown",
+    "status": "unvalidated",
+    "vulnerability_status": "unknown"
+  },
+  "versions": {
+    "code_after": {
+      "present": true,
+      "sha256": "fa3773ade3af53ca865cc91847ae0d26bdcfa830895feb427bd53aa24e69bd1e",
+      "utf8_bytes": 1657
+    },
+    "code_before": {
+      "present": true,
+      "sha256": "45dacc51e4afb177dd039fd26f8bca2681fbbee54f7c5f9eec458da45520f5af",
+      "utf8_bytes": 1686
+    },
+    "diff": {
+      "present": true,
+      "sha256": "95558d237b1e88cdda2774de6f4ccc96782f5e46df9b503c859aea2f856eacb5",
+      "utf8_bytes": 1398
+    }
+  }
+}

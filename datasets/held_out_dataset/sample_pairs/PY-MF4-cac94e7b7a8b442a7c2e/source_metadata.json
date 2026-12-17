@@ -1,0 +1,224 @@
+{
+  "associated_cve_ids": [
+    "CVE-2024-25142"
+  ],
+  "associated_cwe_ids": [
+    "CWE-525",
+    "NVD-CWE-Other"
+  ],
+  "association_warning": "CVE/CWE associations apply to fixing commits, not necessarily this file; code_after is not verified safe.",
+  "change_type": "ModificationType.MODIFY",
+  "collection_schema_version": "1.0",
+  "commit": {
+    "author": "Jarek Potiuk",
+    "author_date": "2024-05-10T17:54:03+00:00",
+    "author_timezone": -7200,
+    "committer": "GitHub",
+    "committer_date": "2024-05-10T17:54:03+00:00",
+    "committer_timezone": -7200,
+    "dmm_unit_complexity": 0.875,
+    "dmm_unit_interfacing": 1,
+    "dmm_unit_size": 0.875,
+    "hash": "94eb647de692a4d9555b02dce85974da5d4c04e3",
+    "merge": false,
+    "msg": "Add Cache-Control \"no-store\" to all dynamically generated content (#39550)\n\nThis one prevents accidental storing of dynamic content containing\r\npotentially sensitive data in cache. The way we implemented it, we\r\ncheck if the response already contains \"Cache-Control\" - if it does\r\nthen it means that this is a static content with default cache\r\ncontrol set by SEND_FILE_MAX_AGE_DEFAULT setting (43200 by default).",
+    "num_lines_added": 11,
+    "num_lines_deleted": 0,
+    "parents": "{f2190274d44163e44d5a91bf8728278dce06dca2}",
+    "repo_url": "https://github.com/apache/airflow"
+  },
+  "commit_hash": "94eb647de692a4d9555b02dce85974da5d4c04e3",
+  "diff_parsed": "{'added': [(69, 'def init_cache_control(app):'), (70, '    def apply_cache_control(response):'), (71, '        if \"Cache-Control\" not in response.headers:'), (72, '            response.headers[\"Cache-Control\"] = \"no-store\"'), (73, '        return response'), (74, ''), (75, '    app.after_request(apply_cache_control)'), (76, ''), (77, '')], 'deleted': []}",
+  "file_change_metrics": {
+    "complexity": 15,
+    "nloc": null,
+    "num_lines_added": 9,
+    "num_lines_deleted": 0,
+    "token_count": null
+  },
+  "fix_associations": [
+    {
+      "cve_id": "CVE-2024-25142",
+      "extraction_status": "COMPLETED",
+      "hash": "94eb647de692a4d9555b02dce85974da5d4c04e3",
+      "rel_type": "GHSD_DIRECT_COMMIT",
+      "repo_url": "https://github.com/apache/airflow",
+      "score": 1337
+    }
+  ],
+  "method_change_count": 2,
+  "paths": {
+    "filename": "init_security.py",
+    "new_path": "airflow/www/extensions/init_security.py",
+    "old_path": "airflow/www/extensions/init_security.py"
+  },
+  "programming_language_label": "Python",
+  "repo_url": "https://github.com/apache/airflow",
+  "repository": {
+    "commits_count": 38997,
+    "date_created": "2015-04-13T18:04:58",
+    "date_last_push": "2026-06-12T19:33:45",
+    "description": "Apache Airflow - A platform to programmatically author, schedule, and monitor workflows",
+    "forks_count": 17227,
+    "homepage": "https://airflow.apache.org/",
+    "owner": "apache",
+    "repo_language": "Python",
+    "repo_name": "apache/airflow",
+    "repo_url": "https://github.com/apache/airflow",
+    "stars_count": 45791
+  },
+  "sample_id": "PY-MF4-cac94e7b7a8b442a7c2e",
+  "source_dataset": "MoreFixes v4",
+  "source_file_change_id": "75699060699295",
+  "static_analysis": {
+    "after": {
+      "call_name_candidates": [
+        "AirflowException",
+        "after_request",
+        "append",
+        "critical",
+        "get",
+        "getLogger",
+        "get_auth_manager",
+        "get_url_logout",
+        "get_user",
+        "getboolean",
+        "import_module",
+        "init_app",
+        "is_logged_in",
+        "redirect",
+        "split",
+        "strip"
+      ],
+      "classes": [],
+      "functions": [
+        {
+          "async": false,
+          "line": 31,
+          "name": "init_xframe_protection"
+        },
+        {
+          "async": false,
+          "line": 50,
+          "name": "init_api_experimental_auth"
+        },
+        {
+          "async": false,
+          "line": 69,
+          "name": "init_cache_control"
+        },
+        {
+          "async": false,
+          "line": 78,
+          "name": "init_check_user_active"
+        },
+        {
+          "async": false,
+          "line": 43,
+          "name": "apply_caching"
+        },
+        {
+          "async": false,
+          "line": 70,
+          "name": "apply_cache_control"
+        },
+        {
+          "async": false,
+          "line": 80,
+          "name": "check_user_active"
+        }
+      ],
+      "imports": [
+        "__future__",
+        "airflow.configuration",
+        "airflow.exceptions",
+        "airflow.www.extensions.init_auth_manager",
+        "flask",
+        "importlib",
+        "logging"
+      ],
+      "parse_status": "ok"
+    },
+    "before": {
+      "call_name_candidates": [
+        "AirflowException",
+        "after_request",
+        "append",
+        "critical",
+        "get",
+        "getLogger",
+        "get_auth_manager",
+        "get_url_logout",
+        "get_user",
+        "getboolean",
+        "import_module",
+        "init_app",
+        "is_logged_in",
+        "redirect",
+        "split",
+        "strip"
+      ],
+      "classes": [],
+      "functions": [
+        {
+          "async": false,
+          "line": 31,
+          "name": "init_xframe_protection"
+        },
+        {
+          "async": false,
+          "line": 50,
+          "name": "init_api_experimental_auth"
+        },
+        {
+          "async": false,
+          "line": 69,
+          "name": "init_check_user_active"
+        },
+        {
+          "async": false,
+          "line": 43,
+          "name": "apply_caching"
+        },
+        {
+          "async": false,
+          "line": 71,
+          "name": "check_user_active"
+        }
+      ],
+      "imports": [
+        "__future__",
+        "airflow.configuration",
+        "airflow.exceptions",
+        "airflow.www.extensions.init_auth_manager",
+        "flask",
+        "importlib",
+        "logging"
+      ],
+      "parse_status": "ok"
+    }
+  },
+  "validation": {
+    "file_level_cwe_ground_truth": "not_established",
+    "security_status": "unknown",
+    "status": "unvalidated",
+    "vulnerability_status": "unknown"
+  },
+  "versions": {
+    "code_after": {
+      "present": true,
+      "sha256": "a2679103cc0f7fc34bc6a9779ced3e13bef7bfe937d6a766f4513551b35f83d3",
+      "utf8_bytes": 2870
+    },
+    "code_before": {
+      "present": true,
+      "sha256": "673c149f8e87e8491310b80575f2d19ebcd27cb339f4a4b566bae7c5bb619d41",
+      "utf8_bytes": 2621
+    },
+    "diff": {
+      "present": true,
+      "sha256": "d34f156a8eb0046c3a0fdc14ab1f5de75f3757e815c739a7c8fe1b6df53f4b44",
+      "utf8_bytes": 444
+    }
+  }
+}

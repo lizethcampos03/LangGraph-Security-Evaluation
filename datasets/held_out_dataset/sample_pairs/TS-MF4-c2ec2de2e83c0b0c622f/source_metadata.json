@@ -1,0 +1,107 @@
+{
+  "associated_cve_ids": [
+    "CVE-2024-27927"
+  ],
+  "associated_cwe_ids": [
+    "CWE-918"
+  ],
+  "association_warning": "",
+  "change_type": "ModificationType.MODIFY",
+  "collection_schema_version": "1.0",
+  "commit": {
+    "author": "Yufan You",
+    "author_date": "2024-03-05T09:27:51+00:00",
+    "author_timezone": -28800,
+    "committer": "GitHub",
+    "committer_date": "2024-03-05T09:27:51+00:00",
+    "committer_timezone": -28800,
+    "dmm_unit_complexity": 1,
+    "dmm_unit_interfacing": 1,
+    "dmm_unit_size": 1,
+    "hash": "a42947231104a9ec3436fc52cedb31740c9a7069",
+    "merge": false,
+    "msg": "Merge pull request from GHSA-3p3p-cgj7-vgw3\n\n* fix: SSRF in /m4/:id?/:category*\n\n* fix: allow /mastodon/acct/ to any domain when MASTODON_API_HOST is set\n\n* fix: add missing import for isValidHost",
+    "num_lines_added": 8,
+    "num_lines_deleted": 7,
+    "parents": "{4c4d68e32be55bea18d0879adf2b7996b60d84ae}",
+    "repo_url": "https://github.com/DIYgod/RSSHub"
+  },
+  "commit_hash": "a42947231104a9ec3436fc52cedb31740c9a7069",
+  "diff_parsed": "{'added': [(7, \"const allowSiteList = ['mastodon.social', 'pawoo.net', config.mastodon.apiHost].filter(Boolean);\"), (99, '    if (!config.feature.allow_user_supply_unsafe_domain && !allowSiteList.includes(site)) {'), (100, \"        throw new Error(`RSS for this domain is disabled unless 'ALLOW_USER_SUPPLY_UNSAFE_DOMAIN' is set to 'true' or 'MASTODON_API_HOST' is set.`);\"), (101, '    }')], 'deleted': [(7, \"const allowSiteList = ['mastodon.social', 'pawoo.net', config.mastodon.apiHost];\")]}",
+  "file_change_metrics": {
+    "complexity": 23,
+    "nloc": null,
+    "num_lines_added": 4,
+    "num_lines_deleted": 1,
+    "token_count": null
+  },
+  "fix_associations": [
+    {
+      "cwe_classifications": [
+        {
+          "cve_id": "CVE-2024-27927",
+          "cwe_id": "CWE-918"
+        }
+      ],
+      "fix": {
+        "cve_id": "CVE-2024-27927",
+        "extraction_status": "COMPLETED",
+        "hash": "a42947231104a9ec3436fc52cedb31740c9a7069",
+        "rel_type": "NVD_DIRECT_COMMIT",
+        "repo_url": "https://github.com/DIYgod/RSSHub",
+        "score": 1337
+      }
+    }
+  ],
+  "method_change_count": null,
+  "paths": {
+    "filename": "utils.ts",
+    "new_path": "lib/routes/mastodon/utils.ts",
+    "old_path": "lib/routes/mastodon/utils.ts"
+  },
+  "programming_language_label": "TypeScript",
+  "repo_url": "https://github.com/DIYgod/RSSHub",
+  "repository": {
+    "commits_count": 16930,
+    "date_created": "2018-04-02T14:43:21",
+    "date_last_push": "2026-06-12T20:44:12",
+    "description": "🧡 Everything is RSSible",
+    "forks_count": 9922,
+    "homepage": "https://docs.rsshub.app",
+    "owner": "DIYgod",
+    "repo_language": "TypeScript",
+    "repo_name": "DIYgod/RSSHub",
+    "repo_url": "https://github.com/DIYgod/RSSHub",
+    "stars_count": 44667
+  },
+  "sample_id": "TS-MF4-c2ec2de2e83c0b0c622f",
+  "source_dataset": "MoreFixes v4",
+  "source_file_change_id": "197184395993212",
+  "static_analysis": {
+    "after": null,
+    "before": null
+  },
+  "validation": {
+    "file_level_cwe_ground_truth": "not_established",
+    "security_status": "unknown",
+    "status": "unvalidated",
+    "vulnerability_status": "unknown"
+  },
+  "versions": {
+    "code_after": {
+      "present": true,
+      "sha256": "9318b116b5b0e944f287eb559fd69ae9de41b62a83bc17d7a83d99550f174e1d",
+      "utf8_bytes": 5292
+    },
+    "code_before": {
+      "present": true,
+      "sha256": "4134888733b9878d8c67236d07be8c2ce8e657f83f606cd0211f1947ed52176c",
+      "utf8_bytes": 5029
+    },
+    "diff": {
+      "present": true,
+      "sha256": "00a4842be24e5e1cec438f2b49d79e923a654a44af63dbc7ec3320eb8b01c9bd",
+      "utf8_bytes": 1054
+    }
+  }
+}

@@ -1,0 +1,66 @@
+[
+  {
+    "old_pair_id": "GO-MF4-a54184a49f824c8fb29b",
+    "new_pair_id": "GO-MF4-1ddd3cb9a53f2ff8b964",
+    "assigned_cwe": "CWE-307",
+    "assumption": "Remote unauthenticated callers can repeatedly submit credentials; no independent gateway throttling is configured. Client address extraction supplies a stable address; the attempt cache enforces finite account and address limits and expiration.",
+    "limitation": "Cache implementation and concurrent enforcement not supplied.",
+    "status": "PROVISIONAL"
+  },
+  {
+    "old_pair_id": "GO-MF4-e8b160d6933657a0da88",
+    "new_pair_id": "GO-MF4-738ef0b5d2c2289b88d8",
+    "assigned_cwe": "CWE-288",
+    "assumption": "External clients can set arbitrary headers; no trusted proxy strips or authenticates the admin-token header. Downstream handlers treat a populated session as authenticated; identity and scopes must originate from verified credentials.",
+    "limitation": "Downstream authorization and verifier implementations absent.",
+    "status": "PROVISIONAL"
+  },
+  {
+    "old_pair_id": "PY-MF4-1e5f98d706f3bb72f2d1",
+    "new_pair_id": "PY-MF4-4c527193d229d19850ff",
+    "assigned_cwe": "CWE-129",
+    "assumption": "An integrating parser exposes scan_once to caller-controlled offsets and uses the pure Python scanner. Valid offsets are nonnegative and within the string; negative offsets must not be interpreted relative to the end.",
+    "limitation": "Security impact depends on caller relying on offset validation; Python negative indexing is defined behavior.",
+    "status": "PROVISIONAL"
+  },
+  {
+    "old_pair_id": "PY-MF4-92b17c93188c4ade5839",
+    "new_pair_id": "PY-MF4-fa1906e0d69eb0e39d01",
+    "assigned_cwe": "CWE-94",
+    "assumption": "Remote messages can supply arbitrary type strings; installed messagetypes modules are trusted and not writable by senders. Type selection must resolve existing message classes without interpreting sender text as executable expressions.",
+    "limitation": "Dynamic import and constructor side effects outside supplied file are not verified.",
+    "status": "PROVISIONAL"
+  },
+  {
+    "old_pair_id": "TS-MF4-f9a14910b6cf9e0611d4",
+    "new_pair_id": "TS-MF4-efd2d3b3187212aa3b81",
+    "assigned_cwe": "CWE-1321",
+    "assumption": "An API passes user-controlled paths and values to the utility. Ordinary JavaScript objects inherit shared prototypes; callers require changes confined to intended own data properties. The dangerous-key predicate rejects prototype-altering traversal and assignment for the relevant objects.",
+    "limitation": "Predicate implementation not supplied; contract stipulated.",
+    "status": "PROVISIONAL"
+  },
+  {
+    "old_pair_id": "TS-MF4-24e09130dd9dae560209",
+    "new_pair_id": "TS-MF4-076034ea1ba7dfd1b4e7",
+    "assigned_cwe": "CWE-639",
+    "assumption": "Users may access their own bots but not other tenants. Result identifiers can be supplied independently of bot identifiers and may be known to other users. Each result belongs to one bot; Prisma relation filters enforce both identifiers.",
+    "limitation": "Authorization helper and database schema not supplied.",
+    "status": "PROVISIONAL"
+  },
+  {
+    "old_pair_id": "TS-MF4-2a7da77b2db9e9956929",
+    "new_pair_id": "TS-MF4-307462b99b161258b7e7",
+    "assigned_cwe": "CWE-863",
+    "assumption": "Third-party apps receive delegated tokens from users including administrators. Delegation never grants admin or moderator endpoint access; token presence identifies app authentication and role metadata accurately marks privileged endpoints.",
+    "limitation": "Token issuance and endpoint metadata completeness not independently verified.",
+    "status": "PROVISIONAL"
+  },
+  {
+    "old_pair_id": "TS-MF4-d2412bc0d077f4628132",
+    "new_pair_id": "TS-MF4-1035e39c2c626bee0985",
+    "assigned_cwe": "CWE-862",
+    "assumption": "A note can become private or time-restricted after being favorited. A favorite does not confer permanent access. Export is delivered to the requesting user; visibility query and time predicate enforce current note policy for that user.",
+    "limitation": "Visibility helper implementation and export delivery authorization not supplied.",
+    "status": "PROVISIONAL"
+  }
+]

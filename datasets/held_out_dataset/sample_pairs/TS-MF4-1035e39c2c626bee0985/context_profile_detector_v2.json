@@ -1,0 +1,80 @@
+{
+  "schema_version": "detector-context-v2",
+  "application_context": {
+    "purpose": [
+      "Misskey favorites export job"
+    ],
+    "workflows": [
+      "Worker retrieves favorites in batches, loads note and author relations and serializes export content."
+    ],
+    "components": [],
+    "roles": []
+  },
+  "sample_context": {
+    "functions": [],
+    "inputs": [
+      "Authenticated user job and stored favorite records"
+    ],
+    "outputs": [
+      "Exported note content"
+    ],
+    "intended_behavior": [
+      "Stipulated experimental contract: A note can become private or time-restricted after being favorited. A favorite does not confer permanent access. Export is delivered to the requesting user; visibility query and time predicate enforce current note policy for that user."
+    ]
+  },
+  "dependency_context": {
+    "imports": [],
+    "dependencies": [],
+    "verified_relationships": []
+  },
+  "input_trust_context": {
+    "input_origins": [
+      "Authenticated user job and stored favorite records"
+    ],
+    "input_controllability": [],
+    "trust_boundaries": [
+      "Stipulated experimental contract: A note can become private or time-restricted after being favorited. A favorite does not confer permanent access. Export is delivered to the requesting user; visibility query and time predicate enforce current note policy for that user."
+    ],
+    "entry_points": [],
+    "input_constraints": []
+  },
+  "resource_context": {
+    "protected_assets": [],
+    "sensitive_data": [],
+    "privileges": []
+  },
+  "security_controls": {
+    "authentication_controls": [],
+    "authorization_controls": [],
+    "validation_controls": [],
+    "sanitization_controls": [],
+    "control_coverage": [
+      "Assess controls in supplied implementation against the stipulated contract; no external control is assumed beyond that contract."
+    ]
+  },
+  "security_operations": {
+    "sensitive_operations": [],
+    "data_flows": [
+      "Worker retrieves favorites in batches, loads note and author relations and serializes export content."
+    ],
+    "operation_targets": [],
+    "execution_conditions": []
+  },
+  "deployment_context": {
+    "runtime": [],
+    "configuration": [
+      "Constructed scenario, not verified historical deployment: A note can become private or time-restricted after being favorited. A favorite does not confer permanent access. Export is delivered to the requesting user; visibility query and time predicate enforce current note policy for that user."
+    ],
+    "execution_identity": [],
+    "network_exposure": []
+  },
+  "cross_file_context": {
+    "static_import_relationships": [],
+    "call_relationships": [],
+    "shared_resources": [],
+    "cross_file_data_flows": [],
+    "unverified_relationships": [
+      "Visibility helper implementation and export delivery authorization not supplied."
+    ]
+  }
+}

@@ -1,0 +1,107 @@
+{
+  "associated_cve_ids": [
+    "CVE-2014-125026"
+  ],
+  "associated_cwe_ids": [
+    "CWE-787"
+  ],
+  "association_warning": "",
+  "change_type": "ModificationType.MODIFY",
+  "collection_schema_version": "1.0",
+  "commit": {
+    "author": "John Graham-Cumming",
+    "author_date": "2014-07-11T15:47:35+00:00",
+    "author_timezone": 25200,
+    "committer": "John Graham-Cumming",
+    "committer_date": "2014-07-11T15:47:35+00:00",
+    "committer_timezone": 25200,
+    "dmm_unit_complexity": 0,
+    "dmm_unit_interfacing": 0,
+    "dmm_unit_size": 0,
+    "hash": "199f5f7878062ca17a98e079f2dbe1205e2ed898",
+    "merge": false,
+    "msg": "Use LZ4_decompress_safe instead of LZ4_uncompress\n\nLZ4_uncompress is deprecated and has security problems.",
+    "num_lines_added": 6,
+    "num_lines_deleted": 7,
+    "parents": "['2dcef6a6aeec3ad36816c726fb1386460d27a466']",
+    "repo_url": "https://github.com/cloudflare/golz4"
+  },
+  "commit_hash": "199f5f7878062ca17a98e079f2dbe1205e2ed898",
+  "diff_parsed": "{'added': [(9, '\\t\"errors\"'), (29, 'func Uncompress(in, out []byte) (error) {'), (30, '\\tif int(C.LZ4_decompress_safe(p(in), p(out), clen(in), clen(out))) < 0 {'), (31, '\\t\\treturn errors.New(\"Malformed compression stream\")'), (33, ''), (34, '\\treturn nil')], 'deleted': [(28, 'func Uncompress(in, out []byte) (err error) {'), (29, '\\tread := int(C.LZ4_uncompress(p(in), p(out), clen(out)))'), (30, ''), (31, '\\tif read != len(in) {'), (32, '\\t\\terr = fmt.Errorf(\"uncompress read %d bytes should have read %d\",'), (33, '\\t\\t\\tread, len(in))'), (35, '\\treturn')]}",
+  "file_change_metrics": {
+    "complexity": 8,
+    "nloc": 32,
+    "num_lines_added": 6,
+    "num_lines_deleted": 7,
+    "token_count": 238
+  },
+  "fix_associations": [
+    {
+      "cwe_classifications": [
+        {
+          "cve_id": "CVE-2014-125026",
+          "cwe_id": "CWE-787"
+        }
+      ],
+      "fix": {
+        "cve_id": "CVE-2014-125026",
+        "extraction_status": "COMPLETED",
+        "hash": "199f5f7878062ca17a98e079f2dbe1205e2ed898",
+        "rel_type": "NVD_DIRECT_COMMIT",
+        "repo_url": "https://github.com/cloudflare/golz4",
+        "score": 1337
+      }
+    }
+  ],
+  "method_change_count": null,
+  "paths": {
+    "filename": "lz4.go",
+    "new_path": "lz4.go",
+    "old_path": "lz4.go"
+  },
+  "programming_language_label": "Go",
+  "repo_url": "https://github.com/cloudflare/golz4",
+  "repository": {
+    "commits_count": 19,
+    "date_created": "2013-11-26T11:09:44",
+    "date_last_push": "2026-04-24T00:33:02",
+    "description": "Golang interface to LZ4 compression",
+    "forks_count": 34,
+    "homepage": null,
+    "owner": "cloudflare",
+    "repo_language": "C",
+    "repo_name": "cloudflare/golz4",
+    "repo_url": "https://github.com/cloudflare/golz4",
+    "stars_count": 100
+  },
+  "sample_id": "GO-MF4-0e7b580b40be4ec84583",
+  "source_dataset": "MoreFixes v4",
+  "source_file_change_id": "44020431162243",
+  "static_analysis": {
+    "after": null,
+    "before": null
+  },
+  "validation": {
+    "file_level_cwe_ground_truth": "not_established",
+    "security_status": "unknown",
+    "status": "unvalidated",
+    "vulnerability_status": "unknown"
+  },
+  "versions": {
+    "code_after": {
+      "present": true,
+      "sha256": "5362181ac9d95a7c0dd8ef9d5293c965c188eaf47fe90ed7cb4ee090c4fc133b",
+      "utf8_bytes": 1494
+    },
+    "code_before": {
+      "present": true,
+      "sha256": "a15d0eb9fbf0cee674ca8d0addc9b08b101b00c6c4b6f248e41ffdcce6c66f9b",
+      "utf8_bytes": 1523
+    },
+    "diff": {
+      "present": true,
+      "sha256": "fcae2050cc6495ec532a495dd732652b1b311947100e652ef047cfee91831b1c",
+      "utf8_bytes": 733
+    }
+  }
+}

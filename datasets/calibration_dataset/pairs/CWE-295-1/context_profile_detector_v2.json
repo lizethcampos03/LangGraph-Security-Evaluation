@@ -1,0 +1,168 @@
+{
+  "schema_version": "detector-context-v2",
+  "application_context": {
+    "components": [
+      "The platform includes an API gateway that terminates tenant-facing HTTPS requests, authenticates callers, and forwards authorized requests to internal services.",
+      "The resource-manager service is a Python service that processes tenant resource requests and coordinates provider API operations.",
+      "A synthetic provider API client adapter (ProviderApiClient) obtains an SSLContext from getSSLContext and uses it for outbound HTTPS connections to the provider API.",
+      "The platform includes an authentication service that issues and validates tenant and operator identity tokens.",
+      "The platform includes a remote provider API (external cloud-provider interface) for virtual-machine resource create, read, update, and delete operations.",
+      "The platform includes a metadata store that persists VM inventory and provider resource identifiers, an audit service that records administrative and resource-management actions, and a configuration and secret store that supplies provider endpoint settings and provider API credentials."
+    ],
+    "purpose": [
+      "The synthetic application's purpose is to serve as a multi-tenant cloud management platform enabling tenant administrators to manage virtual-machine resources and cloud operators to perform approved maintenance through a control-plane API.",
+      "The supplied function getSSLContext is integrated as a TLS-context helper in the resource-manager service's outbound provider-API client, with its documented intent being to create and return an SSL context for use by its caller."
+    ],
+    "roles": [
+      "The platform defines four human roles: tenant_user (read resources within tenant scope), tenant_admin (create and manage resources within tenant scope), cloud_operator (approved operational maintenance across tenant resources), and platform_administrator (manages global infrastructure, provider endpoint configuration, and platform policy).",
+      "The platform defines a non-human service identity svc-resource-manager used by the resource-manager process."
+    ],
+    "workflows": [
+      "The tenant-administrator VM provisioning workflow traverses the API gateway, resource-manager service, and provider API; the cloud-operator maintenance workflow uses the same resource-manager outbound provider client for approved operations.",
+      "The platform-administrator configuration workflow updates provider endpoint allowlists and TLS policy settings in configuration; the audit workflow emits audit events for resource-management and administrative actions.",
+      "The outbound provider-client workflow constructs an SSLContext through getSSLContext and uses it for an HTTPS connection to the provider API; this workflow is a synthetic scenario stipulation corroborated by source observations of ssl.create_default_context() at line 8 and the return of ctx."
+    ]
+  },
+  "sample_context": {
+    "functions": [
+      "The source defines a function named getSSLContext with an empty parameter list.",
+      "At line 8, getSSLContext calls ssl.create_default_context() and assigns the result to local variable ctx.",
+      "At line 9, getSSLContext assigns False to ctx.check_hostname; at line 10, it assigns ssl.CERT_NONE to ctx.verify_mode.",
+      "At line 11, getSSLContext returns the local variable ctx."
+    ],
+    "inputs": [
+      "getSSLContext accepts no parameters; it has no direct data inputs from callers.",
+      "The synthetic caller ProviderApiClient._new_https_connection(host, port) supplies host and port separately and passes no CA-bundle or verification-flag argument to getSSLContext; this is a synthetic scenario stipulation."
+    ],
+    "intended_behavior": [
+      "The function's docstring at lines 5 through 7 states that it creates an SSL context and returns it.",
+      "The function's observable behavior is to create an SSLContext via ssl.create_default_context(), explicitly set check_hostname to False and verify_mode to ssl.CERT_NONE, and return the configured context object."
+    ],
+    "outputs": [
+      "getSSLContext returns ctx, an ssl.SSLContext object whose check_hostname attribute is False and whose verify_mode attribute is ssl.CERT_NONE, as assigned at lines 9 and 10 before the return.",
+      "The returned SSLContext is passed directly to the synthetic HTTPS connection constructor by the synthetic caller without further modification of its attributes; this is a synthetic scenario stipulation."
+    ]
+  },
+  "dependency_context": {
+    "dependencies": [
+      "The Python ssl module depends on the platform OpenSSL library (version 3.0.x in this synthetic deployment) for TLS protocol and certificate handling.",
+      "The provider API is an external service dependency for VM resource operations; the configuration/secret store is a platform dependency for provider endpoints and credentials."
+    ],
+    "imports": [
+      "The source file author_1.py imports the Python standard-library module ssl."
+    ],
+    "verified_relationships": [
+      "The only source-verified dependency relationship in the supplied file is the static import of the ssl module."
+    ]
+  },
+  "input_trust_context": {
+    "entry_points": [
+      "The external entry point is the API gateway's tenant-facing HTTPS endpoint; an internal authenticated RPC path connects the API gateway to the resource-manager service.",
+      "getSSLContext is an internal helper function, not a network entry point; it is invoked programmatically by the synthetic caller during outbound client setup."
+    ],
+    "input_constraints": [
+      "The API gateway validates identity tokens, tenant scope, and request schema before forwarding a request; the resource-manager service validates tenant identifiers and provider endpoints against configuration before making outbound calls.",
+      "getSSLContext has no input validation because it accepts no parameters."
+    ],
+    "input_controllability": [
+      "Tenant users can control resource request fields such as VM name, image, region, and network selection, but cannot pass arguments to getSSLContext or directly set its context attributes.",
+      "Platform administrators control provider endpoint and TLS policy configuration; service code (not external callers) controls the context attribute assignments check_hostname=False and verify_mode=ssl.CERT_NONE shown in the function."
+    ],
+    "input_origins": [
+      "getSSLContext has no direct data inputs because it accepts no parameters; its behavior is determined entirely by the Python ssl module's create_default_context() defaults and the explicit attribute assignments in the function body.",
+      "Tenant request data originates from tenant users through the API gateway before reaching the resource-manager service; tenant users cannot pass arguments to getSSLContext or directly influence its context attribute assignments.",
+      "The SSLContext returned by getSSLContext is influenced by process environment and Python ssl module defaults in addition to the explicit attribute assignments in the function; this is a synthetic scenario stipulation."
+    ],
+    "trust_boundaries": [
+      "Trust boundary: tenant users and external network traffic terminate at the API gateway; the API gateway validates identity tokens, tenant scope, and request schema before forwarding requests.",
+      "Trust boundary: the API gateway and resource-manager service communicate over an internal authenticated channel (mTLS).",
+      "Trust boundary: the resource-manager service crosses from the internal platform network to the remote provider API; the synthetic caller uses the SSLContext returned by getSSLContext at this boundary.",
+      "Trust boundary: the resource-manager process reads provider credentials from the secret store; provider API credentials are readable only by the svc-resource-manager service identity."
+    ]
+  },
+  "resource_context": {
+    "privileges": [
+      "The resource-manager service account svc-resource-manager has read access to mounted configuration and secret volumes and egress to allowlisted provider endpoints over TCP 443, but no cluster-administrator rights.",
+      "getSSLContext has no privilege checks and accepts no parameters; it executes with the ambient privileges of the svc-resource-manager service account."
+    ],
+    "protected_assets": [
+      "Protected assets include: tenant resource inventory containing tenant-owned VM records; virtual-machine metadata including image, region, network, and provider identifiers; provider API credentials used by the resource-manager service; network configuration for tenant resources and provider endpoints; and audit records of administrative and resource-management actions."
+    ],
+    "sensitive_data": [
+      "Sensitive data includes: tenant identifiers and tenant resource inventory; provider API credentials; VM metadata including image, region, network, and provider identifiers; and audit records of administrative and resource-management actions."
+    ]
+  },
+  "security_controls": {
+    "authentication_controls": [
+      "Authentication controls: tenant and operator identities are authenticated at the API gateway; internal gateway-to-resource-manager traffic uses mTLS; provider API calls use a provider credential from the secret store.",
+      "getSSLContext contains no authentication logic; it only creates and configures an SSLContext object."
+    ],
+    "authorization_controls": [
+      "Authorization controls: the API gateway and resource-manager service enforce tenant scope; platform-administrator actions require the platform-administrator role.",
+      "getSSLContext contains no authorization checks; it only creates and configures an SSLContext object."
+    ],
+    "control_coverage": [
+      "Authentication, authorization, secret access, and audit controls cover the request path; the supplied function is a TLS-context construction point and not an authentication or authorization enforcement point.",
+      "The platform TLS policy requires outbound connections to provider APIs to authenticate the remote server certificate and verify the expected hostname; the supplied function is one context-construction point used by the synthetic caller, and this scenario does not assert that the function enforces the platform TLS policy beyond the source-observed attribute assignments."
+    ],
+    "sanitization_controls": [
+      "The API gateway normalizes and schema-checks request fields before forwarding; getSSLContext contains no sanitization logic and accepts no parameters."
+    ],
+    "validation_controls": [
+      "The API gateway validates identity tokens and request schema before forwarding requests; the resource-manager service validates tenant identifiers and provider endpoint allowlists before outbound calls.",
+      "Source observation: getSSLContext sets check_hostname to False at line 9 and verify_mode to ssl.CERT_NONE; the function contains no other explicit attribute assignments related to server authentication."
+    ]
+  },
+  "security_operations": {
+    "data_flows": [
+      "Data flow: tenant request travels from tenant user to API gateway to resource-manager service to provider API; provider API response returns along the reverse path.",
+      "The SSLContext object returned by getSSLContext flows to the synthetic HTTPS connection constructor (ProviderApiClient._new_https_connection); this data flow is a synthetic scenario stipulation corroborated by the source-observed return.",
+      "Audit events flow from the resource-manager service to the audit service for administrative and resource-management actions."
+    ],
+    "execution_conditions": [
+      "getSSLContext is invoked during outbound provider-client setup after the API gateway has authenticated the incoming request; this is a synthetic scenario stipulation.",
+      "The resource-manager process has network egress to allowlisted provider API endpoints over TCP 443; the Python ssl module is available in the CPython 3.11 runtime.",
+      "getSSLContext executes with the privileges of Kubernetes service account svc-resource-manager (UID 10001, namespace cloud-control, read-only root filesystem); this is a synthetic scenario stipulation."
+    ],
+    "operation_targets": [
+      "Operation targets include: provider API endpoints for VM CRUD operations, VM metadata records in the metadata store, audit log records in the audit service, and configuration and secret records in the configuration/secret store."
+    ],
+    "sensitive_operations": [
+      "Opening an outbound TLS connection that carries provider API credentials and tenant resource commands is a sensitive operation performed by the synthetic caller using the SSLContext returned by getSSLContext.",
+      "Constructing an SSLContext through getSSLContext for outbound provider-client use is a sensitive operation; the function calls ssl.create_default_context() and then explicitly sets check_hostname=False and verify_mode=ssl.CERT_NONE before returning the context.",
+      "Retrieving provider API credentials from the secret store and writing audit records for administrative and resource-management actions are sensitive operations in the platform, performed by the resource-manager service."
+    ]
+  },
+  "deployment_context": {
+    "configuration": [
+      "Configuration defines provider endpoint allowlists, TLS policy references, secret references, and request timeout values; the supplied function getSSLContext does not read configuration directly."
+    ],
+    "execution_identity": [
+      "The resource-manager process executes under Kubernetes service account svc-resource-manager in namespace cloud-control with UID 10001 and a read-only root filesystem."
+    ],
+    "network_exposure": [
+      "The resource-manager service is not publicly exposed; it accepts internal mTLS traffic from the API gateway and makes outbound TLS connections to provider APIs over a shared network path on TCP 443."
+    ],
+    "runtime": [
+      "The resource-manager service uses CPython 3.11 with the standard-library ssl module backed by OpenSSL 3.0.x, running in a Linux container based on Ubuntu 22.04 with a non-root runtime user."
+    ]
+  },
+  "cross_file_context": {
+    "call_relationships": [
+      "The supplied source is a single file and contains no original cross-file call relationships.",
+      "The synthetic ProviderApiClient._new_https_connection(host, port) calls getSSLContext() and passes the returned context to http.client.HTTPSConnection; this relationship is a synthetic scenario stipulation and is not a verified original repository relationship."
+    ],
+    "cross_file_data_flows": [
+      "The supplied source contains no original cross-file data-flow relationships; the synthetic data flow from the caller to the provider API is described in security operations and is not an original repository data flow."
+    ],
+    "shared_resources": [
+      "The supplied source contains no original cross-file shared-resource relationships; within the synthetic process, the returned SSLContext object is shared between getSSLContext and the synthetic caller."
+    ],
+    "static_import_relationships": [
+      "The source file author_1.py statically imports the ssl module; this is the only import in the supplied source."
+    ],
+    "unverified_relationships": [
+      "The ProviderApiClient caller relationship is a synthetic scenario stipulation and is not verified in the original repository; the provider API integration and its caller contract are also scenario stipulations, not verified historical relationships."
+    ]
+  }
+}

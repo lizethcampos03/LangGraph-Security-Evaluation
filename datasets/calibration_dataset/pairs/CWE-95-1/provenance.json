@@ -1,0 +1,10 @@
+{
+  "original_sample_id": "CWE-095_author_1.py",
+  "original_inventory_path": "quarantine/repair_validation_excluded_v1/CWE-95/CWE-95-1",
+  "original_hashes": {
+    "vulnerable": "aaea4910b2b4fea7e6d98da275871c583052ae6a2ba3afd3dd48f3dcc6466b7a",
+    "safe": "deb21fac04465d5a5fd770122770eed51202965aa56d1dddcc0f735e8d45e17c"
+  },
+  "replaces": "CWE-703-3",
+  "synthetic_context": true
+}

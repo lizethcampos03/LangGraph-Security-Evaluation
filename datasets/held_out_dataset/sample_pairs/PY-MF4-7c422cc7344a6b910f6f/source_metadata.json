@@ -1,0 +1,186 @@
+{
+  "associated_cve_ids": [
+    "CVE-2013-1888"
+  ],
+  "associated_cwe_ids": [
+    "CWE-59"
+  ],
+  "association_warning": "CVE/CWE associations apply to fixing commits, not necessarily this file; code_after is not verified safe.",
+  "change_type": "ModificationType.MODIFY",
+  "collection_schema_version": "1.0",
+  "commit": {
+    "author": "David",
+    "author_date": "2012-11-23T13:11:49+00:00",
+    "author_timezone": -39600,
+    "committer": "David",
+    "committer_date": "2013-01-25T12:12:23+00:00",
+    "committer_timezone": -39600,
+    "dmm_unit_complexity": 1,
+    "dmm_unit_interfacing": 1,
+    "dmm_unit_size": 0,
+    "hash": "eeaa64d25da3b030dd9459069eaf7d6109bf531d",
+    "merge": false,
+    "msg": "Fix #725 and #729.\n\nSigned-off-by: David <db@d1b.org>",
+    "num_lines_added": 20,
+    "num_lines_deleted": 1,
+    "parents": "['c96548f57909b0acc33321ce9021f9a86ece61ee']",
+    "repo_url": "https://github.com/pypa/pip"
+  },
+  "commit_hash": "eeaa64d25da3b030dd9459069eaf7d6109bf531d",
+  "diff_parsed": "{'added': [(7, 'import getpass'), (29, 'def _get_build_prefix():'), (30, '    \"\"\" Returns a safe build_prefix \"\"\"'), (31, \"    path = os.path.join(tempfile.gettempdir(), 'pip-build-%s' % \\\\\"), (32, '        getpass.getuser())'), (33, \"    if sys.platform == 'win32':\"), (34, '        return path'), (35, '    try:'), (36, '        os.mkdir(path)'), (37, '    except OSError:'), (38, '        fd = os.open(path, os.O_RDONLY)'), (39, '        stat = os.fstat(fd)'), (40, '        if os.getuid() != stat.st_uid:'), (41, '            print (\"The temporary folder for building (%s) \" % path +'), (42, '                \"is not owned by your user!\")'), (43, '            print(\"pip will not work until the temporary folder is \" + \\\\'), (44, '                 \"either deleted or owned by your user account.\")'), (45, '            sys.exit(1)'), (46, '    return path'), (55, '    build_prefix = os.path.realpath(_get_build_prefix())')], 'deleted': [(36, \"    build_prefix = os.path.realpath(os.path.join(tempfile.gettempdir(), 'pip-build'))\")]}",
+  "file_change_metrics": {
+    "complexity": 8,
+    "nloc": null,
+    "num_lines_added": 20,
+    "num_lines_deleted": 1,
+    "token_count": null
+  },
+  "fix_associations": [
+    {
+      "cve_id": "CVE-2013-1888",
+      "extraction_status": "COMPLETED",
+      "hash": "eeaa64d25da3b030dd9459069eaf7d6109bf531d",
+      "rel_type": "NVD_GIT_REPOBASED",
+      "repo_url": "https://github.com/pypa/pip",
+      "score": 138
+    }
+  ],
+  "method_change_count": 1,
+  "paths": {
+    "filename": "locations.py",
+    "new_path": "pip/locations.py",
+    "old_path": "pip/locations.py"
+  },
+  "programming_language_label": "Python",
+  "repo_url": "https://github.com/pypa/pip",
+  "repository": {
+    "commits_count": 16029,
+    "date_created": "2011-03-06T14:30:46",
+    "date_last_push": "2026-06-09T01:08:53",
+    "description": "The Python package installer",
+    "forks_count": 3292,
+    "homepage": "https://pip.pypa.io/",
+    "owner": "pypa",
+    "repo_language": "Python",
+    "repo_name": "pypa/pip",
+    "repo_url": "https://github.com/pypa/pip",
+    "stars_count": 10201
+  },
+  "sample_id": "PY-MF4-7c422cc7344a6b910f6f",
+  "source_dataset": "MoreFixes v4",
+  "source_file_change_id": "259220619301629",
+  "static_analysis": {
+    "after": {
+      "call_name_candidates": [
+        "_get_build_prefix",
+        "abspath",
+        "dirname",
+        "exists",
+        "exit",
+        "expanduser",
+        "fstat",
+        "get_python_lib",
+        "getcwd",
+        "gettempdir",
+        "getuid",
+        "getuser",
+        "hasattr",
+        "isfile",
+        "join",
+        "mkdir",
+        "open",
+        "print",
+        "realpath",
+        "running_under_virtualenv"
+      ],
+      "classes": [],
+      "functions": [
+        {
+          "async": false,
+          "line": 11,
+          "name": "running_under_virtualenv"
+        },
+        {
+          "async": false,
+          "line": 19,
+          "name": "virtualenv_no_global"
+        },
+        {
+          "async": false,
+          "line": 29,
+          "name": "_get_build_prefix"
+        }
+      ],
+      "imports": [
+        "getpass",
+        "os",
+        "pip.backwardcompat",
+        "site",
+        "sys",
+        "tempfile"
+      ],
+      "parse_status": "ok"
+    },
+    "before": {
+      "call_name_candidates": [
+        "abspath",
+        "dirname",
+        "exists",
+        "exit",
+        "expanduser",
+        "get_python_lib",
+        "getcwd",
+        "gettempdir",
+        "hasattr",
+        "isfile",
+        "join",
+        "realpath",
+        "running_under_virtualenv"
+      ],
+      "classes": [],
+      "functions": [
+        {
+          "async": false,
+          "line": 10,
+          "name": "running_under_virtualenv"
+        },
+        {
+          "async": false,
+          "line": 18,
+          "name": "virtualenv_no_global"
+        }
+      ],
+      "imports": [
+        "os",
+        "pip.backwardcompat",
+        "site",
+        "sys",
+        "tempfile"
+      ],
+      "parse_status": "ok"
+    }
+  },
+  "validation": {
+    "file_level_cwe_ground_truth": "not_established",
+    "security_status": "unknown",
+    "status": "unvalidated",
+    "vulnerability_status": "unknown"
+  },
+  "versions": {
+    "code_after": {
+      "present": true,
+      "sha256": "59434a2794a8949a8d84559b1d470d5d9f995d7c595ddd0bf678d4f5b3e7aa18",
+      "utf8_bytes": 3458
+    },
+    "code_before": {
+      "present": true,
+      "sha256": "824decc46f7cad3343ea60d4dbd3d45c263ea58e6c2b75de13ef6901b599643c",
+      "utf8_bytes": 2808
+    },
+    "diff": {
+      "present": true,
+      "sha256": "f85e3b648bfd179601b244a38c71abbbcc8f7a3c11e12836082e174b37a7512c",
+      "utf8_bytes": 1498
+    }
+  }
+}

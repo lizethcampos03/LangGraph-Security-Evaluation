@@ -1,0 +1,86 @@
+{
+  "schema_version": "detector-context-v2",
+  "application_context": {
+    "components": [],
+    "purpose": [
+      "Administrative authentication service (synthetic scenario)."
+    ],
+    "roles": [],
+    "workflows": [
+      "Return boolean for password match; fail closed if credential configuration unavailable."
+    ]
+  },
+  "sample_context": {
+    "functions": [
+      "checkAdminPassword(password)"
+    ],
+    "inputs": [
+      "Candidate password from authenticated transport; caller handles username"
+    ],
+    "intended_behavior": [
+      "Return boolean for password match; fail closed if credential configuration unavailable."
+    ],
+    "outputs": [
+      "Return boolean for password match; fail closed if credential configuration unavailable."
+    ]
+  },
+  "dependency_context": {
+    "dependencies": [
+      "Python 3.11 standard library; stipulated runtime, not original repository evidence."
+    ],
+    "imports": [],
+    "verified_relationships": []
+  },
+  "input_trust_context": {
+    "entry_points": [
+      "Candidate password from authenticated transport; caller handles username"
+    ],
+    "input_constraints": [],
+    "input_controllability": [],
+    "input_origins": [],
+    "trust_boundaries": []
+  },
+  "resource_context": {
+    "privileges": [],
+    "protected_assets": [
+      "Internal admin login over TLS; credential configuration accessible only to service identity."
+    ],
+    "sensitive_data": []
+  },
+  "security_controls": {
+    "authentication_controls": [],
+    "authorization_controls": [],
+    "control_coverage": [
+      "Do not embed administrative password in source; use externally provisioned salted password verifier. This is a requirement, not evidence of enforcement."
+    ],
+    "sanitization_controls": [],
+    "validation_controls": []
+  },
+  "security_operations": {
+    "data_flows": [
+      "Candidate password from authenticated transport; caller handles username; Return boolean for password match; fail closed if credential configuration unavailable."
+    ],
+    "execution_conditions": [],
+    "operation_targets": [],
+    "sensitive_operations": []
+  },
+  "deployment_context": {
+    "configuration": [
+      "Internal admin login over TLS; credential configuration accessible only to service identity. Synthetic scenario."
+    ],
+    "execution_identity": [],
+    "network_exposure": [],
+    "runtime": [
+      "Python 3.11 standard library"
+    ]
+  },
+  "cross_file_context": {
+    "call_relationships": [],
+    "cross_file_data_flows": [],
+    "shared_resources": [],
+    "static_import_relationships": [],
+    "unverified_relationships": [
+      "No original caller or deployment files supplied; external relationships are simulated."
+    ]
+  }
+}

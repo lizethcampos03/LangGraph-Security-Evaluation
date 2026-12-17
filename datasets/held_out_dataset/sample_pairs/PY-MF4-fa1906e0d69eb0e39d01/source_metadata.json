@@ -1,0 +1,185 @@
+{
+  "associated_cve_ids": [
+    "CVE-2018-1000070"
+  ],
+  "associated_cwe_ids": [
+    "CWE-94"
+  ],
+  "association_warning": "CVE/CWE associations apply to fixing commits, not necessarily this file; code_after is not verified safe.",
+  "change_type": "ModificationType.MODIFY",
+  "collection_schema_version": "1.0",
+  "commit": {
+    "author": "Peter Surda",
+    "author_date": "2018-02-13T15:39:35+00:00",
+    "author_timezone": -3600,
+    "committer": "Peter Surda",
+    "committer_date": "2018-02-13T15:39:35+00:00",
+    "committer_timezone": -3600,
+    "dmm_unit_complexity": 1,
+    "dmm_unit_interfacing": 1,
+    "dmm_unit_size": 0,
+    "hash": "3a8016d31f517775d226aa8b902480f4a3a148a9",
+    "merge": false,
+    "msg": "Fix message encoding bug\n\n- prevent loading invalid message types",
+    "num_lines_added": 4,
+    "num_lines_deleted": 3,
+    "parents": "['96ea36cfd245f7dc10209b01278b5fa2970f360c']",
+    "repo_url": "https://github.com/Bitmessage/PyBitmessage"
+  },
+  "commit_hash": "3a8016d31f517775d226aa8b902480f4a3a148a9",
+  "diff_parsed": "{'added': [(15, '        m = import_module(\"messagetypes.\" + data[\"\"])'), (16, '        classBase = getattr(m, data[\"\"].title())'), (17, '    except (NameError, ImportError):'), (18, '        logger.error(\"Don\\'t know how to handle message type: \\\\\"%s\\\\\"\", data[\"\"], exc_info=True)')], 'deleted': [(15, '        classBase = eval(data[\"\"] + \".\" + data[\"\"].title())'), (16, '    except NameError:'), (17, '        logger.error(\"Don\\'t know how to handle message type: \\\\\"%s\\\\\"\", data[\"\"])')]}",
+  "file_change_metrics": {
+    "complexity": 5,
+    "nloc": 42,
+    "num_lines_added": 4,
+    "num_lines_deleted": 3,
+    "token_count": 245
+  },
+  "fix_associations": [
+    {
+      "cve_id": "CVE-2018-1000070",
+      "extraction_status": "COMPLETED",
+      "hash": "3a8016d31f517775d226aa8b902480f4a3a148a9",
+      "rel_type": "NVD_DIRECT_COMMIT",
+      "repo_url": "https://github.com/Bitmessage/PyBitmessage",
+      "score": 1337
+    }
+  ],
+  "method_change_count": 2,
+  "paths": {
+    "filename": "__init__.py",
+    "new_path": "src/messagetypes/__init__.py",
+    "old_path": "src/messagetypes/__init__.py"
+  },
+  "programming_language_label": "Python",
+  "repo_url": "https://github.com/Bitmessage/PyBitmessage",
+  "repository": {
+    "commits_count": 4142,
+    "date_created": "2012-11-12T03:36:43",
+    "date_last_push": "2026-05-29T16:17:56",
+    "description": "Reference client for Bitmessage: a P2P encrypted decentralised communication protocol:",
+    "forks_count": 572,
+    "homepage": "https://bitmessage.org/wiki/Main_Page",
+    "owner": "Bitmessage",
+    "repo_language": "Python",
+    "repo_name": "Bitmessage/PyBitmessage",
+    "repo_url": "https://github.com/Bitmessage/PyBitmessage",
+    "stars_count": 2880
+  },
+  "sample_id": "PY-MF4-fa1906e0d69eb0e39d01",
+  "source_dataset": "MoreFixes v4",
+  "source_file_change_id": "138387685528033",
+  "static_analysis": {
+    "after": {
+      "call_name_candidates": [
+        "classBase",
+        "debug",
+        "decode",
+        "dirname",
+        "error",
+        "getattr",
+        "import_module",
+        "listdir",
+        "lower",
+        "splitext",
+        "title",
+        "type"
+      ],
+      "classes": [
+        {
+          "line": 8,
+          "name": "MsgBase"
+        }
+      ],
+      "functions": [
+        {
+          "async": false,
+          "line": 13,
+          "name": "constructObject"
+        },
+        {
+          "async": false,
+          "line": 9,
+          "name": "encode"
+        }
+      ],
+      "imports": [
+        "debug",
+        "importlib",
+        "messagetypes.message",
+        "messagetypes.vote",
+        "os",
+        "paths",
+        "string"
+      ],
+      "parse_status": "ok"
+    },
+    "before": {
+      "call_name_candidates": [
+        "classBase",
+        "debug",
+        "decode",
+        "dirname",
+        "error",
+        "eval",
+        "import_module",
+        "listdir",
+        "lower",
+        "splitext",
+        "title",
+        "type"
+      ],
+      "classes": [
+        {
+          "line": 8,
+          "name": "MsgBase"
+        }
+      ],
+      "functions": [
+        {
+          "async": false,
+          "line": 13,
+          "name": "constructObject"
+        },
+        {
+          "async": false,
+          "line": 9,
+          "name": "encode"
+        }
+      ],
+      "imports": [
+        "debug",
+        "importlib",
+        "messagetypes.message",
+        "messagetypes.vote",
+        "os",
+        "paths",
+        "string"
+      ],
+      "parse_status": "ok"
+    }
+  },
+  "validation": {
+    "file_level_cwe_ground_truth": "not_established",
+    "security_status": "unknown",
+    "status": "unvalidated",
+    "vulnerability_status": "unknown"
+  },
+  "versions": {
+    "code_after": {
+      "present": true,
+      "sha256": "a285a26f63ed310a69f45804a5f8be9051d67495c22c3abbbef6cebed37b61b7",
+      "utf8_bytes": 1351
+    },
+    "code_before": {
+      "present": true,
+      "sha256": "087e6690727084ce61d9ca0f0ea7e5cab3b384ff66ecb26173909a3f0e346d5a",
+      "utf8_bytes": 1278
+    },
+    "diff": {
+      "present": true,
+      "sha256": "f9474c47b2e9e08ac447714792a9cd1593438965d9f8123a040806824b6e89ce",
+      "utf8_bytes": 550
+    }
+  }
+}

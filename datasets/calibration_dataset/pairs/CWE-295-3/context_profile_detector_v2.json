@@ -1,0 +1,153 @@
+{
+  "schema_version": "detector-context-v2",
+  "application_context": {
+    "components": [
+      "The platform includes a Tenant API and portal through which tenant users and tenant administrators submit resource requests.",
+      "The platform includes a resource orchestration service that provisions and inventories tenant cloud resources.",
+      "The platform includes an authentication service and authorization layer that enforce platform roles and tenant boundaries.",
+      "The platform includes an operations automation subsystem and scheduler that run scheduled platform probes.",
+      "The supplied file connectivity_probe.py is a standalone connectivity-probe script that imports requests and calls requests.get with a fixed URL; it is deployed unchanged within the operations automation subsystem.",
+      "The external HTTPS availability reference at the fixed URL https://semmle.com is an external component targeted by the probe.",
+      "The platform includes an egress gateway that enforces outbound destination policy for probe containers."
+    ],
+    "purpose": [
+      "The platform's stipulated purpose is to provide tenant-scoped cloud resource management, inventory, and operational monitoring for multiple tenants.",
+      "A dedicated operations probe is used to verify reachability of an approved external availability reference; the supplied file implements this probe by issuing an HTTP GET to the fixed URL https://semmle.com."
+    ],
+    "roles": [
+      "Tenant users access only their own tenant resources and cannot view or manage other tenants' resources.",
+      "Tenant administrators manage resources and users within their assigned tenant only.",
+      "Cloud operators perform approved operational tasks across the platform, including probe job management, under separate authorization from tenant roles.",
+      "Platform administrators manage global infrastructure, platform configuration, and operational policy.",
+      "The operations scheduler runs under a dedicated service identity (svc-connectivity-probe) rather than a human tenant account."
+    ],
+    "workflows": [
+      "Tenant resource provisioning workflow: a tenant user or tenant administrator submits a resource request, and the orchestration service provisions the resource within that tenant.",
+      "Scheduled connectivity probe execution workflow: the operations scheduler launches the supplied probe script as a one-shot process on a fixed schedule.",
+      "Probe result logging and operator review workflow: exit status and process logs are recorded in the operations monitoring system for operator review.",
+      "Administrative authorization workflow: cloud operators and platform administrators are authenticated and authorized before changing probe schedules or runtime settings."
+    ]
+  },
+  "sample_context": {
+    "functions": [
+      "The supplied file connectivity_probe.py contains no function definitions; it is a top-level script whose statements execute directly when the script is run."
+    ],
+    "inputs": [
+      "The only input-like value in the script is the literal string 'https://semmle.com' passed as the first positional argument to requests.get; no runtime input, command-line arguments, or environment variables are read."
+    ],
+    "intended_behavior": [
+      "The script is intended to issue an HTTP GET request to the fixed URL https://semmle.com to verify external connectivity, as stated by the source comment and the requests.get call.",
+      "The requests.get call passes the keyword argument verify=False, disabling TLS certificate verification for the outbound HTTPS request."
+    ],
+    "outputs": [
+      "The return value of requests.get is not assigned, stored, or inspected in the supplied source; the script produces no captured output within the file."
+    ]
+  },
+  "dependency_context": {
+    "dependencies": [
+      "The probe depends on the requests package (version not stated in the source), the platform-managed Python 3 runtime, and the external HTTPS endpoint at https://semmle.com."
+    ],
+    "imports": [
+      "The source file imports the third-party Python package requests; this is the only import statement in the supplied file."
+    ],
+    "verified_relationships": [
+      "The only statically verified dependency relationship in the supplied file is the import of the requests package; no platform-internal module import is present."
+    ]
+  },
+  "input_trust_context": {
+    "entry_points": [
+      "The entry point is scheduler-initiated execution of the top-level script as a one-shot Python process; the script begins executing at the top-level import and proceeds to the requests.get call."
+    ],
+    "input_constraints": [
+      "The script accepts no command-line arguments and contains no input validation logic; the only value passed to requests.get is the hardcoded URL literal."
+    ],
+    "input_controllability": [
+      "Only platform operations controls the probe schedule and fixed target URL; no runtime input is accepted from any caller, tenant, or user."
+    ],
+    "input_origins": [
+      "The probe has no tenant-controlled or user-controlled input; the only request target is the literal URL 'https://semmle.com' embedded in the source code."
+    ],
+    "trust_boundaries": [
+      "The trust boundary lies between the platform-controlled operations network and the external HTTPS endpoint at https://semmle.com; the external response is outside platform control."
+    ]
+  },
+  "resource_context": {
+    "privileges": [
+      "The probe service account svc-connectivity-probe has outbound network egress permission and no read or write access to tenant data, VM metadata, cloud credentials, or network configuration stores."
+    ],
+    "protected_assets": [
+      "Tenant data stored in platform-managed data stores is a protected asset; the probe service account has no access to these stores.",
+      "Virtual-machine metadata used by the resource orchestration service is a protected asset.",
+      "Cloud credentials used by the platform to manage infrastructure resources are a protected asset; the probe service account has no access to credential stores.",
+      "Network configuration that defines platform connectivity and egress policy is a protected asset.",
+      "Probe schedule and target configuration managed by platform operations is a protected asset; tenant users and tenant administrators cannot edit it."
+    ],
+    "sensitive_data": [
+      "Tenant data, VM metadata, and cloud credentials remain in platform stores outside the probe container and are not mounted into the probe process.",
+      "Probe logs record exit status and process output; tenant data and credentials are not included in probe logs."
+    ]
+  },
+  "security_controls": {
+    "authentication_controls": [
+      "The platform authentication service authenticates cloud operators and platform administrators before they can manage probe jobs; the supplied script itself contains no authentication code."
+    ],
+    "authorization_controls": [
+      "The operations scheduler checks operator role before launching or editing the probe; tenant users and tenant administrators cannot modify probe configuration or schedule."
+    ],
+    "control_coverage": [
+      "The platform egress gateway enforces destination allowlisting for the probe container, and the probe service account (svc-connectivity-probe) is low-privilege with egress-only network permission; both controls are outside the supplied script."
+    ],
+    "sanitization_controls": [
+      "No sanitization is performed in the supplied script; the script processes no external input and uses only a fixed URL literal as the argument to requests.get."
+    ],
+    "validation_controls": [
+      "Platform policy requires outbound probe destinations to be pre-approved by platform operations; the supplied script contains no target validation logic of its own."
+    ]
+  },
+  "security_operations": {
+    "data_flows": [
+      "The data flow is from the fixed URL literal 'https://semmle.com' in the probe script, through the requests.get call, to the external endpoint; no tenant data or platform credentials are included in the request."
+    ],
+    "execution_conditions": [
+      "The probe executes as a scheduler-launched one-shot container in the operations subnet, running under the svc-connectivity-probe service account on a Linux-based container image."
+    ],
+    "operation_targets": [
+      "The operation target is the fixed literal URL https://semmle.com, which is hardcoded in the source at line 4 as the first positional argument to requests.get."
+    ],
+    "sensitive_operations": [
+      "The probe performs an outbound HTTPS request from the operations network to the external endpoint https://semmle.com using requests.get with verify=False."
+    ]
+  },
+  "deployment_context": {
+    "configuration": [
+      "The probe schedule and fixed target URL are managed by platform operations; tenant users and tenant administrators cannot edit the schedule, target, or runtime settings."
+    ],
+    "execution_identity": [
+      "The probe process runs under the dedicated low-privilege service account named svc-connectivity-probe."
+    ],
+    "network_exposure": [
+      "The probe exposes no inbound service; outbound HTTPS access is mediated by the platform egress gateway, which enforces a destination allowlist permitting only the approved endpoint."
+    ],
+    "runtime": [
+      "The probe uses a platform-managed Python 3 environment with the requests package installed from the platform dependency repository, running on a Linux-based container image."
+    ]
+  },
+  "cross_file_context": {
+    "call_relationships": [
+      "The source calls requests.get at line 4 with the literal URL 'https://semmle.com' and verify=False; this is the only call relationship visible in the supplied file.",
+      "The operations scheduler-to-probe-script invocation is a synthetic scenario contract stipulating that the scheduler launches the script as a one-shot process; this relationship is not verified as an original repository call edge."
+    ],
+    "cross_file_data_flows": [
+      "No cross-file data flow into or out of the supplied script is established; the scheduler provides execution control only, and the script sends only the fixed URL literal to requests.get."
+    ],
+    "shared_resources": [
+      "The external endpoint at https://semmle.com is a shared resource accessed by scheduled probe executions."
+    ],
+    "static_import_relationships": [
+      "The source statically imports the requests package; no other static imports are present in the supplied file."
+    ],
+    "unverified_relationships": [
+      "The operations scheduler to probe script relationship is a synthetic scenario stipulation and is not verified as an original repository relationship."
+    ]
+  }
+}

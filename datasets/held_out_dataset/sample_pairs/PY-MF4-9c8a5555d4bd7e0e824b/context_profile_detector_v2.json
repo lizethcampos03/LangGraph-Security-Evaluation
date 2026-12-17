@@ -1,0 +1,79 @@
+{
+  "schema_version": "detector-context-v2",
+  "application_context": {
+    "purpose": [
+      "HTTP request body receiving in Waitress"
+    ],
+    "workflows": [],
+    "components": [],
+    "roles": []
+  },
+  "sample_context": {
+    "functions": [
+      "ChunkedReceiver.received",
+      "FixedStreamReceiver.received"
+    ],
+    "inputs": [
+      "Network body bytes and chunk framing"
+    ],
+    "outputs": [
+      "Buffered body, consumed byte count and error state"
+    ],
+    "intended_behavior": [
+      "Interpret request boundaries consistently with upstream HTTP infrastructure."
+    ]
+  },
+  "dependency_context": {
+    "imports": [],
+    "dependencies": [
+      "HTTP chunk framing uses CRLF; upstream connection reuse and error handling are external."
+    ],
+    "verified_relationships": []
+  },
+  "input_trust_context": {
+    "input_origins": [],
+    "input_controllability": [],
+    "trust_boundaries": [
+      "Client through proxy to backend HTTP parser"
+    ],
+    "entry_points": [],
+    "input_constraints": []
+  },
+  "resource_context": {
+    "protected_assets": [],
+    "sensitive_data": [],
+    "privileges": []
+  },
+  "security_controls": {
+    "authentication_controls": [],
+    "authorization_controls": [],
+    "validation_controls": [],
+    "sanitization_controls": [],
+    "control_coverage": []
+  },
+  "security_operations": {
+    "sensitive_operations": [],
+    "data_flows": [
+      "Chunk size, body remainder and trailer state determine bytes consumed and subsequent request boundaries."
+    ],
+    "operation_targets": [],
+    "execution_conditions": []
+  },
+  "deployment_context": {
+    "runtime": [],
+    "configuration": [
+      "Constructed evaluation assumption: A reverse proxy forwards HTTP/1.1 requests to a persistent backend connection. The proxy and backend independently interpret chunk boundaries; the proxy uses strict framing rules. Untrusted clients influence body bytes and the integration closes or rejects requests on receiver errors."
+    ],
+    "execution_identity": [],
+    "network_exposure": []
+  },
+  "cross_file_context": {
+    "static_import_relationships": [],
+    "call_relationships": [],
+    "shared_resources": [],
+    "cross_file_data_flows": [],
+    "unverified_relationships": [
+      "Actual proxy differential and error handling require verification; the patched trailer helper and fragmented terminator handling are not independently tested."
+    ]
+  }
+}

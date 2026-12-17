@@ -1,0 +1,107 @@
+{
+  "associated_cve_ids": [
+    "CVE-2026-25996"
+  ],
+  "associated_cwe_ids": [
+    "CWE-150"
+  ],
+  "association_warning": "",
+  "change_type": "ModificationType.MODIFY",
+  "collection_schema_version": "1.0",
+  "commit": {
+    "author": "Francis Laniel",
+    "author_date": "2026-02-09T17:08:12+00:00",
+    "author_timezone": -7200,
+    "committer": "Francis Laniel",
+    "committer_date": "2026-02-12T09:06:12+00:00",
+    "committer_timezone": -7200,
+    "dmm_unit_complexity": "NaN",
+    "dmm_unit_interfacing": "NaN",
+    "dmm_unit_size": "NaN",
+    "hash": "d59cf72971f9b7110d9c179dc8ae8b7a11dbd6d2",
+    "merge": false,
+    "msg": "pkg: columns: Escape strings before printing them.\n\nThe columns output did not run any sanitization of the output before printing it\nwhich could lead to terminal interpreting escape sequence.\nConsider the following C code:\nopen(\"/etc/shadow\", O_RDONLY);\n// ...\nopen(\"/etc\\x1b[1A/bashrc\\x1b[1B\\x1b[13C\", O_CREAT | O_WRONLY | O_TRUNC, 0644);\nThe first open() opens /etc/shadow, while the second open() creates a file which\nnames contains shell escape sequence.\nWith the current behavior, the trace_open gadget output is modified by the shell\nescape sequence to hide the malicious read to /etc/shadow:\nRUNTIME.CONTAINERN… COMM               PID        TID TID         FD FNAME                    FPATH                    ERROR   MODE\n...\npoc-escape-inject   escape_inj…      25641      25641 25591        3 /etc/bashrc                                               ----------\npoc-escape-inject   escape_inj…      25641      25641 25591        0 /etc                                              ENOENT  -rw-r--r--\n\nBy using strconv.Quote() on the strings which are about to be outputted, we\nprevent the escape sequence to be interpreted and the output is now correct:\nRUNTIME.CONTAINERN… COMM               PID        TID TID         FD FNAME                    FPATH                    ERROR   MODE\n...\npoc-escape-inject   escape_inj…     116656     116656 116605       3 /etc/shadow                                               ----------\npoc-escape-inject   escape_inj…     116656     116656 116605       0 /etc\\x1b[1A/bashrc\\x1b[…                          ENOENT  -rw-r--r--\n\nFixes: GHSA-34r5-6j7w-235f (\"Unsanitized ANSI Escape Sequences In `columns` Output Mode\")\nReported-by: Nicolò Daprelà <nicolo.daprela@shielder.it>\nReported-by: Pietro Tirenna <pietro.tirenna@shielder.it>\nSigned-off-by: Francis Laniel <flaniel@linux.microsoft.com>",
+    "num_lines_added": 6,
+    "num_lines_deleted": 0,
+    "parents": "{e2367c741097b3e967e1abc5046296291d2caa98}",
+    "repo_url": "https://github.com/inspektor-gadget/inspektor-gadget"
+  },
+  "commit_hash": "d59cf72971f9b7110d9c179dc8ae8b7a11dbd6d2",
+  "diff_parsed": "{'added': [(20, '\\t\"strconv\"'), (40, '\\t// Escape the string to avoid the terminal to interpret escape sequence when'), (41, '\\t// printing and remove first and last character as they are quotes added by'), (42, '\\t// strconv.Quote().'), (43, '\\ts = strconv.Quote(s)'), (44, '\\ts = s[1 : len(s)-1]')], 'deleted': []}",
+  "file_change_metrics": {
+    "complexity": 2,
+    "nloc": null,
+    "num_lines_added": 6,
+    "num_lines_deleted": 0,
+    "token_count": null
+  },
+  "fix_associations": [
+    {
+      "cwe_classifications": [
+        {
+          "cve_id": "CVE-2026-25996",
+          "cwe_id": "CWE-150"
+        }
+      ],
+      "fix": {
+        "cve_id": "CVE-2026-25996",
+        "extraction_status": "COMPLETED",
+        "hash": "d59cf72971f9b7110d9c179dc8ae8b7a11dbd6d2",
+        "rel_type": "NVD_DIRECT_COMMIT",
+        "repo_url": "https://github.com/inspektor-gadget/inspektor-gadget",
+        "score": 1337
+      }
+    }
+  ],
+  "method_change_count": null,
+  "paths": {
+    "filename": "output.go",
+    "new_path": "pkg/columns/formatter/textcolumns/output.go",
+    "old_path": "pkg/columns/formatter/textcolumns/output.go"
+  },
+  "programming_language_label": "Go",
+  "repo_url": "https://github.com/inspektor-gadget/inspektor-gadget",
+  "repository": {
+    "commits_count": 9440,
+    "date_created": "2019-04-16T16:11:48",
+    "date_last_push": "2026-06-12T06:55:57",
+    "description": "Inspektor Gadget is a set of tools and framework for data collection and system inspection on Kubernetes clusters and Linux hosts using eBPF",
+    "forks_count": 349,
+    "homepage": "https://www.inspektor-gadget.io",
+    "owner": "inspektor-gadget",
+    "repo_language": "C",
+    "repo_name": "inspektor-gadget/inspektor-gadget",
+    "repo_url": "https://github.com/inspektor-gadget/inspektor-gadget",
+    "stars_count": 2843
+  },
+  "sample_id": "GO-MF4-d20e01886ecf6a0e9c0c",
+  "source_dataset": "MoreFixes v4",
+  "source_file_change_id": "220729648737727",
+  "static_analysis": {
+    "after": null,
+    "before": null
+  },
+  "validation": {
+    "file_level_cwe_ground_truth": "not_established",
+    "security_status": "unknown",
+    "status": "unvalidated",
+    "vulnerability_status": "unknown"
+  },
+  "versions": {
+    "code_after": {
+      "present": true,
+      "sha256": "64cf7d6de2876dd4848e45df4cf1204073e4303e1242514eb4edf3ad8ab40095",
+      "utf8_bytes": 4655
+    },
+    "code_before": {
+      "present": true,
+      "sha256": "82dbdbba58294f777bc9a1d595ee5e82040846bbb581dfa292b626cda712fec1",
+      "utf8_bytes": 4425
+    },
+    "diff": {
+      "present": true,
+      "sha256": "ad9ab9b6e931166c1d0a54128f4c14607fb8dece5e98390f4156645d08abe409",
+      "utf8_bytes": 545
+    }
+  }
+}

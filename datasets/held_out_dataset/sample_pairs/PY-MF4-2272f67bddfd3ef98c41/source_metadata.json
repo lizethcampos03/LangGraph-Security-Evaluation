@@ -1,0 +1,218 @@
+{
+  "associated_cve_ids": [
+    "CVE-2025-13709",
+    "CVE-2025-13711"
+  ],
+  "associated_cwe_ids": [
+    "CWE-502"
+  ],
+  "association_warning": "CVE/CWE associations apply to fixing commits, not necessarily this file; code_after is not verified safe.",
+  "change_type": "ModificationType.MODIFY",
+  "collection_schema_version": "1.0",
+  "commit": {
+    "author": "joejqxu",
+    "author_date": "2025-09-29T12:08:12+00:00",
+    "author_timezone": -28800,
+    "committer": "joejqxu",
+    "committer_date": "2025-09-29T12:08:12+00:00",
+    "committer_timezone": -28800,
+    "dmm_unit_complexity": null,
+    "dmm_unit_interfacing": null,
+    "dmm_unit_size": null,
+    "hash": "7b2eed297d43dcdd1e3d45bfdfc950478e3af5d9",
+    "merge": false,
+    "msg": "Update model loading parameters",
+    "num_lines_added": 41,
+    "num_lines_deleted": 41,
+    "parents": "{8712c2e0b7c0583c06f7c0bd211efd872b8d8133}",
+    "repo_url": "https://github.com/Tencent/TFace"
+  },
+  "commit_hash": "7b2eed297d43dcdd1e3d45bfdfc950478e3af5d9",
+  "diff_parsed": "{'added': [(31, \"        key.replace('module.', ''): value for key, value in torch.load(eval_model, map_location=device, weights_only=True).items()}\")], 'deleted': [(31, \"        key.replace('module.', ''): value for key, value in torch.load(eval_model, map_location=device).items()}\")]}",
+  "file_change_metrics": {
+    "complexity": 3,
+    "nloc": 39,
+    "num_lines_added": 1,
+    "num_lines_deleted": 1,
+    "token_count": 312
+  },
+  "fix_associations": [
+    {
+      "cve_id": "CVE-2025-13709",
+      "extraction_status": "COMPLETED",
+      "hash": "7b2eed297d43dcdd1e3d45bfdfc950478e3af5d9",
+      "rel_type": "NVD_DIRECT_COMMIT",
+      "repo_url": "https://github.com/Tencent/TFace",
+      "score": 1337
+    },
+    {
+      "cve_id": "CVE-2025-13711",
+      "extraction_status": "COMPLETED",
+      "hash": "7b2eed297d43dcdd1e3d45bfdfc950478e3af5d9",
+      "rel_type": "NVD_DIRECT_COMMIT",
+      "repo_url": "https://github.com/Tencent/TFace",
+      "score": 1337
+    }
+  ],
+  "method_change_count": 1,
+  "paths": {
+    "filename": "eval.py",
+    "new_path": "quality/eval.py",
+    "old_path": "quality/eval.py"
+  },
+  "programming_language_label": "Python",
+  "repo_url": "https://github.com/Tencent/TFace",
+  "repository": {
+    "commits_count": 65,
+    "date_created": "2021-05-20T08:16:53",
+    "date_last_push": "2025-12-11T08:31:00",
+    "description": "A trusty face analysis research platform developed by Tencent Youtu Lab",
+    "forks_count": 247,
+    "homepage": "",
+    "owner": "Tencent",
+    "repo_language": "Python",
+    "repo_name": "Tencent/TFace",
+    "repo_url": "https://github.com/Tencent/TFace",
+    "stars_count": 1516
+  },
+  "sample_id": "PY-MF4-2272f67bddfd3ef98c41",
+  "source_dataset": "MoreFixes v4",
+  "source_file_change_id": "69146042998953",
+  "static_analysis": {
+    "after": {
+      "call_name_candidates": [
+        "Compose",
+        "Normalize",
+        "R50",
+        "Resize",
+        "ToTensor",
+        "convert",
+        "cpu",
+        "eval",
+        "items",
+        "load",
+        "load_state_dict",
+        "net",
+        "network",
+        "numpy",
+        "open",
+        "print",
+        "randn",
+        "read_img",
+        "replace",
+        "squeeze",
+        "state_dict",
+        "to",
+        "transform",
+        "update"
+      ],
+      "classes": [],
+      "functions": [
+        {
+          "async": false,
+          "line": 15,
+          "name": "read_img"
+        },
+        {
+          "async": false,
+          "line": 27,
+          "name": "network"
+        }
+      ],
+      "imports": [
+        "PIL",
+        "generate_pseudo_labels.extract_embedding.model",
+        "numpy",
+        "os",
+        "os.path",
+        "pdb",
+        "scipy",
+        "torch",
+        "torch.nn",
+        "torch.optim",
+        "torchvision.transforms",
+        "tqdm"
+      ],
+      "parse_status": "ok"
+    },
+    "before": {
+      "call_name_candidates": [
+        "Compose",
+        "Normalize",
+        "R50",
+        "Resize",
+        "ToTensor",
+        "convert",
+        "cpu",
+        "eval",
+        "items",
+        "load",
+        "load_state_dict",
+        "net",
+        "network",
+        "numpy",
+        "open",
+        "print",
+        "randn",
+        "read_img",
+        "replace",
+        "squeeze",
+        "state_dict",
+        "to",
+        "transform",
+        "update"
+      ],
+      "classes": [],
+      "functions": [
+        {
+          "async": false,
+          "line": 15,
+          "name": "read_img"
+        },
+        {
+          "async": false,
+          "line": 27,
+          "name": "network"
+        }
+      ],
+      "imports": [
+        "PIL",
+        "generate_pseudo_labels.extract_embedding.model",
+        "numpy",
+        "os",
+        "os.path",
+        "pdb",
+        "scipy",
+        "torch",
+        "torch.nn",
+        "torch.optim",
+        "torchvision.transforms",
+        "tqdm"
+      ],
+      "parse_status": "ok"
+    }
+  },
+  "validation": {
+    "file_level_cwe_ground_truth": "not_established",
+    "security_status": "unknown",
+    "status": "unvalidated",
+    "vulnerability_status": "unknown"
+  },
+  "versions": {
+    "code_after": {
+      "present": true,
+      "sha256": "51625069372e19b40d3227e1028f6f3c7be88f27a78e67534375511c506af7dd",
+      "utf8_bytes": 1445
+    },
+    "code_before": {
+      "present": true,
+      "sha256": "7cf8310c3b24717276b099a3177e113359a8190dd07fd05a76a63450c61a4247",
+      "utf8_bytes": 1426
+    },
+    "diff": {
+      "present": true,
+      "sha256": "a272b2bbf3d86cd1b1e84b37291307b2bf21094fe3ebd5ede1e3797983b43884",
+      "utf8_bytes": 498
+    }
+  }
+}

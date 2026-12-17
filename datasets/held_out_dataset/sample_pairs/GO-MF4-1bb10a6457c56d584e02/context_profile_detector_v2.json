@@ -1,0 +1,86 @@
+{
+  "schema_version": "detector-context-v2",
+  "application_context": {
+    "purpose": [
+      "Register HTTP routes for a reverse-proxy dashboard."
+    ],
+    "workflows": [],
+    "components": [],
+    "roles": []
+  },
+  "sample_context": {
+    "functions": [
+      "DashboardHandler.AddRoutes"
+    ],
+    "inputs": [
+      "HTTP GET request, X-Forwarded-Prefix header, dashboard assets and router."
+    ],
+    "outputs": [
+      "HTTP redirects and static dashboard responses."
+    ],
+    "intended_behavior": []
+  },
+  "dependency_context": {
+    "imports": [],
+    "dependencies": [
+      "net/http; containous/mux; assetfs"
+    ],
+    "verified_relationships": [
+      "Root route redirects to dashboard; status route redirects to /dashboard/; assets served under /dashboard/."
+    ]
+  },
+  "input_trust_context": {
+    "entry_points": [],
+    "input_origins": [
+      "Forwarded prefix may be set by a proxy or supplied by a client depending on upstream header policy."
+    ],
+    "input_controllability": [],
+    "input_constraints": [
+      "Expected forwarded prefix is a local URL path, not an external destination."
+    ],
+    "trust_boundaries": [
+      "HTTP request headers cross into redirect destination construction; browser interprets Location."
+    ]
+  },
+  "resource_context": {
+    "protected_assets": [
+      "Dashboard origin and navigation integrity."
+    ],
+    "sensitive_data": [],
+    "privileges": []
+  },
+  "security_controls": {
+    "validation_controls": [],
+    "sanitization_controls": [],
+    "authentication_controls": [],
+    "authorization_controls": [],
+    "control_coverage": [
+      "Assets must be non-nil to register routes. URL parsing, host checks and path extraction, where present, must be evaluated against actual resulting Location; parsing alone does not guarantee same-origin navigation."
+    ]
+  },
+  "security_operations": {
+    "sensitive_operations": [],
+    "data_flows": [
+      "Forwarded prefix contributes to the root redirect; status redirect is independent of that header."
+    ],
+    "operation_targets": [],
+    "execution_conditions": []
+  },
+  "deployment_context": {
+    "runtime": [],
+    "configuration": [
+      "Constructed evaluation assumption: the root route is reachable and an upstream configuration permits client influence over the forwarded prefix."
+    ],
+    "execution_identity": [],
+    "network_exposure": []
+  },
+  "cross_file_context": {
+    "static_import_relationships": [],
+    "call_relationships": [],
+    "shared_resources": [],
+    "cross_file_data_flows": [],
+    "unverified_relationships": [
+      "Actual proxy sanitization and browser reachability are unknown. Residual path forms that could become authority-relative after parsing require separate evaluation; do not assume the patched counterpart is universally safe."
+    ]
+  }
+}

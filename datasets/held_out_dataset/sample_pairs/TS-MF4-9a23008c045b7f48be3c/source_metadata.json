@@ -1,0 +1,107 @@
+{
+  "associated_cve_ids": [
+    "CVE-2022-35917"
+  ],
+  "associated_cwe_ids": [
+    "CWE-670"
+  ],
+  "association_warning": "",
+  "change_type": "ModificationType.MODIFY",
+  "collection_schema_version": "1.0",
+  "commit": {
+    "author": "Jordan Sexton",
+    "author_date": "2022-07-28T17:15:33+00:00",
+    "author_timezone": 18000,
+    "committer": "Jordan Sexton",
+    "committer_date": "2022-07-28T17:15:33+00:00",
+    "committer_timezone": 18000,
+    "dmm_unit_complexity": 0,
+    "dmm_unit_interfacing": 0,
+    "dmm_unit_size": 0,
+    "hash": "ac6ce0d0a81137700874a8bf5a7caac3be999fad",
+    "merge": false,
+    "msg": "finish transfer validation implementation",
+    "num_lines_added": 60,
+    "num_lines_deleted": 18,
+    "parents": "['f41701dc7931f7882c6eb0582c9ddd796eb9d3aa']",
+    "repo_url": "https://github.com/solana-labs/solana-pay"
+  },
+  "commit_hash": "ac6ce0d0a81137700874a8bf5a7caac3be999fad",
+  "diff_parsed": "{'added': [(1, 'import {'), (2, '    decodeInstruction,'), (3, '    getAssociatedTokenAddress,'), (4, '    isTransferCheckedInstruction,'), (5, '    isTransferInstruction,'), (6, \"} from '@solana/spl-token';\"), (13, '    SystemInstruction,'), (14, '    Transaction,'), (19, \"import { MEMO_PROGRAM_ID } from './constants';\"), (20, \"import { Amount, Memo, Recipient, Reference, References, SPLToken } from './types';\"), (69, '    if (reference && !Array.isArray(reference)) {'), (70, '        reference = [reference];'), (71, '    }'), (73, '    const [preAmount, postAmount] = splToken'), (74, '        ? await validateSPLTokenTransfer(message, meta, recipient, splToken, reference)'), (75, '        : await validateSystemTransfer(message, meta, recipient, reference);'), (78, '    if (memo) {'), (79, '        // Check that the second instruction is a memo instruction with the expected memo.'), (80, '        const transaction = Transaction.populate(message);'), (81, '        const instruction = transaction.instructions[1];'), (82, \"        if (!instruction) throw new ValidateTransferError('missing memo instruction');\"), (83, \"        if (!instruction.programId.equals(MEMO_PROGRAM_ID)) throw new ValidateTransferError('invalid memo program');\"), (84, \"        if (!instruction.data.equals(Buffer.from(memo, 'utf8'))) throw new ValidateTransferError('invalid memo');\"), (93, '    recipient: Recipient,'), (94, '    references?: Reference[]'), (96, '    if (references) {'), (97, '        // Check that the first instruction is a system transfer instruction.'), (98, '        const transaction = Transaction.populate(message);'), (99, '        const instruction = transaction.instructions[0];'), (100, '        SystemInstruction.decodeTransfer(instruction);'), (101, ''), (102, '        // Check that the expected reference keys exactly match the extra keys provided to the instruction.'), (103, '        const [_from, _to, ...extraKeys] = instruction.keys;'), (104, '        const length = extraKeys.length;'), (105, \"        if (length !== references.length) throw new ValidateTransferError('invalid references');\"), (106, ''), (107, '        for (let i = 0; i < length; i++) {'), (108, '            if (!extraKeys[i].pubkey.equals(references[i])) throw new ValidateTransferError(`invalid reference ${i}`);'), (109, '        }'), (110, '    }'), (111, ''), (125, '    splToken: SPLToken,'), (126, '    references?: Reference[]'), (128, '    if (references) {'), (129, '        // Check that the first instruction is an SPL token transfer instruction.'), (130, '        const transaction = Transaction.populate(message);'), (131, '        const instruction = decodeInstruction(transaction.instructions[0]);'), (132, '        if (!isTransferCheckedInstruction(instruction) && !isTransferInstruction(instruction))'), (133, \"            throw new ValidateTransferError('invalid transfer');\"), (134, ''), (135, '        // Check that the expected reference keys exactly match the extra keys provided to the instruction.'), (136, '        const extraKeys = instruction.keys.multiSigners;'), (137, '        const length = extraKeys.length;'), (138, \"        if (length !== references.length) throw new ValidateTransferError('invalid references');\"), (139, ''), (140, '        for (let i = 0; i < length; i++) {'), (141, '            if (!extraKeys[i].pubkey.equals(references[i])) throw new ValidateTransferError(`invalid reference ${i}`);'), (142, '        }'), (143, '    }'), (144, '')], 'deleted': [(1, \"import { getAssociatedTokenAddress } from '@solana/spl-token';\"), (12, \"import { Amount, Memo, Recipient, References, SPLToken } from './types';\"), (61, '    const [preAmount, postAmount] = splToken'), (62, '        ? await validateSPLTokenTransfer(message, meta, recipient, splToken)'), (63, '        : await validateSystemTransfer(message, meta, recipient);'), (67, '    if (reference) {'), (68, '        if (!Array.isArray(reference)) {'), (69, '            reference = [reference];'), (70, '        }'), (71, ''), (72, '        for (const pubkey of reference) {'), (73, '            if (!message.accountKeys.some((accountKey) => accountKey.equals(pubkey)))'), (74, \"                throw new ValidateTransferError('reference not found');\"), (75, '        }'), (78, '    // FIXME: add memo check'), (79, ''), (86, '    recipient: Recipient'), (101, '    splToken: SPLToken')]}",
+  "file_change_metrics": {
+    "complexity": 34,
+    "nloc": 111,
+    "num_lines_added": 60,
+    "num_lines_deleted": 18,
+    "token_count": 876
+  },
+  "fix_associations": [
+    {
+      "cwe_classifications": [
+        {
+          "cve_id": "CVE-2022-35917",
+          "cwe_id": "CWE-670"
+        }
+      ],
+      "fix": {
+        "cve_id": "CVE-2022-35917",
+        "extraction_status": "COMPLETED",
+        "hash": "ac6ce0d0a81137700874a8bf5a7caac3be999fad",
+        "rel_type": "NVD_DIRECT_COMMIT",
+        "repo_url": "https://github.com/solana-labs/solana-pay",
+        "score": 1337
+      }
+    }
+  ],
+  "method_change_count": null,
+  "paths": {
+    "filename": "validateTransfer.ts",
+    "new_path": "core/src/validateTransfer.ts",
+    "old_path": "core/src/validateTransfer.ts"
+  },
+  "programming_language_label": "TypeScript",
+  "repo_url": "https://github.com/solana-labs/solana-pay",
+  "repository": {
+    "commits_count": null,
+    "date_created": "2021-10-19T04:36:49",
+    "date_last_push": "2023-08-25T16:48:38",
+    "description": "A new standard for decentralized payments.",
+    "forks_count": 398,
+    "homepage": "https://solanapay.com",
+    "owner": "solana-labs",
+    "repo_language": "TypeScript",
+    "repo_name": "solana-labs/solana-pay",
+    "repo_url": "https://github.com/solana-labs/solana-pay",
+    "stars_count": 1160
+  },
+  "sample_id": "TS-MF4-9a23008c045b7f48be3c",
+  "source_dataset": "MoreFixes v4",
+  "source_file_change_id": "250633682393676",
+  "static_analysis": {
+    "after": null,
+    "before": null
+  },
+  "validation": {
+    "file_level_cwe_ground_truth": "not_established",
+    "security_status": "unknown",
+    "status": "unvalidated",
+    "vulnerability_status": "unknown"
+  },
+  "versions": {
+    "code_after": {
+      "present": true,
+      "sha256": "87af8e95b28892c96b62ba95b0a1c8587a17e648d779aa2cb2979d817edc0fca",
+      "utf8_bytes": 6481
+    },
+    "code_before": {
+      "present": true,
+      "sha256": "4e107c0fadaf890d7184f5a8e55f43f20ff74c5b4031e97bdc6f088f78b5fcb0",
+      "utf8_bytes": 4290
+    },
+    "diff": {
+      "present": true,
+      "sha256": "9b5ce36a6aea866d0b10e1605dadbc4ab3e6977bfdc0b2bc12ae54dc72ec3dff",
+      "utf8_bytes": 5123
+    }
+  }
+}

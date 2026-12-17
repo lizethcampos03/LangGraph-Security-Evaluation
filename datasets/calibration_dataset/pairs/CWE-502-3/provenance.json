@@ -1,0 +1,10 @@
+{
+  "original_sample_id": "CWE-502_mitre_1.py",
+  "original_inventory_path": "quarantine/repair_validation_excluded_v1/CWE-502/CWE-502-3",
+  "original_hashes": {
+    "vulnerable": "cc88acf814fb955d5110fbaee9fdcaa3d0265e9b983443d572caed4543ad115a",
+    "safe": "8317ba4ae16ea83de9c12bb486365624d3f219be372205656162917c396b3259"
+  },
+  "replaces": "CWE-331-1",
+  "synthetic_context": true
+}

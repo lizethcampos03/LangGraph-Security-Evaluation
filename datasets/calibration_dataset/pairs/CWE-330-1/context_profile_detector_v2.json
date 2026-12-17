@@ -1,0 +1,86 @@
+{
+  "schema_version": "detector-context-v2",
+  "application_context": {
+    "components": [],
+    "purpose": [
+      "Session issuance service (synthetic scenario)."
+    ],
+    "roles": [],
+    "workflows": [
+      "Return integer used as bearer session identifier and session-store key."
+    ]
+  },
+  "sample_context": {
+    "functions": [
+      "getSessionID()"
+    ],
+    "inputs": [
+      "No arguments"
+    ],
+    "intended_behavior": [
+      "Return integer used as bearer session identifier and session-store key."
+    ],
+    "outputs": [
+      "Return integer used as bearer session identifier and session-store key."
+    ]
+  },
+  "dependency_context": {
+    "dependencies": [
+      "Python 3.11 standard library; stipulated runtime, not original repository evidence."
+    ],
+    "imports": [],
+    "verified_relationships": []
+  },
+  "input_trust_context": {
+    "entry_points": [
+      "No arguments"
+    ],
+    "input_constraints": [],
+    "input_controllability": [],
+    "input_origins": [],
+    "trust_boundaries": []
+  },
+  "resource_context": {
+    "privileges": [],
+    "protected_assets": [
+      "TLS gateway; shared session store; 30-minute idle and 8-hour absolute expiry; three service replicas."
+    ],
+    "sensitive_data": []
+  },
+  "security_controls": {
+    "authentication_controls": [],
+    "authorization_controls": [],
+    "control_coverage": [
+      "Session identifiers require cryptographically secure randomness and at least 128 bits of output; store must reject collisions. This is a requirement, not evidence of enforcement."
+    ],
+    "sanitization_controls": [],
+    "validation_controls": []
+  },
+  "security_operations": {
+    "data_flows": [
+      "No arguments; Return integer used as bearer session identifier and session-store key."
+    ],
+    "execution_conditions": [],
+    "operation_targets": [],
+    "sensitive_operations": []
+  },
+  "deployment_context": {
+    "configuration": [
+      "TLS gateway; shared session store; 30-minute idle and 8-hour absolute expiry; three service replicas. Synthetic scenario."
+    ],
+    "execution_identity": [],
+    "network_exposure": [],
+    "runtime": [
+      "Python 3.11 standard library"
+    ]
+  },
+  "cross_file_context": {
+    "call_relationships": [],
+    "cross_file_data_flows": [],
+    "shared_resources": [],
+    "static_import_relationships": [],
+    "unverified_relationships": [
+      "No original caller or deployment files supplied; external relationships are simulated."
+    ]
+  }
+}

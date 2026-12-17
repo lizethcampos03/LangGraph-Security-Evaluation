@@ -1,0 +1,149 @@
+{
+  "schema_version": "detector-context-v2",
+  "application_context": {
+    "components": [
+      "A browser-based support console UI is served to support staff over the internal network (synthetic stipulation).",
+      "A Python web service (Flask/Gunicorn) receives authenticated support-console requests and invokes the supplied module as a user-lookup library (synthetic stipulation).",
+      "The supplied file `CWE-089_codeql_1.py` is deployed unchanged as the account-lookup module inside the console service (synthetic stipulation corroborated by source observation).",
+      "The identity database is a MySQL 8.0 instance containing a `users` table, serving as the data store for account records (synthetic stipulation).",
+      "Support staff authenticate through an internal SSO provider that issues short-lived session tokens (synthetic stipulation).",
+      "The support console writes an append-only audit record for each account-lookup request (synthetic stipulation)."
+    ],
+    "purpose": [
+      "The application's stipulated purpose is to provide an internal support console for authenticated staff to retrieve a single user-account record by username from the identity database."
+    ],
+    "roles": [
+      "Anonymous users may reach only the SSO login flow and cannot access the account-lookup endpoint (synthetic stipulation).",
+      "A support operator is an authenticated staff role holding the `user.read` permission, authorized to invoke the account-lookup endpoint (synthetic stipulation).",
+      "An administrator role can manage support-operator accounts and review audit records (synthetic stipulation).",
+      "The console uses a dedicated MySQL service account with SELECT permission on `identity_db.users` and no write or schema-change privileges (synthetic stipulation)."
+    ],
+    "workflows": [
+      "A support operator signs in through SSO and receives a session token that the console validates on each subsequent request (synthetic stipulation).",
+      "After authentication, a support operator submits a username lookup; the console calls `show_user(username)`, receives one row or no row, displays selected fields, and records an audit entry (synthetic stipulation corroborated by source)."
+    ]
+  },
+  "sample_context": {
+    "functions": [
+      "`get_connection()` is a no-parameter function defined at lines 3-7 that calls `mysql.connector.connect(host='localhost', user='', passwd='')` and returns a MySQL database connection object.",
+      "`show_user(username)` is a single-parameter function defined at lines 10-18 that obtains a database cursor via `get_connection().cursor()`, executes a SELECT query against the `users` table, fetches one row with `cursor.fetchone()`, and returns it."
+    ],
+    "inputs": [
+      "`show_user` accepts a single parameter named `username`, which is the string value submitted by the operator via the lookup form and passed unchanged from the API request JSON field `username`.",
+      "`get_connection()` takes no parameters; its connection arguments (`host`, `user`, `passwd`) are hardcoded literals in the source."
+    ],
+    "intended_behavior": [
+      "`show_user` is intended to return the single row from the `users` table whose `username` column matches the supplied value, or `None` if no such user exists."
+    ],
+    "outputs": [
+      "`show_user` returns the result of `cursor.fetchone()`, which is a single row tuple (fields: id, username, display_name, email, status, created_at) or `None` if no matching user exists."
+    ]
+  },
+  "dependency_context": {
+    "dependencies": [
+      "The deployment installs `mysql-connector-python` as the MySQL client library, uses MySQL 8.0 as the identity database, relies on an internal SSO provider, and uses a secret manager or local option file for database credentials (synthetic stipulation)."
+    ],
+    "imports": [
+      "The supplied file imports `mysql.connector` at line 1."
+    ],
+    "verified_relationships": [
+      "`show_user` calls `get_connection` at line 15 within the supplied file; `get_connection` calls `mysql.connector.connect` at line 7; `show_user` calls `cursor.execute` at line 16 and `cursor.fetchone` at line 17."
+    ]
+  },
+  "input_trust_context": {
+    "entry_points": [
+      "`POST /support/users/lookup` is the account-lookup entry point on the internal console API; it accepts a JSON body containing the `username` field (synthetic stipulation)."
+    ],
+    "input_constraints": [
+      "The API gateway requires a non-empty username and limits it to 64 UTF-8 characters; it does not transform the username before passing it to `show_user` (synthetic stipulation)."
+    ],
+    "input_controllability": [
+      "An authenticated support operator controls the username string submitted to the lookup endpoint; anonymous users and customers cannot directly submit to that endpoint (synthetic stipulation)."
+    ],
+    "input_origins": [
+      "The username value originates from a text field in the authenticated support-console UI, and operators may also copy it from a support ticket or customer email (synthetic stipulation)."
+    ],
+    "trust_boundaries": [
+      "A trust boundary exists between the operator browser/VPN client and the internal reverse proxy (synthetic stipulation).",
+      "A trust boundary exists between the internal reverse proxy and the Flask console service (synthetic stipulation).",
+      "A trust boundary exists between the console service and the MySQL identity database (synthetic stipulation)."
+    ]
+  },
+  "resource_context": {
+    "privileges": [
+      "The MySQL service account has SELECT permission on `identity_db.users` only; support operators can invoke account lookup with `user.read`; administrators can manage operator accounts (synthetic stipulation)."
+    ],
+    "protected_assets": [
+      "The `users` table is a protected asset containing account identifiers, display names, email addresses, account status, and password-verifier material (synthetic stipulation corroborated by source).",
+      "SSO session tokens are protected assets managed by the internal SSO provider (synthetic stipulation).",
+      "Audit records are protected against modification by both support operators and administrators (synthetic stipulation)."
+    ],
+    "sensitive_data": [
+      "Usernames, email addresses, and password-verifier material stored in the `users` table are sensitive account data (synthetic stipulation)."
+    ]
+  },
+  "security_controls": {
+    "authentication_controls": [
+      "The console validates the SSO session token on every lookup request, and support operators must complete MFA during SSO login (synthetic stipulation)."
+    ],
+    "authorization_controls": [
+      "The console checks the `user.read` permission before calling `show_user`; administrators have a separate role for managing operator accounts and reviewing audit records (synthetic stipulation)."
+    ],
+    "control_coverage": [
+      "Authentication, authorization, audit logging, output encoding, and database least privilege are applied by the console, SSO provider, reverse proxy, and MySQL; the supplied module is a lookup library invoked after those controls and contains no independent security controls (synthetic stipulation corroborated by source)."
+    ],
+    "sanitization_controls": [
+      "The console UI HTML-escapes returned account fields before rendering them in the operator browser (synthetic stipulation); no input sanitization of the username is observed in the supplied module before SQL execution."
+    ],
+    "validation_controls": [
+      "The API gateway validates that the username is non-empty and limits it to 64 UTF-8 characters before the request reaches `show_user` (synthetic stipulation)."
+    ]
+  },
+  "security_operations": {
+    "data_flows": [
+      "The username string flows from the API request into `show_user` as its sole parameter, is incorporated verbatim into the SQL text via Python `%` string formatting, and is passed to `cursor.execute`.",
+      "MySQL returns a row to `cursor.fetchone()`, which is assigned to `user` and returned by `show_user` to the console caller."
+    ],
+    "execution_conditions": [
+      "`show_user` is invoked only after SSO authentication and `user.read` authorization checks by the console, and is not exposed as a public network endpoint (synthetic stipulation)."
+    ],
+    "operation_targets": [
+      "The operation target is the `identity_db.users` table in the local MySQL 8.0 instance, queried via `SELECT * FROM users WHERE username = '%s'`."
+    ],
+    "sensitive_operations": [
+      "`show_user` performs a database read against the `users` table by executing a SELECT statement through `cursor.execute`, where the SQL string is constructed by Python string interpolation of the `username` parameter."
+    ]
+  },
+  "deployment_context": {
+    "configuration": [
+      "The deployment configuration sets the database name `identity_db`, identifies the `users` table, uses a local MySQL endpoint on `localhost`, and supplies database credentials via a secret manager or local option file (synthetic stipulation).",
+      "The source file hardcodes `host='localhost'`, `user=''`, and `passwd=''` in `get_connection`; the synthetic scenario stipulates these are not production credentials and that production credentials are supplied externally."
+    ],
+    "execution_identity": [
+      "The service process runs as the dedicated Linux user `svc-support-console`, which can read `/etc/support-console/` configuration, connect to localhost MySQL, write application logs, and has no interactive shell (synthetic stipulation)."
+    ],
+    "network_exposure": [
+      "The console UI is reachable only from the corporate VPN through an internal HTTPS reverse proxy; MySQL listens on localhost inside the container and is not externally exposed (synthetic stipulation)."
+    ],
+    "runtime": [
+      "The console service runs on CPython 3.11 with Flask as the HTTP framework served by Gunicorn behind an internal reverse proxy (synthetic stipulation)."
+    ]
+  },
+  "cross_file_context": {
+    "call_relationships": [
+      "Within the supplied file, `show_user` calls `get_connection` at line 15, `get_connection` calls `mysql.connector.connect` at line 7, and `show_user` calls `cursor.execute` at line 16 and `cursor.fetchone` at line 17."
+    ],
+    "cross_file_data_flows": [
+      "The synthetic cross-component data flow sends the submitted username from the console API request through `show_user` to the local MySQL database and returns a row to the console; this flow is stipulated, not observed in original repository files."
+    ],
+    "shared_resources": [
+      "The `identity_db.users` table is a shared resource accessed by the supplied lookup module and stipulated to be read by other console components (synthetic stipulation corroborated by source table reference)."
+    ],
+    "static_import_relationships": [
+      "The only static import in the supplied file is `import mysql.connector` at line 1; no other module imports are present."
+    ],
+    "unverified_relationships": [
+      "The synthetic console caller that invokes `show_user` is not an original repository file; no original cross-file data flow is present in the supplied single-file source; the column order returned by `SELECT *` is a deployment stipulation, not an observed schema."
+    ]
+  }
+}

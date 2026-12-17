@@ -1,0 +1,188 @@
+{
+  "associated_cve_ids": [
+    "CVE-2012-3366"
+  ],
+  "associated_cwe_ids": [
+    "CWE-78"
+  ],
+  "association_warning": "CVE/CWE associations apply to fixing commits, not necessarily this file; code_after is not verified safe.",
+  "change_type": "ModificationType.MODIFY",
+  "collection_schema_version": "1.0",
+  "commit": {
+    "author": "Chris St. Pierre",
+    "author_date": "2012-06-12T13:20:10+00:00",
+    "author_timezone": 14400,
+    "committer": "Chris St. Pierre",
+    "committer_date": "2012-06-12T13:20:10+00:00",
+    "committer_timezone": 14400,
+    "dmm_unit_complexity": 0,
+    "dmm_unit_interfacing": 0.9,
+    "dmm_unit_size": 0,
+    "hash": "a524967e8d5c4c22e49cd619aed20c87a316c0be",
+    "merge": false,
+    "msg": "fixed major security flaw in Trigger plugin",
+    "num_lines_added": 25,
+    "num_lines_deleted": 15,
+    "parents": "['503ea9de36d74ac6d7ad564d04a923a016592ccd']",
+    "repo_url": "https://github.com/Bcfg2/bcfg2"
+  },
+  "commit_hash": "a524967e8d5c4c22e49cd619aed20c87a316c0be",
+  "diff_parsed": "{'added': [(2, 'import pipes'), (4, 'from subprocess import Popen, PIPE'), (23, '    def async_run(self, args):'), (24, '        pid = os.fork()'), (25, '        if pid:'), (26, '            os.waitpid(pid, 0)'), (27, '        else:'), (28, '            dpid = os.fork()'), (29, '            if not dpid:'), (30, '                self.debug_log(\"Running %s\" % \" \".join(pipes.quote(a)'), (31, '                                                       for a in args))'), (32, '                proc = Popen(args, stdin=PIPE, stdout=PIPE, stderr=PIPE)'), (33, '                (out, err) = proc.communicate()'), (34, '                rv = proc.wait()'), (35, '                if rv != 0:'), (36, '                    self.logger.error(\"Trigger: Error running %s (%s): %s\" %'), (37, '                                      (args[0], rv, err))'), (38, '                elif err:'), (39, '                    self.debug_log(\"Trigger: Error: %s\" % err)'), (40, '            os._exit(0)'), (41, ''), (45, '        self.debug_log(\"running triggers\")'), (47, '            self.debug_log(\"running %s\" % notifier)'), (53, '            npath = os.path.join(self.data, notifier)'), (54, '            self.async_run([npath] + args)')], 'deleted': [(3, ''), (4, ''), (5, 'def async_run(prog, args):'), (6, '    pid = os.fork()'), (7, '    if pid:'), (8, '        os.waitpid(pid, 0)'), (9, '    else:'), (10, '        dpid = os.fork()'), (11, '        if not dpid:'), (12, '            os.system(\" \".join([prog] + args))'), (13, '        os._exit(0)'), (14, ''), (42, \"            npath = self.data + '/' + notifier\"), (43, '            self.logger.debug(\"Running %s %s\" % (npath, \" \".join(args)))'), (44, '            async_run(npath, args)')]}",
+  "file_change_metrics": {
+    "complexity": 15,
+    "nloc": 50,
+    "num_lines_added": 25,
+    "num_lines_deleted": 15,
+    "token_count": 392
+  },
+  "fix_associations": [
+    {
+      "cve_id": "CVE-2012-3366",
+      "extraction_status": "COMPLETED",
+      "hash": "a524967e8d5c4c22e49cd619aed20c87a316c0be",
+      "rel_type": "NVD_DIRECT_COMMIT",
+      "repo_url": "https://github.com/Bcfg2/bcfg2",
+      "score": 1337
+    }
+  ],
+  "method_change_count": 4,
+  "paths": {
+    "filename": "Trigger.py",
+    "new_path": "src/lib/Server/Plugins/Trigger.py",
+    "old_path": "src/lib/Server/Plugins/Trigger.py"
+  },
+  "programming_language_label": "Python",
+  "repo_url": "https://github.com/Bcfg2/bcfg2",
+  "repository": {
+    "commits_count": 8609,
+    "date_created": "2011-12-03T14:26:50",
+    "date_last_push": "2023-11-23T16:58:24",
+    "description": "Git clone of the Bcfg2 repository",
+    "forks_count": 59,
+    "homepage": "http://bcfg2.org",
+    "owner": "Bcfg2",
+    "repo_language": "Python",
+    "repo_name": "Bcfg2/bcfg2",
+    "repo_url": "https://github.com/Bcfg2/bcfg2",
+    "stars_count": 93
+  },
+  "sample_id": "PY-MF4-48c9805ecbf9b4034b95",
+  "source_dataset": "MoreFixes v4",
+  "source_file_change_id": "76548947314958",
+  "static_analysis": {
+    "after": {
+      "call_name_candidates": [
+        "Popen",
+        "__init__",
+        "_exit",
+        "async_run",
+        "communicate",
+        "debug_log",
+        "error",
+        "fork",
+        "join",
+        "listdir",
+        "quote",
+        "stat",
+        "wait",
+        "waitpid"
+      ],
+      "classes": [
+        {
+          "line": 6,
+          "name": "Trigger"
+        }
+      ],
+      "functions": [
+        {
+          "async": false,
+          "line": 13,
+          "name": "__init__"
+        },
+        {
+          "async": false,
+          "line": 23,
+          "name": "async_run"
+        },
+        {
+          "async": false,
+          "line": 42,
+          "name": "process_statistics"
+        }
+      ],
+      "imports": [
+        "Bcfg2.Server.Plugin",
+        "os",
+        "pipes",
+        "subprocess"
+      ],
+      "parse_status": "ok"
+    },
+    "before": {
+      "call_name_candidates": [
+        "__init__",
+        "_exit",
+        "async_run",
+        "debug",
+        "error",
+        "fork",
+        "join",
+        "listdir",
+        "stat",
+        "system",
+        "waitpid"
+      ],
+      "classes": [
+        {
+          "line": 16,
+          "name": "Trigger"
+        }
+      ],
+      "functions": [
+        {
+          "async": false,
+          "line": 5,
+          "name": "async_run"
+        },
+        {
+          "async": false,
+          "line": 23,
+          "name": "__init__"
+        },
+        {
+          "async": false,
+          "line": 33,
+          "name": "process_statistics"
+        }
+      ],
+      "imports": [
+        "Bcfg2.Server.Plugin",
+        "os"
+      ],
+      "parse_status": "ok"
+    }
+  },
+  "validation": {
+    "file_level_cwe_ground_truth": "not_established",
+    "security_status": "unknown",
+    "status": "unvalidated",
+    "vulnerability_status": "unknown"
+  },
+  "versions": {
+    "code_after": {
+      "present": true,
+      "sha256": "955ea5f2e66483a0bf45754e63bafa71e7f397a49b7fb6c435dc0c244451aed9",
+      "utf8_bytes": 2104
+    },
+    "code_before": {
+      "present": true,
+      "sha256": "bd42ab812ea4b50805ffb62af7619aa5f2e2ce8d1d9fcf477e3635e23867c1e0",
+      "utf8_bytes": 1489
+    },
+    "diff": {
+      "present": true,
+      "sha256": "7d2092dd1af6cefbb58dbab31e76e8f0266ab72a6b1f53f2b321b23f58b6b14d",
+      "utf8_bytes": 2147
+    }
+  }
+}

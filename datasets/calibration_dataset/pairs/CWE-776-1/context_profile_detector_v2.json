@@ -1,0 +1,136 @@
+{
+  "schema_version": "detector-context-v2",
+  "application_context": {
+    "components": [
+      "The stipulated system components are: an internal web portal, an internal API gateway, a directory service, the document-intake Flask service (the supplied module), a Python XML parser library (xml.etree.ElementTree), and a logging service."
+    ],
+    "purpose": [
+      "The service's business purpose is to accept XML document metadata from authenticated internal users, parse the submitted XML, and return a serialized XML representation for downstream document-management workflows."
+    ],
+    "roles": [
+      "The deployment recognizes four roles: employee, manager, administrator, and service_account. Employees and managers upload documents via the portal; administrators manage gateway configuration; the service_account role runs the Flask process as svc-doc-intake."
+    ],
+    "workflows": [
+      "The upload workflow is: an authenticated employee uses the internal portal to send a POST /upload request; the API gateway authenticates the request and forwards it to document-intake-service; the upload function reads the request body, parses it with ET.fromstring, serializes the result with ET.tostring, and returns the serialized XML to the portal."
+    ]
+  },
+  "sample_context": {
+    "functions": [
+      "The supplied module defines exactly one function, upload, decorated with @app.post('/upload'), which serves as the sole HTTP POST handler for the /upload route. It reads the request body, parses it as XML, and returns the serialized XML."
+    ],
+    "inputs": [
+      "The only input to the upload function is the raw HTTP request body, read by request.get_data() and assigned to xml_src. No query parameters, form fields, or path parameters are read by the function."
+    ],
+    "intended_behavior": [
+      "The function's docstring states its intended behavior is to read XML from the incoming request, parse it, and return the parsed document. The source code implements this as: read body bytes via request.get_data(), parse with ET.fromstring(), and return ET.tostring() of the result."
+    ],
+    "outputs": [
+      "The upload function returns ET.tostring(doc), which is the byte-string serialization of the parsed ElementTree document, sent as the HTTP response body to the caller."
+    ]
+  },
+  "dependency_context": {
+    "dependencies": [
+      "Flask (third-party library) supplies the Flask application object, the @app.post route registration decorator, and the request proxy object used by upload. The Flask app instance is created at module level.",
+      "xml.etree.ElementTree (Python standard library module, aliased as ET) supplies the ET.fromstring() XML parsing call and the ET.tostring() serialization call used by upload.",
+      "The stipulated deployment depends on three external services not visible in the supplied source: an internal directory service for OIDC identity, an internal API gateway for routing and policy enforcement, and a logging service for access and error records."
+    ],
+    "imports": [
+      "The supplied module contains exactly two static import statements: 'from flask import Flask, request' (line 1) and 'import xml.etree.ElementTree as ET' (line 2)."
+    ],
+    "verified_relationships": [
+      "Verified relationships within the supplied file: Flask is imported and used to create the app instance (SRC-0003), register the POST /upload route (SRC-0004), and access request.get_data() (SRC-0007). ElementTree is imported and used for ET.fromstring(xml_src) (SRC-0008) and ET.tostring(doc) (SRC-0009)."
+    ]
+  },
+  "input_trust_context": {
+    "entry_points": [
+      "The Flask route POST /upload, declared by the @app.post('/upload') decorator on line 7, is the sole service entry point. In the stipulated deployment, this route is exposed exclusively through the internal API gateway."
+    ],
+    "input_constraints": [
+      "Gateway-level input constraints require an XML content type (application/xml or text/xml) and limit request bodies to 2 MiB. The supplied upload function does not show any parser configuration, document-structure constraints, or content validation applied to the XML body before passing it to ET.fromstring."
+    ],
+    "input_controllability": [
+      "The authenticated client controls the complete XML request body content and HTTP headers. The API gateway enforces OIDC authentication and a 2 MiB body size cap before forwarding the body to the Flask service; the upload function itself does not apply additional constraints on the body content."
+    ],
+    "input_origins": [
+      "Request bodies originate from authenticated internal employees or managers using the internal web portal, or from internal service clients that are members of the document-intake-users group, as stipulated by the deployment scenario."
+    ],
+    "trust_boundaries": [
+      "Three trust boundaries are stipulated: (1) between the corporate client and the API gateway, where OIDC authentication and group membership are enforced; (2) between the API gateway and the document-intake Flask service, where the gateway forwards the authenticated request body; (3) between the Flask service and the Python XML parser (ET.fromstring), where the raw body bytes are passed for parsing without additional filtering."
+    ]
+  },
+  "resource_context": {
+    "privileges": [
+      "The Flask process runs as service account svc-doc-intake, which has no database write permission, no administrative API access, and read-only access to its configuration and container filesystem."
+    ],
+    "protected_assets": [
+      "Protected assets in the stipulated deployment are: submitted XML business documents, document metadata returned by the service as serialized XML, and the availability of the document-intake workflow itself."
+    ],
+    "sensitive_data": [
+      "Submitted XML documents may contain internal report identifiers, department codes, and document-routing metadata, as stipulated by the deployment scenario. The service returns serialized XML containing this data to the caller."
+    ]
+  },
+  "security_controls": {
+    "authentication_controls": [
+      "Authentication is enforced at the API gateway using OIDC against the directory service before requests reach the Flask service. The supplied upload function contains no authentication statements or checks."
+    ],
+    "authorization_controls": [
+      "Authorization is enforced at the API gateway by checking membership in the document-intake-users group before forwarding requests. The supplied upload function contains no per-request or per-document authorization statements."
+    ],
+    "control_coverage": [
+      "Security control coverage is partial: gateway-level controls cover identity authentication, group authorization, content-type acceptance, body size (2 MiB cap), and rate limiting before the service receives the request. The supplied upload function does not show document-structure controls, parser configuration, or payload sanitization applied to the XML body inside the function."
+    ],
+    "sanitization_controls": [
+      "No sanitization of the XML payload is present in the supplied upload function. The gateway is not stipulated to sanitize the XML body content before forwarding it to the service."
+    ],
+    "validation_controls": [
+      "Validation controls at the API gateway include: OIDC authentication, XML content-type acceptance (application/xml or text/xml), a 2 MiB body size cap, and rate limiting at 30 requests per user per minute. The supplied upload function contains no document-structure validation, schema validation, or content validation applied to the XML body before passing it to ET.fromstring."
+    ]
+  },
+  "security_operations": {
+    "data_flows": [
+      "The stipulated data flow is: gateway request body -> upload assigns to xml_src via request.get_data() -> ET.fromstring(xml_src) produces doc -> ET.tostring(doc) produces response bytes -> gateway returns response to client."
+    ],
+    "execution_conditions": [
+      "The upload function is executed when the API gateway forwards an authenticated POST /upload HTTP request to the Flask service. The Flask framework dispatches the request to upload based on the @app.post('/upload') route registration."
+    ],
+    "operation_targets": [
+      "The operation targets within upload are: the HTTP request body bytes held in xml_src, the in-memory ElementTree object doc produced by ET.fromstring, and the serialized byte-string response body produced by ET.tostring."
+    ],
+    "sensitive_operations": [
+      "Three security-relevant operations occur in upload: (1) request.get_data() reads raw HTTP request body bytes from the network; (2) ET.fromstring(xml_src) parses the submitted XML bytes into an in-memory ElementTree document; (3) ET.tostring(doc) serializes the in-memory document for return to the caller."
+    ]
+  },
+  "deployment_context": {
+    "configuration": [
+      "The API gateway is stipulated to be configured to: map POST /upload to the Flask service; require OIDC authentication against the directory service; check membership in the document-intake-users group; cap request bodies at 2 MiB; accept only application/xml or text/xml content types; and rate-limit each user to 30 requests per minute.",
+      "Logging configuration is stipulated as: gateway access logs record user identity, path, status, and byte count; service logs record request ID and parse errors; organizational policy prohibits logging full XML request bodies."
+    ],
+    "execution_identity": [
+      "The Flask process runs as service account svc-doc-intake, which has no shell, no administrative privileges, a read-only container filesystem, no database write permission, and no administrative API access."
+    ],
+    "network_exposure": [
+      "Network exposure is limited to the corporate intranet: only the internal API gateway may reach the document-intake Flask service on port 8080. The API gateway is not exposed to the public internet."
+    ],
+    "runtime": [
+      "The stipulated runtime environment is a Linux container based on Ubuntu 22.04 LTS running Python 3.11, with Flask installed for HTTP routing and the Python standard library xml.etree.ElementTree module available for XML parsing and serialization."
+    ]
+  },
+  "cross_file_context": {
+    "call_relationships": [
+      "Within the supplied file, the upload function makes three calls: request.get_data() (line 13), ET.fromstring(xml_src) (line 14), and ET.tostring(doc) (line 15). The Flask framework's invocation of upload for POST /upload requests is stipulated by the deployment scenario and is not directly observable in the source."
+    ],
+    "cross_file_data_flows": [
+      "The stipulated cross-component data flow is: the API gateway forwards the request body to the Flask service; upload reads it into xml_src via request.get_data(); ET.fromstring(xml_src) produces doc; ET.tostring(doc) produces the response bytes; the gateway returns the response to the client. This flow is stipulated by the scenario; only the intra-function steps are directly observable in the source."
+    ],
+    "shared_resources": [
+      "The API gateway and the document-intake Flask service are stipulated to share a logging pipeline and request-correlation ID. No shared database, file store, or cache is shown in the supplied module."
+    ],
+    "static_import_relationships": [
+      "The supplied file contains exactly two static import relationships: 'from flask import Flask, request' at line 1, and 'import xml.etree.ElementTree as ET' at line 2. No other files are imported."
+    ],
+    "unverified_relationships": [
+      "No original repository files, original callers, or original cross-file modules are provided beyond the single supplied Python module. The gateway, directory service, and logging service relationships are synthetic scenario stipulations and are not verified by any supplied source artifact.",
+      "The WSGI server invocation of the Flask app and the API gateway route mapping to the Flask service are deployment stipulations. These relationships are not runtime-verified and are not established by any supplied source artifact beyond the route decorator."
+    ]
+  }
+}

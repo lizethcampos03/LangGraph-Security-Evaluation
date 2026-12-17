@@ -1,0 +1,10 @@
+{
+  "original_sample_id": "CWE-259_author_2.py",
+  "original_inventory_path": "quarantine/repair_validation_excluded_v1/CWE-259/CWE-259-2",
+  "original_hashes": {
+    "vulnerable": "2c1078207d142bdb9da437e36eb6f09f26f9460d2b77fa46e1c1ea14e4ff8309",
+    "safe": "93084ab4443a9057979c820b5b88564337efac2e1b5d7be56a83ae0b0d7163b6"
+  },
+  "replaces": "CWE-113-2",
+  "synthetic_context": true
+}

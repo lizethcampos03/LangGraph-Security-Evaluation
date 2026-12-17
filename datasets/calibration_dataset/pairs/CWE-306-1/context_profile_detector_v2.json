@@ -1,0 +1,208 @@
+{
+  "schema_version": "detector-context-v2",
+  "application_context": {
+    "components": [
+      "Flask application object 'app' is created at line 5 of the supplied module and serves as the central routing and session management component.",
+      "The 'login' function (lines 16-24) handles GET /login and returns an HTML form with username and password fields posting to /login.",
+      "The 'do_login' function (lines 26-32) handles POST /login, compares submitted credentials to the demonstration pair, writes session['username'] on success, and redirects to /secret or returns an error string.",
+      "The 'ensure_logged_in' decorator factory (lines 7-13) and its inner 'decorated_function' provide a per-handler session check that redirects to /login when session['username'] is None.",
+      "The 'settings' callable (lines 42-46) returns the static HTML string '<html>Secret settings</html>' and is not preceded by an @app.route decorator or ensure_logged_in decorator in the supplied source.",
+      "A synthetic reverse proxy (nginx) and route registry are stipulated to forward /, /login, and /settings to the Flask application; these components are not present in the supplied source."
+    ],
+    "purpose": [
+      "The application serves as an internal workforce authentication portal that presents a login form, validates credentials against a demonstration credential pair, establishes session state, and serves a confidential settings page to authenticated users.",
+      "The Flask module is mounted as the request-handling component of the portal without source modification, as stipulated by the synthetic scenario."
+    ],
+    "roles": [
+      "Anonymous visitors may request the home page (GET /) and the login form (GET /login) without any session credential, as stipulated by the synthetic scenario.",
+      "Authenticated workforce users are represented by a non-null session['username'] established by do_login after successful credential comparison.",
+      "An administrator role is stipulated to manage portal configuration and the calibration account; administrators do not use the settings page as an administrative console.",
+      "An operations service account named atlas-auth starts and runs the Flask process and reads environment configuration, as stipulated by the synthetic scenario."
+    ],
+    "workflows": [
+      "The primary authentication workflow is: visitor loads home page (GET /), follows the login link, submits credentials via POST /login, receives a session cookie, and is redirected to /secret on success.",
+      "A failed credential comparison returns the generic string 'Bad username or password' without disclosing which field was incorrect.",
+      "A user with an established session may request the settings page at GET /settings, which is dispatched by the synthetic route registry to the settings callable."
+    ]
+  },
+  "sample_context": {
+    "functions": [
+      "ensure_logged_in (lines 7-13) is a decorator factory that accepts a callable f and returns decorated_function wrapped with functools.wraps(f).",
+      "decorated_function (lines 8-12) accepts *args and **kws, reads session['username'], returns redirect('/login') if it is None, otherwise calls and returns f(*args, **kws).",
+      "login (lines 16-24) is a Flask route handler for GET /login that returns an HTML string containing a form with username and password inputs posting to /login.",
+      "do_login (lines 26-32) is a Flask route handler for POST /login that compares request.form['username'] to 'admin' and request.form['password'] to 'password', sets session['username'] and redirects to /secret on match, or returns 'Bad username or password'.",
+      "index (lines 35-39) is a Flask route handler for GET / that returns an HTML string with a link to ./login.",
+      "settings (lines 42-46) is a callable that returns the static string '<html>Secret settings</html>'; its docstring states it should redirect authenticated users to the settings page and others to login, but the function body contains no session check or redirect call."
+    ],
+    "inputs": [
+      "The login form (GET /login) presents text and password input fields named 'username' and 'password' that are submitted via POST to /login.",
+      "do_login reads request.form['username'] and request.form['password'] directly from the Flask request context without any intermediate validation or sanitization in source."
+    ],
+    "intended_behavior": [
+      "do_login is intended to establish a session for users who supply the demonstration credential pair and redirect them to /secret; other users receive a generic error.",
+      "The settings callable's docstring states it should redirect authenticated users to the confidential settings page and redirect unauthenticated users to the login page; however, the function body only returns the settings HTML without any session check or redirect.",
+      "ensure_logged_in is intended to provide a reusable per-handler session check that redirects unauthenticated requests to /login before the wrapped handler executes."
+    ],
+    "outputs": [
+      "login returns an HTML form string for the credential submission page.",
+      "do_login returns redirect('/secret') on successful credential match, or the string 'Bad username or password' on failure.",
+      "index returns an HTML string containing a greeting and a link to ./login.",
+      "settings returns the static HTML string '<html>Secret settings</html>'.",
+      "decorated_function returns redirect('/login') when session['username'] is None, or the return value of the wrapped handler f(*args, **kws) otherwise."
+    ]
+  },
+  "dependency_context": {
+    "dependencies": [
+      "Flask is a runtime dependency providing the app object, routing decorators, request context, redirect, and session primitives used throughout the module.",
+      "functools.wraps is a standard library dependency used by ensure_logged_in to preserve decorator metadata.",
+      "Gunicorn WSGI server and nginx reverse proxy are deployment dependencies not imported in source; they are stipulated by the synthetic scenario."
+    ],
+    "imports": [
+      "Line 1 imports 'wraps' from the Python standard library module 'functools'.",
+      "Lines 2-3 import 'abort', 'g', 'Flask', 'request', 'redirect', and 'session' from the 'flask' package.",
+      "'abort' and 'g' are imported from flask but are not called in any of the displayed functions (lines 7-46)."
+    ],
+    "verified_relationships": [
+      "The module imports wraps from functools and Flask, request, redirect, session, abort, g from flask; these are the only import relationships in the single-file sample."
+    ]
+  },
+  "input_trust_context": {
+    "entry_points": [
+      "GET /login is an entry point that serves the credential submission form; it is registered with @app.route('/login', methods=['GET']) in source.",
+      "POST /login is an entry point that processes submitted credentials; it is registered with @app.route('/login', methods=['POST']) in source.",
+      "GET / is an entry point that serves the home page; it is registered with @app.route('/') in source.",
+      "GET /settings is a synthetic entry point mapped to the settings callable by the synthetic route registry; this mapping is not present in the supplied source."
+    ],
+    "input_constraints": [
+      "The login route accepts only GET (for the form) and POST (for credential processing) methods, as declared by the source route decorators.",
+      "No length or character validation of the username or password fields is shown in the supplied source; the only constraint is the credential equality comparison.",
+      "The synthetic deployment imposes a 4 KB request body limit at the nginx reverse proxy for /login requests.",
+      "HTTPS is required for all external requests in the synthetic deployment."
+    ],
+    "input_controllability": [
+      "HTTP clients fully control the values of the username and password fields submitted to POST /login; no server-side constraints on field content are shown in source.",
+      "Clients can send or omit the session cookie; they cannot alter its signed content without invalidating the Flask session signature."
+    ],
+    "input_origins": [
+      "Username and password values originate from the browser-submitted HTML form at GET /login and are received by do_login via the Flask request context.",
+      "The session cookie originates from the browser and is decoded by the Flask session interface; its integrity depends on the configured signing key.",
+      "GET /settings requests originate from an internal browser over the internal workforce network and may carry a session cookie."
+    ],
+    "trust_boundaries": [
+      "A trust boundary exists between the browser and the nginx reverse proxy, and a second boundary exists between the reverse proxy and the Flask process, for login input.",
+      "A trust boundary exists between the Flask request context and the session interface; the session cookie is client-held and its integrity depends on the signing key.",
+      "The route registry to handler boundary delegates session enforcement to handler decorators rather than centralized middleware; the registry performs only path-to-callable dispatch.",
+      "The settings content boundary is intended for established-session users; the synthetic scenario policy requires a session check before returning settings content."
+    ]
+  },
+  "resource_context": {
+    "privileges": [
+      "The Flask process runs as the unprivileged service account atlas-auth with read-only access to application code and read access to environment variables containing the SECRET_KEY.",
+      "Authenticated users may view their own settings page; administrators may manage deployment configuration; no source-level role check beyond session username presence is shown."
+    ],
+    "protected_assets": [
+      "The demonstration credential pair ('admin', 'password') hardcoded in do_login is a protected asset used for authentication.",
+      "The session username stored in session['username'] after successful login is a protected asset representing the authenticated user's identity.",
+      "The confidential settings page content ('<html>Secret settings</html>') is a protected asset intended only for authenticated users.",
+      "The Flask session cookie carrying session state is a protected asset; it is client-held and signed with the Flask SECRET_KEY.",
+      "The Flask SECRET_KEY is held in the container environment and is not present in the supplied source; it is a protected asset required for session integrity."
+    ],
+    "sensitive_data": [
+      "The password field submitted to POST /login is sensitive data; it is transmitted in the request body and compared in do_login.",
+      "The username stored in session['username'] after login is sensitive data representing the authenticated user's identity.",
+      "The session cookie carrying session state is sensitive data; it is client-held and represents the user's authenticated session.",
+      "The settings page content is sensitive data because it is intended only for authenticated users."
+    ]
+  },
+  "security_controls": {
+    "authentication_controls": [
+      "do_login compares submitted credentials to the hardcoded demonstration pair ('admin', 'password') and sets session['username'] to the submitted username on a successful match.",
+      "ensure_logged_in checks whether session['username'] is None and redirects to /login if so, providing a per-handler authentication gate.",
+      "Flask session cookies are configured with HttpOnly and SameSite=Lax flags; Secure is enabled for HTTPS clients, as stipulated by the synthetic deployment."
+    ],
+    "authorization_controls": [
+      "The synthetic route registry performs no authorization checks and relies entirely on handler decorators for session enforcement.",
+      "The settings callable in source is not decorated with ensure_logged_in or any other authorization decorator, and has no @app.route decorator."
+    ],
+    "control_coverage": [
+      "Per-handler session enforcement is available via ensure_logged_in but is not automatically applied by the Flask framework; each handler must opt in by using the decorator.",
+      "No centralized authentication middleware is configured in the application; the application does not configure a before_request hook or similar mechanism.",
+      "The settings route is reachable at GET /settings through the reverse proxy; the settings callable's source body does not contain a session check or redirect call, contrary to its docstring."
+    ],
+    "sanitization_controls": [
+      "The failed-login response is the constant string 'Bad username or password' and does not echo submitted credentials back to the client.",
+      "The settings response is a static HTML fragment in source; no user-supplied data is interpolated into it.",
+      "No sanitization control for username or password input is shown in the supplied source; the values are used only in a direct equality comparison."
+    ],
+    "validation_controls": [
+      "The login route restricts accepted HTTP methods to GET (for the form) and POST (for processing) via Flask route decorators in source.",
+      "The synthetic deployment imposes a 4 KB request body limit at the nginx reverse proxy for /login; no source-level field length or character validation is shown."
+    ]
+  },
+  "security_operations": {
+    "data_flows": [
+      "Username and password flow from the browser form through the reverse proxy into request.form in the Flask request context, where do_login reads them for comparison.",
+      "The submitted username flows from request.form into session['username'] after a successful credential comparison in do_login.",
+      "The session username flows from the Flask session object into decorated_function's session['username'] check to determine whether to redirect or call the wrapped handler.",
+      "The static settings HTML string flows from the settings callable return value through the Flask response to the browser.",
+      "The session cookie flows from the browser to the Flask session interface on each request; it is not stored in a server-side session table."
+    ],
+    "execution_conditions": [
+      "do_login executes only when a POST request is received at /login, as declared by the source route decorator.",
+      "decorated_function executes only when a handler has been wrapped with ensure_logged_in; it is not automatically applied to all routes.",
+      "The settings callable executes when the synthetic route registry dispatches a GET /settings request to it; this dispatch is not visible in source.",
+      "Session access in all handlers requires a configured Flask SECRET_KEY injected from the container environment."
+    ],
+    "operation_targets": [
+      "The literal demonstration credential pair ('admin', 'password') in source is the target of the do_login credential comparison operation.",
+      "The Flask session object is the target of the session write operation in do_login and the session read operation in decorated_function.",
+      "The confidential settings page content is the target of the settings callable's return operation."
+    ],
+    "sensitive_operations": [
+      "Credential comparison and session establishment in do_login constitute a sensitive operation: the handler compares submitted credentials to the demonstration pair and writes the username into session on match.",
+      "Returning the settings page content from the settings callable is a sensitive operation because the content is intended only for authenticated users.",
+      "Reading session['username'] in decorated_function to make a redirect decision is a sensitive operation that gates access to wrapped handlers."
+    ]
+  },
+  "deployment_context": {
+    "configuration": [
+      "The Flask SECRET_KEY is injected from the container environment and is not present in the supplied source.",
+      "Flask session cookies are configured with HttpOnly, SameSite=Lax, and Secure (for HTTPS clients) flags in the synthetic deployment."
+    ],
+    "execution_identity": [
+      "The Flask process runs as the unprivileged service account named atlas-auth in the synthetic deployment."
+    ],
+    "network_exposure": [
+      "nginx terminates TLS and forwards /, /login, and /settings to the Flask process over a private loopback network; exposure is limited to the internal workforce network."
+    ],
+    "runtime": [
+      "The Flask application runs on a Linux container base image under Python 3.11, as stipulated by the synthetic deployment scenario.",
+      "The Flask application is served by a Gunicorn WSGI server behind an nginx reverse proxy, as stipulated by the synthetic deployment scenario."
+    ]
+  },
+  "cross_file_context": {
+    "call_relationships": [
+      "Flask route decorators bind login to GET /login, do_login to POST /login, and index to GET / via @app.route calls in source.",
+      "ensure_logged_in returns decorated_function; decorated_function calls the wrapped callable f(*args, **kws) when session['username'] is not None.",
+      "The synthetic route registry calls the settings callable for GET /settings requests; this call relationship is stipulated by the synthetic scenario and is not visible in source."
+    ],
+    "cross_file_data_flows": [
+      "HTTP form data (username and password) crosses the browser-proxy-Flask boundary into request.form in the Flask request context.",
+      "The session cookie crosses the browser-Flask boundary into the Flask session interface on each request.",
+      "The settings HTML response crosses the Flask-proxy-browser boundary as an HTTP response body."
+    ],
+    "shared_resources": [
+      "The single Flask app object (created at line 5) is shared by all route handlers via @app.route decorators, 26, and 35.",
+      "The Flask session object is shared between do_login (which writes session['username']) and decorated_function (which reads session['username'])."
+    ],
+    "static_import_relationships": [
+      "The module has three static import statements: 'from functools import wraps' (line 1), 'from flask import abort' (line 2), and 'from flask import g, Flask, request, redirect, session' (line 3).",
+      "The Flask app object is created from the imported Flask class at line 5: app = Flask(__name__)."
+    ],
+    "unverified_relationships": [
+      "The synthetic route registry mapping GET /settings to the settings callable is not visible in the supplied source; it is a synthetic scenario stipulation.",
+      "The /secret landing component that receives post-login redirects is not present in the supplied source; it is a synthetic scenario stipulation.",
+      "No original cross-file imports or calls are present in the single-file sample beyond the Flask and functools imports; all other cross-component relationships are synthetic."
+    ]
+  }
+}

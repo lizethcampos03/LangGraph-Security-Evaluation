@@ -1,0 +1,167 @@
+{
+  "schema_version": "detector-context-v2",
+  "application_context": {
+    "components": [
+      "The Flask application instance 'app' hosts the /logger route and is the primary application component in the supplied source.",
+      "The Flask request parsing layer obtains the 'name' query parameter via request.args from the flask package.",
+      "The application logging facility is accessed through app.logger and configured via the Python logging module with DEBUG level at module load time.",
+      "An internal reverse proxy and corporate SSO portal front the Flask service, authenticating employee access before requests reach the application. This is a synthetic deployment component stipulated by the scenario.",
+      "A central log collector receives application log records from the Flask service through a log-shipping agent. This is a synthetic deployment component stipulated by the scenario.",
+      "An internal directory service supplies employee identity and role data to the portal. This is a synthetic deployment component stipulated by the scenario."
+    ],
+    "purpose": [
+      "The deployed system is an internal enterprise operations support console that records activity annotations in application logs; the /logger endpoint is a diagnostic support feature within this console, not a public-facing API."
+    ],
+    "roles": [
+      "Employee: an authenticated internal user who may submit a display name to GET /logger and receive an informational log entry.",
+      "Manager: an internal user who may review team-level operational reports derived from logged activity.",
+      "Administrator: an internal user who manages logging configuration and reviews retained application logs.",
+      "Service account (svc-int-tools): a non-human identity running the Flask service under a dedicated low-privilege account with no interactive login and no administrative privileges over the host."
+    ],
+    "workflows": [
+      "Primary employee workflow: an authenticated employee opens the internal portal, submits a name to GET /logger, receives the literal string 'Logged' as the HTTP response, and the service writes an informational log record containing 'User name: ' concatenated with the submitted name.",
+      "Administrator review workflow: administrators review retained logs in the central collector for operational audit purposes.",
+      "Log-shipping workflow: a log-shipping agent forwards local application log records to the central collector."
+    ]
+  },
+  "sample_context": {
+    "functions": [
+      "The 'logger' view function is defined at line 10 and registered for the GET /logger route. It reads the 'name' query parameter, emits an INFO log message via app.logger.info, and returns the literal string 'Logged'."
+    ],
+    "inputs": [
+      "The sole input read by the logger function is the 'name' query parameter obtained via request.args.get('name') from the HTTP GET request."
+    ],
+    "intended_behavior": [
+      "The function's docstring states it gets the 'name' value from the GET request and logs it as an information message. The code implements this by reading request.args.get('name') and calling app.logger.info('User name: ' + name)."
+    ],
+    "outputs": [
+      "The logger function returns the literal string 'Logged' to the HTTP client. The log message content is not returned to the client."
+    ]
+  },
+  "dependency_context": {
+    "dependencies": [
+      "The Flask framework is a runtime dependency providing the application instance (Flask(__name__)) and route registration (@app.route) used by the supplied module.",
+      "The supplied source calls logging.basicConfig(level=logging.DEBUG) at line 5 and separately calls app.logger.info(...) at line 15. The source does not establish how Flask configures its application logger internally.",
+      "The WSGI server, internal SSO proxy, and central log collector are deployment dependencies not imported by the supplied source file."
+    ],
+    "imports": [
+      "Line 1 statically imports Flask from the flask package.",
+      "Line 2 statically imports request from the flask package.",
+      "Line 3 statically imports the Python standard logging module."
+    ],
+    "verified_relationships": [
+      "The Flask app instance and /logger route are provided by the imported Flask class and its route registration mechanism, as directly observed in the source.",
+      "app.logger.info (line 15) uses Flask's built-in logger; logging.basicConfig (line 5) configures the root Python logging system at module load time, which may affect app.logger's behavior, though this relationship is not explicitly shown in the source."
+    ]
+  },
+  "input_trust_context": {
+    "entry_points": [
+      "The Flask route GET /logger is the HTTP entry point into the supplied function; the Flask dispatcher invokes the logger view function for each matching request."
+    ],
+    "input_constraints": [
+      "The reverse proxy enforces an 8 KB maximum request size and a 256-character maximum length for the 'name' query parameter as the only input constraints applied before the value reaches the Flask function.",
+      "The supplied logger function applies no explicit validation, encoding, or sanitization step to the 'name' value before it is concatenated into the log message."
+    ],
+    "input_controllability": [
+      "An authenticated employee can freely choose the content of the 'name' query parameter, subject only to the reverse proxy's 256-character length limit and 8 KB request-size limit."
+    ],
+    "input_origins": [
+      "The 'name' value originates from an HTTP GET query parameter supplied by an authenticated internal employee through the corporate SSO portal and reverse proxy."
+    ],
+    "trust_boundaries": [
+      "Browser-to-reverse-proxy trust boundary: employee authentication via corporate SSO occurs at this boundary before requests are forwarded to the Flask service.",
+      "Reverse-proxy-to-Flask trust boundary: the authenticated request and query parameters, including the 'name' value, cross this boundary into the Flask application.",
+      "Flask-to-central-collector trust boundary: application log records, including those containing the user-supplied 'name' value, cross this boundary to the central log collector via the log-shipping agent."
+    ]
+  },
+  "resource_context": {
+    "privileges": [
+      "The Flask process runs under the svc-int-tools service account, a low-privilege identity with read access to the application package and write access only to its local log directory, with no administrative privileges over the host or central log collector.",
+      "Employees have no direct filesystem or central log-collector access; access to retained application logs is restricted to administrators and authorized auditors."
+    ],
+    "protected_assets": [
+      "Application audit logs containing employee display names are protected as internal confidential records.",
+      "Internal operational records and reports derived from logged activity are protected assets accessible only to managers and administrators."
+    ],
+    "sensitive_data": [
+      "The employee 'name' query value and the resulting log entry 'User name: ' + name are sensitive internal data."
+    ]
+  },
+  "security_controls": {
+    "authentication_controls": [
+      "Corporate SSO at the reverse proxy authenticates employees before requests reach the Flask service. This control is external to the supplied function.",
+      "The supplied logger function does not implement any authentication check."
+    ],
+    "authorization_controls": [
+      "The reverse proxy and portal enforce role membership for internal employees before requests reach the Flask service. This control is external to the supplied function.",
+      "The supplied logger function does not implement any role or authorization check."
+    ],
+    "control_coverage": [
+      "Authentication and authorization are enforced at the reverse proxy/portal boundary; request-size and length validation are enforced at the reverse proxy; no sanitization is implemented inside the supplied function; retention and access controls are applied at the central collector. The supplied function itself contains none of these controls."
+    ],
+    "sanitization_controls": [
+      "No sanitization or encoding transformation is applied inside the supplied logger function before the 'name' value is concatenated into the log message string.",
+      "The central log collector applies retention and access controls after receiving log records; the scenario does not assert any application-layer transformation of log message content."
+    ],
+    "validation_controls": [
+      "The reverse proxy enforces an 8 KB request-size limit and a 256-character maximum length for the 'name' query parameter as the only validation controls applied before the value reaches the Flask function.",
+      "The supplied logger function contains no explicit validation step for the 'name' value before it is used in the logging call."
+    ]
+  },
+  "security_operations": {
+    "data_flows": [
+      "The 'name' value flows from the HTTP GET query parameter through request.args.get('name'), into the local variable 'name', through string concatenation 'User name: ' + name, into app.logger.info, through local logging handlers, and onward to the central collector via the log-shipping agent.",
+      "Local application log records flow through the log-shipping agent to the central collector. The exact configuration of this path is a deployment assumption not verified by the supplied source."
+    ],
+    "execution_conditions": [
+      "INFO-level logging is enabled because the root logging level is configured at DEBUG via logging.basicConfig(level=logging.DEBUG) at module load time.",
+      "The logging operation executes when a GET request reaches the /logger route with a 'name' query parameter present; the function then returns 'Logged' to the client."
+    ],
+    "operation_targets": [
+      "The logging operation targets app.logger and its configured logging handlers, which are shared resources used by other modules in the same Flask service.",
+      "The logging operation ultimately targets central collector storage where log records are retained under access-control policies."
+    ],
+    "sensitive_operations": [
+      "The logger function writes a user-influenced display name into the application log via app.logger.info at INFO level, constructing the message as 'User name: ' + name without any transformation of the name value.",
+      "Application log records containing the user-supplied name value are persisted in the central log collector, which applies retention and access-control policies."
+    ]
+  },
+  "deployment_context": {
+    "configuration": [
+      "The root logging system is configured at DEBUG level via logging.basicConfig(level=logging.DEBUG) at line 5, causing INFO-level records from app.logger to be emitted.",
+      "The /logger route is registered on the Flask application.",
+      "The reverse proxy enforces an 8 KB maximum request size and a 256-character maximum length for the 'name' query parameter."
+    ],
+    "execution_identity": [
+      "The Flask process runs under the dedicated low-privilege service account svc-int-tools, which has no interactive login and no administrative privileges over the host."
+    ],
+    "network_exposure": [
+      "The Flask service is reachable only from the internal enterprise network through the reverse proxy and is not exposed directly to the public internet."
+    ],
+    "runtime": [
+      "The Flask application is served by a production WSGI server inside a Linux container managed by the internal platform team, running CPython 3.11.",
+      "The Flask package and Python standard logging module are installed and available to the service in the CPython 3.11 environment."
+    ]
+  },
+  "cross_file_context": {
+    "call_relationships": [
+      "The Flask route dispatcher invokes the logger view function for GET /logger requests. This relationship is stipulated by the synthetic scenario and is consistent with Flask's routing mechanism.",
+      "Within the logger view function, request.args.get('name') is called first, followed by app.logger.info('User name: ' + name)."
+    ],
+    "cross_file_data_flows": [
+      "The 'name' value flows from the HTTP request object (provided by the Flask framework) through the logger function into the application logging pipeline, and then to the central collector via the log-shipping agent.",
+      "Local log records flow through the log-shipping agent to the central collector. The exact configuration of this path is a deployment assumption not verified by the supplied source."
+    ],
+    "shared_resources": [
+      "app.logger and its logging handlers are shared resources used by other modules in the same Flask service; the root logging configuration at DEBUG level affects all modules using the root logger.",
+      "The central log collector is a shared resource for internal services, receiving log records from multiple sources."
+    ],
+    "static_import_relationships": [
+      "The source file statically imports Flask and request from flask, and logging from the Python standard library. No project-local cross-file imports are present in the supplied source."
+    ],
+    "unverified_relationships": [
+      "The exact log-shipping agent and central collector configuration is a deployment assumption and is not verified by the supplied source.",
+      "The reverse proxy's SSO and role enforcement are deployment assumptions and are not verified by the supplied source."
+    ]
+  }
+}

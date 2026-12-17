@@ -1,0 +1,107 @@
+{
+  "associated_cve_ids": [
+    "CVE-2025-68435"
+  ],
+  "associated_cwe_ids": [
+    "CWE-305"
+  ],
+  "association_warning": "",
+  "change_type": "ModificationType.MODIFY",
+  "collection_schema_version": "1.0",
+  "commit": {
+    "author": "Nicolas Meienberger",
+    "author_date": "2025-12-17T15:23:50+00:00",
+    "author_timezone": -3600,
+    "committer": "Nicolas Meienberger",
+    "committer_date": "2025-12-17T15:23:50+00:00",
+    "committer_timezone": -3600,
+    "dmm_unit_complexity": null,
+    "dmm_unit_interfacing": null,
+    "dmm_unit_size": null,
+    "hash": "13e080a18967705bd2b4e110e5f7693fdca1c692",
+    "merge": false,
+    "msg": "fix: apply middlewares before the controller definition",
+    "num_lines_added": 12,
+    "num_lines_deleted": 6,
+    "parents": "{d8cfe29f22c6c4c65ad2c3504aaa069550c60dbe}",
+    "repo_url": "https://github.com/nicotsx/zerobyte"
+  },
+  "commit_hash": "13e080a18967705bd2b4e110e5f7693fdca1c692",
+  "diff_parsed": "{'added': [(46, '\\t.use(\"/api/v1/volumes/*\", requireAuth)'), (47, '\\t.use(\"/api/v1/repositories/*\", requireAuth)'), (48, '\\t.use(\"/api/v1/backups/*\", requireAuth)'), (49, '\\t.use(\"/api/v1/notifications/*\", requireAuth)'), (50, '\\t.use(\"/api/v1/system/*\", requireAuth)'), (51, '\\t.use(\"/api/v1/events/*\", requireAuth)'), (52, '\\t.route(\"/api/v1/volumes\", volumeController)'), (53, '\\t.route(\"/api/v1/repositories\", repositoriesController)'), (54, '\\t.route(\"/api/v1/backups\", backupScheduleController)'), (55, '\\t.route(\"/api/v1/notifications\", notificationsController)'), (56, '\\t.route(\"/api/v1/system\", systemController)'), (57, '\\t.route(\"/api/v1/events\", eventsController);')], 'deleted': [(46, '\\t.route(\"/api/v1/volumes\", volumeController.use(requireAuth))'), (47, '\\t.route(\"/api/v1/repositories\", repositoriesController.use(requireAuth))'), (48, '\\t.route(\"/api/v1/backups\", backupScheduleController.use(requireAuth))'), (49, '\\t.route(\"/api/v1/notifications\", notificationsController.use(requireAuth))'), (50, '\\t.route(\"/api/v1/system\", systemController.use(requireAuth))'), (51, '\\t.route(\"/api/v1/events\", eventsController.use(requireAuth));')]}",
+  "file_change_metrics": {
+    "complexity": 6,
+    "nloc": 81,
+    "num_lines_added": 12,
+    "num_lines_deleted": 6,
+    "token_count": 578
+  },
+  "fix_associations": [
+    {
+      "cwe_classifications": [
+        {
+          "cve_id": "CVE-2025-68435",
+          "cwe_id": "CWE-305"
+        }
+      ],
+      "fix": {
+        "cve_id": "CVE-2025-68435",
+        "extraction_status": "COMPLETED",
+        "hash": "13e080a18967705bd2b4e110e5f7693fdca1c692",
+        "rel_type": "NVD_DIRECT_COMMIT",
+        "repo_url": "https://github.com/nicotsx/zerobyte",
+        "score": 1337
+      }
+    }
+  ],
+  "method_change_count": null,
+  "paths": {
+    "filename": "index.ts",
+    "new_path": "app/server/index.ts",
+    "old_path": "app/server/index.ts"
+  },
+  "programming_language_label": "TypeScript",
+  "repo_url": "https://github.com/nicotsx/zerobyte",
+  "repository": {
+    "commits_count": 1160,
+    "date_created": "2025-08-09T08:58:56",
+    "date_last_push": "2026-06-19T04:47:20",
+    "description": "Backup automation for self-hosters. Built on top of restic",
+    "forks_count": 166,
+    "homepage": "https://zerobyte.app",
+    "owner": "nicotsx",
+    "repo_language": "TypeScript",
+    "repo_name": "nicotsx/zerobyte",
+    "repo_url": "https://github.com/nicotsx/zerobyte",
+    "stars_count": 6551
+  },
+  "sample_id": "TS-MF4-ce69a0e9d5c948cdd99d",
+  "source_dataset": "MoreFixes v4",
+  "source_file_change_id": "61938608256694",
+  "static_analysis": {
+    "after": null,
+    "before": null
+  },
+  "validation": {
+    "file_level_cwe_ground_truth": "not_established",
+    "security_status": "unknown",
+    "status": "unvalidated",
+    "vulnerability_status": "unknown"
+  },
+  "versions": {
+    "code_after": {
+      "present": true,
+      "sha256": "fc653ed3de429038207c8ba66b2c0c0be9606743e798b0cedfa72e105b9f6241",
+      "utf8_bytes": 3399
+    },
+    "code_before": {
+      "present": true,
+      "sha256": "c31566d5729d5be3e939002e270f88e63956c58b92f32956115aa0adad8133c5",
+      "utf8_bytes": 3252
+    },
+    "diff": {
+      "present": true,
+      "sha256": "161b39ca92b4d0aaf543bb3034bef1244384e80ae237f44a95086f11d00b3bca",
+      "utf8_bytes": 1255
+    }
+  }
+}

@@ -1,0 +1,107 @@
+{
+  "associated_cve_ids": [
+    "CVE-2025-13321"
+  ],
+  "associated_cwe_ids": [
+    "CWE-532"
+  ],
+  "association_warning": "",
+  "change_type": "ModificationType.MODIFY",
+  "collection_schema_version": "1.0",
+  "commit": {
+    "author": "Devin Binnie",
+    "author_date": "2025-09-22T14:11:11+00:00",
+    "author_timezone": 14400,
+    "committer": "GitHub",
+    "committer_date": "2025-09-22T14:11:11+00:00",
+    "committer_timezone": 0,
+    "dmm_unit_complexity": 0.8908296943231441,
+    "dmm_unit_interfacing": 1,
+    "dmm_unit_size": 1,
+    "hash": "722938bb6a97e8b8a5678e6858e44c4d505c08ee",
+    "merge": false,
+    "msg": "[MM-65011][MM-65664] Remove extraneous logging of potentially sensitive info, clear server data on removal (#3509)\n\n* [MM-65011] Remove sensitive information from logs\n\n* [MM-65664] Clear all session data for a server when it is removed\n\n* PR feedback",
+    "num_lines_added": 511,
+    "num_lines_deleted": 183,
+    "parents": "{122ce94cec616294bb13cf504546c57d3fce33eb}",
+    "repo_url": "https://github.com/mattermost/desktop"
+  },
+  "commit_hash": "722938bb6a97e8b8a5678e6858e44c4d505c08ee",
+  "diff_parsed": "{'added': [(28, \"            log.error('Cannot authenticate, required cookies not found');\"), (46, \"            log.silly('response');\"), (50, \"                    log.silly('response.data');\")], 'deleted': [(28, '            log.error(`Cannot authenticate, required cookies for ${url.origin} not found`);'), (46, \"            log.silly('response', response);\"), (50, \"                    log.silly('response.data', `${chunk}`);\")]}",
+  "file_change_metrics": {
+    "complexity": 11,
+    "nloc": null,
+    "num_lines_added": 3,
+    "num_lines_deleted": 3,
+    "token_count": null
+  },
+  "fix_associations": [
+    {
+      "cwe_classifications": [
+        {
+          "cve_id": "CVE-2025-13321",
+          "cwe_id": "CWE-532"
+        }
+      ],
+      "fix": {
+        "cve_id": "CVE-2025-13321",
+        "extraction_status": "COMPLETED",
+        "hash": "722938bb6a97e8b8a5678e6858e44c4d505c08ee",
+        "rel_type": "GHSD_DIRECT_COMMIT",
+        "repo_url": "https://github.com/mattermost/desktop",
+        "score": 1337
+      }
+    }
+  ],
+  "method_change_count": null,
+  "paths": {
+    "filename": "serverAPI.ts",
+    "new_path": "src/main/server/serverAPI.ts",
+    "old_path": "src/main/server/serverAPI.ts"
+  },
+  "programming_language_label": "TypeScript",
+  "repo_url": "https://github.com/mattermost/desktop",
+  "repository": {
+    "commits_count": 3683,
+    "date_created": "2015-10-09T15:35:26",
+    "date_last_push": "2026-06-12T16:46:53",
+    "description": "Mattermost Desktop application for Windows, Mac and Linux",
+    "forks_count": 951,
+    "homepage": "",
+    "owner": "mattermost",
+    "repo_language": "TypeScript",
+    "repo_name": "mattermost/desktop",
+    "repo_url": "https://github.com/mattermost/desktop",
+    "stars_count": 2242
+  },
+  "sample_id": "TS-MF4-c3c3f1188342493ddcb5",
+  "source_dataset": "MoreFixes v4",
+  "source_file_change_id": "231751093827724",
+  "static_analysis": {
+    "after": null,
+    "before": null
+  },
+  "validation": {
+    "file_level_cwe_ground_truth": "not_established",
+    "security_status": "unknown",
+    "status": "unvalidated",
+    "vulnerability_status": "unknown"
+  },
+  "versions": {
+    "code_after": {
+      "present": true,
+      "sha256": "9022b20cda46dab0332b7aeb5f3e6103b6b764b73935036f154bc3fbc0df17f2",
+      "utf8_bytes": 2924
+    },
+    "code_before": {
+      "present": true,
+      "sha256": "eb06c5c5501f1a9cac6d7bb0cac4b42a4cd030e34f4114859b8a699c0aa7da33",
+      "utf8_bytes": 2964
+    },
+    "diff": {
+      "present": true,
+      "sha256": "a5a37030878d7811980c7863aed0a11c81e076b56edf2ec44937978f59bf51c0",
+      "utf8_bytes": 1031
+    }
+  }
+}

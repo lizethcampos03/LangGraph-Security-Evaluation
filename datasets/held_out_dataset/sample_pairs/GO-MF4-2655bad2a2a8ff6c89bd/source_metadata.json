@@ -1,0 +1,107 @@
+{
+  "associated_cve_ids": [
+    "CVE-2025-64494"
+  ],
+  "associated_cwe_ids": [
+    "CWE-150"
+  ],
+  "association_warning": "",
+  "change_type": "ModificationType.MODIFY",
+  "collection_schema_version": "1.0",
+  "commit": {
+    "author": "Carlos Alexandro Becker",
+    "author_date": "2025-11-06T18:08:06+00:00",
+    "author_timezone": 10800,
+    "committer": "GitHub",
+    "committer_date": "2025-11-06T18:08:06+00:00",
+    "committer_timezone": 10800,
+    "dmm_unit_complexity": 0.8,
+    "dmm_unit_interfacing": 1,
+    "dmm_unit_size": 0.8,
+    "hash": "d9639320b8d0ccd76fe6836a042c042b0ebde549",
+    "merge": false,
+    "msg": "Merge commit from fork\n\n* sec: escape ansi sequences on user input\n\nfixes HSA-fv2r-r8mp-pg48\n\nSigned-off-by: Carlos Alexandro Becker <caarlos0@users.noreply.github.com>\n\n* Apply suggestion from @Tomer-PL\n\nCo-authored-by: Tomer Fichman <tomer@irregular.com>\n\n* chore: fmt\n\nSigned-off-by: Carlos Alexandro Becker <caarlos0@users.noreply.github.com>\n\n---------\n\nSigned-off-by: Carlos Alexandro Becker <caarlos0@users.noreply.github.com>\nCo-authored-by: Tomer Fichman <tomer@irregular.com>",
+    "num_lines_added": 22,
+    "num_lines_deleted": 4,
+    "parents": "{ea8799b5eb7a67d84a43994f11c18733dd593a66}",
+    "repo_url": "https://github.com/charmbracelet/soft-serve"
+  },
+  "commit_hash": "d9639320b8d0ccd76fe6836a042c042b0ebde549",
+  "diff_parsed": "{'added': [(13, '\\t\"github.com/charmbracelet/soft-serve/pkg/utils\"'), (63, '\\t\\t\\tauthorLine := \"Author: \" + utils.Sanitize(commit.Author.Name)'), (65, '\\t\\t\\tmsgLine := strings.ReplaceAll(utils.Sanitize(commit.Message), \"\\\\r\\\\n\", \"\\\\n\")')], 'deleted': [(62, '\\t\\t\\tauthorLine := \"Author: \" + commit.Author.Name'), (64, '\\t\\t\\tmsgLine := strings.ReplaceAll(commit.Message, \"\\\\r\\\\n\", \"\\\\n\")')]}",
+  "file_change_metrics": {
+    "complexity": 15,
+    "nloc": null,
+    "num_lines_added": 3,
+    "num_lines_deleted": 2,
+    "token_count": null
+  },
+  "fix_associations": [
+    {
+      "cwe_classifications": [
+        {
+          "cve_id": "CVE-2025-64494",
+          "cwe_id": "CWE-150"
+        }
+      ],
+      "fix": {
+        "cve_id": "CVE-2025-64494",
+        "extraction_status": "COMPLETED",
+        "hash": "d9639320b8d0ccd76fe6836a042c042b0ebde549",
+        "rel_type": "NVD_DIRECT_COMMIT",
+        "repo_url": "https://github.com/charmbracelet/soft-serve",
+        "score": 1337
+      }
+    }
+  ],
+  "method_change_count": null,
+  "paths": {
+    "filename": "commit.go",
+    "new_path": "pkg/ssh/cmd/commit.go",
+    "old_path": "pkg/ssh/cmd/commit.go"
+  },
+  "programming_language_label": "Go",
+  "repo_url": "https://github.com/charmbracelet/soft-serve",
+  "repository": {
+    "commits_count": 1011,
+    "date_created": "2021-07-30T23:32:44",
+    "date_last_push": "2026-06-08T09:03:04",
+    "description": "The mighty, self-hostable Git server for the command line🍦",
+    "forks_count": 229,
+    "homepage": "",
+    "owner": "charmbracelet",
+    "repo_language": "Go",
+    "repo_name": "charmbracelet/soft-serve",
+    "repo_url": "https://github.com/charmbracelet/soft-serve",
+    "stars_count": 7028
+  },
+  "sample_id": "GO-MF4-2655bad2a2a8ff6c89bd",
+  "source_dataset": "MoreFixes v4",
+  "source_file_change_id": "229623381585380",
+  "static_analysis": {
+    "after": null,
+    "before": null
+  },
+  "validation": {
+    "file_level_cwe_ground_truth": "not_established",
+    "security_status": "unknown",
+    "status": "unvalidated",
+    "vulnerability_status": "unknown"
+  },
+  "versions": {
+    "code_after": {
+      "present": true,
+      "sha256": "ef939bff37224d7d602c09ec4b8222b231fd07fed7a844687d0789f9d1513318",
+      "utf8_bytes": 3472
+    },
+    "code_before": {
+      "present": true,
+      "sha256": "26558f9d96cb6dbc25e39f0a6e9b6c9766512684da55b0759b72ae69d6ad06b0",
+      "utf8_bytes": 3391
+    },
+    "diff": {
+      "present": true,
+      "sha256": "45a10eeaa64f2302335d4b9d870926faac7b6b3d4d52a75e38ee75887971b869",
+      "utf8_bytes": 831
+    }
+  }
+}

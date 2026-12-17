@@ -1,0 +1,196 @@
+{
+  "associated_cve_ids": [
+    "CVE-2024-31224"
+  ],
+  "associated_cwe_ids": [
+    "CWE-502"
+  ],
+  "association_warning": "CVE/CWE associations apply to fixing commits, not necessarily this file; code_after is not verified safe.",
+  "change_type": "ModificationType.MODIFY",
+  "collection_schema_version": "1.0",
+  "commit": {
+    "author": "iluem",
+    "author_date": "2024-03-25T01:54:30+00:00",
+    "author_timezone": -28800,
+    "committer": "GitHub",
+    "committer_date": "2024-03-25T01:54:30+00:00",
+    "committer_timezone": -28800,
+    "dmm_unit_complexity": 1,
+    "dmm_unit_interfacing": 1,
+    "dmm_unit_size": 1,
+    "hash": "8af6c0cab6d96f5c4520bec85b24802e6e823f35",
+    "merge": false,
+    "msg": "Qhaoduoyu patch 1: pickle to json to increase security (#1648)\n\n* Update theme.py\r\n\r\nfix bugs\r\n\r\n* Update theme.py\r\n\r\nfix bugs\r\n\r\n* change var names\r\n\r\n---------\r\n\r\nCo-authored-by: binary-husky <qingxu.fu@outlook.com>",
+    "num_lines_added": 10,
+    "num_lines_deleted": 7,
+    "parents": "{67ad04137206ba202ea537644826ec60dcc11451}",
+    "repo_url": "https://github.com/binary-husky/gpt_academic"
+  },
+  "commit_hash": "8af6c0cab6d96f5c4520bec85b24802e6e823f35",
+  "diff_parsed": "{'added': [(4, 'import json'), (6, 'import json'), (7, ''), (58, '    # serialize the dictionary and encode it as a string'), (59, '    serialized_dict = json.dumps(d)'), (60, '    cookie_value = base64.b64encode(serialized_dict.encode(\\'utf8\\')).decode(\"utf-8\")'), (65, '    # Decode the base64-encoded string and unserialize it into a dictionary'), (66, '    serialized_dict = base64.b64decode(c.encode(\"utf-8\"))'), (67, '    serialized_dict.decode(\"utf-8\")'), (68, '    return json.loads(serialized_dict)')], 'deleted': [(48, ''), (56, '    # Pickle the dictionary and encode it as a string'), (57, '    pickled_dict = pickle.dumps(d)'), (58, '    cookie_value = base64.b64encode(pickled_dict).decode(\"utf-8\")'), (63, '    # Decode the base64-encoded string and unpickle it into a dictionary'), (64, '    pickled_dict = base64.b64decode(c.encode(\"utf-8\"))'), (65, '    return pickle.loads(pickled_dict)')]}",
+  "file_change_metrics": {
+    "complexity": 7,
+    "nloc": 164,
+    "num_lines_added": 10,
+    "num_lines_deleted": 7,
+    "token_count": 228
+  },
+  "fix_associations": [
+    {
+      "cve_id": "CVE-2024-31224",
+      "extraction_status": "COMPLETED",
+      "hash": "8af6c0cab6d96f5c4520bec85b24802e6e823f35",
+      "rel_type": "NVD_DIRECT_COMMIT",
+      "repo_url": "https://github.com/binary-husky/gpt_academic",
+      "score": 1337
+    }
+  ],
+  "method_change_count": 4,
+  "paths": {
+    "filename": "theme.py",
+    "new_path": "themes/theme.py",
+    "old_path": "themes/theme.py"
+  },
+  "programming_language_label": "JavaScript",
+  "repo_url": "https://github.com/binary-husky/gpt_academic",
+  "repository": {
+    "commits_count": 2403,
+    "date_created": "2023-03-20T09:05:13",
+    "date_last_push": "2026-01-25T12:33:10",
+    "description": "为GPT/GLM等LLM大语言模型提供实用化交互接口，特别优化论文阅读/润色/写作体验，模块化设计，支持自定义快捷按钮&函数插件，支持Python和C++等项目剖析&自译解功能，PDF/LaTex论文翻译&总结功能，支持并行问询多种LLM模型，支持chatglm3等本地模型。接入通义千问, deepseekcoder, 讯飞星火, 文心一言, llama2, rwkv, claude2, moss等。",
+    "forks_count": 8365,
+    "homepage": "https://github.com/binary-husky/gpt_academic/wiki/online",
+    "owner": "binary-husky",
+    "repo_language": "Python",
+    "repo_name": "binary-husky/gpt_academic",
+    "repo_url": "https://github.com/binary-husky/gpt_academic",
+    "stars_count": 70874
+  },
+  "sample_id": "PY-MF4-16f18f3e8a2d7e9aff03",
+  "source_dataset": "MoreFixes v4",
+  "source_file_change_id": "229849739030511",
+  "static_analysis": {
+    "after": {
+      "call_name_candidates": [
+        "b64decode",
+        "b64encode",
+        "decode",
+        "dumps",
+        "dynamic_set_theme",
+        "encode",
+        "get_conf",
+        "load_dynamic_theme",
+        "loads",
+        "update",
+        "uuid4"
+      ],
+      "classes": [],
+      "functions": [
+        {
+          "async": false,
+          "line": 17,
+          "name": "load_dynamic_theme"
+        },
+        {
+          "async": false,
+          "line": 51,
+          "name": "init_cookie"
+        },
+        {
+          "async": false,
+          "line": 57,
+          "name": "to_cookie_str"
+        },
+        {
+          "async": false,
+          "line": 64,
+          "name": "from_cookie_str"
+        }
+      ],
+      "imports": [
+        ".contrast",
+        ".default",
+        ".gradios",
+        ".green",
+        "base64",
+        "json",
+        "pickle",
+        "toolbox",
+        "uuid"
+      ],
+      "parse_status": "ok"
+    },
+    "before": {
+      "call_name_candidates": [
+        "b64decode",
+        "b64encode",
+        "decode",
+        "dumps",
+        "dynamic_set_theme",
+        "encode",
+        "get_conf",
+        "load_dynamic_theme",
+        "loads",
+        "update",
+        "uuid4"
+      ],
+      "classes": [],
+      "functions": [
+        {
+          "async": false,
+          "line": 14,
+          "name": "load_dynamic_theme"
+        },
+        {
+          "async": false,
+          "line": 49,
+          "name": "init_cookie"
+        },
+        {
+          "async": false,
+          "line": 55,
+          "name": "to_cookie_str"
+        },
+        {
+          "async": false,
+          "line": 62,
+          "name": "from_cookie_str"
+        }
+      ],
+      "imports": [
+        ".contrast",
+        ".default",
+        ".gradios",
+        ".green",
+        "base64",
+        "pickle",
+        "toolbox",
+        "uuid"
+      ],
+      "parse_status": "ok"
+    }
+  },
+  "validation": {
+    "file_level_cwe_ground_truth": "not_established",
+    "security_status": "unknown",
+    "status": "unvalidated",
+    "vulnerability_status": "unknown"
+  },
+  "versions": {
+    "code_after": {
+      "present": true,
+      "sha256": "70d6d01dcf8fb901bac5a37ee0a7aea8eaba94bf13071211d12db111a7e3c964",
+      "utf8_bytes": 5949
+    },
+    "code_before": {
+      "present": true,
+      "sha256": "779ff750d37a21615ffbe34d32366faeae36d608ff311b5a4adf2650032cf472",
+      "utf8_bytes": 5860
+    },
+    "diff": {
+      "present": true,
+      "sha256": "2defe5e6a036634f7e0d2733390f3bb52685fd9dee8479659acd4e50c981323d",
+      "utf8_bytes": 1426
+    }
+  }
+}

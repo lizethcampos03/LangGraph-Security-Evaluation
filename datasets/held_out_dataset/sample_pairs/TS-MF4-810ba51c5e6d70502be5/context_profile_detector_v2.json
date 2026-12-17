@@ -1,0 +1,86 @@
+{
+  "schema_version": "detector-context-v2",
+  "application_context": {
+    "purpose": [
+      "Build Redis event for a participant poll response."
+    ],
+    "workflows": [],
+    "components": [],
+    "roles": []
+  },
+  "sample_context": {
+    "functions": [
+      "buildRedisMessage"
+    ],
+    "inputs": [
+      "Session meeting/user identifiers, pollId and integer answerIds array."
+    ],
+    "outputs": [
+      "RedisMessage with routing, header and body."
+    ],
+    "intended_behavior": []
+  },
+  "dependency_context": {
+    "imports": [],
+    "dependencies": [
+      "throwErrorIfInvalidInput; RedisMessage"
+    ],
+    "verified_relationships": [
+      "Input validator is called before message construction."
+    ]
+  },
+  "input_trust_context": {
+    "input_origins": [
+      "Constructed assumption: authenticated meeting participants control answerIds and pollId."
+    ],
+    "input_controllability": [],
+    "trust_boundaries": [
+      "Participant action input crosses into backend event processing."
+    ],
+    "entry_points": [],
+    "input_constraints": [
+      "Intended maximum 100 answer options; integer type and cardinality are separate requirements."
+    ]
+  },
+  "resource_context": {
+    "protected_assets": [
+      "Meeting availability and backend processing resources."
+    ],
+    "sensitive_data": [],
+    "privileges": []
+  },
+  "security_controls": {
+    "validation_controls": [],
+    "sanitization_controls": [],
+    "authentication_controls": [],
+    "authorization_controls": [],
+    "control_coverage": [
+      "Required field/type checks are delegated; assess array length separately."
+    ]
+  },
+  "security_operations": {
+    "sensitive_operations": [],
+    "data_flows": [
+      "answerIds is forwarded into RespondToPollReqMsg body."
+    ],
+    "operation_targets": [],
+    "execution_conditions": []
+  },
+  "deployment_context": {
+    "runtime": [],
+    "configuration": [
+      "Constructed scenario: upstream type validator permits integer arrays without a cardinality cap; downstream consumer expects at most 100 entries and oversized messages impose processing cost."
+    ],
+    "execution_identity": [],
+    "network_exposure": []
+  },
+  "cross_file_context": {
+    "static_import_relationships": [],
+    "call_relationships": [],
+    "shared_resources": [],
+    "cross_file_data_flows": [],
+    "unverified_relationships": [
+      "Exact downstream exceptional behavior absent; patch is specifically cardinality validation, so generic exceptional-condition classification is less precise."
+    ]
+  }
+}

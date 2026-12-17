@@ -1,0 +1,161 @@
+{
+  "schema_version": "detector-context-v2",
+  "application_context": {
+    "components": [
+      "The Flask web application containing the supplied module exposes GET /log and is instantiated as app = Flask(__name__).",
+      "An internal reverse proxy/gateway provides directory authentication and forwards /log requests to the Flask service; this is a synthetic deployment stipulation, not an original repository observation.",
+      "A central log aggregation service receives application error records from the Flask service and retains them for 90 days; this is a synthetic deployment stipulation.",
+      "A directory service is used by the gateway for employee authentication and role lookup; this is a synthetic deployment stipulation.",
+      "A separate internal reporting database and file storage hold employee records and reports; these are not accessed by the supplied /log endpoint."
+    ],
+    "purpose": [
+      "The synthetic system's purpose is to serve as an internal diagnostics portal that lets authenticated employees submit short diagnostic text from internal web tools for later operations review.",
+      "The supplied Flask module implements the /log endpoint, which records the submitted `input` query parameter through current_app.logger.error and returns the string 'Logged' to acknowledge receipt."
+    ],
+    "roles": [
+      "Employee: authenticated internal user who may submit diagnostic text through GET /log; this role is stipulated by the synthetic scenario.",
+      "Support engineer: reviews aggregated diagnostics and may query logs by time and source; this role is stipulated by the synthetic scenario.",
+      "Administrator: manages gateway and logging configuration and may review logs; this role is stipulated by the synthetic scenario.",
+      "Service account svc-diag-portal: non-root identity running the Flask service with log-emission permission and read-only configuration access; this is a synthetic deployment stipulation."
+    ],
+    "workflows": [
+      "Diagnostic submission workflow: an internal browser client sends GET /log?input=<text> to the gateway; the gateway authenticates the session and forwards the request to the Flask service; log() records the text via current_app.logger.error and returns 'Logged'.",
+      "Log review workflow: support engineers query the central aggregation service by time and source; employees do not browse aggregate logs; this is a synthetic scenario stipulation.",
+      "Authentication workflow: the gateway checks the directory session before proxying /log requests to the Flask service; the supplied log() function contains no authentication check."
+    ]
+  },
+  "sample_context": {
+    "functions": [
+      "The function log() is defined at lines 5-11 with no parameters, registered for GET /log via @app.route('/log'), and contains a docstring stating it gets the 'input' from the GET request and logs it as an error.",
+      "log() calls request.args.get('input') to retrieve the query parameter, then calls current_app.logger.error(\"%s\", input) with a constant format string and the retrieved value, and returns the string 'Logged'."
+    ],
+    "inputs": [
+      "The function receives the `input` query parameter from GET /log requests via request.args.get('input'); no default value is supplied and no missing-value branch is defined in the function.",
+      "The `input` query parameter originates from internal browser clients sending GET /log?input=<text> through the gateway; the gateway forwards the query string unchanged per the synthetic deployment stipulation."
+    ],
+    "intended_behavior": [
+      "The intended behavior of log() is to record the submitted diagnostic text as an error-level log entry and return 'Logged' to acknowledge receipt, as stated in the function's docstring."
+    ],
+    "outputs": [
+      "log() returns the constant string 'Logged' as the HTTP response body; no custom status code is set, so Flask's default 200 status applies."
+    ]
+  },
+  "dependency_context": {
+    "dependencies": [
+      "Flask is the web framework dependency for the supplied module; the source confirms Flask names are imported and used for routing and request handling.",
+      "Gateway, directory service, log aggregation, database, and file storage are deployment dependencies stipulated by the synthetic scenario; they are not imported by the supplied source.",
+      "Python logging is reached through current_app.logger, which is the Flask application's configured logger instance."
+    ],
+    "imports": [
+      "The only static import in the supplied source is `from flask import request, current_app, Flask` at line 1."
+    ],
+    "verified_relationships": [
+      "The supplied source statically verifies that log() uses request.args.get to read the input parameter and current_app.logger.error to emit the log record; no cross-file caller is shown in the supplied file."
+    ]
+  },
+  "input_trust_context": {
+    "entry_points": [
+      "GET /log is the only route defined in the supplied module; it accepts the `input` query parameter and is registered via @app.route('/log')."
+    ],
+    "input_constraints": [
+      "The gateway is stipulated to enforce a maximum query string length of 2048 characters and to reject NUL bytes; these are the only two input constraints specified for the gateway layer in the synthetic deployment.",
+      "The supplied log() function calls request.args.get('input') with no default argument and defines no missing-value branch; the function itself applies no character-level filtering or encoding constraint to the input value."
+    ],
+    "input_controllability": [
+      "An authenticated employee can freely choose the value of the `input` query parameter within browser and gateway constraints; the gateway forwards the query string unchanged to the Flask service."
+    ],
+    "input_origins": [
+      "The `input` value originates from the query string of GET /log requests sent by internal browser clients through the internal gateway; it is user-supplied content from authenticated employees."
+    ],
+    "trust_boundaries": [
+      "Browser-to-gateway trust boundary: the gateway authenticates the user session via the directory service before forwarding GET /log requests to the Flask service; this boundary is a synthetic deployment stipulation.",
+      "Flask-to-logging trust boundary: log records leave the Flask application process and enter the central aggregation pipeline, whose access is controlled by the logging service; this boundary is a synthetic deployment stipulation."
+    ]
+  },
+  "resource_context": {
+    "privileges": [
+      "The svc-diag-portal service account is non-root and least-privileged: it can emit logs and read mounted configuration, but cannot read employee records, write to the database, or access internal report files."
+    ],
+    "protected_assets": [
+      "Central diagnostic logs are protected internal records containing submitted diagnostic text and request metadata; access is limited to support engineers and administrators.",
+      "Employee directory attributes and internal reports held in a separate database and file storage are template-level protected assets; they are not read or written by the supplied /log endpoint.",
+      "Gateway and logging configuration controlling request forwarding and log retention are protected assets; they are managed by administrators and are not accessible to the Flask service account."
+    ],
+    "sensitive_data": [
+      "Diagnostic text submitted via the `input` parameter may contain employee-submitted operational details; portal policy requests that secrets be excluded, but the supplied log() function performs no content filtering to enforce this.",
+      "Directory attributes and report data are sensitive template assets but are not used by the supplied endpoint."
+    ]
+  },
+  "security_controls": {
+    "authentication_controls": [
+      "Authentication is enforced at the gateway via the directory service before requests reach the Flask service; the supplied log() function contains no authentication operation."
+    ],
+    "authorization_controls": [
+      "Authorization to submit /log is enforced at the gateway for authenticated employee accounts; the supplied log() function contains no role check or authorization operation."
+    ],
+    "control_coverage": [
+      "Control coverage is split: the gateway handles authentication, role authorization, maximum query string length (2048 chars), and NUL-byte rejection; the supplied log() function passes the query value directly to the logger without additional transformation; central aggregation controls log access."
+    ],
+    "sanitization_controls": [
+      "The supplied log() function applies no explicit sanitization or encoding transformation to the `input` value before passing it to current_app.logger.error; the value flows directly from request.args to the logger call.",
+      "The exact logging formatter transformations applied by the logging pipeline are not present in the supplied source and are not asserted; any normalization would occur outside the supplied function."
+    ],
+    "validation_controls": [
+      "The gateway is stipulated to require the `input` query parameter, enforce a maximum query string length of 2048 characters, and reject NUL bytes; the supplied log() function performs no additional validation of the input value.",
+      "The gateway validates the directory session before forwarding /log requests; this is a synthetic deployment stipulation and is not represented in the supplied source."
+    ]
+  },
+  "security_operations": {
+    "data_flows": [
+      "Data flow within the function: the `input` query parameter is read from request.args into local variable `input`, then passed as the second argument to current_app.logger.error; the first argument is the constant string \"%s\".",
+      "Log records flow from the Flask application process to stdout, then to a log sidecar, and then to central aggregation; this pipeline is a synthetic deployment stipulation."
+    ],
+    "execution_conditions": [
+      "The logging call in log() executes on every successful GET /log request that reaches the Flask route; no conditional branch in the function gates the logger.error call.",
+      "A GET /log request must pass gateway authentication and authorization before reaching the Flask service; the supplied function itself performs no authentication or authorization check."
+    ],
+    "operation_targets": [
+      "The logging operation targets the Flask application logger accessed via current_app.logger, which in the stipulated deployment emits to stdout and then to central aggregation.",
+      "Central log aggregation storage with 90-day retention is the downstream target of log records emitted by the Flask service; this is a synthetic deployment stipulation."
+    ],
+    "sensitive_operations": [
+      "log() performs a logging operation by calling current_app.logger.error(\"%s\", input), passing the user-supplied query parameter value as the second argument with a constant format string as the first.",
+      "log() returns the constant string 'Logged' as the HTTP response body after the logging operation completes."
+    ]
+  },
+  "deployment_context": {
+    "configuration": [
+      "Gateway configuration routes /log to the Flask service, requires a directory session, and forwards the query string unchanged; this is a synthetic deployment stipulation.",
+      "Application logging is configured at ERROR level with 90-day central retention; the exact formatter is not present in the supplied source."
+    ],
+    "execution_identity": [
+      "The Flask process runs as the dedicated non-root service account svc-diag-portal; this is a synthetic deployment stipulation."
+    ],
+    "network_exposure": [
+      "The Flask service is not internet-accessible; only the internal gateway can reach its port 8080 over the cluster network; this is a synthetic deployment stipulation."
+    ],
+    "runtime": [
+      "The stipulated runtime is Python 3.11 with a current Flask 3.x release; the supplied source confirms Flask names are imported.",
+      "The Flask service runs in hardened Linux containers on an internal Kubernetes cluster; this is a synthetic deployment stipulation.",
+      "The Flask module is served by Gunicorn with one or more worker processes; the exact worker count is not in the supplied source."
+    ]
+  },
+  "cross_file_context": {
+    "call_relationships": [
+      "The @app.route('/log') decorator registers log() for Flask dispatch; invocation is by Flask's request dispatch mechanism, not a source-level call site in the supplied file."
+    ],
+    "cross_file_data_flows": [
+      "Query-string data from the gateway enters request.args, is assigned to local variable `input`, and flows to current_app.logger.error; no cross-file source path is shown in the supplied module."
+    ],
+    "shared_resources": [
+      "The supplied source accesses the Flask application logger via `current_app.logger.error` at line 10; the logger is a shared process-level resource by virtue of Flask's architecture, but the shared and concurrent nature is an architectural inference from Flask's design rather than something directly demonstrable from the 11-line supplied source alone.",
+      "Central log aggregation is a shared resource accessed by multiple services and reviewed by support engineers; this is a synthetic deployment stipulation."
+    ],
+    "static_import_relationships": [
+      "Only Flask names (request, current_app, Flask) are statically imported in the supplied source; no application-module imports or cross-file static import relationships are visible."
+    ],
+    "unverified_relationships": [
+      "Gateway-to-Flask forwarding, directory-service integration, and the log aggregation pipeline are synthetic deployment assumptions; they are not verified original repository relationships."
+    ]
+  }
+}

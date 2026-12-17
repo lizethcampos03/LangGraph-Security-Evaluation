@@ -1,0 +1,80 @@
+{
+  "schema_version": "detector-context-v2",
+  "application_context": {
+    "purpose": [
+      "Octokit webhook signature verification and dispatch"
+    ],
+    "workflows": [],
+    "components": [],
+    "roles": []
+  },
+  "sample_context": {
+    "functions": [
+      "verifyAndReceive awaits signature verification, routes mismatch to error receiver, otherwise parses JSON and dispatches event."
+    ],
+    "inputs": [
+      "Webhook event payload, signature, event identity and configured secret."
+    ],
+    "outputs": [
+      "Event handler receive result or error."
+    ],
+    "intended_behavior": [
+      "Invalid signatures and verification failures should be rejected without dispatching a normal event."
+    ]
+  },
+  "dependency_context": {
+    "imports": [],
+    "dependencies": [
+      "@octokit/webhooks-methods verify; state.eventHandler.receive."
+    ],
+    "verified_relationships": []
+  },
+  "input_trust_context": {
+    "input_origins": [
+      "Remote webhook senders control payload and signature; server owns secret."
+    ],
+    "input_controllability": [],
+    "trust_boundaries": [
+      "Untrusted webhook crosses signature verification before event dispatch."
+    ],
+    "entry_points": [],
+    "input_constraints": []
+  },
+  "resource_context": {
+    "protected_assets": [
+      "Webhook authenticity and service availability."
+    ],
+    "sensitive_data": [],
+    "privileges": []
+  },
+  "security_controls": {
+    "authentication_controls": [],
+    "validation_controls": [],
+    "sanitization_controls": [],
+    "authorization_controls": [],
+    "control_coverage": []
+  },
+  "security_operations": {
+    "sensitive_operations": [],
+    "data_flows": [],
+    "operation_targets": [],
+    "execution_conditions": []
+  },
+  "deployment_context": {
+    "runtime": [],
+    "configuration": [
+      "Constructed evaluation assumption: malformed signatures can cause verify to reject its promise rather than return false; the integrating receiver handles error objects with status 400, while uncaught rejections escape normal request error handling."
+    ],
+    "execution_identity": [],
+    "network_exposure": []
+  },
+  "cross_file_context": {
+    "static_import_relationships": [],
+    "call_relationships": [],
+    "shared_resources": [],
+    "cross_file_data_flows": [],
+    "unverified_relationships": [
+      "Dependency rejection behavior and caller exception handling not verified; JSON parsing remains a separate exception path."
+    ]
+  }
+}

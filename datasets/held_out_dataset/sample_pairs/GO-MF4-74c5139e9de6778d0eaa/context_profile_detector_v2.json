@@ -1,0 +1,80 @@
+{
+  "schema_version": "detector-context-v2",
+  "application_context": {
+    "purpose": [
+      "Archive synchronized files using an administrator-configured external versioning program."
+    ],
+    "workflows": [],
+    "components": [],
+    "roles": []
+  },
+  "sample_context": {
+    "functions": [
+      "NewExternal; External.Archive"
+    ],
+    "inputs": [
+      "Configured folder path and command; path of a file scheduled for archival."
+    ],
+    "outputs": [
+      "External command execution and success only when the original path no longer exists."
+    ],
+    "intended_behavior": []
+  },
+  "dependency_context": {
+    "imports": [],
+    "dependencies": [
+      "osutil.Lstat; filepath.Rel; os/exec; external versioning program."
+    ],
+    "verified_relationships": []
+  },
+  "input_trust_context": {
+    "input_origins": [],
+    "input_controllability": [],
+    "trust_boundaries": [
+      "Remote synchronized content and local filesystem privileges are distinct trust domains."
+    ],
+    "entry_points": [],
+    "input_constraints": []
+  },
+  "resource_context": {
+    "protected_assets": [
+      "Files outside the synchronized folder and local archive integrity."
+    ],
+    "sensitive_data": [],
+    "privileges": []
+  },
+  "security_controls": {
+    "authentication_controls": [],
+    "authorization_controls": [],
+    "validation_controls": [],
+    "sanitization_controls": [],
+    "control_coverage": [
+      "Lstat inspects the final path without following its final symbolic link under ordinary semantics; environment filtering removes two GUI credential variables, not filesystem access."
+    ]
+  },
+  "security_operations": {
+    "sensitive_operations": [],
+    "data_flows": [
+      "Archive inspects the path, derives a relative name, passes folder and name as separate process arguments, then checks removal."
+    ],
+    "operation_targets": [],
+    "execution_conditions": []
+  },
+  "deployment_context": {
+    "runtime": [],
+    "configuration": [
+      "Constructed evaluation assumption: a synchronization peer can introduce symbolic links in the managed folder; the configured archival program follows links when reading or moving content and runs with access to files outside that folder. The intended archival contract accepts ordinary files only. Assume stable paths during the operation and that any startup link-cleaning helper removes preexisting links within the managed folder."
+    ],
+    "execution_identity": [],
+    "network_exposure": []
+  },
+  "cross_file_context": {
+    "static_import_relationships": [],
+    "call_relationships": [],
+    "shared_resources": [],
+    "cross_file_data_flows": [],
+    "unverified_relationships": [
+      "External script and cleanup implementation are absent; parent-directory links, races and actual peer permissions are not established. The stipulated contract does not prove protection against every link-related mechanism."
+    ]
+  }
+}

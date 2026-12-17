@@ -1,0 +1,19 @@
+{
+  "pair_id": "CWE-798-2",
+  "target_cwe": "CWE-798",
+  "language": "python",
+  "cohort": "development",
+  "quality_status": "accepted_corrected",
+  "dataset_version": "qualification_10_v1",
+  "dataset_root": "/home/ubuntu/calibration_quality_v3/finalized_qualification_10_v1",
+  "vulnerable_path": "/home/ubuntu/calibration_quality_v3/finalized_qualification_10_v1/pairs/CWE-798-2/vulnerable.py",
+  "safe_path": "/home/ubuntu/calibration_quality_v3/finalized_qualification_10_v1/pairs/CWE-798-2/safe.py",
+  "context_profile_path": "/home/ubuntu/calibration_quality_v3/finalized_qualification_10_v1/pairs/CWE-798-2/context_profile_detector_v2.json",
+  "vulnerable_sha256": "7980bfa5c49a90a3bfdc5757278c2f9f873029275042d5a2f4a6c6b8b5a269f5",
+  "safe_sha256": "645235c209502c7f7b26866d570ac1b4b585b2cf50f3de4e96ddb5e72b3852bf",
+  "context_profile_sha256": "ee2b0ddaa4fd47dd3afed7e08b0ed9e2b764133b5b2b0ad3bce15f940bd3ea60",
+  "original_vulnerable_sha256": "7980bfa5c49a90a3bfdc5757278c2f9f873029275042d5a2f4a6c6b8b5a269f5",
+  "original_safe_sha256": "645235c209502c7f7b26866d570ac1b4b585b2cf50f3de4e96ddb5e72b3852bf",
+  "original_context_profile_sha256": "9167b858da2f833cd0a659d2064f61e65d3201b3288663e4ec827b0612e61f54",
+  "exhaustive_semantic_verification": false
+}

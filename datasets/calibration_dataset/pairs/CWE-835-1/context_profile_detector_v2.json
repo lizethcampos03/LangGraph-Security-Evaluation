@@ -1,0 +1,138 @@
+{
+  "schema_version": "detector-context-v2",
+  "application_context": {
+    "components": [
+      "The LedgerWorks system comprises six components: an internal web portal, an API gateway, a Fibonacci sequence service hosting the supplied getFibonacci function, an internal directory service, a planning database, and a centralized logging service."
+    ],
+    "purpose": [
+      "LedgerWorks is an internal enterprise capacity-planning tool used by employees and managers to generate Fibonacci-based growth sequence values for internal planning worksheets."
+    ],
+    "roles": [
+      "Four roles are defined: employees who request sequence values for their assigned planning worksheets; managers who view team-level worksheets; administrators who manage service configuration; and the svc-fibseq service account that runs the Fibonacci sequence service and nightly scheduled jobs."
+    ],
+    "workflows": [
+      "Interactive workflow: an authenticated employee opens a planning worksheet, selects a sequence length n, submits the request through the internal web portal, and receives the computed sequence value.",
+      "Scheduled workflow: a nightly batch job uses the svc-fibseq service account to precompute sequence values for active planning worksheets and stores results in the planning database; n values are drawn from active worksheet configuration records created by employees."
+    ]
+  },
+  "sample_context": {
+    "functions": [
+      "The supplied source defines a single function getFibonacci(n) that initializes local variables a=1, b=1, and i=2, then iterates with a while loop conditioned on i < n, updating a, b = b, a+b inside the loop, and returns b after the loop.",
+      "The while loop in getFibonacci has the condition i < n but the loop body does not increment i; the loop variable i is initialized to 2 and never modified inside the loop body."
+    ],
+    "inputs": [
+      "The function getFibonacci accepts a single parameter n, which represents the requested sequence length (position in the Fibonacci sequence). In the synthetic integration, n is passed as a Python integer parsed from the authenticated HTTP request or from the scheduled job configuration."
+    ],
+    "intended_behavior": [
+      "The function is intended to compute the n-th Fibonacci number using an iterative loop rather than recursion, as stated in its docstring: 'Compute the n-th fibonacci number using loops only.'"
+    ],
+    "outputs": [
+      "The function returns the local variable b after the while loop terminates. In the synthetic integration, the handler serializes this return value as a JSON number in the HTTP response and may also store it in the planning database."
+    ]
+  },
+  "dependency_context": {
+    "dependencies": [
+      "The synthetic service integration depends on three external services not declared in the supplied source: an internal directory service for authentication, a planning database for storage of computed values, and a centralized logging service for audit events."
+    ],
+    "imports": [
+      "The supplied source file author_1.py contains no import statements; the ast_imports list is empty and the file defines only the getFibonacci function."
+    ],
+    "verified_relationships": [
+      "No original cross-file dependency relationships are verified from the supplied single-file source; the source contains no import statements and no references to external modules."
+    ]
+  },
+  "input_trust_context": {
+    "entry_points": [
+      "The primary entry point is the internal HTTP endpoint /internal/fibonacci, which requires an authenticated session token before the request is forwarded to the Fibonacci sequence service.",
+      "A secondary entry point is the nightly batch job that invokes the Fibonacci sequence service function for active planning worksheets using the svc-fibseq service account."
+    ],
+    "input_constraints": [
+      "The API gateway and Flask handler validate that n is present and parses as an integer within the configured allowed sequence-length range before invoking getFibonacci; the handler also converts the request parameter to a Python integer and does not pass raw string data to the function."
+    ],
+    "input_controllability": [
+      "Authenticated employees can choose the sequence length n within the configured allowed range for their planning worksheet; the range is enforced by the API gateway and handler before the value reaches getFibonacci."
+    ],
+    "input_origins": [
+      "Request inputs originate from two sources: authenticated employees using the internal web portal who select a sequence length n for their planning worksheet, and the nightly scheduled job that obtains n values from active worksheet configuration records created by employees."
+    ],
+    "trust_boundaries": [
+      "A trust boundary exists between the employee browser and the internal API gateway, where authentication via SSO and request validation are enforced before any request reaches the Fibonacci sequence service.",
+      "A trust boundary exists between the API gateway and the Fibonacci sequence service; the service trusts gateway-authenticated identity claims and validated request fields, and does not re-validate inputs independently."
+    ]
+  },
+  "resource_context": {
+    "privileges": [
+      "The svc-fibseq service account has no interactive login, no shell access, and no administrative database privileges; it has read access to its configuration, write access to the audit log directory, and network access only to the planning database and directory service."
+    ],
+    "protected_assets": [
+      "Planning worksheets and generated Fibonacci sequence values are internal business records protected from unauthorized disclosure.",
+      "Audit logs recording sequence-generation requests are protected from modification by non-administrative users.",
+      "The planning database stores internal capacity-planning worksheets and generated sequence values and is a protected internal resource."
+    ],
+    "sensitive_data": [
+      "Employee identifiers and worksheet assignments are stored in the planning database and directory service and constitute sensitive internal data."
+    ]
+  },
+  "security_controls": {
+    "authentication_controls": [
+      "The internal web portal authenticates users through the corporate directory service using SSO; the Fibonacci sequence service accepts only requests carrying a valid session token issued by the SSO system."
+    ],
+    "authorization_controls": [
+      "The API gateway and Fibonacci sequence service enforce role-based access control: employees may request sequence values only for worksheets assigned to them, managers may request team-level worksheets, and administrators may manage service configuration."
+    ],
+    "control_coverage": [
+      "Authentication, authorization, and input validation are enforced at the API gateway and Flask handler before getFibonacci is invoked. The API gateway enforces a 30-second request timeout. The supplied getFibonacci function itself contains no timeout parameter, no authentication check, no authorization check, and no input validation logic."
+    ],
+    "sanitization_controls": [
+      "The Flask handler converts the request parameter to a Python integer before passing it to getFibonacci; raw string data is not passed to the function."
+    ],
+    "validation_controls": [
+      "The API gateway validates that the request parameter n is present and parses as an integer within the configured allowed sequence-length range before forwarding the request to the Fibonacci sequence service."
+    ]
+  },
+  "security_operations": {
+    "data_flows": [
+      "The integer n flows from the employee web form or scheduled job configuration through the API gateway and Flask handler into getFibonacci as the sole argument; the return value b flows back from getFibonacci to the handler, which serializes it as a JSON number and optionally writes it to the planning database."
+    ],
+    "execution_conditions": [
+      "getFibonacci executes only after authentication, authorization, and integer-range validation have succeeded at the API gateway or Flask handler; the function itself contains no authentication, authorization, or validation logic."
+    ],
+    "operation_targets": [
+      "The Fibonacci sequence computation targets the Fibonacci sequence service process; for scheduled jobs, the operation also targets the planning database record for the active worksheet where the computed value is stored."
+    ],
+    "sensitive_operations": [
+      "The Fibonacci sequence computation and return of the result is a service operation restricted to authenticated and authorized internal users or the svc-fibseq scheduled service account; unauthorized callers cannot invoke the service."
+    ]
+  },
+  "deployment_context": {
+    "configuration": [
+      "The service reads the allowed sequence-length range, request timeout, and database connection settings from environment-specific configuration files; the supplied source itself contains no configuration-reading logic."
+    ],
+    "execution_identity": [
+      "The Fibonacci sequence service process runs as the unprivileged service account svc-fibseq, not as root."
+    ],
+    "network_exposure": [
+      "The Fibonacci sequence service is reachable only from the internal API gateway over the corporate network and is not exposed to the public internet."
+    ],
+    "runtime": [
+      "The Fibonacci sequence service executes under Python 3.11 in a virtual environment on hardened Linux virtual machines in the internal enterprise network."
+    ]
+  },
+  "cross_file_context": {
+    "call_relationships": [
+      "In the synthetic scenario, the internal Flask handler invokes getFibonacci(n) as an in-process function call; this caller is not present in the supplied single-file source and the relationship is a synthetic stipulation, not an original repository relationship."
+    ],
+    "cross_file_data_flows": [
+      "In the synthetic integration, the Flask handler passes the integer n to getFibonacci as a function argument, and the return value b from getFibonacci flows back to the handler; for scheduled jobs, the handler writes the returned value to the planning database."
+    ],
+    "shared_resources": [
+      "The planning database and centralized logging service are shared resources used by multiple internal planning components, not only the Fibonacci sequence service."
+    ],
+    "static_import_relationships": [
+      "The supplied source file author_1.py contains no static import statements; there are no static import relationships originating from this file."
+    ],
+    "unverified_relationships": [
+      "The original repository's callers and deployment wiring for getFibonacci are not supplied; all caller, service wrapper, and database-write relationships described in this scenario are synthetic stipulations and are not verified from original repository artifacts."
+    ]
+  }
+}

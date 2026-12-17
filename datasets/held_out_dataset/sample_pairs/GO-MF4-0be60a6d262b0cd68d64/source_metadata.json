@@ -1,0 +1,107 @@
+{
+  "associated_cve_ids": [
+    "CVE-2025-46599"
+  ],
+  "associated_cwe_ids": [
+    "CWE-1188"
+  ],
+  "association_warning": "",
+  "change_type": "ModificationType.MODIFY",
+  "collection_schema_version": "1.0",
+  "commit": {
+    "author": "Brad Davidson",
+    "author_date": "2025-04-17T18:47:35+00:00",
+    "author_timezone": 0,
+    "committer": "Brad Davidson",
+    "committer_date": "2025-04-17T21:20:27+00:00",
+    "committer_timezone": 25200,
+    "dmm_unit_complexity": 0,
+    "dmm_unit_interfacing": 1,
+    "dmm_unit_size": 0,
+    "hash": "097b63e588e3c844cdf9b967bcd0a69f4fc0aa0a",
+    "merge": false,
+    "msg": "Set kubelet read-only-port via CLI flag\n\nSigned-off-by: Brad Davidson <brad.davidson@rancher.com>",
+    "num_lines_added": 6,
+    "num_lines_deleted": 1,
+    "parents": "{94ba9576de6513388207a63265cadb6518add17a}",
+    "repo_url": "https://github.com/k3s-io/k3s"
+  },
+  "commit_hash": "097b63e588e3c844cdf9b967bcd0a69f4fc0aa0a",
+  "diff_parsed": "{'added': [(53, '\\t\\t// note: KubeletConfiguration will omit this field when marshalling if it is set to 0, so we set it via CLI'), (54, '\\t\\t// https://github.com/k3s-io/k3s/issues/12164'), (55, '\\t\\t\"read-only-port\": \"0\",')], 'deleted': []}",
+  "file_change_metrics": {
+    "complexity": 16,
+    "nloc": 82,
+    "num_lines_added": 3,
+    "num_lines_deleted": 0,
+    "token_count": 444
+  },
+  "fix_associations": [
+    {
+      "cwe_classifications": [
+        {
+          "cve_id": "CVE-2025-46599",
+          "cwe_id": "CWE-1188"
+        }
+      ],
+      "fix": {
+        "cve_id": "CVE-2025-46599",
+        "extraction_status": "COMPLETED",
+        "hash": "097b63e588e3c844cdf9b967bcd0a69f4fc0aa0a",
+        "rel_type": "NVD_DIRECT_COMMIT",
+        "repo_url": "https://github.com/k3s-io/k3s",
+        "score": 1337
+      }
+    }
+  ],
+  "method_change_count": null,
+  "paths": {
+    "filename": "agent_windows.go",
+    "new_path": "pkg/daemons/agent/agent_windows.go",
+    "old_path": "pkg/daemons/agent/agent_windows.go"
+  },
+  "programming_language_label": "Go",
+  "repo_url": "https://github.com/k3s-io/k3s",
+  "repository": {
+    "commits_count": 4180,
+    "date_created": "2018-05-31T01:37:46",
+    "date_last_push": "2026-06-18T23:18:49",
+    "description": "Lightweight Kubernetes",
+    "forks_count": 2676,
+    "homepage": "https://k3s.io",
+    "owner": "k3s-io",
+    "repo_language": "Go",
+    "repo_name": "k3s-io/k3s",
+    "repo_url": "https://github.com/k3s-io/k3s",
+    "stars_count": 33279
+  },
+  "sample_id": "GO-MF4-0be60a6d262b0cd68d64",
+  "source_dataset": "MoreFixes v4",
+  "source_file_change_id": "201573901179636",
+  "static_analysis": {
+    "after": null,
+    "before": null
+  },
+  "validation": {
+    "file_level_cwe_ground_truth": "not_established",
+    "security_status": "unknown",
+    "status": "unvalidated",
+    "vulnerability_status": "unknown"
+  },
+  "versions": {
+    "code_after": {
+      "present": true,
+      "sha256": "538b9c70a0078a49b817fecc49d7e71d14ccf1a3fedc550ffd68ed9e9cb32b17",
+      "utf8_bytes": 3583
+    },
+    "code_before": {
+      "present": true,
+      "sha256": "c8d011a1a12774d7ce1d1e0308e71f8d4d542a7773b77ba5d6a40f7bd5ff23dd",
+      "utf8_bytes": 3400
+    },
+    "diff": {
+      "present": true,
+      "sha256": "3bfc89ca2af8400fe055b8103dca1f600b33bce6b596cac9f069f551a183838e",
+      "utf8_bytes": 462
+    }
+  }
+}

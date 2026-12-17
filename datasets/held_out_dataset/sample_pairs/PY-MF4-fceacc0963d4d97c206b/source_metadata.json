@@ -1,0 +1,162 @@
+{
+  "associated_cve_ids": [
+    "CVE-2022-25024"
+  ],
+  "associated_cwe_ids": [
+    "CWE-754"
+  ],
+  "association_warning": "CVE/CWE associations apply to fixing commits, not necessarily this file; code_after is not verified safe.",
+  "change_type": "ModificationType.MODIFY",
+  "collection_schema_version": "1.0",
+  "commit": {
+    "author": "Vinit Kumar",
+    "author_date": "2022-02-10T08:25:24+00:00",
+    "author_timezone": -19080,
+    "committer": "Vinit Kumar",
+    "committer_date": "2022-02-10T17:19:48+00:00",
+    "committer_timezone": -19080,
+    "dmm_unit_complexity": 1,
+    "dmm_unit_interfacing": 1,
+    "dmm_unit_size": 0.5555555555555556,
+    "hash": "a9cd75b61329801b47a8fba7473bce6c85a38b9b",
+    "merge": false,
+    "msg": "fix: issue with uncaught UnicodeDecodeError\n\nEven though, there are methods to safely get the json from file, string,\nor url even, there is no surely that people will not pass their own data\ninto the json2xml.Json2xml() contructor.\n\nHowever, if the data is corrupt or mal-formed, there is a chance an\nexception can be raised, brining the program to a halt.\n\nHence, a new error type is introduced, that protects against it and\nraises InvalidDataError exception which can that be caught and logged in\na program that uses Json2xml.\n\n- Github Issue: #106\n\nAuthored-by: Vinit Kumar <mail@vinitkumar.me>\nSigned-off-by: Vinit Kumar <mail@vinitkumar.me>",
+    "num_lines_added": 17,
+    "num_lines_deleted": 2,
+    "parents": "['8a996f126baf934cb2017be64f52bd52bccff1b6']",
+    "repo_url": "https://github.com/vinitkumar/json2xml"
+  },
+  "commit_hash": "a9cd75b61329801b47a8fba7473bce6c85a38b9b",
+  "diff_parsed": "{'added': [(1, 'import xml'), (4, 'from pyexpat import ExpatError'), (6, 'from .utils import InvalidDataError'), (39, '                try:'), (40, '                    result = parseString(xml_data).toprettyxml()'), (41, '                except ExpatError as e:'), (42, '                    raise InvalidDataError'), (43, '                return result')], 'deleted': [(36, '                return parseString(xml_data).toprettyxml()')]}",
+  "file_change_metrics": {
+    "complexity": 5,
+    "nloc": 42,
+    "num_lines_added": 8,
+    "num_lines_deleted": 1,
+    "token_count": 183
+  },
+  "fix_associations": [
+    {
+      "cve_id": "CVE-2022-25024",
+      "extraction_status": "COMPLETED",
+      "hash": "a9cd75b61329801b47a8fba7473bce6c85a38b9b",
+      "rel_type": "GHSD_DIRECT_COMMIT",
+      "repo_url": "https://github.com/vinitkumar/json2xml",
+      "score": 1337
+    }
+  ],
+  "method_change_count": 2,
+  "paths": {
+    "filename": "json2xml.py",
+    "new_path": "json2xml/json2xml.py",
+    "old_path": "json2xml/json2xml.py"
+  },
+  "programming_language_label": "Python",
+  "repo_url": "https://github.com/vinitkumar/json2xml",
+  "repository": {
+    "commits_count": 494,
+    "date_created": "2013-07-06T21:35:57",
+    "date_last_push": "2026-06-12T05:23:03",
+    "description": "JSON-to-XML converter for Python, accelerated with a native Rust extension.",
+    "forks_count": 36,
+    "homepage": "https://json2xml.readthedocs.io/",
+    "owner": "vinitkumar",
+    "repo_language": "Python",
+    "repo_name": "vinitkumar/json2xml",
+    "repo_url": "https://github.com/vinitkumar/json2xml",
+    "stars_count": 108
+  },
+  "sample_id": "PY-MF4-fceacc0963d4d97c206b",
+  "source_dataset": "MoreFixes v4",
+  "source_file_change_id": "274952107973164",
+  "static_analysis": {
+    "after": {
+      "call_name_candidates": [
+        "dicttoxml",
+        "parseString",
+        "toprettyxml"
+      ],
+      "classes": [
+        {
+          "line": 9,
+          "name": "Json2xml"
+        }
+      ],
+      "functions": [
+        {
+          "async": false,
+          "line": 10,
+          "name": "__init__"
+        },
+        {
+          "async": false,
+          "line": 26,
+          "name": "to_xml"
+        }
+      ],
+      "imports": [
+        ".utils",
+        "defusedxml.minidom",
+        "json2xml",
+        "pyexpat",
+        "typing",
+        "xml"
+      ],
+      "parse_status": "ok"
+    },
+    "before": {
+      "call_name_candidates": [
+        "dicttoxml",
+        "parseString",
+        "toprettyxml"
+      ],
+      "classes": [
+        {
+          "line": 6,
+          "name": "Json2xml"
+        }
+      ],
+      "functions": [
+        {
+          "async": false,
+          "line": 7,
+          "name": "__init__"
+        },
+        {
+          "async": false,
+          "line": 23,
+          "name": "to_xml"
+        }
+      ],
+      "imports": [
+        "defusedxml.minidom",
+        "json2xml",
+        "typing"
+      ],
+      "parse_status": "ok"
+    }
+  },
+  "validation": {
+    "file_level_cwe_ground_truth": "not_established",
+    "security_status": "unknown",
+    "status": "unvalidated",
+    "vulnerability_status": "unknown"
+  },
+  "versions": {
+    "code_after": {
+      "present": true,
+      "sha256": "bd28939ea18eeff652be763b5d6de388e2169b80f05231e6818290729b97ed3e",
+      "utf8_bytes": 1270
+    },
+    "code_before": {
+      "present": true,
+      "sha256": "82a2491a162902ce0bb98c9e01075c47451fb3dd307ad6aff48060e73348cc62",
+      "utf8_bytes": 1052
+    },
+    "diff": {
+      "present": true,
+      "sha256": "fa56b364fda59b2f96053cb7b63d2a0624e6411eeffce6021f7b4c51adfe2db7",
+      "utf8_bytes": 664
+    }
+  }
+}

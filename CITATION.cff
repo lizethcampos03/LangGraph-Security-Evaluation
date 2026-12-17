@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: "Please cite the associated research manuscript when using these evaluation artifacts."
+title: "LangGraph Security Evaluation"
+type: software
+authors:
+  - family-names: "Campos Velazquez"
+    given-names: "Lizeth"
+  - family-names: "Singh"
+    given-names: "Bikash Chandra"
+repository-code: "https://github.com/lizethcampos03/LangGraph-Security-Evaluation"
+version: "2.0"

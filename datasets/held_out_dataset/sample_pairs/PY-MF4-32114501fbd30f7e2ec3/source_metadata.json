@@ -1,0 +1,111 @@
+{
+  "associated_cve_ids": [
+    "CVE-2021-40494"
+  ],
+  "associated_cwe_ids": [
+    "CWE-798"
+  ],
+  "association_warning": "CVE/CWE associations apply to fixing commits, not necessarily this file; code_after is not verified safe.",
+  "change_type": "ModificationType.MODIFY",
+  "collection_schema_version": "1.0",
+  "commit": {
+    "author": "martin",
+    "author_date": "2021-08-26T18:49:56+00:00",
+    "author_timezone": -7200,
+    "committer": "martin",
+    "committer_date": "2021-08-26T18:49:56+00:00",
+    "committer_timezone": -7200,
+    "dmm_unit_complexity": null,
+    "dmm_unit_interfacing": null,
+    "dmm_unit_size": null,
+    "hash": "f49a42b0755ca85f1ec1ea8474d44b0eceef59fb",
+    "merge": false,
+    "msg": "removed the hard coded jwt secret key and replaced it with a routine to create a new secret key during each initiation\n\nChanges to be committed:\nmodified:   __metadata__.py\nmodified:   api/utils/authentication.py",
+    "num_lines_added": 3,
+    "num_lines_deleted": 2,
+    "parents": "['140bb80729163dc6aff3260070f68b0303761cfb']",
+    "repo_url": "https://github.com/AdaptiveScale/lxdui"
+  },
+  "commit_hash": "f49a42b0755ca85f1ec1ea8474d44b0eceef59fb",
+  "diff_parsed": "{'added': [], 'deleted': [(31, 'lxdui.jwt.secret.key = AC8d83&21Almnis710sds')]}",
+  "file_change_metrics": {
+    "complexity": 0,
+    "nloc": 70,
+    "num_lines_added": 0,
+    "num_lines_deleted": 1,
+    "token_count": 43
+  },
+  "fix_associations": [
+    {
+      "cve_id": "CVE-2021-40494",
+      "extraction_status": "COMPLETED",
+      "hash": "f49a42b0755ca85f1ec1ea8474d44b0eceef59fb",
+      "rel_type": "NVD_GIT_REPOBASED",
+      "repo_url": "https://github.com/AdaptiveScale/lxdui",
+      "score": 84
+    }
+  ],
+  "method_change_count": 0,
+  "paths": {
+    "filename": "__metadata__.py",
+    "new_path": "app/__metadata__.py",
+    "old_path": "app/__metadata__.py"
+  },
+  "programming_language_label": "Lua",
+  "repo_url": "https://github.com/AdaptiveScale/lxdui",
+  "repository": {
+    "commits_count": 842,
+    "date_created": "2017-09-15T21:56:20",
+    "date_last_push": "2024-06-06T22:52:07",
+    "description": "LXDUI is a web UI for the native Linux container technology LXD/LXC",
+    "forks_count": 151,
+    "homepage": "",
+    "owner": "AdaptiveScale",
+    "repo_language": "HTML",
+    "repo_name": "AdaptiveScale/lxdui",
+    "repo_url": "https://github.com/AdaptiveScale/lxdui",
+    "stars_count": 745
+  },
+  "sample_id": "PY-MF4-32114501fbd30f7e2ec3",
+  "source_dataset": "MoreFixes v4",
+  "source_file_change_id": "121703699830501",
+  "static_analysis": {
+    "after": {
+      "call_name_candidates": [],
+      "classes": [],
+      "functions": [],
+      "imports": [],
+      "parse_status": "ok"
+    },
+    "before": {
+      "call_name_candidates": [],
+      "classes": [],
+      "functions": [],
+      "imports": [],
+      "parse_status": "ok"
+    }
+  },
+  "validation": {
+    "file_level_cwe_ground_truth": "not_established",
+    "security_status": "unknown",
+    "status": "unvalidated",
+    "vulnerability_status": "unknown"
+  },
+  "versions": {
+    "code_after": {
+      "present": true,
+      "sha256": "a548c137dd5ff2adb02b5734d0308de9319ac8c4e89951a762b8ece97b14bd7d",
+      "utf8_bytes": 1984
+    },
+    "code_before": {
+      "present": true,
+      "sha256": "feaa7a748a3e343b174609854577a603f5cf65c256feccad9911a22af8c0217e",
+      "utf8_bytes": 2029
+    },
+    "diff": {
+      "present": true,
+      "sha256": "fb26b5095f4a422800575bbd6ab2397d0e74813e004661ffd3b0f11c7b5b1eb8",
+      "utf8_bytes": 326
+    }
+  }
+}

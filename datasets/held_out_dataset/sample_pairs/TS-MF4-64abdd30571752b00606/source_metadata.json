@@ -1,0 +1,107 @@
+{
+  "associated_cve_ids": [
+    "CVE-2023-50728"
+  ],
+  "associated_cwe_ids": [
+    "CWE-755"
+  ],
+  "association_warning": "",
+  "change_type": "ModificationType.MODIFY",
+  "collection_schema_version": "1.0",
+  "commit": {
+    "author": "Gregor Martynus",
+    "author_date": "2023-11-14T21:21:13+00:00",
+    "author_timezone": 28800,
+    "committer": "GitHub",
+    "committer_date": "2023-11-14T21:21:13+00:00",
+    "committer_timezone": 21600,
+    "dmm_unit_complexity": 1,
+    "dmm_unit_interfacing": 1,
+    "dmm_unit_size": 0.75,
+    "hash": "449b15967762bc18f722e649102ffc91e26f364e",
+    "merge": false,
+    "msg": "fix: handle error thrown by `verify` method (#914)\n\n* test: handle error thrown by `verify` method\r\n\r\n* fix: handle error thrown by `verify` method\r\n\r\n* test: remove `.only`",
+    "num_lines_added": 48,
+    "num_lines_deleted": 1,
+    "parents": "{6dc096fd60ab51a87d91c955fb7f953d695f2f23}",
+    "repo_url": "https://github.com/octokit/webhooks.js"
+  },
+  "commit_hash": "449b15967762bc18f722e649102ffc91e26f364e",
+  "diff_parsed": "{'added': [(17, '  ).catch(() => false);')], 'deleted': [(17, '  );')]}",
+  "file_change_metrics": {
+    "complexity": 2,
+    "nloc": null,
+    "num_lines_added": 1,
+    "num_lines_deleted": 1,
+    "token_count": null
+  },
+  "fix_associations": [
+    {
+      "cwe_classifications": [
+        {
+          "cve_id": "CVE-2023-50728",
+          "cwe_id": "CWE-755"
+        }
+      ],
+      "fix": {
+        "cve_id": "CVE-2023-50728",
+        "extraction_status": "COMPLETED",
+        "hash": "449b15967762bc18f722e649102ffc91e26f364e",
+        "rel_type": "NVD_GIT_REPOBASED",
+        "repo_url": "https://github.com/octokit/webhooks.js",
+        "score": 110
+      }
+    }
+  ],
+  "method_change_count": null,
+  "paths": {
+    "filename": "verify-and-receive.ts",
+    "new_path": "src/verify-and-receive.ts",
+    "old_path": "src/verify-and-receive.ts"
+  },
+  "programming_language_label": "TypeScript",
+  "repo_url": "https://github.com/octokit/webhooks.js",
+  "repository": {
+    "commits_count": 1015,
+    "date_created": "2017-11-15T22:30:25",
+    "date_last_push": "2026-06-12T03:11:28",
+    "description": "GitHub webhook events toolset for Node.js",
+    "forks_count": 83,
+    "homepage": "",
+    "owner": "octokit",
+    "repo_language": "TypeScript",
+    "repo_name": "octokit/webhooks.js",
+    "repo_url": "https://github.com/octokit/webhooks.js",
+    "stars_count": 348
+  },
+  "sample_id": "TS-MF4-64abdd30571752b00606",
+  "source_dataset": "MoreFixes v4",
+  "source_file_change_id": "254563994868520",
+  "static_analysis": {
+    "after": null,
+    "before": null
+  },
+  "validation": {
+    "file_level_cwe_ground_truth": "not_established",
+    "security_status": "unknown",
+    "status": "unvalidated",
+    "vulnerability_status": "unknown"
+  },
+  "versions": {
+    "code_after": {
+      "present": true,
+      "sha256": "efa76d890e0aca672ed9fb18530b18234d143b867cc3689d6668c9fd7325e6f1",
+      "utf8_bytes": 856
+    },
+    "code_before": {
+      "present": true,
+      "sha256": "100a51fae9fe7463bfc68595f957732f14d09a3f38841373a283719df4329774",
+      "utf8_bytes": 837
+    },
+    "diff": {
+      "present": true,
+      "sha256": "9c1dc37c36480c9748d52d3d14783c265802e7a793633cdbf8c8067125019fcb",
+      "utf8_bytes": 210
+    }
+  }
+}

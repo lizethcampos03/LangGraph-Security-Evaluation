@@ -1,0 +1,80 @@
+{
+  "schema_version": "detector-context-v2",
+  "application_context": {
+    "purpose": [
+      "Console authentication"
+    ],
+    "workflows": [
+      "Authenticate checks configured admin credentials or queries console_user and compares bcrypt password; successful authentication issues a JWT."
+    ],
+    "components": [],
+    "roles": []
+  },
+  "sample_context": {
+    "functions": [],
+    "inputs": [
+      "Username or email, password, request context"
+    ],
+    "outputs": [
+      "Signed console session or authentication error"
+    ],
+    "intended_behavior": [
+      "Stipulated experimental contract: Remote unauthenticated callers can repeatedly submit credentials; no independent gateway throttling is configured. Client address extraction supplies a stable address; the attempt cache enforces finite account and address limits and expiration."
+    ]
+  },
+  "dependency_context": {
+    "imports": [],
+    "dependencies": [],
+    "verified_relationships": []
+  },
+  "input_trust_context": {
+    "input_origins": [
+      "Username or email, password, request context"
+    ],
+    "input_controllability": [],
+    "trust_boundaries": [
+      "Stipulated experimental contract: Remote unauthenticated callers can repeatedly submit credentials; no independent gateway throttling is configured. Client address extraction supplies a stable address; the attempt cache enforces finite account and address limits and expiration."
+    ],
+    "entry_points": [],
+    "input_constraints": []
+  },
+  "resource_context": {
+    "protected_assets": [],
+    "sensitive_data": [],
+    "privileges": []
+  },
+  "security_controls": {
+    "authentication_controls": [],
+    "authorization_controls": [],
+    "validation_controls": [],
+    "sanitization_controls": [],
+    "control_coverage": [
+      "Assess controls in supplied implementation against the stipulated contract; no external control is assumed beyond that contract."
+    ]
+  },
+  "security_operations": {
+    "sensitive_operations": [],
+    "data_flows": [
+      "Authenticate checks configured admin credentials or queries console_user and compares bcrypt password; successful authentication issues a JWT."
+    ],
+    "operation_targets": [],
+    "execution_conditions": []
+  },
+  "deployment_context": {
+    "runtime": [],
+    "configuration": [
+      "Constructed scenario, not verified historical deployment: Remote unauthenticated callers can repeatedly submit credentials; no independent gateway throttling is configured. Client address extraction supplies a stable address; the attempt cache enforces finite account and address limits and expiration."
+    ],
+    "execution_identity": [],
+    "network_exposure": []
+  },
+  "cross_file_context": {
+    "static_import_relationships": [],
+    "call_relationships": [],
+    "shared_resources": [],
+    "cross_file_data_flows": [],
+    "unverified_relationships": [
+      "Cache implementation and concurrent enforcement not supplied."
+    ]
+  }
+}

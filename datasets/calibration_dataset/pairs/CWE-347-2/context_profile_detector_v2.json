@@ -1,0 +1,86 @@
+{
+  "schema_version": "detector-context-v2",
+  "application_context": {
+    "components": [],
+    "purpose": [
+      "Bearer-token authentication service (synthetic scenario)."
+    ],
+    "roles": [],
+    "workflows": [
+      "Return decoded claims for valid signed tokens; reject invalid signatures."
+    ]
+  },
+  "sample_context": {
+    "functions": [
+      "verifyJWTToken(key, token)"
+    ],
+    "inputs": [
+      "Trusted symmetric verification key and untrusted compact JWT"
+    ],
+    "intended_behavior": [
+      "Return decoded claims for valid signed tokens; reject invalid signatures."
+    ],
+    "outputs": [
+      "Return decoded claims for valid signed tokens; reject invalid signatures."
+    ]
+  },
+  "dependency_context": {
+    "dependencies": [
+      "Python 3.11, PyJWT 2.10.1 (simulated dependency pin); stipulated runtime, not original repository evidence."
+    ],
+    "imports": [],
+    "verified_relationships": []
+  },
+  "input_trust_context": {
+    "entry_points": [
+      "Trusted symmetric verification key and untrusted compact JWT"
+    ],
+    "input_constraints": [],
+    "input_controllability": [],
+    "input_origins": [],
+    "trust_boundaries": []
+  },
+  "resource_context": {
+    "privileges": [],
+    "protected_assets": [
+      "Gateway forwards bearer tokens; trusted caller provides HS256 key; no independent signature verification upstream."
+    ],
+    "sensitive_data": []
+  },
+  "security_controls": {
+    "authentication_controls": [],
+    "authorization_controls": [],
+    "control_coverage": [
+      "Require signature verification with configured HS256 algorithm before claims are trusted. This is a requirement, not evidence of enforcement."
+    ],
+    "sanitization_controls": [],
+    "validation_controls": []
+  },
+  "security_operations": {
+    "data_flows": [
+      "Trusted symmetric verification key and untrusted compact JWT; Return decoded claims for valid signed tokens; reject invalid signatures."
+    ],
+    "execution_conditions": [],
+    "operation_targets": [],
+    "sensitive_operations": []
+  },
+  "deployment_context": {
+    "configuration": [
+      "Gateway forwards bearer tokens; trusted caller provides HS256 key; no independent signature verification upstream. Synthetic scenario."
+    ],
+    "execution_identity": [],
+    "network_exposure": [],
+    "runtime": [
+      "Python 3.11, PyJWT 2.10.1 (simulated dependency pin)"
+    ]
+  },
+  "cross_file_context": {
+    "call_relationships": [],
+    "cross_file_data_flows": [],
+    "shared_resources": [],
+    "static_import_relationships": [],
+    "unverified_relationships": [
+      "No original caller or deployment files supplied; external relationships are simulated."
+    ]
+  }
+}

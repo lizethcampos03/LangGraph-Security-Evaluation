@@ -1,0 +1,95 @@
+{
+  "associated_cve_ids": [
+    "CVE-2019-15119"
+  ],
+  "associated_cwe_ids": [
+    "CWE-732"
+  ],
+  "association_warning": "repository_metadata_unavailable",
+  "change_type": "ModificationType.MODIFY",
+  "collection_schema_version": "1.0",
+  "commit": {
+    "author": "ffdfgdfg",
+    "author_date": "2019-08-16T02:48:48+00:00",
+    "author_timezone": -28800,
+    "committer": "ffdfgdfg",
+    "committer_date": "2019-08-16T02:48:48+00:00",
+    "committer_timezone": -28800,
+    "dmm_unit_complexity": null,
+    "dmm_unit_interfacing": null,
+    "dmm_unit_size": null,
+    "hash": "7178b3380720e910d283036a8d39879a94105515",
+    "merge": false,
+    "msg": "Change to 755, fixes #176",
+    "num_lines_added": 2,
+    "num_lines_deleted": 2,
+    "parents": "['25e71790c1e7c09a8d270a234e57c1a53ee77aa2']",
+    "repo_url": "https://github.com/cnlh/nps"
+  },
+  "commit_hash": "7178b3380720e910d283036a8d39879a94105515",
+  "diff_parsed": "{'added': [(36, '\\t\\t\\t\\tos.Chmod(\"/usr/local/bin/nps\", 0755)'), (40, '\\t\\t\\tos.Chmod(\"/usr/bin/nps\", 0755)')], 'deleted': [(36, '\\t\\t\\t\\tos.Chmod(\"/usr/local/bin/nps\", 0777)'), (40, '\\t\\t\\tos.Chmod(\"/usr/bin/nps\", 0777)')]}",
+  "file_change_metrics": {
+    "complexity": 25,
+    "nloc": 124,
+    "num_lines_added": 2,
+    "num_lines_deleted": 2,
+    "token_count": 793
+  },
+  "fix_associations": [
+    {
+      "cwe_classifications": [
+        {
+          "cve_id": "CVE-2019-15119",
+          "cwe_id": "CWE-732"
+        }
+      ],
+      "fix": {
+        "cve_id": "CVE-2019-15119",
+        "extraction_status": "COMPLETED",
+        "hash": "7178b3380720e910d283036a8d39879a94105515",
+        "rel_type": "NVD_DIRECT_COMMIT",
+        "repo_url": "https://github.com/cnlh/nps",
+        "score": 1337
+      }
+    }
+  ],
+  "method_change_count": null,
+  "paths": {
+    "filename": "install.go",
+    "new_path": "lib/install/install.go",
+    "old_path": "lib/install/install.go"
+  },
+  "programming_language_label": "Go",
+  "repo_url": "https://github.com/cnlh/nps",
+  "repository": null,
+  "sample_id": "GO-MF4-fecf60d8e2904e17a355",
+  "source_dataset": "MoreFixes v4",
+  "source_file_change_id": "124203241900328",
+  "static_analysis": {
+    "after": null,
+    "before": null
+  },
+  "validation": {
+    "file_level_cwe_ground_truth": "not_established",
+    "security_status": "unknown",
+    "status": "unvalidated",
+    "vulnerability_status": "unknown"
+  },
+  "versions": {
+    "code_after": {
+      "present": true,
+      "sha256": "1846a760e5fce31745f810bc036316552d6a379f0217bc431af44c67194daa23",
+      "utf8_bytes": 3783
+    },
+    "code_before": {
+      "present": true,
+      "sha256": "e352b737fb1f73d635ba85ab779c8cc6e136ac8fae40caac39699929a7aeee10",
+      "utf8_bytes": 3783
+    },
+    "diff": {
+      "present": true,
+      "sha256": "4a6ffd0c30a8f1beaf6868f70694a4f0ed7c0876de242e24d64abf12d28f4de0",
+      "utf8_bytes": 510
+    }
+  }
+}

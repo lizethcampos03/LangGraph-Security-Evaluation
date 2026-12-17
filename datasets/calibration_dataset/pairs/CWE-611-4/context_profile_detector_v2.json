@@ -1,0 +1,185 @@
+{
+  "schema_version": "detector-context-v2",
+  "application_context": {
+    "components": [
+      "The schema-loader module contains the supplied get_root function implementation as its primary component.",
+      "A synthetic validation-service process calls the schema loader and applies the returned XMLSchema object to validate submitted configuration documents.",
+      "A read-only shared configuration volume stores resources/config.xsd, which is the fixed file path parsed by get_root.",
+      "An internal administration portal is used by employees to submit configuration documents for validation and by administrators to publish schemas.",
+      "A directory service provides authentication for portal users and a logging service receives structured audit records for startup, reload, validation, and failure events.",
+      "A synthetic startup wrapper (not present in the supplied source) invokes get_root() with no arguments and caches the returned XMLSchema object in process memory."
+    ],
+    "purpose": [
+      "The application is a synthetic enterprise-internal configuration validation service that checks XML configuration documents against a centrally published XSD schema to keep internal business-document configuration definitions consistent and to reject non-conforming documents.",
+      "The supplied get_root function loads and compiles the published XSD during service startup or reload by parsing 'resources/config.xsd' and returning an etree.XMLSchema object for subsequent document validation.",
+      "Schema publication and validation are kept inside the internal network and under administrator change control; the service has no public ingress."
+    ],
+    "roles": [
+      "Internal employees submit configuration documents for validation through the administration portal.",
+      "Configuration administrators author and publish resources/config.xsd to the shared configuration volume after change-management approval.",
+      "The svc-config-validator service account (UID 1500, primary group config-validator) runs the schema loader and validation process.",
+      "Auditors have read-only access to validation and schema-load audit logs."
+    ],
+    "workflows": [
+      "Schema publication workflow: a configuration administrator submits a changed resources/config.xsd to change management; after approval it is placed on the shared configuration volume.",
+      "Startup load workflow: the synthetic startup wrapper calls get_root() with no arguments; get_root parses 'resources/config.xsd' using an XMLParser and returns an etree.XMLSchema object that is cached in process memory.",
+      "Document validation workflow: after startup, the validation service uses the cached XMLSchema object to check configuration documents submitted by employees through the administration portal."
+    ]
+  },
+  "sample_context": {
+    "functions": [
+      "The supplied module defines a single function get_root() with no parameters. It creates an etree.XMLParser with resolve_entities=True, calls etree.parse('resources/config.xsd', parser), calls getroot() on the result, constructs etree.XMLSchema(rootxsd), and returns the schema object."
+    ],
+    "inputs": [
+      "get_root accepts no function parameters. Its only input is the file content of the fixed path 'resources/config.xsd', read from the filesystem by etree.parse.",
+      "The XMLParser is constructed internally with resolve_entities=True and no other parser options are present in the supplied function body."
+    ],
+    "intended_behavior": [
+      "The intended behavior of get_root is to load and compile the published XSD schema during service startup or reload, providing the compiled schema to the validation service for checking configuration documents."
+    ],
+    "outputs": [
+      "get_root returns an etree.XMLSchema object constructed from the root element of the parsed resources/config.xsd file.",
+      "The synthetic startup wrapper verifies that get_root() returns an lxml.etree.XMLSchema instance before caching it in process memory for subsequent document validation."
+    ]
+  },
+  "dependency_context": {
+    "dependencies": [
+      "lxml is a required runtime dependency, installed from the internal package mirror in the CPython 3.11 container environment.",
+      "The supplied source does not specify an lxml version or its underlying XML libraries; those are transitive to the installed package."
+    ],
+    "imports": [
+      "The supplied source file contains a single import: 'from lxml import etree' at line 1."
+    ],
+    "verified_relationships": [
+      "The source-level relationship from the lxml import to etree.XMLParser, etree.parse, and etree.XMLSchema is verified by the supplied code."
+    ]
+  },
+  "input_trust_context": {
+    "entry_points": [
+      "The only entry point to get_root is the synthetic startup wrapper's no-argument call during service initialization or reload; the function is not exposed as a network handler in the supplied source."
+    ],
+    "input_constraints": [
+      "The file resources/config.xsd must exist, be readable by svc-config-validator, and contain well-formed XML parseable by lxml; the path is fixed as the literal string 'resources/config.xsd' in the supplied function.",
+      "The XMLParser is constructed with resolve_entities=True and no other parser options are present in the supplied get_root function body."
+    ],
+    "input_controllability": [
+      "get_root accepts no parameters, so callers cannot directly choose the file path or parser options through the function signature.",
+      "Schema-file content is governed by the configuration-administrator workflow and shared-volume ACLs; employees who submit documents cannot modify the schema file."
+    ],
+    "input_origins": [
+      "resources/config.xsd is authored by configuration administrators and published to the shared configuration volume after change-management approval.",
+      "Configuration documents submitted for validation originate from internal employees through the administration portal; they are not used as the schema file path.",
+      "The file path 'resources/config.xsd' and the parser option resolve_entities=True originate inside get_root as literals, not from any caller or external input."
+    ],
+    "trust_boundaries": [
+      "A trust boundary exists between the shared configuration volume (writable only by config-admins) and the validation-service process (read-only access via svc-config-validator).",
+      "A trust boundary exists between internal employees using the administration portal and the validation-service process; the portal is the only path by which employee-submitted documents reach validation.",
+      "The validation service is on the internal application network with no public ingress; the administration portal is accessible to authenticated staff through the corporate SSO gateway.",
+      "Schema publication crosses from the change-management system into the shared configuration volume before the validation service reads it; this transition is the point at which administrator-approved content enters the service's read path."
+    ]
+  },
+  "resource_context": {
+    "privileges": [
+      "svc-config-validator has read-only file access to /opt/config-validator/resources (the shared configuration volume) and write access to /var/log/config-validator for service logs.",
+      "svc-config-validator has no host or orchestration-cluster administrative privileges.",
+      "Configuration administrators have write access to the shared configuration volume, enabling them to publish schema files."
+    ],
+    "protected_assets": [
+      "Published XSD schema files, including resources/config.xsd, are protected assets of the service.",
+      "Configuration documents submitted by employees for validation are protected assets.",
+      "Service-account credentials and service tokens used by svc-config-validator are protected assets.",
+      "Validation and schema-load audit logs are protected assets."
+    ],
+    "sensitive_data": [
+      "Schema files and submitted configuration documents contain internal business configuration definitions and are treated as internal confidential data.",
+      "Schema change records include administrator identities and change details, making them sensitive."
+    ]
+  },
+  "security_controls": {
+    "authentication_controls": [
+      "Configuration administrators authenticate to the administration portal through the corporate SSO gateway with MFA.",
+      "The validation service authenticates to the logging service with a scoped service token.",
+      "The supplied get_root function contains no authentication check; it executes unconditionally when called by the startup wrapper."
+    ],
+    "authorization_controls": [
+      "Only members of the config-admins group may write to the shared configuration volume; svc-config-validator is granted read-only access.",
+      "Employees cannot modify schema files through the administration portal; the portal enforces separation between document submission and schema publication."
+    ],
+    "control_coverage": [
+      "File ACLs and change-management approval cover who may publish resources/config.xsd, but the supplied get_root function itself contains no authorization or content check on the file beyond XML parsing and schema construction.",
+      "The supplied source shows the parser constructor with resolve_entities=True and no other parser options; parser configuration coverage within get_root is limited to that single observed option.",
+      "Logging covers startup, reload, and failure events but does not alter the schema-loading operation itself."
+    ],
+    "sanitization_controls": [
+      "The supplied get_root function performs no content sanitization of resources/config.xsd; it passes the parsed root element directly to etree.XMLSchema without any intermediate content inspection.",
+      "Any schema-content review occurs in the external change-management workflow before publication, not inside the get_root function."
+    ],
+    "validation_controls": [
+      "Change management reviews and approves schema changes before publication to the shared configuration volume.",
+      "The publication workflow runs an XML well-formedness check on resources/config.xsd before releasing it to the shared volume.",
+      "The synthetic startup wrapper verifies that get_root() returns an lxml.etree.XMLSchema instance before caching it."
+    ]
+  },
+  "security_operations": {
+    "data_flows": [
+      "File bytes from resources/config.xsd enter etree.parse, become a document tree; getroot() extracts the root element; etree.XMLSchema compiles it; the resulting XMLSchema object is returned to the synthetic startup wrapper and cached in process memory.",
+      "Employee-submitted configuration documents flow from the administration portal to the validation service and are checked against the cached XMLSchema object.",
+      "Startup, reload, and validation events flow as structured records to the central logging service."
+    ],
+    "execution_conditions": [
+      "get_root executes only when the synthetic startup wrapper calls it during service initialization or reload.",
+      "Execution occurs under the svc-config-validator identity (UID 1500) with the process working directory set to /opt/config-validator, and requires resources/config.xsd to be readable."
+    ],
+    "operation_targets": [
+      "The fixed file resources/config.xsd (resolving to /opt/config-validator/resources/config.xsd) is the filesystem operation target of get_root.",
+      "The in-memory parsed document root (treexsd.getroot()) and the compiled etree.XMLSchema object are the in-memory operation targets of get_root."
+    ],
+    "sensitive_operations": [
+      "get_root reads resources/config.xsd from the shared configuration volume using etree.parse with the internally constructed XMLParser.",
+      "get_root constructs an etree.XMLParser with resolve_entities=True, enabling entity resolution during XML parsing.",
+      "get_root compiles the parsed root element into an etree.XMLSchema object and returns it to the caller."
+    ]
+  },
+  "deployment_context": {
+    "configuration": [
+      "The process working directory is /opt/config-validator, so the literal path 'resources/config.xsd' in get_root resolves to /opt/config-validator/resources/config.xsd.",
+      "The parser is created inside get_root with etree.XMLParser(resolve_entities=True); no other parser construction or parser-option override is present in the supplied function body."
+    ],
+    "execution_identity": [
+      "The process runs as service account svc-config-validator with UID 1500 and primary group config-validator, with no interactive login."
+    ],
+    "network_exposure": [
+      "The validation service has no public ingress and is reachable only from the internal application network.",
+      "The administration portal is reachable by authenticated staff through the corporate SSO gateway."
+    ],
+    "runtime": [
+      "The validation service runs in a Linux container image based on Ubuntu 22.04 on an internal orchestration cluster, using CPython 3.11.",
+      "lxml.etree provides XML parsing and XMLSchema construction in the supplied function; it is installed from the internal package mirror."
+    ]
+  },
+  "cross_file_context": {
+    "call_relationships": [
+      "Within get_root, etree.parse is called with the fixed path and the locally constructed parser object.",
+      "Within get_root, treexsd.getroot() is called to extract the root element of the parsed document.",
+      "Within get_root, etree.XMLSchema(rootxsd) is called to compile the root element into an XMLSchema object.",
+      "A synthetic startup wrapper (not present in the supplied source) calls get_root() with no arguments during service initialization; this is a synthetic integration contract, not a source-verified or runtime-verified relationship."
+    ],
+    "cross_file_data_flows": [
+      "File content from resources/config.xsd flows through etree.parse, getroot(), and etree.XMLSchema within get_root; the resulting XMLSchema object is returned to the synthetic startup wrapper caller.",
+      "Employee-submitted configuration documents flow from the administration portal to the validation service for checking against the cached XMLSchema object."
+    ],
+    "shared_resources": [
+      "resources/config.xsd is stored on a shared configuration volume used by both the administrator publication workflow and the validation service.",
+      "The central logging service receives structured startup, reload, and validation events from the validation service."
+    ],
+    "static_import_relationships": [
+      "The supplied file CWE-611_sonar_2.py statically imports lxml.etree via 'from lxml import etree' at line 1.",
+      "No original repository file other than the supplied Python file is shown importing or being imported by this file in the supplied material."
+    ],
+    "unverified_relationships": [
+      "The startup-wrapper call to get_root() is a synthetic integration contract and is not runtime-verified or present in the supplied source.",
+      "The administration portal's connection to the validation service is a scenario-level workflow and is not established by the supplied source.",
+      "No original repository caller or callee file is established beyond the single supplied Python file."
+    ]
+  }
+}

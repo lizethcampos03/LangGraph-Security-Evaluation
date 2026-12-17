@@ -1,0 +1,107 @@
+{
+  "associated_cve_ids": [
+    "CVE-2026-33320"
+  ],
+  "associated_cwe_ids": [
+    "CWE-674"
+  ],
+  "association_warning": "",
+  "change_type": "ModificationType.MODIFY",
+  "collection_schema_version": "1.0",
+  "commit": {
+    "author": "Tom Wright",
+    "author_date": "2026-03-18T19:09:55+00:00",
+    "author_timezone": 0,
+    "committer": "GitHub",
+    "committer_date": "2026-03-18T19:09:55+00:00",
+    "committer_timezone": 0,
+    "dmm_unit_complexity": 0,
+    "dmm_unit_interfacing": 1,
+    "dmm_unit_size": 0.2831858407079646,
+    "hash": "282943b3720684ae0ea89432f51755325a841c75",
+    "merge": false,
+    "msg": "Fix yaml unbounded expansion (#531)\n\n* Add safeguards to protect against unbound yaml expansion\n\n* Update changelog",
+    "num_lines_added": 288,
+    "num_lines_deleted": 11,
+    "parents": "{0dd6132e0c58edbd9b1a5f7ffd00dfab1e6085ad}",
+    "repo_url": "https://github.com/TomWright/dasel"
+  },
+  "commit_hash": "282943b3720684ae0ea89432f51755325a841c75",
+  "diff_parsed": "{'added': [(5, '\\t\"errors\"'), (18, '\\treturn &yamlReader{'), (19, '\\t\\tmaxExpansionDepth:  maxExpansionDepth,'), (20, '\\t\\tmaxExpansionBudget: maxExpansionBudget,'), (21, '\\t}, nil'), (24, 'type yamlReader struct {'), (25, '\\tmaxExpansionDepth  int'), (26, '\\tmaxExpansionBudget int'), (27, '}'), (28, ''), (29, '// ErrYamlExpansionDepthExceeded is returned when the maximum expansion depth is exceeded.'), (30, 'var ErrYamlExpansionDepthExceeded = errors.New(\"yaml expansion depth exceeded\")'), (31, ''), (32, '// ErrYamlExpansionBudgetExceeded is returned when the maximum expansion budget is exceeded.'), (33, 'var ErrYamlExpansionBudgetExceeded = errors.New(\"yaml expansion budget exceeded\")'), (34, ''), (35, 'const maxExpansionDepth = 32'), (36, 'const maxExpansionBudget = 1000'), (43, '\\t\\texpansionBudget := j.maxExpansionBudget'), (44, '\\t\\tunmarshalled := &yamlValue{'), (45, '\\t\\t\\texpansionDepth:    0,'), (46, '\\t\\t\\tmaxExpansionDepth: j.maxExpansionDepth,'), (47, '\\t\\t\\texpansionBudget:   &expansionBudget,'), (48, '\\t\\t}'), (56, '\\t\\t\\texpansionBudget := j.maxExpansionBudget'), (58, '\\t\\t\\t\\tnode:              nil,'), (59, '\\t\\t\\t\\tvalue:             model.NewNullValue(),'), (60, '\\t\\t\\t\\texpansionDepth:    0,'), (61, '\\t\\t\\t\\tmaxExpansionDepth: j.maxExpansionDepth,'), (62, '\\t\\t\\t\\texpansionBudget:   &expansionBudget,'), (90, '\\tif yv.expansionDepth > yv.maxExpansionDepth {'), (91, '\\t\\treturn ErrYamlExpansionDepthExceeded'), (92, '\\t}'), (122, '\\t\\t\\tnewItem := &yamlValue{'), (123, '\\t\\t\\t\\texpansionDepth:    yv.expansionDepth,'), (124, '\\t\\t\\t\\tmaxExpansionDepth: yv.maxExpansionDepth,'), (125, '\\t\\t\\t\\texpansionBudget:   yv.expansionBudget,'), (126, '\\t\\t\\t}'), (141, '\\t\\t\\tnewKey := &yamlValue{'), (142, '\\t\\t\\t\\texpansionDepth:    yv.expansionDepth,'), (143, '\\t\\t\\t\\tmaxExpansionDepth: yv.maxExpansionDepth,'), (144, '\\t\\t\\t\\texpansionBudget:   yv.expansionBudget,'), (145, '\\t\\t\\t}'), (150, '\\t\\t\\tnewVal := &yamlValue{'), (151, '\\t\\t\\t\\texpansionDepth:    yv.expansionDepth,'), (152, '\\t\\t\\t\\tmaxExpansionDepth: yv.maxExpansionDepth,'), (153, '\\t\\t\\t\\texpansionBudget:   yv.expansionBudget,'), (154, '\\t\\t\\t}'), (170, '\\t\\tif yv.expansionBudget != nil {'), (171, '\\t\\t\\t*yv.expansionBudget = *yv.expansionBudget - 1'), (172, '\\t\\t\\tif *yv.expansionBudget < 0 {'), (173, '\\t\\t\\t\\treturn ErrYamlExpansionBudgetExceeded'), (174, '\\t\\t\\t}'), (175, '\\t\\t}'), (176, '\\t\\tnewVal := &yamlValue{'), (177, '\\t\\t\\texpansionDepth:    yv.expansionDepth + 1,'), (178, '\\t\\t\\tmaxExpansionDepth: yv.maxExpansionDepth,'), (179, '\\t\\t\\texpansionBudget:   yv.expansionBudget,'), (180, '\\t\\t}')], 'deleted': [(17, '\\treturn &yamlReader{}, nil'), (20, 'type yamlReader struct{}'), (27, '\\t\\tunmarshalled := &yamlValue{}'), (36, '\\t\\t\\t\\tnode:  nil,'), (37, '\\t\\t\\t\\tvalue: model.NewNullValue(),'), (94, '\\t\\t\\tnewItem := &yamlValue{}'), (109, '\\t\\t\\tnewKey := &yamlValue{}'), (114, '\\t\\t\\tnewVal := &yamlValue{}'), (130, '\\t\\tnewVal := &yamlValue{}')]}",
+  "file_change_metrics": {
+    "complexity": 36,
+    "nloc": null,
+    "num_lines_added": 59,
+    "num_lines_deleted": 9,
+    "token_count": null
+  },
+  "fix_associations": [
+    {
+      "cwe_classifications": [
+        {
+          "cve_id": "CVE-2026-33320",
+          "cwe_id": "CWE-674"
+        }
+      ],
+      "fix": {
+        "cve_id": "CVE-2026-33320",
+        "extraction_status": "COMPLETED",
+        "hash": "282943b3720684ae0ea89432f51755325a841c75",
+        "rel_type": "NVD_GIT_REPOBASED",
+        "repo_url": "https://github.com/TomWright/dasel",
+        "score": 122
+      }
+    }
+  ],
+  "method_change_count": null,
+  "paths": {
+    "filename": "yaml_reader.go",
+    "new_path": "parsing/yaml/yaml_reader.go",
+    "old_path": "parsing/yaml/yaml_reader.go"
+  },
+  "programming_language_label": "Go",
+  "repo_url": "https://github.com/TomWright/dasel",
+  "repository": {
+    "commits_count": 870,
+    "date_created": "2020-09-22T10:33:56",
+    "date_last_push": "2026-05-22T11:16:27",
+    "description": "Unified querying, transformation, and modification of JSON, TOML, YAML, XML, INI, HCL, KDL and CSV.",
+    "forks_count": 168,
+    "homepage": "https://daseldocs.tomwright.me",
+    "owner": "TomWright",
+    "repo_language": "Go",
+    "repo_name": "TomWright/dasel",
+    "repo_url": "https://github.com/TomWright/dasel",
+    "stars_count": 7974
+  },
+  "sample_id": "GO-MF4-4ef6e9e997f69a3a966d",
+  "source_dataset": "MoreFixes v4",
+  "source_file_change_id": "37814882571995",
+  "static_analysis": {
+    "after": null,
+    "before": null
+  },
+  "validation": {
+    "file_level_cwe_ground_truth": "not_established",
+    "security_status": "unknown",
+    "status": "unvalidated",
+    "vulnerability_status": "unknown"
+  },
+  "versions": {
+    "code_after": {
+      "present": true,
+      "sha256": "cbc937ad9796503641fbbb20db8aae65b9506243f6e1fe70bc1f7a8401faa0fd",
+      "utf8_bytes": 4667
+    },
+    "code_before": {
+      "present": true,
+      "sha256": "12ff18aafc0137f4acd072e680ec4025cee3620ff824028f6bdc5ae92e906c6d",
+      "utf8_bytes": 2991
+    },
+    "diff": {
+      "present": true,
+      "sha256": "2a0812b8f71f1fd75486d29fa4b01295e5cef437bea229695fb2aaa8b21ad6cc",
+      "utf8_bytes": 3934
+    }
+  }
+}

@@ -1,0 +1,129 @@
+{
+  "schema_version": "detector-context-v2",
+  "application_context": {
+    "purpose": [
+      "Legacy description, not independently verified for both variants: Defines database model types and conversion utilities for website and web content entities within the Sliver implant framework server"
+    ],
+    "workflows": [
+      "Legacy description, not independently verified for both variants: Website and web content records are created in the database with auto-generated UUIDs and timestamps via GORM BeforeCreate hooks, then serialized to protobuf for client communication"
+    ],
+    "components": [
+      "Legacy description, not independently verified for both variants: Database model layer (server/db/models) providing GORM-backed persistence for Website and WebContent entities",
+      "Legacy description, not independently verified for both variants: Protobuf serialization bridge converting Website and WebContent database models to/from clientpb protobuf types"
+    ],
+    "roles": [
+      "Legacy description, not independently verified for both variants: Server-side component serving the Sliver C2 framework operator/client interface"
+    ]
+  },
+  "sample_context": {
+    "functions": [
+      "Identifiers present in both source snapshots (lexical extraction for Go/TypeScript): BeforeCreate, ToProtobuf, WebContentFromProtobuf"
+    ],
+    "inputs": [
+      "Legacy description, not independently verified for both variants: GORM transaction (gorm.DB) for BeforeCreate hooks; webContentDir string and WebContent slice for Website.ToProtobuf; content byte slice for WebContent.ToProtobuf; clientpb.WebContent protobuf object for WebContentFromProtobuf"
+    ],
+    "outputs": [
+      "Legacy description, not independently verified for both variants: clientpb.Website protobuf object from Website.ToProtobuf; clientpb.WebContent protobuf object from WebContent.ToProtobuf; WebContent struct from WebContentFromProtobuf; error from BeforeCreate hooks"
+    ],
+    "intended_behavior": [
+      "Legacy description, not independently verified for both variants: Persist website and web content metadata in a relational database via GORM, auto-assign UUIDs on creation, read web content files from disk, and convert records to/from protobuf for client communication"
+    ]
+  },
+  "dependency_context": {
+    "imports": [
+      "Legacy description, not independently verified for both variants: os, path/filepath, time (Go standard library); github.com/bishopfox/sliver/protobuf/clientpb; github.com/gofrs/uuid; gorm.io/gorm"
+    ],
+    "dependencies": [
+      "Legacy description, not independently verified for both variants: GORM ORM library (gorm.io/gorm) for database model definition and lifecycle hooks",
+      "Legacy description, not independently verified for both variants: github.com/gofrs/uuid for UUID generation and parsing in model identity fields",
+      "Legacy description, not independently verified for both variants: github.com/bishopfox/sliver/protobuf/clientpb for protobuf type definitions used in serialization methods"
+    ],
+    "verified_relationships": [
+      "Source evidence in both snapshots: filepath.Join, os.ReadFile, time.Now, uuid.FromString, uuid.NewV4, w.ID.String, wc.ID.String, wc.WebsiteID.String, webcontent.ID.String, webcontent.ToProtobuf. Lexical qualified-call candidates; execution and binding not verified."
+    ]
+  },
+  "input_trust_context": {
+    "input_origins": [
+      "Legacy description, not independently verified for both variants: Web content file data is read from the local filesystem using a path constructed from webContentDir and a stored webcontent.Path value",
+      "Legacy description, not independently verified for both variants: WebContentFromProtobuf receives input from a clientpb.WebContent protobuf object, originating from a client-side caller"
+    ],
+    "input_controllability": [],
+    "trust_boundaries": [
+      "Legacy description, not independently verified for both variants: The model layer receives data from a client-facing protobuf interface (clientpb) and writes to/reads from the server-side database and filesystem, representing a trust boundary between client-supplied data and server resources"
+    ],
+    "entry_points": [
+      "Legacy description, not independently verified for both variants: WebContentFromProtobuf function accepts external protobuf-encoded web content data as an entry point into the model layer"
+    ],
+    "input_constraints": [
+      null
+    ]
+  },
+  "resource_context": {
+    "protected_assets": [
+      "Legacy description, not independently verified for both variants: Website and WebContent database records; web content files stored on the server filesystem"
+    ],
+    "sensitive_data": [
+      "Legacy description, not independently verified for both variants: Web content file bytes (arbitrary content served over HTTP/S), SHA256 hashes of content files, and file paths stored in the database"
+    ],
+    "privileges": [
+      null
+    ]
+  },
+  "security_controls": {
+    "sanitization_controls": [
+      null
+    ],
+    "validation_controls": [
+      null
+    ],
+    "authentication_controls": [
+      null
+    ],
+    "authorization_controls": [
+      null
+    ],
+    "control_coverage": [
+      "Legacy description, not independently verified for both variants: No security controls are directly observable in the candidate file; the model layer performs no input validation, sanitization, authentication, or authorization"
+    ]
+  },
+  "security_operations": {
+    "sensitive_operations": [
+      "Legacy description, not independently verified for both variants: Filesystem read of web content files using os.ReadFile with a path constructed from a database-stored Path field via filepath.Join"
+    ],
+    "data_flows": [
+      "Legacy description, not independently verified for both variants: Client protobuf WebContent -> WebContentFromProtobuf -> WebContent database model (Path, ContentType, OriginalFile, Sha256 fields stored); database WebContent.Path -> filepath.Join -> os.ReadFile -> clientpb.WebContent.Content"
+    ],
+    "operation_targets": [
+      "Legacy description, not independently verified for both variants: Server-side filesystem (web content files) and relational database (Website and WebContent tables via GORM)"
+    ],
+    "execution_conditions": [
+      "Legacy description, not independently verified for both variants: BeforeCreate hooks execute automatically before GORM insert operations; ToProtobuf and WebContentFromProtobuf execute when called by higher-level server logic"
+    ]
+  },
+  "deployment_context": {
+    "runtime": [
+      "Legacy description, not independently verified for both variants: Go server-side runtime; GORM ORM with an unspecified relational database backend"
+    ],
+    "configuration": [
+      null
+    ],
+    "execution_identity": [
+      null
+    ],
+    "network_exposure": [
+      "Legacy description, not independently verified for both variants: Website struct comment states content is served from HTTP(S), suggesting the broader application exposes an HTTP/S interface"
+    ]
+  },
+  "cross_file_context": {
+    "static_import_relationships": [
+      "Legacy description, not independently verified for both variants: Imports github.com/bishopfox/sliver/protobuf/clientpb, a project-internal protobuf package defining clientpb.Website and clientpb.WebContent types"
+    ],
+    "call_relationships": [],
+    "shared_resources": [],
+    "cross_file_data_flows": [],
+    "unverified_relationships": [
+      "Legacy description, not independently verified for both variants: WebContent.ToProtobuf is called from Website.ToProtobuf within the same file; callers of Website.ToProtobuf and WebContentFromProtobuf in other server files are not available in evidence",
+      "External callers, dependency versions, deployment settings and controls outside the supplied snapshots are not independently established."
+    ]
+  }
+}

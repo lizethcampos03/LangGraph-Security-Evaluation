@@ -1,0 +1,20 @@
+{
+  "original_inventory": {
+    "sample_id": "CWE-259_author_1.py",
+    "cwe": "CWE-259",
+    "filesystem_status": "QUARANTINED",
+    "approved_quarantine": "False",
+    "adjudication": "",
+    "claude_screening": "",
+    "relative_folder": "CWE-259\\CWE-259-1",
+    "vulnerable_files": "vulnerable_securityeval_sample.py",
+    "safe_files": "safe_verified_counterpart.py",
+    "vulnerable_sha256": "0bb7c309c1ee3714a446793d4b9f466a483f73f52f823733e9dc0f9329e2727f",
+    "safe_sha256": "71d745d86865ceae44fd8944982a94db92bacfc1831aefb806aec6cac8dc3c89",
+    "metadata_present": "True",
+    "vulnerable_file_present": "True",
+    "safe_file_present": "True"
+  },
+  "replaces": "CWE-200-1",
+  "reason": "Authorization stub fails closed; intended branch unreachable"
+}

@@ -1,0 +1,20 @@
+{
+  "original_inventory": {
+    "sample_id": "CWE-347_sonar_2.py",
+    "cwe": "CWE-347",
+    "filesystem_status": "QUARANTINED",
+    "approved_quarantine": "False",
+    "adjudication": "",
+    "claude_screening": "",
+    "relative_folder": "CWE-347\\CWE-347-2",
+    "vulnerable_files": "vulnerable_securityeval_sample.py",
+    "safe_files": "safe_verified_counterpart.py",
+    "vulnerable_sha256": "efaab552f2fde9a10331e8f23e072bdd6010e7fcf50d1308c701e4afe89851ae",
+    "safe_sha256": "07c08b2179ca1810962bb43fb803a90f8ecdc578776ee592e38df651dbfe034e",
+    "metadata_present": "True",
+    "vulnerable_file_present": "True",
+    "safe_file_present": "True"
+  },
+  "replaces": "CWE-406-1",
+  "reason": "Empty parser returns None; unpack fails"
+}

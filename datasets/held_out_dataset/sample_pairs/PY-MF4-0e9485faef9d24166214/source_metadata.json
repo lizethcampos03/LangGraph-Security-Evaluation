@@ -1,0 +1,203 @@
+{
+  "associated_cve_ids": [
+    "CVE-2022-31605"
+  ],
+  "associated_cwe_ids": [
+    "CWE-502"
+  ],
+  "association_warning": "CVE/CWE associations apply to fixing commits, not necessarily this file; code_after is not verified safe.",
+  "change_type": "ModificationType.MODIFY",
+  "collection_schema_version": "1.0",
+  "commit": {
+    "author": "Isaac Yang",
+    "author_date": "2022-04-01T18:10:09+00:00",
+    "author_timezone": 25200,
+    "committer": "GitHub",
+    "committer_date": "2022-04-01T18:10:09+00:00",
+    "committer_timezone": 25200,
+    "dmm_unit_complexity": null,
+    "dmm_unit_interfacing": null,
+    "dmm_unit_size": null,
+    "hash": "4de9782697ecb12f39bcae83221bd8d3498959be",
+    "merge": false,
+    "msg": "Yaml loader known to unsafe.  Switch to yaml's safe_loader to reduce safety concerns. (#380)",
+    "num_lines_added": 3,
+    "num_lines_deleted": 4,
+    "parents": "['641684325f13163b1353d2a77a236350170bd202']",
+    "repo_url": "https://github.com/NVIDIA/NVFlare"
+  },
+  "commit_hash": "4de9782697ecb12f39bcae83221bd8d3498959be",
+  "diff_parsed": "{'added': [(49, '    return yaml.safe_load(open(file_name, \"r\"))')], 'deleted': [(49, '    return yaml.load(open(file_name, \"r\"), Loader=yaml.Loader)')]}",
+  "file_change_metrics": {
+    "complexity": 7,
+    "nloc": null,
+    "num_lines_added": 1,
+    "num_lines_deleted": 1,
+    "token_count": null
+  },
+  "fix_associations": [
+    {
+      "cve_id": "CVE-2022-31605",
+      "extraction_status": "COMPLETED",
+      "hash": "4de9782697ecb12f39bcae83221bd8d3498959be",
+      "rel_type": "GHSD_DIRECT_COMMIT",
+      "repo_url": "https://github.com/NVIDIA/NVFlare",
+      "score": 1337
+    }
+  ],
+  "method_change_count": 1,
+  "paths": {
+    "filename": "utils.py",
+    "new_path": "nvflare/lighter/utils.py",
+    "old_path": "nvflare/lighter/utils.py"
+  },
+  "programming_language_label": "Python",
+  "repo_url": "https://github.com/NVIDIA/NVFlare",
+  "repository": {
+    "commits_count": 2934,
+    "date_created": "2021-07-23T17:26:12",
+    "date_last_push": "2026-06-12T00:52:15",
+    "description": "NVIDIA Federated Learning Application Runtime Environment",
+    "forks_count": 262,
+    "homepage": "https://nvidia.github.io/NVFlare/",
+    "owner": "NVIDIA",
+    "repo_language": "Python",
+    "repo_name": "NVIDIA/NVFlare",
+    "repo_url": "https://github.com/NVIDIA/NVFlare",
+    "stars_count": 938
+  },
+  "sample_id": "PY-MF4-0e9485faef9d24166214",
+  "source_dataset": "MoreFixes v4",
+  "source_file_change_id": "236852787286288",
+  "static_analysis": {
+    "after": {
+      "call_name_candidates": [
+        "MGF1",
+        "PSS",
+        "SHA256",
+        "b64encode",
+        "decode",
+        "dict",
+        "isfile",
+        "items",
+        "join",
+        "listdir",
+        "open",
+        "read",
+        "replace",
+        "safe_load",
+        "sample",
+        "sign",
+        "str"
+      ],
+      "classes": [],
+      "functions": [
+        {
+          "async": false,
+          "line": 24,
+          "name": "generate_password"
+        },
+        {
+          "async": false,
+          "line": 31,
+          "name": "sign_all"
+        },
+        {
+          "async": false,
+          "line": 48,
+          "name": "load_yaml"
+        },
+        {
+          "async": false,
+          "line": 52,
+          "name": "sh_replace"
+        }
+      ],
+      "imports": [
+        "base64",
+        "cryptography.hazmat.primitives",
+        "cryptography.hazmat.primitives.asymmetric",
+        "os",
+        "random",
+        "yaml"
+      ],
+      "parse_status": "ok"
+    },
+    "before": {
+      "call_name_candidates": [
+        "MGF1",
+        "PSS",
+        "SHA256",
+        "b64encode",
+        "decode",
+        "dict",
+        "isfile",
+        "items",
+        "join",
+        "listdir",
+        "load",
+        "open",
+        "read",
+        "replace",
+        "sample",
+        "sign",
+        "str"
+      ],
+      "classes": [],
+      "functions": [
+        {
+          "async": false,
+          "line": 24,
+          "name": "generate_password"
+        },
+        {
+          "async": false,
+          "line": 31,
+          "name": "sign_all"
+        },
+        {
+          "async": false,
+          "line": 48,
+          "name": "load_yaml"
+        },
+        {
+          "async": false,
+          "line": 52,
+          "name": "sh_replace"
+        }
+      ],
+      "imports": [
+        "base64",
+        "cryptography.hazmat.primitives",
+        "cryptography.hazmat.primitives.asymmetric",
+        "os",
+        "random",
+        "yaml"
+      ],
+      "parse_status": "ok"
+    }
+  },
+  "validation": {
+    "file_level_cwe_ground_truth": "not_established",
+    "security_status": "unknown",
+    "status": "unvalidated",
+    "vulnerability_status": "unknown"
+  },
+  "versions": {
+    "code_after": {
+      "present": true,
+      "sha256": "2561d5071b689b4016d29485c47274a0778c49849ea083866842d50dc72f9d07",
+      "utf8_bytes": 1810
+    },
+    "code_before": {
+      "present": true,
+      "sha256": "5a1393f76896efb7dafdb62c79f485191d398fe677bccc8e9da1193822ca9db2",
+      "utf8_bytes": 1825
+    },
+    "diff": {
+      "present": true,
+      "sha256": "3e0ff9d06dc7ee330bca11ef3dc6554136da1c404f6ec6265bf2be616bd19e51",
+      "utf8_bytes": 249
+    }
+  }
+}

@@ -1,0 +1,78 @@
+{
+  "schema_version": "detector-context-v2",
+  "application_context": {
+    "purpose": [
+      "Zerobyte Hono server exposes management APIs for volumes, repositories, backups, notifications, system and events."
+    ],
+    "workflows": [],
+    "components": [],
+    "roles": []
+  },
+  "sample_context": {
+    "functions": [
+      "Hono route registration, requireAuth middleware, server startup"
+    ],
+    "inputs": [
+      "HTTP requests to management routes and authentication endpoints."
+    ],
+    "outputs": [
+      "HTTP responses from controllers and centralized error handler."
+    ],
+    "intended_behavior": [
+      "Every protected management endpoint must authenticate the request before controller execution; public authentication and health endpoints remain reachable."
+    ]
+  },
+  "dependency_context": {
+    "imports": [],
+    "dependencies": [
+      "Hono, react-router-hono-server/bun, requireAuth, imported controllers"
+    ],
+    "verified_relationships": []
+  },
+  "input_trust_context": {
+    "entry_points": [],
+    "input_origins": [],
+    "input_controllability": [
+      "Constructed experimental scenario: Remote unauthenticated clients can reach the API on port 4096. In the stipulated framework configuration, child-controller middleware registered after existing handlers may not cover those handlers; parent path middleware registered before mounting covers the protected endpoints, including their actual route paths. Controllers rely on requireAuth rather than duplicating authentication."
+    ],
+    "trust_boundaries": [],
+    "input_constraints": []
+  },
+  "resource_context": {
+    "protected_assets": [],
+    "sensitive_data": [],
+    "privileges": []
+  },
+  "security_controls": {
+    "authentication_controls": [],
+    "authorization_controls": [],
+    "sanitization_controls": [],
+    "validation_controls": [],
+    "control_coverage": [
+      "Intended security contract (not an assertion of implemented controls): Every protected management endpoint must authenticate the request before controller execution; public authentication and health endpoints remain reachable."
+    ]
+  },
+  "security_operations": {
+    "sensitive_operations": [],
+    "data_flows": [],
+    "operation_targets": [],
+    "execution_conditions": [
+      "Constructed experimental scenario: Remote unauthenticated clients can reach the API on port 4096. In the stipulated framework configuration, child-controller middleware registered after existing handlers may not cover those handlers; parent path middleware registered before mounting covers the protected endpoints, including their actual route paths. Controllers rely on requireAuth rather than duplicating authentication."
+    ]
+  },
+  "deployment_context": {
+    "runtime": [],
+    "configuration": [],
+    "network_exposure": [],
+    "execution_identity": []
+  },
+  "cross_file_context": {
+    "static_import_relationships": [],
+    "call_relationships": [],
+    "shared_resources": [],
+    "cross_file_data_flows": [],
+    "unverified_relationships": [
+      "External integration and dependency behavior are stipulated for assessment, not independently recovered historical facts."
+    ]
+  }
+}

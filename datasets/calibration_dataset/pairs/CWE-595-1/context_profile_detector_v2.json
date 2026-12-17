@@ -1,0 +1,76 @@
+{
+  "schema_version": "detector-context-v2",
+  "application_context": {
+    "components": [],
+    "purpose": [
+      "Account reconciliation helper."
+    ],
+    "roles": [],
+    "workflows": [
+      "Directory entries have stable identifiers; account object representation and equality contract are not supplied."
+    ]
+  },
+  "sample_context": {
+    "functions": [],
+    "inputs": [
+      "Two account records from directory adapter."
+    ],
+    "intended_behavior": [
+      "Account reconciliation helper."
+    ],
+    "outputs": [
+      "Intended interface: Boolean logical-account equality. Actual behavior must be established from the supplied implementation."
+    ]
+  },
+  "dependency_context": {
+    "dependencies": [],
+    "imports": [],
+    "verified_relationships": []
+  },
+  "input_trust_context": {
+    "entry_points": [],
+    "input_constraints": [],
+    "input_controllability": [],
+    "input_origins": [],
+    "trust_boundaries": []
+  },
+  "resource_context": {
+    "privileges": [],
+    "protected_assets": [],
+    "sensitive_data": []
+  },
+  "security_controls": {
+    "authentication_controls": [],
+    "authorization_controls": [],
+    "control_coverage": [
+      "Application requirement, not an assertion of enforcement: Compare logical account identity rather than allocation identity."
+    ],
+    "sanitization_controls": [],
+    "validation_controls": []
+  },
+  "security_operations": {
+    "data_flows": [],
+    "execution_conditions": [],
+    "operation_targets": [],
+    "sensitive_operations": [
+      "Account reconciliation helper."
+    ]
+  },
+  "deployment_context": {
+    "configuration": [
+      "Scenario assumptions are synthetic, not verified original repository facts. Implementation-specific controls and dependencies must be established from source."
+    ],
+    "execution_identity": [],
+    "network_exposure": [],
+    "runtime": []
+  },
+  "cross_file_context": {
+    "call_relationships": [],
+    "cross_file_data_flows": [],
+    "shared_resources": [],
+    "static_import_relationships": [],
+    "unverified_relationships": [
+      "No original cross-file implementation is supplied; surrounding components are scenario assumptions."
+    ]
+  }
+}

@@ -1,0 +1,107 @@
+{
+  "associated_cve_ids": [
+    "CVE-2025-48054"
+  ],
+  "associated_cwe_ids": [
+    "CWE-1321"
+  ],
+  "association_warning": "",
+  "change_type": "ModificationType.MODIFY",
+  "collection_schema_version": "1.0",
+  "commit": {
+    "author": "Alec Larson",
+    "author_date": "2025-05-19T18:32:15+00:00",
+    "author_timezone": 14400,
+    "committer": "Alec Larson",
+    "committer_date": "2025-05-19T20:18:56+00:00",
+    "committer_timezone": 14400,
+    "dmm_unit_complexity": 0.9,
+    "dmm_unit_interfacing": 1,
+    "dmm_unit_size": 0.4666666666666667,
+    "hash": "8147abc8cfc3cfe9b9a17cd389076a5d97235a66",
+    "merge": false,
+    "msg": "fix(set): prevent prototype pollution",
+    "num_lines_added": 51,
+    "num_lines_deleted": 6,
+    "parents": "{fc3c7c91b6c864febad70528e0c39b2177b89adb}",
+    "repo_url": "https://github.com/radashi-org/radashi"
+  },
+  "commit_hash": "8147abc8cfc3cfe9b9a17cd389076a5d97235a66",
+  "diff_parsed": "{'added': [(1, \"import { clone, isDangerousKey, isIntString } from 'radashi'\"), (31, '    if (isDangerousKey(key, object)) {'), (32, \"      throw new Error('Unsafe key in path: ' + key)\"), (33, '    }'), (34, '')], 'deleted': [(1, \"import { clone, isIntString } from 'radashi'\")]}",
+  "file_change_metrics": {
+    "complexity": 11,
+    "nloc": 28,
+    "num_lines_added": 5,
+    "num_lines_deleted": 1,
+    "token_count": 197
+  },
+  "fix_associations": [
+    {
+      "cwe_classifications": [
+        {
+          "cve_id": "CVE-2025-48054",
+          "cwe_id": "CWE-1321"
+        }
+      ],
+      "fix": {
+        "cve_id": "CVE-2025-48054",
+        "extraction_status": "COMPLETED",
+        "hash": "8147abc8cfc3cfe9b9a17cd389076a5d97235a66",
+        "rel_type": "NVD_DIRECT_COMMIT",
+        "repo_url": "https://github.com/radashi-org/radashi",
+        "score": 1337
+      }
+    }
+  ],
+  "method_change_count": null,
+  "paths": {
+    "filename": "set.ts",
+    "new_path": "src/object/set.ts",
+    "old_path": "src/object/set.ts"
+  },
+  "programming_language_label": "TypeScript",
+  "repo_url": "https://github.com/radashi-org/radashi",
+  "repository": {
+    "commits_count": 1081,
+    "date_created": "2024-06-09T01:23:51",
+    "date_last_push": "2026-06-19T04:08:47",
+    "description": "The modern, community-first TypeScript toolkit with all of the fast, readable, and minimal utility functions you need. Type-safe, dependency-free, tree-shakeable, fully tested.",
+    "forks_count": 64,
+    "homepage": "https://radashi.js.org",
+    "owner": "radashi-org",
+    "repo_language": "TypeScript",
+    "repo_name": "radashi-org/radashi",
+    "repo_url": "https://github.com/radashi-org/radashi",
+    "stars_count": 949
+  },
+  "sample_id": "TS-MF4-efd2d3b3187212aa3b81",
+  "source_dataset": "MoreFixes v4",
+  "source_file_change_id": "166787357889788",
+  "static_analysis": {
+    "after": null,
+    "before": null
+  },
+  "validation": {
+    "file_level_cwe_ground_truth": "not_established",
+    "security_status": "unknown",
+    "status": "unvalidated",
+    "vulnerability_status": "unknown"
+  },
+  "versions": {
+    "code_after": {
+      "present": true,
+      "sha256": "75f42043fa2a878e1af5fc5acbd36eb8e1c14ac551319b6ed03eb10cd1321aeb",
+      "utf8_bytes": 1108
+    },
+    "code_before": {
+      "present": true,
+      "sha256": "7c96a5d1967ca6d954a8a9b7407ebf6c6aa8bf823418323766c6d67e85cede9d",
+      "utf8_bytes": 994
+    },
+    "diff": {
+      "present": true,
+      "sha256": "77f0a59393471a8adcf7634c04cdb807f3f0982215a8f53d162e58029123d02b",
+      "utf8_bytes": 504
+    }
+  }
+}

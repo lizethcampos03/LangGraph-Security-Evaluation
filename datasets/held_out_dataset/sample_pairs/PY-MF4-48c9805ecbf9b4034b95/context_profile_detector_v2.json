@@ -1,0 +1,108 @@
+{
+  "schema_version": "detector-context-v2",
+  "application_context": {
+    "purpose": [
+      "Legacy application-purpose description (not independently verified for both variants): Bcfg2 server plugin that invokes external trigger scripts on the server when client statistics are processed"
+    ],
+    "workflows": [
+      null
+    ],
+    "components": [
+      null
+    ],
+    "roles": []
+  },
+  "sample_context": {
+    "functions": [
+      null
+    ],
+    "inputs": [
+      null
+    ],
+    "outputs": [
+      null
+    ],
+    "intended_behavior": [
+      null
+    ]
+  },
+  "dependency_context": {
+    "imports": [
+      null
+    ],
+    "dependencies": [
+      null
+    ],
+    "verified_relationships": [
+      null
+    ]
+  },
+  "input_trust_context": {
+    "input_origins": [
+      "Constructed experimental scenario (not historically verified): Trigger arguments include metadata supplied by managed clients."
+    ],
+    "input_controllability": [],
+    "trust_boundaries": [],
+    "entry_points": [],
+    "input_constraints": [
+      null
+    ]
+  },
+  "resource_context": {
+    "sensitive_data": [
+      null
+    ],
+    "protected_assets": [],
+    "privileges": [
+      null
+    ]
+  },
+  "security_controls": {
+    "sanitization_controls": [
+      null
+    ],
+    "validation_controls": [
+      null
+    ],
+    "authentication_controls": [
+      null
+    ],
+    "authorization_controls": [
+      null
+    ],
+    "control_coverage": []
+  },
+  "security_operations": {
+    "sensitive_operations": [
+      null
+    ],
+    "data_flows": [
+      null
+    ],
+    "operation_targets": [
+      null
+    ],
+    "execution_conditions": [
+      "Constructed experimental scenario (not historically verified): The trigger service runs with server privileges; executable selection is trusted but argument values are not independently shell-escaped."
+    ]
+  },
+  "deployment_context": {
+    "runtime": [
+      null
+    ],
+    "configuration": [],
+    "execution_identity": [
+      null
+    ],
+    "network_exposure": [
+      null
+    ]
+  },
+  "cross_file_context": {
+    "static_import_relationships": [],
+    "call_relationships": [],
+    "shared_resources": [],
+    "cross_file_data_flows": [],
+    "unverified_relationships": []
+  }
+}

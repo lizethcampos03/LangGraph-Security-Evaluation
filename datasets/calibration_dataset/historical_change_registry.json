@@ -1,0 +1,26 @@
+[
+  {
+    "old_pair": "CWE-200-1",
+    "new_pair": "CWE-259-1",
+    "reason": "Authorization stub fails closed; intended branch unreachable"
+  },
+  {
+    "pair": "CWE-330-1",
+    "reason": "128-bit CSPRNG output and variant-neutral context"
+  },
+  {
+    "old_pair": "CWE-385-1",
+    "new_pair": "CWE-326-1",
+    "reason": "Invalid iteration prevents intended comparison"
+  },
+  {
+    "old_pair": "CWE-406-1",
+    "new_pair": "CWE-347-2",
+    "reason": "Empty parser returns None; unpack fails"
+  },
+  {
+    "old_pair": "CWE-601-1",
+    "new_pair": "CWE-377-1",
+    "reason": "Name shadowing prevents redirect"
+  }
+]

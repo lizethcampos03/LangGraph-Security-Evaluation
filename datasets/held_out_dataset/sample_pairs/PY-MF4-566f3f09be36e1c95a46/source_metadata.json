@@ -1,0 +1,195 @@
+{
+  "associated_cve_ids": [
+    "CVE-2024-41950"
+  ],
+  "associated_cwe_ids": [
+    "CWE-1336"
+  ],
+  "association_warning": "CVE/CWE associations apply to fixing commits, not necessarily this file; code_after is not verified safe.",
+  "change_type": "ModificationType.MODIFY",
+  "collection_schema_version": "1.0",
+  "commit": {
+    "author": "Silvano Cerza",
+    "author_date": "2024-07-26T16:17:25+00:00",
+    "author_timezone": -7200,
+    "committer": "GitHub",
+    "committer_date": "2024-07-26T16:17:25+00:00",
+    "committer_timezone": -7200,
+    "dmm_unit_complexity": "NaN",
+    "dmm_unit_interfacing": "NaN",
+    "dmm_unit_size": "NaN",
+    "hash": "6c25a5c73e83aa32c3241ba84a5cbb3ac0e8a89e",
+    "merge": false,
+    "msg": "Fix issue that could lead to RCE if using unsecure Jinja templates in dynamic prompt builders (#8096)",
+    "num_lines_added": 12,
+    "num_lines_deleted": 8,
+    "parents": "{c077f4cc79a009d72a59399478f9cc78202c8ef5}",
+    "repo_url": "https://github.com/deepset-ai/haystack"
+  },
+  "commit_hash": "6c25a5c73e83aa32c3241ba84a5cbb3ac0e8a89e",
+  "diff_parsed": "{'added': [(8, 'from jinja2 import meta'), (9, 'from jinja2.sandbox import SandboxedEnvironment'), (160, '        env = SandboxedEnvironment()'), (161, '        ast = env.parse(template_text)'), (170, '        return env.from_string(template_text)')], 'deleted': [(8, 'from jinja2 import Template, meta'), (159, '        template = Template(template_text)'), (160, '        ast = template.environment.parse(template_text)'), (169, '        return template')]}",
+  "file_change_metrics": {
+    "complexity": 9,
+    "nloc": null,
+    "num_lines_added": 5,
+    "num_lines_deleted": 4,
+    "token_count": null
+  },
+  "fix_associations": [
+    {
+      "cve_id": "CVE-2024-41950",
+      "extraction_status": "COMPLETED",
+      "hash": "6c25a5c73e83aa32c3241ba84a5cbb3ac0e8a89e",
+      "rel_type": "NVD_DIRECT_COMMIT",
+      "repo_url": "https://github.com/deepset-ai/haystack",
+      "score": 1337
+    }
+  ],
+  "method_change_count": 2,
+  "paths": {
+    "filename": "dynamic_prompt_builder.py",
+    "new_path": "haystack/components/builders/dynamic_prompt_builder.py",
+    "old_path": "haystack/components/builders/dynamic_prompt_builder.py"
+  },
+  "programming_language_label": "Python",
+  "repo_url": "https://github.com/deepset-ai/haystack",
+  "repository": {
+    "commits_count": 5437,
+    "date_created": "2019-11-14T09:05:28",
+    "date_last_push": "2026-06-12T15:45:23",
+    "description": "Open-source AI orchestration framework for building context-engineered, production-ready LLM applications. Design modular pipelines and agent workflows with explicit control over retrieval, routing, memory, and generation. Built for scalable agents, RAG, multimodal applications, semantic search, and conversational systems.",
+    "forks_count": 2842,
+    "homepage": "https://haystack.deepset.ai",
+    "owner": "deepset-ai",
+    "repo_language": "MDX",
+    "repo_name": "deepset-ai/haystack",
+    "repo_url": "https://github.com/deepset-ai/haystack",
+    "stars_count": 25552
+  },
+  "sample_id": "PY-MF4-566f3f09be36e1c95a46",
+  "source_dataset": "MoreFixes v4",
+  "source_file_change_id": "182871678617400",
+  "static_analysis": {
+    "after": {
+      "call_name_candidates": [
+        "SandboxedEnvironment",
+        "ValueError",
+        "_validate_template",
+        "find_undeclared_variables",
+        "from_string",
+        "getLogger",
+        "intersection",
+        "keys",
+        "len",
+        "parse",
+        "render",
+        "set",
+        "set_input_types",
+        "set_output_types",
+        "warn"
+      ],
+      "classes": [
+        {
+          "line": 17,
+          "name": "DynamicPromptBuilder"
+        }
+      ],
+      "functions": [
+        {
+          "async": false,
+          "line": 78,
+          "name": "__init__"
+        },
+        {
+          "async": false,
+          "line": 107,
+          "name": "run"
+        },
+        {
+          "async": false,
+          "line": 144,
+          "name": "_validate_template"
+        }
+      ],
+      "imports": [
+        "haystack",
+        "jinja2",
+        "jinja2.sandbox",
+        "typing",
+        "warnings"
+      ],
+      "parse_status": "ok"
+    },
+    "before": {
+      "call_name_candidates": [
+        "Template",
+        "ValueError",
+        "_validate_template",
+        "find_undeclared_variables",
+        "getLogger",
+        "intersection",
+        "keys",
+        "len",
+        "parse",
+        "render",
+        "set",
+        "set_input_types",
+        "set_output_types",
+        "warn"
+      ],
+      "classes": [
+        {
+          "line": 16,
+          "name": "DynamicPromptBuilder"
+        }
+      ],
+      "functions": [
+        {
+          "async": false,
+          "line": 77,
+          "name": "__init__"
+        },
+        {
+          "async": false,
+          "line": 106,
+          "name": "run"
+        },
+        {
+          "async": false,
+          "line": 143,
+          "name": "_validate_template"
+        }
+      ],
+      "imports": [
+        "haystack",
+        "jinja2",
+        "typing",
+        "warnings"
+      ],
+      "parse_status": "ok"
+    }
+  },
+  "validation": {
+    "file_level_cwe_ground_truth": "not_established",
+    "security_status": "unknown",
+    "status": "unvalidated",
+    "vulnerability_status": "unknown"
+  },
+  "versions": {
+    "code_after": {
+      "present": true,
+      "sha256": "5879117e320facf0d8f23e287f17b5facc2dd4fc0f15da52c88f7ec2922597d3",
+      "utf8_bytes": 7494
+    },
+    "code_before": {
+      "present": true,
+      "sha256": "7852045958fd99cdd6a73bbb7087d821fd85629c0fd1b735cd6e543d40291c08",
+      "utf8_bytes": 7457
+    },
+    "diff": {
+      "present": true,
+      "sha256": "495b2aaa3d7de28fab2992a020a4eb138523b45995568858e8ca5b84a3274b9d",
+      "utf8_bytes": 1167
+    }
+  }
+}

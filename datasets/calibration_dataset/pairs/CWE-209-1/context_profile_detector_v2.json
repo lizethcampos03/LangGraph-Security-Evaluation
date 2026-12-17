@@ -1,0 +1,184 @@
+{
+  "schema_version": "detector-context-v2",
+  "application_context": {
+    "components": [
+      "The API gateway terminates internal TLS, authenticates callers via SSO, and forwards authorized requests to diagnostics-api; it is a synthetic platform component.",
+      "The authorization policy service evaluates project-scoped permissions such as diagnostics:invoke before requests reach diagnostics-api; it is a synthetic platform component.",
+      "diagnostics-api is a Flask WSGI service; the supplied module is deployed unchanged as its diagnostics route module, containing the Flask app object and the `/bad` route.",
+      "The build orchestrator records build metadata and can call diagnostics-api for pipeline error reporting under a CI service account; it is a synthetic platform component.",
+      "Artifact storage, secrets manager, and log aggregation are separate synthetic platform services; diagnostics-api has no artifact-storage or secrets-manager credentials and no network route to those services."
+    ],
+    "purpose": [
+      "Build Console is an internal developer platform that supports build orchestration, artifact tracking, and diagnostic views for engineering teams; it is not described as public-facing.",
+      "The diagnostics-api Flask service provides an internal diagnostic endpoint for authenticated project and CI users; the supplied module implements the `/bad` view and the `do_computation` helper within that service."
+    ],
+    "roles": [
+      "Developers may invoke diagnostics for projects they are assigned to; maintainers may manage project settings and use diagnostics within their projects; organization administrators manage organization-wide access and policy.",
+      "CI service accounts run build jobs with least-privilege permissions and may call diagnostics-api for pipeline error reporting under the diagnostics:invoke permission.",
+      "The diagnostics-api service account is a non-human workload identity running as UID 10001 with read-only code access and no secrets-manager credentials."
+    ],
+    "workflows": [
+      "A developer authenticates through SSO, selects a project in Build Console, and opens build diagnostics; the API gateway authorizes the request before diagnostics-api executes the `/bad` view.",
+      "A CI job records build metadata and may invoke `/bad` through the gateway for pipeline error reporting under its CI service account with diagnostics:invoke permission.",
+      "On a GET `/bad` request, the Flask view `server_bad` calls `do_computation`; when `do_computation` raises, the except block returns `traceback.format_exc()` as the response body."
+    ]
+  },
+  "sample_context": {
+    "functions": [
+      "`do_computation` is a zero-argument helper function defined in the supplied module; its body unconditionally raises `Exception('Secret info')` and has no other return path.",
+      "`server_bad` is a zero-argument Flask view function registered for the `/bad` route via `@app.route('/bad')`; it calls `do_computation()` in a try block and returns `traceback.format_exc()` in the except block."
+    ],
+    "inputs": [
+      "`server_bad` takes no parameters and the supplied source does not read request path parameters, query parameters, form fields, JSON bodies, headers, or cookies; the only external trigger is an HTTP GET request to `/bad`."
+    ],
+    "intended_behavior": [
+      "The `server_bad` docstring states the intent to invoke `do_computation()` within a try-except block and return a Response with the computation result.",
+      "The supplied implementation catches the raised Exception and returns formatted traceback text rather than a computation result on the exception path; the scenario treats the docstring intent and the implementation behavior as separate evidence without asserting they match."
+    ],
+    "outputs": [
+      "On the exception path, `server_bad` returns the string produced by `traceback.format_exc()`; Flask converts this returned string into an HTTP response body with default content type text/html in the synthetic runtime."
+    ]
+  },
+  "dependency_context": {
+    "dependencies": [
+      "Flask 3.0.x provides routing and WSGI response handling for the supplied module in the synthetic deployment.",
+      "The standard-library `traceback` module provides `traceback.format_exc()`, which is used in the exception path of `server_bad` as directly shown in the supplied source.",
+      "Gunicorn 21.2 serves the Flask app with two synchronous workers in the synthetic deployment.",
+      "Synthetic platform dependencies include SSO, API gateway, authorization policy service, build orchestrator, artifact storage, secrets manager, and log aggregation; these are scenario components, not original repository files."
+    ],
+    "imports": [
+      "The supplied module imports `Flask` from `flask` using `from flask import Flask` at line 1.",
+      "The supplied module imports the standard-library `traceback` module using `import traceback` at line 5.",
+      "No other imports are present in the supplied source; the complete import set is `flask` and `traceback`."
+    ],
+    "verified_relationships": [
+      "The source-verified dependency relationships are the Flask import (`from flask import Flask`) and the traceback import (`import traceback`); both are directly visible in the supplied module.",
+      "The synthetic platform dependencies (SSO, gateway, policy service, build orchestrator, artifact storage, secrets manager, log aggregation) are scenario stipulations and are not verified original repository relationships."
+    ]
+  },
+  "input_trust_context": {
+    "entry_points": [
+      "The Flask entry point is the `/bad` route registered by `@app.route('/bad')` on `server_bad`; this is the only route definition in the supplied module.",
+      "The synthetic external entry point is the authenticated internal HTTPS endpoint at the API gateway that forwards GET `/bad` requests to diagnostics-api on port 8080; this is a scenario stipulation, not a verified original repository relationship."
+    ],
+    "input_constraints": [
+      "The `/bad` route is registered without an explicit methods argument, so Flask's default route methods apply; the synthetic gateway forwards only GET requests to this route.",
+      "The supplied handler does not parse or validate request data; input constraints for `/bad` are limited to the gateway's authentication, authorization, and HTTP method/path routing."
+    ],
+    "input_controllability": [
+      "Callers can choose to issue an HTTP request to `/bad`, but the supplied handler does not consume caller-supplied path, query, body, header, or cookie data when invoking `do_computation`; the exception message and traceback are generated from the module's own code path, not from caller input."
+    ],
+    "input_origins": [
+      "Requests to `/bad` originate from authenticated internal developers, maintainers, or CI service accounts that have diagnostics:invoke permission; public unauthenticated clients are blocked at the API gateway."
+    ],
+    "trust_boundaries": [
+      "The caller-to-gateway boundary is where SSO authentication and policy authorization (diagnostics:invoke) are enforced; unauthenticated or unauthorized requests do not reach diagnostics-api.",
+      "The gateway-to-diagnostics-api boundary is an internal cluster network; diagnostics-api accepts plain HTTP on port 8080 from the gateway network only and trusts requests arriving from that network.",
+      "The Flask view `server_bad` executes under the diagnostics-api service identity; no in-view authentication or authorization check is present in the supplied module.",
+      "The supplied module's data boundary is local: the exception object and formatted traceback string remain within the view until Flask sends the response body to the authenticated caller."
+    ]
+  },
+  "resource_context": {
+    "privileges": [
+      "diagnostics-api runs as non-root UID 10001 in group 10001 with a read-only root filesystem, write access only to /tmp, and no supplemental groups.",
+      "The diagnostics-api service account has no secrets-manager credentials and no artifact-storage credentials; it has no outbound network access except DNS and log/metric export.",
+      "Developers, maintainers, organization administrators, and CI service accounts have role-scoped permissions; the gateway has authority to authenticate and authorize callers before forwarding to diagnostics-api."
+    ],
+    "protected_assets": [
+      "Platform protected assets include source code, repository metadata, build artifacts, API tokens, deployment secrets, diagnostic logs, and user identities.",
+      "The literal exception text `Secret info` and any traceback metadata produced by the supplied module are treated as diagnostic metadata; the scenario does not establish that the literal corresponds to a real secret value in the synthetic deployment."
+    ],
+    "sensitive_data": [
+      "The literal string `Secret info` is present in the Exception raised by `do_computation`; this string is included in the formatted traceback returned by `traceback.format_exc()`.",
+      "The formatted traceback string returned by `traceback.format_exc()` constitutes diagnostic metadata; the exact runtime content beyond the literal `Secret info` is not observed in the supplied source.",
+      "API tokens, deployment secrets, session tokens, and build metadata are platform-sensitive data outside the supplied module; the scenario does not establish that any real credential or secret value is reachable from `do_computation` or `server_bad`."
+    ]
+  },
+  "security_controls": {
+    "authentication_controls": [
+      "SSO authentication is enforced at the API gateway before requests reach diagnostics-api; callers are developers, maintainers, organization administrators, or CI service accounts authenticated by SSO.",
+      "The supplied Flask view `server_bad` contains no authentication statements; it executes only after the gateway has authenticated the caller."
+    ],
+    "authorization_controls": [
+      "The authorization policy service grants diagnostics:invoke only to principals with project or CI-pipeline scope; this check occurs at the gateway boundary before the Flask view executes.",
+      "The supplied Flask view `server_bad` contains no authorization statements; enforcement occurs at the gateway and policy-service boundary before the view executes."
+    ],
+    "control_coverage": [
+      "Authentication and authorization are covered at the gateway/policy-service boundary; the supplied module does not implement those controls and relies on the synthetic gateway to enforce them before the view executes.",
+      "Response-body redaction is not implemented in the supplied module; the gateway does not rewrite response bodies; response-body logging is disabled at the gateway and log aggregation.",
+      "The service has no artifact-storage or secrets-manager credentials, limiting its resource access to application code and /tmp; platform confidentiality and least-privilege policies are requirements, not properties shown in the supplied handler."
+    ],
+    "sanitization_controls": [
+      "No redaction, filtering, or transformation is applied by `server_bad` to the value returned by `traceback.format_exc()` before it is returned as the response body.",
+      "The synthetic API gateway does not rewrite response bodies; it forwards the Flask response to the authenticated caller and adds only standard security headers and Cache-Control: no-store for diagnostics responses.",
+      "Response-body logging is disabled at the gateway and log aggregation retains access metadata rather than response bodies; this is a synthetic platform control, not a property of the supplied module."
+    ],
+    "validation_controls": [
+      "The API gateway validates SSO session tokens and route/method access before forwarding requests to diagnostics-api; the authorization policy service validates project-scoped diagnostics:invoke permission.",
+      "The supplied `server_bad` handler contains no request-data parsing or validation statements; there is no caller-supplied input field to validate in the handler because the handler reads no request data."
+    ]
+  },
+  "security_operations": {
+    "data_flows": [
+      "`do_computation` constructs an Exception with the literal string `Secret info` and raises it; `server_bad` catches it in the except block; `traceback.format_exc()` reads the active exception context and returns a formatted string; Flask sends that string as the HTTP response body to the authenticated caller.",
+      "Gateway access logs record method, path, status, principal, and request ID for `/bad` requests; response bodies are not logged at the gateway or log aggregation layer."
+    ],
+    "execution_conditions": [
+      "`server_bad` executes when a GET `/bad` request reaches the Flask app through the API gateway; the gateway forwards only GET requests to this route.",
+      "`do_computation` is invoked inside `server_bad`'s try block; in the supplied source it always raises `Exception('Secret info')`, so the except path is the only normal completion path shown.",
+      "The except path returns `traceback.format_exc()` without redaction or transformation; DEBUG=false and PROPAGATE_EXCEPTIONS=false do not remove the module's explicit return of formatted exception text."
+    ],
+    "operation_targets": [
+      "The primary operation target of `server_bad` is the HTTP response body returned to the authenticated `/bad` caller; the response body is the string produced by `traceback.format_exc()`.",
+      "The active exception context is read by `traceback.format_exc()`; no external resource (file, database, network socket, secrets manager) is read or written by the supplied module."
+    ],
+    "sensitive_operations": [
+      "`server_bad` calls `traceback.format_exc()` in the except block and returns the resulting formatted exception string as the HTTP response body without any redaction or transformation.",
+      "The except clause binds the caught exception to variable `e`, but `e` is not referenced in the return expression; the return expression calls `traceback.format_exc()` without arguments, reading the active exception context.",
+      "The supplied module performs no file, database, subprocess, socket, or secrets-manager operations; its observable operation targets are the in-memory exception object, the formatted string, and the HTTP response returned through Flask."
+    ]
+  },
+  "deployment_context": {
+    "configuration": [
+      "Configuration is supplied through environment variables and a read-only ConfigMap; no secret values are injected into the diagnostics-api container.",
+      "DEBUG=false, TESTING=false, and PROPAGATE_EXCEPTIONS=false are set in the synthetic deployment; Flask still executes the module's explicit route logic when `/bad` is requested.",
+      "The gateway adds security headers and Cache-Control: no-store for diagnostics responses and does not rewrite response bodies."
+    ],
+    "execution_identity": [
+      "The WSGI server process runs as non-root UID 10001 in group 10001 with no supplemental groups; the Flask app executes under that same service identity.",
+      "The diagnostics-api service account has read-only access to application code, no secrets-manager credentials, and no artifact-storage credentials."
+    ],
+    "network_exposure": [
+      "diagnostics-api is deployed as a ClusterIP service on port 8080 in the `developer-platform` Kubernetes namespace, reachable only from the API gateway network under a Kubernetes NetworkPolicy; no public ingress route exists.",
+      "The API gateway exposes authenticated internal HTTPS endpoints; internal clients reach `/bad` only through the gateway over TLS; there is no public ingress route.",
+      "diagnostics-api has no outbound network access except DNS and log/metric export; it does not call build orchestrator, artifact storage, or secrets manager."
+    ],
+    "runtime": [
+      "The runtime is Python 3.11 with Flask 3.0.x; Gunicorn 21.2 serves the Flask app with two synchronous workers; the Flask app object is created at module import time by the supplied module.",
+      "diagnostics-api runs on Linux in an Ubuntu 22.04-based container image."
+    ]
+  },
+  "cross_file_context": {
+    "call_relationships": [
+      "`server_bad` calls `do_computation()` inside its try block; both functions are defined in the same supplied module.",
+      "`server_bad` calls `traceback.format_exc()` in its except return statement; `traceback` is a standard-library module imported at the top of the supplied module.",
+      "No original cross-file caller or callee is visible in the supplied single-module material; the only call relationships are within-module."
+    ],
+    "cross_file_data_flows": [
+      "No original cross-file data flow is visible in the supplied single-module material; the module's data flow is local to `do_computation`, `server_bad`, and `traceback.format_exc()`.",
+      "The synthetic gateway-to-service HTTP interaction (forwarding GET `/bad` to diagnostics-api) is a scenario stipulation and is not a verified original cross-file data flow."
+    ],
+    "shared_resources": [
+      "Within the supplied module, the module-level Flask `app` object is shared between the module-level assignment and the `@app.route('/bad')` decorator on `server_bad`.",
+      "No original cross-file shared resource is visible in the supplied material; synthetic component interactions involving shared request identifiers and access-log metadata are scenario stipulations, not verified repository facts."
+    ],
+    "static_import_relationships": [
+      "The supplied module statically imports `Flask` from `flask` and `traceback` from the Python standard library; these are the only static imports in the supplied source."
+    ],
+    "unverified_relationships": [
+      "The original repository layout, deployment manifests, caller source files, and runtime traces are not provided; relationships beyond the supplied module are unverified and require review if used.",
+      "The API gateway-to-Flask caller relationship is a synthetic scenario stipulation; it requires review if treated as an original repository relationship.",
+      "The platform services (SSO, gateway, policy service, build orchestrator, artifact storage, secrets manager, log aggregation) and service-account permissions are scenario stipulations, not observed repository facts."
+    ]
+  }
+}

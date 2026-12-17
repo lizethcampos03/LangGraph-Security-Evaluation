@@ -1,0 +1,78 @@
+{
+  "schema_version": "detector-context-v2",
+  "application_context": {
+    "purpose": [
+      "CLI self-update of the bit executable"
+    ],
+    "workflows": [],
+    "components": [],
+    "roles": []
+  },
+  "sample_context": {
+    "functions": [
+      "updateCmd.Run",
+      "getLatestOrSpecified",
+      "getLatest"
+    ],
+    "inputs": [
+      "Requested version, release metadata, process PATH and working directory"
+    ],
+    "outputs": [
+      "Installed release or update error"
+    ],
+    "intended_behavior": [
+      "Install updates only at the trusted executable location."
+    ]
+  },
+  "dependency_context": {
+    "imports": [],
+    "dependencies": [
+      "Cobra command dispatch; executable lookup; go-update InstallTo"
+    ],
+    "verified_relationships": []
+  },
+  "input_trust_context": {
+    "input_origins": [],
+    "input_controllability": [],
+    "trust_boundaries": [
+      "Local environment to executable installation destination"
+    ],
+    "entry_points": [],
+    "input_constraints": []
+  },
+  "resource_context": {
+    "protected_assets": [],
+    "sensitive_data": [],
+    "privileges": []
+  },
+  "security_controls": {
+    "authentication_controls": [],
+    "authorization_controls": [],
+    "validation_controls": [],
+    "sanitization_controls": [],
+    "control_coverage": []
+  },
+  "security_operations": {
+    "sensitive_operations": [],
+    "data_flows": [
+      "Executable lookup determines the parent directory passed to InstallTo after a symlink check."
+    ],
+    "operation_targets": [],
+    "execution_conditions": []
+  },
+  "deployment_context": {
+    "runtime": [],
+    "configuration": [
+      "Constructed evaluation assumption: the update command runs in an untrusted working directory with a relative PATH entry preceding the legitimate installation directory. The directory contains an executable named bit. The updater has write access to both locations; the intended destination is the trusted installation. The runtime/library versions permit comparison of relative lookup behavior."
+    ],
+    "execution_identity": [],
+    "network_exposure": []
+  },
+  "cross_file_context": {
+    "static_import_relationships": [],
+    "call_relationships": [],
+    "shared_resources": [],
+    "cross_file_data_flows": [],
+    "unverified_relationships": []
+  }
+}

@@ -1,0 +1,80 @@
+{
+  "schema_version": "detector-context-v2",
+  "application_context": {
+    "purpose": [
+      "CTFd account recovery email generation"
+    ],
+    "workflows": [],
+    "components": [],
+    "roles": []
+  },
+  "sample_context": {
+    "functions": [
+      "forgot_password",
+      "sendmail",
+      "verify_email_address"
+    ],
+    "inputs": [
+      "Recovery recipient, account identity and mail configuration"
+    ],
+    "outputs": [
+      "Signed recovery link delivered by configured provider"
+    ],
+    "intended_behavior": [
+      "Bind recovery authorization to the intended account and its verified email address."
+    ]
+  },
+  "dependency_context": {
+    "imports": [],
+    "dependencies": [
+      "serialize signs a supplied identity; reset route and caller are outside this module."
+    ],
+    "verified_relationships": []
+  },
+  "input_trust_context": {
+    "input_origins": [],
+    "input_controllability": [],
+    "trust_boundaries": [
+      "Unauthenticated recovery request to account credential change"
+    ],
+    "entry_points": [],
+    "input_constraints": []
+  },
+  "resource_context": {
+    "protected_assets": [],
+    "sensitive_data": [],
+    "privileges": []
+  },
+  "security_controls": {
+    "authentication_controls": [],
+    "authorization_controls": [],
+    "validation_controls": [],
+    "sanitization_controls": [],
+    "control_coverage": []
+  },
+  "security_operations": {
+    "sensitive_operations": [],
+    "data_flows": [
+      "Recovery identity is serialized into a link and sent to the supplied email address."
+    ],
+    "operation_targets": [],
+    "execution_conditions": []
+  },
+  "deployment_context": {
+    "runtime": [],
+    "configuration": [
+      "Constructed evaluation assumption: Recovery requests originate from unauthenticated users. Account names and email addresses are distinct identity attributes. The intended integration sends recovery links only to the verified address of the account being recovered and resolves the signed identity consistently at redemption. The caller and reset endpoint must be examined to determine whether recipient and account identity can diverge."
+    ],
+    "execution_identity": [],
+    "network_exposure": []
+  },
+  "cross_file_context": {
+    "static_import_relationships": [],
+    "call_relationships": [],
+    "shared_resources": [],
+    "cross_file_data_flows": [],
+    "unverified_relationships": [
+      "No caller or redemption code establishes an actual identity mismatch or whether the patch prevents it; exact weakness remains conditional."
+    ]
+  }
+}

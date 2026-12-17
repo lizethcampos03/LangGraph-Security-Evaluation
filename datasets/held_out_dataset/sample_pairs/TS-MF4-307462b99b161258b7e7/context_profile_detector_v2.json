@@ -1,0 +1,80 @@
+{
+  "schema_version": "detector-context-v2",
+  "application_context": {
+    "purpose": [
+      "Misskey API endpoint dispatch"
+    ],
+    "workflows": [
+      "Dispatcher evaluates endpoint authentication and role requirements before invocation."
+    ],
+    "components": [],
+    "roles": []
+  },
+  "sample_context": {
+    "functions": [],
+    "inputs": [
+      "Endpoint metadata, user identity, application token and parameters"
+    ],
+    "outputs": [
+      "Endpoint result or API error"
+    ],
+    "intended_behavior": [
+      "Stipulated experimental contract: Third-party apps receive delegated tokens from users including administrators. Delegation never grants admin or moderator endpoint access; token presence identifies app authentication and role metadata accurately marks privileged endpoints."
+    ]
+  },
+  "dependency_context": {
+    "imports": [],
+    "dependencies": [],
+    "verified_relationships": []
+  },
+  "input_trust_context": {
+    "input_origins": [
+      "Endpoint metadata, user identity, application token and parameters"
+    ],
+    "input_controllability": [],
+    "trust_boundaries": [
+      "Stipulated experimental contract: Third-party apps receive delegated tokens from users including administrators. Delegation never grants admin or moderator endpoint access; token presence identifies app authentication and role metadata accurately marks privileged endpoints."
+    ],
+    "entry_points": [],
+    "input_constraints": []
+  },
+  "resource_context": {
+    "protected_assets": [],
+    "sensitive_data": [],
+    "privileges": []
+  },
+  "security_controls": {
+    "authentication_controls": [],
+    "authorization_controls": [],
+    "validation_controls": [],
+    "sanitization_controls": [],
+    "control_coverage": [
+      "Assess controls in supplied implementation against the stipulated contract; no external control is assumed beyond that contract."
+    ]
+  },
+  "security_operations": {
+    "sensitive_operations": [],
+    "data_flows": [
+      "Dispatcher evaluates endpoint authentication and role requirements before invocation."
+    ],
+    "operation_targets": [],
+    "execution_conditions": []
+  },
+  "deployment_context": {
+    "runtime": [],
+    "configuration": [
+      "Constructed scenario, not verified historical deployment: Third-party apps receive delegated tokens from users including administrators. Delegation never grants admin or moderator endpoint access; token presence identifies app authentication and role metadata accurately marks privileged endpoints."
+    ],
+    "execution_identity": [],
+    "network_exposure": []
+  },
+  "cross_file_context": {
+    "static_import_relationships": [],
+    "call_relationships": [],
+    "shared_resources": [],
+    "cross_file_data_flows": [],
+    "unverified_relationships": [
+      "Token issuance and endpoint metadata completeness not independently verified."
+    ]
+  }
+}

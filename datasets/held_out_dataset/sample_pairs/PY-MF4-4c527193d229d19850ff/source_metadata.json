@@ -1,0 +1,253 @@
+{
+  "associated_cve_ids": [
+    "CVE-2014-4616"
+  ],
+  "associated_cwe_ids": [
+    "CWE-129"
+  ],
+  "association_warning": "CVE/CWE associations apply to fixing commits, not necessarily this file; code_after is not verified safe.",
+  "change_type": "ModificationType.MODIFY",
+  "collection_schema_version": "1.0",
+  "commit": {
+    "author": "Bob Ippolito",
+    "author_date": "2014-06-24T18:49:26+00:00",
+    "author_timezone": 25200,
+    "committer": "Bob Ippolito",
+    "committer_date": "2014-06-24T18:49:26+00:00",
+    "committer_timezone": 25200,
+    "dmm_unit_complexity": 1,
+    "dmm_unit_interfacing": 0.8461538461538461,
+    "dmm_unit_size": 1,
+    "hash": "b7486b82233ed2ec1a614dcf8944d376d12d04bf",
+    "merge": false,
+    "msg": "Fix lower bound checking in scan_once / raw_decode API #98",
+    "num_lines_added": 30,
+    "num_lines_deleted": 5,
+    "parents": "['a19d53c1df389648b31619eda67cb178f8f00036']",
+    "repo_url": "https://github.com/simplejson/simplejson"
+  },
+  "commit_hash": "b7486b82233ed2ec1a614dcf8944d376d12d04bf",
+  "diff_parsed": "{'added': [(121, '        if idx < 0:'), (122, '            # Ensure the same behavior as the C speedup, otherwise'), (123, '            # this would work for *some* negative string indices due'), (124, '            # to the behavior of __getitem__ for strings. #98'), (125, \"            raise JSONDecodeError('Expecting value', string, idx)\")], 'deleted': []}",
+  "file_change_metrics": {
+    "complexity": 35,
+    "nloc": null,
+    "num_lines_added": 5,
+    "num_lines_deleted": 0,
+    "token_count": null
+  },
+  "fix_associations": [
+    {
+      "cve_id": "CVE-2014-4616",
+      "extraction_status": "COMPLETED",
+      "hash": "b7486b82233ed2ec1a614dcf8944d376d12d04bf",
+      "rel_type": "GHSD_GIT_REPOBASED",
+      "repo_url": "https://github.com/simplejson/simplejson",
+      "score": 114
+    }
+  ],
+  "method_change_count": 2,
+  "paths": {
+    "filename": "scanner.py",
+    "new_path": "simplejson/scanner.py",
+    "old_path": "simplejson/scanner.py"
+  },
+  "programming_language_label": "Python",
+  "repo_url": "https://github.com/simplejson/simplejson",
+  "repository": {
+    "commits_count": 699,
+    "date_created": "2011-02-06T05:47:45",
+    "date_last_push": "2026-04-24T18:53:16",
+    "description": "simplejson is a simple, fast, extensible JSON encoder/decoder for Python ",
+    "forks_count": 355,
+    "homepage": "https://simplejson.readthedocs.io/",
+    "owner": "simplejson",
+    "repo_language": "Python",
+    "repo_name": "simplejson/simplejson",
+    "repo_url": "https://github.com/simplejson/simplejson",
+    "stars_count": 1712
+  },
+  "sample_id": "PY-MF4-4c527193d229d19850ff",
+  "source_dataset": "MoreFixes v4",
+  "source_file_change_id": "189437770468395",
+  "static_analysis": {
+    "after": {
+      "call_name_candidates": [
+        "JSONDecodeError",
+        "__init__",
+        "_import_c_make_scanner",
+        "_scan_once",
+        "clear",
+        "compile",
+        "count",
+        "end",
+        "errmsg",
+        "groups",
+        "linecol",
+        "match_number",
+        "parse_array",
+        "parse_constant",
+        "parse_float",
+        "parse_int",
+        "parse_object",
+        "parse_string",
+        "replace",
+        "repr",
+        "rindex"
+      ],
+      "classes": [
+        {
+          "line": 18,
+          "name": "JSONDecodeError"
+        }
+      ],
+      "functions": [
+        {
+          "async": false,
+          "line": 4,
+          "name": "_import_c_make_scanner"
+        },
+        {
+          "async": false,
+          "line": 48,
+          "name": "linecol"
+        },
+        {
+          "async": false,
+          "line": 57,
+          "name": "errmsg"
+        },
+        {
+          "async": false,
+          "line": 68,
+          "name": "py_make_scanner"
+        },
+        {
+          "async": false,
+          "line": 32,
+          "name": "__init__"
+        },
+        {
+          "async": false,
+          "line": 44,
+          "name": "__reduce__"
+        },
+        {
+          "async": false,
+          "line": 82,
+          "name": "_scan_once"
+        },
+        {
+          "async": false,
+          "line": 120,
+          "name": "scan_once"
+        }
+      ],
+      "imports": [
+        "re",
+        "simplejson._speedups"
+      ],
+      "parse_status": "ok"
+    },
+    "before": {
+      "call_name_candidates": [
+        "JSONDecodeError",
+        "__init__",
+        "_import_c_make_scanner",
+        "_scan_once",
+        "clear",
+        "compile",
+        "count",
+        "end",
+        "errmsg",
+        "groups",
+        "linecol",
+        "match_number",
+        "parse_array",
+        "parse_constant",
+        "parse_float",
+        "parse_int",
+        "parse_object",
+        "parse_string",
+        "replace",
+        "repr",
+        "rindex"
+      ],
+      "classes": [
+        {
+          "line": 18,
+          "name": "JSONDecodeError"
+        }
+      ],
+      "functions": [
+        {
+          "async": false,
+          "line": 4,
+          "name": "_import_c_make_scanner"
+        },
+        {
+          "async": false,
+          "line": 48,
+          "name": "linecol"
+        },
+        {
+          "async": false,
+          "line": 57,
+          "name": "errmsg"
+        },
+        {
+          "async": false,
+          "line": 68,
+          "name": "py_make_scanner"
+        },
+        {
+          "async": false,
+          "line": 32,
+          "name": "__init__"
+        },
+        {
+          "async": false,
+          "line": 44,
+          "name": "__reduce__"
+        },
+        {
+          "async": false,
+          "line": 82,
+          "name": "_scan_once"
+        },
+        {
+          "async": false,
+          "line": 120,
+          "name": "scan_once"
+        }
+      ],
+      "imports": [
+        "re",
+        "simplejson._speedups"
+      ],
+      "parse_status": "ok"
+    }
+  },
+  "validation": {
+    "file_level_cwe_ground_truth": "not_established",
+    "security_status": "unknown",
+    "status": "unvalidated",
+    "vulnerability_status": "unknown"
+  },
+  "versions": {
+    "code_after": {
+      "present": true,
+      "sha256": "1564bcaccff0be85efd3812cb5d7a18e9835214e49d855b8506c913ad416c024",
+      "utf8_bytes": 4653
+    },
+    "code_before": {
+      "present": true,
+      "sha256": "2fc4d383a7a93c44ca71aaf31527fc1384810c2bde0648cf956f91599573270d",
+      "utf8_bytes": 4369
+    },
+    "diff": {
+      "present": true,
+      "sha256": "8809e650adda035a0b082a3e0620a65f6e0e69099fc6b9f86bd2f02714f31d36",
+      "utf8_bytes": 507
+    }
+  }
+}

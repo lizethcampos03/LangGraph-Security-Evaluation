@@ -1,0 +1,79 @@
+{
+  "schema_version": "detector-context-v2",
+  "application_context": {
+    "purpose": [
+      "pyLoad Flask web interface initialization"
+    ],
+    "workflows": [],
+    "components": [],
+    "roles": []
+  },
+  "sample_context": {
+    "functions": [
+      "App.__new__",
+      "_configure_handlers",
+      "_configure_blueprints",
+      "_configure_session"
+    ],
+    "inputs": [
+      "Application configuration and browser HTTP requests"
+    ],
+    "outputs": [
+      "Rendered web interface responses and session state"
+    ],
+    "intended_behavior": [
+      "Serve the interface while enforcing its browser embedding policy."
+    ]
+  },
+  "dependency_context": {
+    "imports": [],
+    "dependencies": [
+      "Flask after_request hooks; browser framing policy; Jinja templates"
+    ],
+    "verified_relationships": []
+  },
+  "input_trust_context": {
+    "input_origins": [],
+    "input_controllability": [],
+    "trust_boundaries": [
+      "External web origin to authenticated browser interface"
+    ],
+    "entry_points": [],
+    "input_constraints": []
+  },
+  "resource_context": {
+    "protected_assets": [],
+    "sensitive_data": [],
+    "privileges": []
+  },
+  "security_controls": {
+    "authentication_controls": [],
+    "authorization_controls": [],
+    "validation_controls": [],
+    "sanitization_controls": [],
+    "control_coverage": []
+  },
+  "security_operations": {
+    "sensitive_operations": [],
+    "data_flows": [
+      "Application initialization registers blueprints, session configuration and response handlers for browser-facing routes."
+    ],
+    "operation_targets": [],
+    "execution_conditions": []
+  },
+  "deployment_context": {
+    "runtime": [],
+    "configuration": [
+      "Constructed evaluation assumption: the interface serves authenticated interactive pages with state-changing controls; a user with an active session can visit an unrelated origin. Browser framing is supported and no independent reverse proxy or CSP frame-ancestors policy prevents framing. The intended policy forbids embedding the interface in other origins."
+    ],
+    "execution_identity": [],
+    "network_exposure": []
+  },
+  "cross_file_context": {
+    "static_import_relationships": [],
+    "call_relationships": [],
+    "shared_resources": [],
+    "cross_file_data_flows": [],
+    "unverified_relationships": []
+  }
+}

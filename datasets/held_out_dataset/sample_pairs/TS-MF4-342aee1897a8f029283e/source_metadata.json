@@ -1,0 +1,107 @@
+{
+  "associated_cve_ids": [
+    "CVE-2025-43855"
+  ],
+  "associated_cwe_ids": [
+    "CWE-248"
+  ],
+  "association_warning": "",
+  "change_type": "ModificationType.MODIFY",
+  "collection_schema_version": "1.0",
+  "commit": {
+    "author": "Luke Childs",
+    "author_date": "2025-04-22T23:18:33+00:00",
+    "author_timezone": -25200,
+    "committer": "GitHub",
+    "committer_date": "2025-04-22T23:18:33+00:00",
+    "committer_timezone": -7200,
+    "dmm_unit_complexity": 1,
+    "dmm_unit_interfacing": 0.325,
+    "dmm_unit_size": 1,
+    "hash": "9beb26c636d44852e0f407f3d7a82ad54df65b4d",
+    "merge": false,
+    "msg": "Merge commit from fork\n\n* Don't throw already handled error\n\nThis error has already been handled so no need to re-throw. If we re-throw it will not be caught and will trigger an uncaught exception causing the entire server process to crash.\n\n* regression test\n\n* fewer promises\n\n* undef -> null\n\n---------\n\nCo-authored-by: Alexander Johansson <alexander@n1s.se>",
+    "num_lines_added": 166,
+    "num_lines_deleted": 93,
+    "parents": "{8cef54eaf95d8abc8484fe1d454b6620eeb57f2f}",
+    "repo_url": "https://github.com/trpc/trpc"
+  },
+  "commit_hash": "9beb26c636d44852e0f407f3d7a82ad54df65b4d",
+  "diff_parsed": "{'added': [(71, \"    fastify.get(prefix ?? '/', { websocket: true }, (socket, req) => {\"), (72, '      onConnection(socket, req.raw);')], 'deleted': [(71, \"    fastify.get(prefix ?? '/', { websocket: true }, async (socket, req) => {\"), (72, '      await onConnection(socket, req.raw);')]}",
+  "file_change_metrics": {
+    "complexity": 5,
+    "nloc": 57,
+    "num_lines_added": 2,
+    "num_lines_deleted": 2,
+    "token_count": 360
+  },
+  "fix_associations": [
+    {
+      "cwe_classifications": [
+        {
+          "cve_id": "CVE-2025-43855",
+          "cwe_id": "CWE-248"
+        }
+      ],
+      "fix": {
+        "cve_id": "CVE-2025-43855",
+        "extraction_status": "COMPLETED",
+        "hash": "9beb26c636d44852e0f407f3d7a82ad54df65b4d",
+        "rel_type": "NVD_DIRECT_COMMIT",
+        "repo_url": "https://github.com/trpc/trpc",
+        "score": 1337
+      }
+    }
+  ],
+  "method_change_count": null,
+  "paths": {
+    "filename": "fastifyTRPCPlugin.ts",
+    "new_path": "packages/server/src/adapters/fastify/fastifyTRPCPlugin.ts",
+    "old_path": "packages/server/src/adapters/fastify/fastifyTRPCPlugin.ts"
+  },
+  "programming_language_label": "TypeScript",
+  "repo_url": "https://github.com/trpc/trpc",
+  "repository": {
+    "commits_count": 4897,
+    "date_created": "2020-07-18T01:17:11",
+    "date_last_push": "2026-06-18T12:02:50",
+    "description": "🧙‍♀️  Move Fast and Break Nothing. End-to-end typesafe APIs made easy. ",
+    "forks_count": 1624,
+    "homepage": "https://tRPC.io",
+    "owner": "trpc",
+    "repo_language": "TypeScript",
+    "repo_name": "trpc/trpc",
+    "repo_url": "https://github.com/trpc/trpc",
+    "stars_count": 40361
+  },
+  "sample_id": "TS-MF4-342aee1897a8f029283e",
+  "source_dataset": "MoreFixes v4",
+  "source_file_change_id": "239156810002247",
+  "static_analysis": {
+    "after": null,
+    "before": null
+  },
+  "validation": {
+    "file_level_cwe_ground_truth": "not_established",
+    "security_status": "unknown",
+    "status": "unvalidated",
+    "vulnerability_status": "unknown"
+  },
+  "versions": {
+    "code_after": {
+      "present": true,
+      "sha256": "6450ec58d0a799c1be52665cc88f98da98dec14713f7847c4b6d33c8ef07554b",
+      "utf8_bytes": 2534
+    },
+    "code_before": {
+      "present": true,
+      "sha256": "a26382c536a2f53805e6c8a90b86f77bca450d907050893c4e7f3267f9d8c73a",
+      "utf8_bytes": 2546
+    },
+    "diff": {
+      "present": true,
+      "sha256": "06465d3b18e2990a4a18f02424ee04a3f58932da21e416e50844fd3a82a16cef",
+      "utf8_bytes": 509
+    }
+  }
+}

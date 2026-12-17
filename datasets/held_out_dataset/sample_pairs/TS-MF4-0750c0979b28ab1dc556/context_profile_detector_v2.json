@@ -1,0 +1,78 @@
+{
+  "schema_version": "detector-context-v2",
+  "application_context": {
+    "purpose": [
+      "BigBlueButton chat reaction rendering"
+    ],
+    "workflows": [],
+    "components": [],
+    "roles": []
+  },
+  "sample_context": {
+    "functions": [
+      "ChatMessageReactions; roving keyboard handler"
+    ],
+    "inputs": [
+      "Reaction records, user identity, timestamps, emoji values and callbacks"
+    ],
+    "outputs": [
+      "Grouped reaction items rendered in chat"
+    ],
+    "intended_behavior": [
+      "Unsupported emoji values must not prevent display of otherwise valid chat reactions."
+    ]
+  },
+  "dependency_context": {
+    "imports": [],
+    "dependencies": [
+      "React; emoji-mart; current-user hook; ReactionItem"
+    ],
+    "verified_relationships": []
+  },
+  "input_trust_context": {
+    "input_origins": [
+      "Remote meeting participants can submit reaction values that reach other participants through the chat service."
+    ],
+    "input_controllability": [],
+    "trust_boundaries": [],
+    "entry_points": [],
+    "input_constraints": []
+  },
+  "resource_context": {
+    "sensitive_data": [],
+    "protected_assets": [],
+    "privileges": []
+  },
+  "security_controls": {
+    "validation_controls": [],
+    "sanitization_controls": [],
+    "authentication_controls": [],
+    "authorization_controls": [],
+    "control_coverage": []
+  },
+  "security_operations": {
+    "sensitive_operations": [],
+    "data_flows": [
+      "Reaction records are grouped and enriched with shortcode metadata before rendering."
+    ],
+    "operation_targets": [],
+    "execution_conditions": []
+  },
+  "deployment_context": {
+    "runtime": [],
+    "configuration": [
+      "Constructed scenario: reaction records may contain emoji values absent from the local emoji catalog; the native lookup resolves undefined for unsupported values, and the UI accepts an empty shortcode. The affected component shares a render boundary with chat content."
+    ],
+    "execution_identity": [],
+    "network_exposure": []
+  },
+  "cross_file_context": {
+    "static_import_relationships": [],
+    "call_relationships": [],
+    "shared_resources": [],
+    "cross_file_data_flows": [],
+    "unverified_relationships": [
+      "External dependency contracts and integration conditions are stipulated where stated, not historically verified."
+    ]
+  }
+}

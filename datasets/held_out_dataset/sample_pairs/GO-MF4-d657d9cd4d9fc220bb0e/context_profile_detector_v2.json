@@ -1,0 +1,76 @@
+{
+  "schema_version": "detector-context-v2",
+  "application_context": {
+    "purpose": [
+      "Developer API membership expansion"
+    ],
+    "workflows": [],
+    "components": [],
+    "roles": []
+  },
+  "sample_context": {
+    "functions": [
+      "populateFoundSubjects; AddExpansion; AccessibleExpansionSubjects"
+    ],
+    "inputs": [
+      "Relation expansion tree and object/relation identifiers"
+    ],
+    "outputs": [
+      "Tracked subject set or error"
+    ],
+    "intended_behavior": []
+  },
+  "dependency_context": {
+    "imports": [],
+    "dependencies": [
+      "SpiceDB relation tree and tracking subject set helpers"
+    ],
+    "verified_relationships": []
+  },
+  "input_trust_context": {
+    "input_origins": [],
+    "input_controllability": [],
+    "trust_boundaries": [
+      "Developer-supplied relationship configuration to membership evaluation"
+    ],
+    "entry_points": [],
+    "input_constraints": []
+  },
+  "resource_context": {
+    "protected_assets": [],
+    "sensitive_data": [],
+    "privileges": []
+  },
+  "security_controls": {
+    "authentication_controls": [],
+    "authorization_controls": [],
+    "validation_controls": [],
+    "sanitization_controls": [],
+    "control_coverage": []
+  },
+  "security_operations": {
+    "sensitive_operations": [],
+    "data_flows": [
+      "Recursive expansion combines union, intersection and exclusion sets; errors propagate to callers."
+    ],
+    "operation_targets": [],
+    "execution_conditions": []
+  },
+  "deployment_context": {
+    "runtime": [],
+    "configuration": [
+      "Constructed evaluation assumption: the expansion producer can legitimately emit an intersection node with no children when no eligible subjects remain. The developer API contract requires this representation to yield an empty accessible-subject set, not an evaluation error. The caller relies on successful expansion for membership verification and reports errors as failed verification; an empty initialized tracking set converts to no subjects."
+    ],
+    "execution_identity": [],
+    "network_exposure": []
+  },
+  "cross_file_context": {
+    "static_import_relationships": [],
+    "call_relationships": [],
+    "shared_resources": [],
+    "cross_file_data_flows": [],
+    "unverified_relationships": [
+      "The patch establishes a semantic edge-case correction, not independently a security bypass. No evidence shows that errors grant access; exact historical weakness applicability remains unresolved."
+    ]
+  }
+}

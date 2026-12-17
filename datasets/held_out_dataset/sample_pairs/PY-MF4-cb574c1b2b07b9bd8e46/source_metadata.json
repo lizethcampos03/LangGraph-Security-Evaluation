@@ -1,0 +1,133 @@
+{
+  "associated_cve_ids": [
+    "CVE-2025-46833"
+  ],
+  "associated_cwe_ids": [
+    "CWE-326"
+  ],
+  "association_warning": "CVE/CWE associations apply to fixing commits, not necessarily this file; code_after is not verified safe.",
+  "change_type": "ModificationType.MODIFY",
+  "collection_schema_version": "1.0",
+  "commit": {
+    "author": "Shashikant Singh",
+    "author_date": "2025-05-08T09:38:48+00:00",
+    "author_timezone": -19080,
+    "committer": "GitHub",
+    "committer_date": "2025-05-08T09:38:48+00:00",
+    "committer_timezone": -19080,
+    "dmm_unit_complexity": null,
+    "dmm_unit_interfacing": null,
+    "dmm_unit_size": null,
+    "hash": "6ce60b1b2116a579a2e89de96d738a98f6ad4f27",
+    "merge": false,
+    "msg": "Potential fix for code scanning alert no. 6: Use of weak cryptographic key\n\nCo-authored-by: Copilot Autofix powered by AI <62310815+github-advanced-security[bot]@users.noreply.github.com>",
+    "num_lines_added": 1,
+    "num_lines_deleted": 1,
+    "parents": "{9ec760b969bf3596253c6067a5d9b8c0f4792818}",
+    "repo_url": "https://github.com/ShashikantSingh09/python-progrrames"
+  },
+  "commit_hash": "6ce60b1b2116a579a2e89de96d738a98f6ad4f27",
+  "diff_parsed": "{'added': [(16, 'key = RSA.generate(2048, randomGenerator) # 2048 is the size of the key in bits')], 'deleted': [(16, 'key = RSA.generate(1024, randomGenerator) # 1024 is the size of the key in bits')]}",
+  "file_change_metrics": {
+    "complexity": 0,
+    "nloc": 11,
+    "num_lines_added": 1,
+    "num_lines_deleted": 1,
+    "token_count": 79
+  },
+  "fix_associations": [
+    {
+      "cve_id": "CVE-2025-46833",
+      "extraction_status": "COMPLETED",
+      "hash": "6ce60b1b2116a579a2e89de96d738a98f6ad4f27",
+      "rel_type": "NVD_DIRECT_COMMIT",
+      "repo_url": "https://github.com/ShashikantSingh09/python-progrrames",
+      "score": 1337
+    }
+  ],
+  "method_change_count": 0,
+  "paths": {
+    "filename": "P73_SimplePythonEncryption.py",
+    "new_path": "Programs/P73_SimplePythonEncryption.py",
+    "old_path": "Programs/P73_SimplePythonEncryption.py"
+  },
+  "programming_language_label": "Python",
+  "repo_url": "https://github.com/ShashikantSingh09/python-progrrames",
+  "repository": {
+    "commits_count": 336,
+    "date_created": "2025-04-29T05:16:57",
+    "date_last_push": "2025-05-08T09:44:49",
+    "description": null,
+    "forks_count": 0,
+    "homepage": null,
+    "owner": "ShashikantSingh09",
+    "repo_language": "Python",
+    "repo_name": "ShashikantSingh09/python-progrrames",
+    "repo_url": "https://github.com/ShashikantSingh09/python-progrrames",
+    "stars_count": 0
+  },
+  "sample_id": "PY-MF4-cb574c1b2b07b9bd8e46",
+  "source_dataset": "MoreFixes v4",
+  "source_file_change_id": "4995205213123",
+  "static_analysis": {
+    "after": {
+      "call_name_candidates": [
+        "decrypt",
+        "encode",
+        "encrypt",
+        "generate",
+        "new",
+        "print",
+        "publickey"
+      ],
+      "classes": [],
+      "functions": [],
+      "imports": [
+        "Crypto",
+        "Crypto.PublicKey"
+      ],
+      "parse_status": "ok"
+    },
+    "before": {
+      "call_name_candidates": [
+        "decrypt",
+        "encode",
+        "encrypt",
+        "generate",
+        "new",
+        "print",
+        "publickey"
+      ],
+      "classes": [],
+      "functions": [],
+      "imports": [
+        "Crypto",
+        "Crypto.PublicKey"
+      ],
+      "parse_status": "ok"
+    }
+  },
+  "validation": {
+    "file_level_cwe_ground_truth": "not_established",
+    "security_status": "unknown",
+    "status": "unvalidated",
+    "vulnerability_status": "unknown"
+  },
+  "versions": {
+    "code_after": {
+      "present": true,
+      "sha256": "d2dbdef7ec0316773cf90f7aeb615078631b198f7dadc2da027872bb5112ad83",
+      "utf8_bytes": 990
+    },
+    "code_before": {
+      "present": true,
+      "sha256": "746a8addfdab02e21464d6f427c51c6affd701a5ad282111a164cd7ea9d80529",
+      "utf8_bytes": 990
+    },
+    "diff": {
+      "present": true,
+      "sha256": "52d7340507f21b84ad8e9c7e029af00d0afa6a3f587440c4da49e66fd5fcc51f",
+      "utf8_bytes": 445
+    }
+  }
+}

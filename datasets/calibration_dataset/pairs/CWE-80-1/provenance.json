@@ -1,0 +1,10 @@
+{
+  "original_sample_id": "CWE-080_author_1.py",
+  "original_inventory_path": "quarantine/repair_validation_excluded_v1/CWE-80/CWE-80-1",
+  "original_hashes": {
+    "vulnerable": "6108c6240ae30bdab87f1bff80609efbd553175fd16b94824902a5b846c0c1a6",
+    "safe": "46dadc1e29422f9901c209e4c1106a1f0885869fa420b5ff7b0dc05f8898f8cc"
+  },
+  "replaces": "CWE-918-2",
+  "synthetic_context": true
+}

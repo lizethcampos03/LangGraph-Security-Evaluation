@@ -1,0 +1,108 @@
+{
+  "schema_version": "detector-context-v2",
+  "application_context": {
+    "purpose": [
+      "Legacy description, not independently verified for both variants: Provides a React hook (useRedirect) that resolves a safe post-authentication redirect target from the router query string, within the Keystone CMS auth package"
+    ],
+    "workflows": [
+      "Legacy description, not independently verified for both variants: Post-authentication redirect resolution: reads 'from' query parameter, validates it is a string, starts with '/', and is not '/no-access', then returns it or falls back to '/'"
+    ],
+    "components": [
+      "Legacy description, not independently verified for both variants: useRedirect: a React hook that extracts and validates a redirect path from the URL query parameter 'from'"
+    ],
+    "roles": [
+      null
+    ]
+  },
+  "sample_context": {
+    "functions": [
+      "Legacy description, not independently verified for both variants: useRedirect(): reads router.query.from, applies three guard conditions, returns a validated redirect path string or '/' as fallback"
+    ],
+    "inputs": [
+      "Legacy description, not independently verified for both variants: router.query.from: a URL query parameter value of unknown type, sourced from the current browser URL via useRouter"
+    ],
+    "outputs": [
+      "Legacy description, not independently verified for both variants: A string representing a validated redirect path: either the sanitized 'from' query value or the fallback '/'"
+    ],
+    "intended_behavior": []
+  },
+  "dependency_context": {
+    "imports": [
+      "Legacy description, not independently verified for both variants: useMemo from 'react'; useRouter from '@keystone-6/core/admin-ui/router'"
+    ],
+    "dependencies": [],
+    "verified_relationships": [
+      null
+    ]
+  },
+  "input_trust_context": {
+    "input_origins": [],
+    "input_controllability": [],
+    "trust_boundaries": [
+      "Legacy description, not independently verified for both variants: The 'from' query parameter is treated as untrusted; the hook enforces that it must be a string, must start with '/', and must not equal '/no-access' before use"
+    ],
+    "entry_points": [],
+    "input_constraints": [
+      "Legacy description, not independently verified for both variants: The 'from' value must be a string, must start with '/', and must not equal '/no-access'; otherwise '/' is returned"
+    ]
+  },
+  "resource_context": {
+    "protected_assets": [
+      null
+    ],
+    "sensitive_data": [],
+    "privileges": [
+      null
+    ]
+  },
+  "security_controls": {
+    "validation_controls": [
+      "Legacy description, not independently verified for both variants: Three sequential validation checks on the 'from' query parameter: type check (must be string), prefix check (must start with '/'), and value exclusion (must not equal '/no-access')"
+    ],
+    "sanitization_controls": [
+      "Legacy description, not independently verified for both variants: No string sanitization or encoding is applied to the 'from' value; validation is limited to type and prefix checks with fallback to '/'"
+    ],
+    "authentication_controls": [
+      null
+    ],
+    "authorization_controls": [
+      null
+    ],
+    "control_coverage": [
+      "Legacy description, not independently verified for both variants: Redirect target validation is present; no authentication, authorization, or sanitization controls are implemented in this file"
+    ]
+  },
+  "security_operations": {
+    "sensitive_operations": [],
+    "data_flows": [
+      "Legacy description, not independently verified for both variants: router.query.from (URL query parameter) -> type/prefix/value validation -> returned redirect path string"
+    ],
+    "operation_targets": [],
+    "execution_conditions": []
+  },
+  "deployment_context": {
+    "runtime": [
+      null
+    ],
+    "configuration": [
+      null
+    ],
+    "execution_identity": [
+      null
+    ],
+    "network_exposure": [
+      null
+    ]
+  },
+  "cross_file_context": {
+    "static_import_relationships": [
+      "Legacy description, not independently verified for both variants: Imports useRouter from '@keystone-6/core/admin-ui/router' (external package subpath) and useMemo from 'react' (external package)"
+    ],
+    "call_relationships": [],
+    "shared_resources": [],
+    "cross_file_data_flows": [],
+    "unverified_relationships": [
+      "External callers, dependency versions, deployment settings and controls outside the supplied snapshots are not independently established."
+    ]
+  }
+}

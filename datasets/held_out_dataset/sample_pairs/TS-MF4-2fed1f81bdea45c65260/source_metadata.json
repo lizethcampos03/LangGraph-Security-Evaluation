@@ -1,0 +1,107 @@
+{
+  "associated_cve_ids": [
+    "CVE-2023-34247"
+  ],
+  "associated_cwe_ids": [
+    "CWE-601"
+  ],
+  "association_warning": "",
+  "change_type": "ModificationType.MODIFY",
+  "collection_schema_version": "1.0",
+  "commit": {
+    "author": "Daniel Cousens",
+    "author_date": "2023-06-13T12:11:29+00:00",
+    "author_timezone": -36000,
+    "committer": "GitHub",
+    "committer_date": "2023-06-13T12:11:29+00:00",
+    "committer_timezone": -36000,
+    "dmm_unit_complexity": 0.6190476190476191,
+    "dmm_unit_interfacing": 0,
+    "dmm_unit_size": 0.6190476190476191,
+    "hash": "a30c7a1630a670eb814e015254c7ae608500b2d8",
+    "merge": false,
+    "msg": "Removes redirect functionality from `/signin` page to prevent open redirection CVE (#8626)\n\nCo-authored-by: Daniel Cousens <dcousens@users.noreply.github.com>",
+    "num_lines_added": 97,
+    "num_lines_deleted": 106,
+    "parents": "['70c6c162e084d3bfb44d2a4d3c638b0cbdc9c98b']",
+    "repo_url": "https://github.com/keystonejs/keystone"
+  },
+  "commit_hash": "a30c7a1630a670eb814e015254c7ae608500b2d8",
+  "diff_parsed": "{'added': [(3, '// TODO: remove or fix'), (4, 'export function useRedirect() {'), (5, \"  return useMemo(() => '/', []);\"), (6, '}')], 'deleted': [(2, \"import { useRouter } from '@keystone-6/core/admin-ui/router';\"), (4, 'export const useRedirect = () => {'), (5, '  const router = useRouter();'), (6, '  const redirect = useMemo(() => {'), (7, '    const { from } = router.query;'), (8, \"    if (typeof from !== 'string') return '/';\"), (9, \"    if (!from.startsWith('/')) return '/';\"), (10, \"    if (from === '/no-access') return '/';\"), (11, ''), (12, '    return from;'), (13, '  }, [router]);'), (14, ''), (15, '  return redirect;'), (16, '};')]}",
+  "file_change_metrics": {
+    "complexity": 2,
+    "nloc": null,
+    "num_lines_added": 4,
+    "num_lines_deleted": 14,
+    "token_count": null
+  },
+  "fix_associations": [
+    {
+      "cwe_classifications": [
+        {
+          "cve_id": "CVE-2023-34247",
+          "cwe_id": "CWE-601"
+        }
+      ],
+      "fix": {
+        "cve_id": "CVE-2023-34247",
+        "extraction_status": "COMPLETED",
+        "hash": "a30c7a1630a670eb814e015254c7ae608500b2d8",
+        "rel_type": "NVD_GIT_REPOBASED",
+        "repo_url": "https://github.com/keystonejs/keystone",
+        "score": 50
+      }
+    }
+  ],
+  "method_change_count": null,
+  "paths": {
+    "filename": "useFromRedirect.ts",
+    "new_path": "packages/auth/src/lib/useFromRedirect.ts",
+    "old_path": "packages/auth/src/lib/useFromRedirect.ts"
+  },
+  "programming_language_label": "TypeScript",
+  "repo_url": "https://github.com/keystonejs/keystone",
+  "repository": {
+    "commits_count": 8236,
+    "date_created": "2018-04-05T10:48:37",
+    "date_last_push": "2026-06-11T11:06:13",
+    "description": "The superpowered headless CMS for Node.js — built with GraphQL and React",
+    "forks_count": 1263,
+    "homepage": "https://keystonejs.com",
+    "owner": "keystonejs",
+    "repo_language": "TypeScript",
+    "repo_name": "keystonejs/keystone",
+    "repo_url": "https://github.com/keystonejs/keystone",
+    "stars_count": 9886
+  },
+  "sample_id": "TS-MF4-2fed1f81bdea45c65260",
+  "source_dataset": "MoreFixes v4",
+  "source_file_change_id": "43184904422780",
+  "static_analysis": {
+    "after": null,
+    "before": null
+  },
+  "validation": {
+    "file_level_cwe_ground_truth": "not_established",
+    "security_status": "unknown",
+    "status": "unvalidated",
+    "vulnerability_status": "unknown"
+  },
+  "versions": {
+    "code_after": {
+      "present": true,
+      "sha256": "47c254f08e31e90f342014ddb3f5e70403ee008065c55077189892da47aae71e",
+      "utf8_bytes": 124
+    },
+    "code_before": {
+      "present": true,
+      "sha256": "6faef541c4957f89c08255aebefea3b0ea1c3dcd0748571b1e495fd1d88c1440",
+      "utf8_bytes": 420
+    },
+    "diff": {
+      "present": true,
+      "sha256": "8be955f3115a2f19b2cf8a9a83af17021c0e239efca508bc801b50e99dfd24d6",
+      "utf8_bytes": 547
+    }
+  }
+}

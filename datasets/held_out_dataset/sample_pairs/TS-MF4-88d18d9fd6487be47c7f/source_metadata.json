@@ -1,0 +1,107 @@
+{
+  "associated_cve_ids": [
+    "CVE-2024-29901"
+  ],
+  "associated_cwe_ids": [
+    "CWE-294"
+  ],
+  "association_warning": "",
+  "change_type": "ModificationType.MODIFY",
+  "collection_schema_version": "1.0",
+  "commit": {
+    "author": "Cameron Matheson",
+    "author_date": "2024-03-28T15:59:27+00:00",
+    "author_timezone": 21600,
+    "committer": "GitHub",
+    "committer_date": "2024-03-28T15:59:27+00:00",
+    "committer_timezone": 21600,
+    "dmm_unit_complexity": 0,
+    "dmm_unit_interfacing": 1,
+    "dmm_unit_size": 0,
+    "hash": "6c3f4f3179d66cbb15de3962792083ff3b244a01",
+    "merge": false,
+    "msg": "always control the x-workos-session header (#17)",
+    "num_lines_added": 5,
+    "num_lines_deleted": 1,
+    "parents": "{ffd2ef4b0594e288db97b53c4a04932e9d5a397a}",
+    "repo_url": "https://github.com/workos/authkit-nextjs"
+  },
+  "commit_hash": "6c3f4f3179d66cbb15de3962792083ff3b244a01",
+  "diff_parsed": "{'added': [(33, '  newRequestHeaders.delete(sessionHeaderName);'), (34, ''), (82, '    const response = NextResponse.next({'), (83, '      request: { headers: newRequestHeaders },'), (84, '    });')], 'deleted': [(80, '    const response = NextResponse.next();')]}",
+  "file_change_metrics": {
+    "complexity": 23,
+    "nloc": null,
+    "num_lines_added": 5,
+    "num_lines_deleted": 1,
+    "token_count": null
+  },
+  "fix_associations": [
+    {
+      "cwe_classifications": [
+        {
+          "cve_id": "CVE-2024-29901",
+          "cwe_id": "CWE-294"
+        }
+      ],
+      "fix": {
+        "cve_id": "CVE-2024-29901",
+        "extraction_status": "COMPLETED",
+        "hash": "6c3f4f3179d66cbb15de3962792083ff3b244a01",
+        "rel_type": "NVD_DIRECT_COMMIT",
+        "repo_url": "https://github.com/workos/authkit-nextjs",
+        "score": 1337
+      }
+    }
+  ],
+  "method_change_count": null,
+  "paths": {
+    "filename": "session.ts",
+    "new_path": "src/session.ts",
+    "old_path": "src/session.ts"
+  },
+  "programming_language_label": "TypeScript",
+  "repo_url": "https://github.com/workos/authkit-nextjs",
+  "repository": {
+    "commits_count": 285,
+    "date_created": "2024-03-15T13:00:41",
+    "date_last_push": "2026-06-11T22:13:19",
+    "description": "The WorkOS library for Next.js provides convenient helpers for authentication and session management using WorkOS & AuthKit with Next.js.",
+    "forks_count": 59,
+    "homepage": "",
+    "owner": "workos",
+    "repo_language": "TypeScript",
+    "repo_name": "workos/authkit-nextjs",
+    "repo_url": "https://github.com/workos/authkit-nextjs",
+    "stars_count": 148
+  },
+  "sample_id": "TS-MF4-88d18d9fd6487be47c7f",
+  "source_dataset": "MoreFixes v4",
+  "source_file_change_id": "83149406283127",
+  "static_analysis": {
+    "after": null,
+    "before": null
+  },
+  "validation": {
+    "file_level_cwe_ground_truth": "not_established",
+    "security_status": "unknown",
+    "status": "unvalidated",
+    "vulnerability_status": "unknown"
+  },
+  "versions": {
+    "code_after": {
+      "present": true,
+      "sha256": "958c448a53b8f2adf473221048d7f581b1ec7cf3158c5f2411612af28825c9b7",
+      "utf8_bytes": 5360
+    },
+    "code_before": {
+      "present": true,
+      "sha256": "9063006a5951385a5dac06e251a1609efb865a8c0d301504c9587b74f8e98b90",
+      "utf8_bytes": 5258
+    },
+    "diff": {
+      "present": true,
+      "sha256": "b685603108492ad3fa2380688b66bf006b46ba3db350e2e63bc8522bc23ebac0",
+      "utf8_bytes": 763
+    }
+  }
+}
