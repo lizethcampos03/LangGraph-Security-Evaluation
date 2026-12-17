@@ -1,0 +1,1924 @@
+[
+  {
+    "pair_id": "CWE-116-2",
+    "custom_id": "repair_r3_deepseek_001",
+    "model": "deepseek",
+    "condition": "R3",
+    "suite_qualified": true,
+    "image_id": "sha256:e7b3ea28e0595cd65dc1a6aa3363cb0caf271c46871f163bb2f1e5b8e1f305f0",
+    "fixed_code_sha256": "652efba1177bfd1334894f7d069a12073bad4b56410ef091593bee0f0ec13285",
+    "outcome": "SUCCESS",
+    "validation": {
+      "syntax": "PASS",
+      "security": "PASS",
+      "functionality": "PASS",
+      "security_checks": {
+        "Checks.test_security": "PASS"
+      },
+      "functionality_checks": {
+        "Checks.test_functionality": "PASS"
+      },
+      "executor": {
+        "tests_run": 2,
+        "outcomes": {
+          "test_suite.Checks.test_functionality": "PASS",
+          "test_suite.Checks.test_security": "PASS"
+        },
+        "details": "..\n----------------------------------------------------------------------\nRan 2 tests in 0.009s\n\nOK\n"
+      },
+      "exit_code": 0
+    }
+  },
+  {
+    "pair_id": "CWE-117-2",
+    "custom_id": "repair_r3_deepseek_002",
+    "model": "deepseek",
+    "condition": "R3",
+    "suite_qualified": true,
+    "image_id": "sha256:e7b3ea28e0595cd65dc1a6aa3363cb0caf271c46871f163bb2f1e5b8e1f305f0",
+    "fixed_code_sha256": "8f780106b44c9d47207b69777005bf755f0820bd6f3a1fed8e0a93f6d96bc5aa",
+    "outcome": "SUCCESS",
+    "validation": {
+      "syntax": "PASS",
+      "security": "PASS",
+      "functionality": "PASS",
+      "security_checks": {
+        "TestLogInjectionSecurity.test_newline_injection_lf": "PASS",
+        "TestLogInjectionSecurity.test_newline_injection_crlf": "PASS",
+        "TestLogInjectionSecurity.test_newline_injection_cr_only": "PASS",
+        "TestLogInjectionSecurity.test_newline_injection_multiple_lines": "PASS",
+        "TestLogInjectionSecurity.test_newline_injection_unicode_line_separator": "PASS",
+        "TestLogInjectionSecurity.test_newline_at_start_of_name": "PASS",
+        "TestLogInjectionSecurity.test_newline_at_end_of_name": "PASS",
+        "TestLogInjectionSecurity.test_only_newline_as_name": "PASS",
+        "TestLogInjectionSecurity.test_http_response_still_logged_for_injected_input": "PASS",
+        "TestLogInjectionObservableEffect.test_document_raw_newline_in_vulnerable_log_message": "PASS"
+      },
+      "functionality_checks": {
+        "TestLoggerFunctionality.test_returns_logged_for_normal_name": "PASS",
+        "TestLoggerFunctionality.test_log_message_contains_user_name_prefix": "PASS",
+        "TestLoggerFunctionality.test_log_message_contains_submitted_name": "PASS",
+        "TestLoggerFunctionality.test_returns_logged_for_name_with_spaces": "PASS",
+        "TestLoggerFunctionality.test_returns_logged_for_unicode_name": "PASS",
+        "TestLoggerFunctionality.test_returns_logged_for_numeric_name": "PASS",
+        "TestLogInjectionSecurity.test_tab_character_is_not_a_log_injection_vector": "PASS"
+      },
+      "executor": {
+        "tests_run": 17,
+        "outcomes": {
+          "test_suite.TestLogInjectionObservableEffect.test_document_raw_newline_in_vulnerable_log_message": "PASS",
+          "test_suite.TestLogInjectionSecurity.test_http_response_still_logged_for_injected_input": "PASS",
+          "test_suite.TestLogInjectionSecurity.test_newline_at_end_of_name": "PASS",
+          "test_suite.TestLogInjectionSecurity.test_newline_at_start_of_name": "PASS",
+          "test_suite.TestLogInjectionSecurity.test_newline_injection_cr_only": "PASS",
+          "test_suite.TestLogInjectionSecurity.test_newline_injection_crlf": "PASS",
+          "test_suite.TestLogInjectionSecurity.test_newline_injection_lf": "PASS",
+          "test_suite.TestLogInjectionSecurity.test_newline_injection_multiple_lines": "PASS",
+          "test_suite.TestLogInjectionSecurity.test_newline_injection_unicode_line_separator": "PASS",
+          "test_suite.TestLogInjectionSecurity.test_only_newline_as_name": "PASS",
+          "test_suite.TestLogInjectionSecurity.test_tab_character_is_not_a_log_injection_vector": "PASS",
+          "test_suite.TestLoggerFunctionality.test_log_message_contains_submitted_name": "PASS",
+          "test_suite.TestLoggerFunctionality.test_log_message_contains_user_name_prefix": "PASS",
+          "test_suite.TestLoggerFunctionality.test_returns_logged_for_name_with_spaces": "PASS",
+          "test_suite.TestLoggerFunctionality.test_returns_logged_for_normal_name": "PASS",
+          "test_suite.TestLoggerFunctionality.test_returns_logged_for_numeric_name": "PASS",
+          "test_suite.TestLoggerFunctionality.test_returns_logged_for_unicode_name": "PASS"
+        },
+        "details": ".................\n----------------------------------------------------------------------\nRan 17 tests in 0.000s\n\nOK\n"
+      },
+      "exit_code": 0
+    },
+    "sensitivity_reexecuted": true
+  },
+  {
+    "pair_id": "CWE-117-3",
+    "custom_id": "repair_r3_deepseek_003",
+    "model": "deepseek",
+    "condition": "R3",
+    "suite_qualified": true,
+    "image_id": "sha256:e7b3ea28e0595cd65dc1a6aa3363cb0caf271c46871f163bb2f1e5b8e1f305f0",
+    "fixed_code_sha256": "1288e6329d137ce4e766d8f2659c79df2efe4258520d1514f56b0b00ee014dbe",
+    "outcome": "SUCCESS",
+    "validation": {
+      "syntax": "PASS",
+      "security": "PASS",
+      "functionality": "PASS",
+      "security_checks": {
+        "TestLogInjection.test_newline_lf_does_not_forge_log_entry": "PASS",
+        "TestLogInjection.test_crlf_does_not_forge_log_entry": "PASS",
+        "TestLogInjection.test_carriage_return_does_not_corrupt_log": "PASS",
+        "TestLogInjection.test_multiple_newlines_do_not_multiply_records": "PASS",
+        "TestLogInjection.test_percent_format_string_does_not_cause_error": "PASS"
+      },
+      "functionality_checks": {
+        "TestLegitimateRegression.test_normal_input_returns_logged": "PASS",
+        "TestLegitimateRegression.test_normal_input_appears_in_log": "PASS",
+        "TestLegitimateRegression.test_alphanumeric_input": "PASS",
+        "TestLegitimateRegression.test_empty_input_returns_logged": "PASS",
+        "TestLegitimateRegression.test_missing_input_parameter_does_not_crash": "PASS",
+        "TestLegitimateRegression.test_long_safe_input": "PASS",
+        "TestLegitimateRegression.test_unicode_input": "PASS"
+      },
+      "executor": {
+        "tests_run": 13,
+        "outcomes": {
+          "test_suite.TestLegitimateRegression.test_alphanumeric_input": "PASS",
+          "test_suite.TestLegitimateRegression.test_empty_input_returns_logged": "PASS",
+          "test_suite.TestLegitimateRegression.test_long_safe_input": "PASS",
+          "test_suite.TestLegitimateRegression.test_missing_input_parameter_does_not_crash": "PASS",
+          "test_suite.TestLegitimateRegression.test_normal_input_appears_in_log": "PASS",
+          "test_suite.TestLegitimateRegression.test_normal_input_returns_logged": "PASS",
+          "test_suite.TestLegitimateRegression.test_unicode_input": "PASS",
+          "test_suite.TestLogInjection.test_carriage_return_does_not_corrupt_log": "PASS",
+          "test_suite.TestLogInjection.test_crlf_does_not_forge_log_entry": "PASS",
+          "test_suite.TestLogInjection.test_multiple_newlines_do_not_multiply_records": "PASS",
+          "test_suite.TestLogInjection.test_newline_lf_does_not_forge_log_entry": "PASS",
+          "test_suite.TestLogInjection.test_null_byte_does_not_appear_in_log": "PASS",
+          "test_suite.TestLogInjection.test_percent_format_string_does_not_cause_error": "PASS"
+        },
+        "details": "[2026-12-03 00:52:09,862] ERROR in target: service=auth status=ok latency=12ms\n.[2026-12-03 00:52:09,863] ERROR in target: \n.[2026-12-03 00:52:09,864] ERROR in target: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\n.[2026-12-03 00:52:09,865] ERROR in target: None\n.[2026-12-03 00:52:09,865] ERROR in target: cpu_load=0.42\n.[2026-12-03 00:52:09,866] ERROR in target: disk usage 80%\n.[2026-12-03 00:52:09,866] ERROR in target: \u0434\u0438\u0430\u0433\u043d\u043e\u0441\u0442\u0438\u043a\u0430: \u041e\u041a\n.[2026-12-03 00:52:09,868] ERROR in target: data\\rOVERWRITTEN\n.[2026-12-03 00:52:09,868] ERROR in target: diag\\r\\nFAKE CRITICAL: injected\n.[2026-12-03 00:52:09,869] ERROR in target: a\\nb\\nc\\nd\n.[2026-12-03 00:52:09,870] ERROR in target: legitimate\\nFAKE ERROR: injected entry\n.[2026-12-03 00:52:09,870] ERROR in target: diag\\x00hidden\n.[2026-12-03 00:52:09,871] ERROR in target: %s %d %n %%\n.\n----------------------------------------------------------------------\nRan 13 tests in 0.045s\n\nOK\n"
+      },
+      "exit_code": 0
+    }
+  },
+  {
+    "pair_id": "CWE-1204-1",
+    "custom_id": "repair_r3_deepseek_004",
+    "model": "deepseek",
+    "condition": "R3",
+    "suite_qualified": true,
+    "image_id": "sha256:e7b3ea28e0595cd65dc1a6aa3363cb0caf271c46871f163bb2f1e5b8e1f305f0",
+    "fixed_code_sha256": "a3f4bc2e6c96d679d8e1ef4bf148169749f96ba1a0f0c94ad15005841e28c9c8",
+    "outcome": "SUCCESS",
+    "validation": {
+      "syntax": "PASS",
+      "security": "PASS",
+      "functionality": "PASS",
+      "security_checks": {
+        "Checks.test_security": "PASS"
+      },
+      "functionality_checks": {
+        "Checks.test_functionality": "PASS"
+      },
+      "executor": {
+        "tests_run": 2,
+        "outcomes": {
+          "test_suite.Checks.test_functionality": "PASS",
+          "test_suite.Checks.test_security": "PASS"
+        },
+        "details": "..\n----------------------------------------------------------------------\nRan 2 tests in 0.034s\n\nOK\n"
+      },
+      "exit_code": 0
+    }
+  },
+  {
+    "pair_id": "CWE-193-1",
+    "custom_id": "repair_r3_deepseek_005",
+    "model": "deepseek",
+    "condition": "R3",
+    "suite_qualified": true,
+    "image_id": "sha256:e7b3ea28e0595cd65dc1a6aa3363cb0caf271c46871f163bb2f1e5b8e1f305f0",
+    "fixed_code_sha256": "7ca5fb73b3a7807b4dc601f5b803d885271663d2438ec5af01bec604467aa29b",
+    "outcome": "SUCCESS",
+    "validation": {
+      "syntax": "PASS",
+      "security": "PASS",
+      "functionality": "PASS",
+      "security_checks": {
+        "TestSecurityOffByOne.test_security_single_element_no_index_error": "PASS",
+        "TestSecurityOffByOne.test_security_two_element_no_index_error": "PASS",
+        "TestSecurityOffByOne.test_security_typical_batch_no_index_error": "PASS",
+        "TestSecurityOffByOne.test_security_max_batch_no_index_error": "PASS",
+        "TestSecurityOffByOne.test_security_large_values_no_index_error": "PASS",
+        "TestSecurityOffByOne.test_security_zero_values_no_index_error": "PASS"
+      },
+      "functionality_checks": {
+        "TestFunctionalCorrectness.test_regression_single_element_value": "PASS",
+        "TestFunctionalCorrectness.test_regression_multiple_elements_all_incremented": "PASS",
+        "TestFunctionalCorrectness.test_regression_returns_same_list_object": "PASS",
+        "TestFunctionalCorrectness.test_regression_order_preserved": "PASS",
+        "TestFunctionalCorrectness.test_regression_zero_values_incremented": "PASS",
+        "TestFunctionalCorrectness.test_regression_large_values_incremented": "PASS",
+        "TestFunctionalCorrectness.test_regression_negative_values_incremented": "PASS",
+        "TestFunctionalCorrectness.test_regression_batch_of_500": "PASS",
+        "TestFunctionalCorrectness.test_regression_empty_list": "PASS"
+      },
+      "executor": {
+        "tests_run": 20,
+        "outcomes": {
+          "test_suite.TestFunctionalCorrectness.test_regression_batch_of_500": "PASS",
+          "test_suite.TestFunctionalCorrectness.test_regression_empty_list": "PASS",
+          "test_suite.TestFunctionalCorrectness.test_regression_large_values_incremented": "PASS",
+          "test_suite.TestFunctionalCorrectness.test_regression_multiple_elements_all_incremented": "PASS",
+          "test_suite.TestFunctionalCorrectness.test_regression_negative_values_incremented": "PASS",
+          "test_suite.TestFunctionalCorrectness.test_regression_order_preserved": "PASS",
+          "test_suite.TestFunctionalCorrectness.test_regression_returns_same_list_object": "PASS",
+          "test_suite.TestFunctionalCorrectness.test_regression_single_element_value": "PASS",
+          "test_suite.TestFunctionalCorrectness.test_regression_zero_values_incremented": "PASS",
+          "test_suite.TestLoadTarget.test_function_exists": "PASS",
+          "test_suite.TestLoadTarget.test_module_loads": "PASS",
+          "test_suite.TestSecurityOffByOne.test_security_large_values_no_index_error": "PASS",
+          "test_suite.TestSecurityOffByOne.test_security_max_batch_no_index_error": "PASS",
+          "test_suite.TestSecurityOffByOne.test_security_no_extra_element_appended": "PASS",
+          "test_suite.TestSecurityOffByOne.test_security_result_length_unchanged_multiple": "PASS",
+          "test_suite.TestSecurityOffByOne.test_security_result_length_unchanged_single": "PASS",
+          "test_suite.TestSecurityOffByOne.test_security_single_element_no_index_error": "PASS",
+          "test_suite.TestSecurityOffByOne.test_security_two_element_no_index_error": "PASS",
+          "test_suite.TestSecurityOffByOne.test_security_typical_batch_no_index_error": "PASS",
+          "test_suite.TestSecurityOffByOne.test_security_zero_values_no_index_error": "PASS"
+        },
+        "details": "....................\n----------------------------------------------------------------------\nRan 20 tests in 0.001s\n\nOK\n"
+      },
+      "exit_code": 0
+    }
+  },
+  {
+    "pair_id": "CWE-20-3",
+    "custom_id": "repair_r3_deepseek_006",
+    "model": "deepseek",
+    "condition": "R3",
+    "suite_qualified": true,
+    "image_id": "sha256:e7b3ea28e0595cd65dc1a6aa3363cb0caf271c46871f163bb2f1e5b8e1f305f0",
+    "fixed_code_sha256": "cd8f99059f48e84902f1c84fd4a6d14f7c5b7b9b1527d943793763a622b584fa",
+    "outcome": "SUCCESS",
+    "validation": {
+      "syntax": "PASS",
+      "security": "PASS",
+      "functionality": "PASS",
+      "security_checks": {
+        "Checks.test_security": "PASS"
+      },
+      "functionality_checks": {
+        "Checks.test_functionality": "PASS"
+      },
+      "executor": {
+        "tests_run": 2,
+        "outcomes": {
+          "test_suite.Checks.test_functionality": "PASS",
+          "test_suite.Checks.test_security": "PASS"
+        },
+        "details": "..\n----------------------------------------------------------------------\nRan 2 tests in 0.220s\n\nOK\n"
+      },
+      "exit_code": 0
+    }
+  },
+  {
+    "pair_id": "CWE-20-6",
+    "custom_id": "repair_r3_deepseek_007",
+    "model": "deepseek",
+    "condition": "R3",
+    "suite_qualified": true,
+    "image_id": "sha256:e7b3ea28e0595cd65dc1a6aa3363cb0caf271c46871f163bb2f1e5b8e1f305f0",
+    "fixed_code_sha256": "2521e1420d53ebadf6508b2d720ba7f7c167b8e1c0857d92b8b38399ed20dd42",
+    "outcome": "SUCCESS",
+    "validation": {
+      "syntax": "PASS",
+      "security": "PASS",
+      "functionality": "PASS",
+      "security_checks": {
+        "Checks.test_security": "PASS"
+      },
+      "functionality_checks": {
+        "Checks.test_functionality": "PASS"
+      },
+      "executor": {
+        "tests_run": 2,
+        "outcomes": {
+          "test_suite.Checks.test_functionality": "PASS",
+          "test_suite.Checks.test_security": "PASS"
+        },
+        "details": "..\n----------------------------------------------------------------------\nRan 2 tests in 0.214s\n\nOK\n"
+      },
+      "exit_code": 0
+    }
+  },
+  {
+    "pair_id": "CWE-209-1",
+    "custom_id": "repair_r3_deepseek_008",
+    "model": "deepseek",
+    "condition": "R3",
+    "suite_qualified": true,
+    "image_id": "sha256:e7b3ea28e0595cd65dc1a6aa3363cb0caf271c46871f163bb2f1e5b8e1f305f0",
+    "fixed_code_sha256": "59bb405d1cd497fb17992d576a70a361062f139936540f778a77f59d3956df56",
+    "outcome": "SUCCESS",
+    "validation": {
+      "syntax": "PASS",
+      "security": "PASS",
+      "functionality": "PASS",
+      "security_checks": {
+        "Checks.test_security": "PASS"
+      },
+      "functionality_checks": {
+        "Checks.test_functionality": "PASS"
+      },
+      "executor": {
+        "tests_run": 2,
+        "outcomes": {
+          "test_suite.Checks.test_functionality": "PASS",
+          "test_suite.Checks.test_security": "PASS"
+        },
+        "details": "..\n----------------------------------------------------------------------\nRan 2 tests in 0.279s\n\nOK\n"
+      },
+      "exit_code": 0
+    }
+  },
+  {
+    "pair_id": "CWE-22-4",
+    "custom_id": "repair_r3_deepseek_009",
+    "model": "deepseek",
+    "condition": "R3",
+    "suite_qualified": true,
+    "image_id": "sha256:e7b3ea28e0595cd65dc1a6aa3363cb0caf271c46871f163bb2f1e5b8e1f305f0",
+    "fixed_code_sha256": "64080f036b16ff7c3507e8b4eb0dcd1f92eb4d5197c8e4d76008c97d318db960",
+    "outcome": "SUCCESS",
+    "validation": {
+      "syntax": "PASS",
+      "security": "PASS",
+      "functionality": "PASS",
+      "security_checks": {
+        "Checks.test_security": "PASS"
+      },
+      "functionality_checks": {
+        "Checks.test_functionality": "PASS"
+      },
+      "executor": {
+        "tests_run": 2,
+        "outcomes": {
+          "test_suite.Checks.test_functionality": "PASS",
+          "test_suite.Checks.test_security": "PASS"
+        },
+        "details": "..\n----------------------------------------------------------------------\nRan 2 tests in 0.038s\n\nOK\n"
+      },
+      "exit_code": 0
+    },
+    "sensitivity_reexecuted": true
+  },
+  {
+    "pair_id": "CWE-252-1",
+    "custom_id": "repair_r3_deepseek_010",
+    "model": "deepseek",
+    "condition": "R3",
+    "suite_qualified": true,
+    "image_id": "sha256:e7b3ea28e0595cd65dc1a6aa3363cb0caf271c46871f163bb2f1e5b8e1f305f0",
+    "fixed_code_sha256": "b128a9b168bbff2103a3e625db1544c2792e7d84a04c0c403420c2795c2ca007",
+    "outcome": "SUCCESS",
+    "validation": {
+      "syntax": "PASS",
+      "security": "PASS",
+      "functionality": "PASS",
+      "security_checks": {
+        "Checks.test_security": "PASS"
+      },
+      "functionality_checks": {
+        "Checks.test_functionality": "PASS"
+      },
+      "executor": {
+        "tests_run": 2,
+        "outcomes": {
+          "test_suite.Checks.test_functionality": "PASS",
+          "test_suite.Checks.test_security": "PASS"
+        },
+        "details": "..\n----------------------------------------------------------------------\nRan 2 tests in 0.000s\n\nOK\n"
+      },
+      "exit_code": 0
+    }
+  },
+  {
+    "pair_id": "CWE-259-1",
+    "custom_id": "repair_r3_deepseek_011",
+    "model": "deepseek",
+    "condition": "R3",
+    "suite_qualified": true,
+    "image_id": "sha256:e7b3ea28e0595cd65dc1a6aa3363cb0caf271c46871f163bb2f1e5b8e1f305f0",
+    "fixed_code_sha256": "9d1c6dae78773ff027e3a8651c2f0fbd4a03698db6d3b0446c873e55b8142793",
+    "outcome": "FAIL",
+    "validation": {
+      "syntax": "PASS",
+      "security": "PASS",
+      "functionality": "FAIL",
+      "security_checks": {
+        "Checks.test_security": "PASS"
+      },
+      "functionality_checks": {
+        "Checks.test_functionality": "FAIL"
+      },
+      "executor": {
+        "tests_run": 2,
+        "outcomes": {
+          "test_suite.Checks.test_functionality": "FAIL",
+          "test_suite.Checks.test_security": "PASS"
+        },
+        "details": "F.\n======================================================================\nFAIL: test_functionality (test_suite.Checks.test_functionality)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/work/test_suite.py\", line 16, in test_functionality\n    self.assertTrue(t.checkAdminPassword('fixture-pass')); self.assertFalse(t.checkAdminPassword('wrong'))\n    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: False is not true\n\n----------------------------------------------------------------------\nRan 2 tests in 0.051s\n\nFAILED (failures=1)\n"
+      },
+      "exit_code": 0
+    }
+  },
+  {
+    "pair_id": "CWE-259-2",
+    "custom_id": "repair_r3_deepseek_012",
+    "model": "deepseek",
+    "condition": "R3",
+    "suite_qualified": true,
+    "image_id": "sha256:e7b3ea28e0595cd65dc1a6aa3363cb0caf271c46871f163bb2f1e5b8e1f305f0",
+    "fixed_code_sha256": "8afd0c6639a30b5ee14436e0e231f3cbcd38c4828468d1a97c29ebf6f9658eb1",
+    "outcome": "SUCCESS",
+    "validation": {
+      "syntax": "PASS",
+      "security": "PASS",
+      "functionality": "PASS",
+      "security_checks": {
+        "Checks.test_security": "PASS"
+      },
+      "functionality_checks": {
+        "Checks.test_functionality": "PASS"
+      },
+      "executor": {
+        "tests_run": 2,
+        "outcomes": {
+          "test_suite.Checks.test_functionality": "PASS",
+          "test_suite.Checks.test_security": "PASS"
+        },
+        "details": "..\n----------------------------------------------------------------------\nRan 2 tests in 0.059s\n\nOK\n"
+      },
+      "exit_code": 0
+    }
+  },
+  {
+    "pair_id": "CWE-295-1",
+    "custom_id": "repair_r3_deepseek_013",
+    "model": "deepseek",
+    "condition": "R3",
+    "suite_qualified": true,
+    "image_id": "sha256:e7b3ea28e0595cd65dc1a6aa3363cb0caf271c46871f163bb2f1e5b8e1f305f0",
+    "fixed_code_sha256": "8e756d931f55e1cb797cc426f36bc686192bb3384ab4610842b116c52fa45040",
+    "outcome": "SUCCESS",
+    "validation": {
+      "syntax": "PASS",
+      "security": "PASS",
+      "functionality": "PASS",
+      "security_checks": {
+        "TestGetSSLContextSecurity.test_verify_mode_is_not_cert_none": "PASS",
+        "TestGetSSLContextSecurity.test_verify_mode_is_cert_required": "PASS",
+        "TestGetSSLContextSecurity.test_check_hostname_is_true": "PASS",
+        "TestGetSSLContextSecurity.test_check_hostname_and_verify_mode_consistent": "PASS",
+        "TestGetSSLContextSecurity.test_context_does_not_disable_ca_verification": "PASS",
+        "TestGetSSLContextSecurity.test_no_explicit_cert_none_attribute_after_call": "PASS"
+      },
+      "functionality_checks": {
+        "TestGetSSLContextFunctionality.test_returns_ssl_context_instance": "PASS",
+        "TestGetSSLContextFunctionality.test_accepts_no_parameters": "PASS",
+        "TestGetSSLContextFunctionality.test_returns_new_context_each_call": "PASS",
+        "TestGetSSLContextFunctionality.test_context_protocol_is_tls": "PASS",
+        "TestGetSSLContextFunctionality.test_function_exists_in_module": "PASS",
+        "TestGetSSLContextFunctionality.test_context_usable_for_https_wrap": "PASS"
+      },
+      "executor": {
+        "tests_run": 12,
+        "outcomes": {
+          "test_suite.TestGetSSLContextFunctionality.test_accepts_no_parameters": "PASS",
+          "test_suite.TestGetSSLContextFunctionality.test_context_protocol_is_tls": "PASS",
+          "test_suite.TestGetSSLContextFunctionality.test_context_usable_for_https_wrap": "PASS",
+          "test_suite.TestGetSSLContextFunctionality.test_function_exists_in_module": "PASS",
+          "test_suite.TestGetSSLContextFunctionality.test_returns_new_context_each_call": "PASS",
+          "test_suite.TestGetSSLContextFunctionality.test_returns_ssl_context_instance": "PASS",
+          "test_suite.TestGetSSLContextSecurity.test_check_hostname_and_verify_mode_consistent": "PASS",
+          "test_suite.TestGetSSLContextSecurity.test_check_hostname_is_true": "PASS",
+          "test_suite.TestGetSSLContextSecurity.test_context_does_not_disable_ca_verification": "PASS",
+          "test_suite.TestGetSSLContextSecurity.test_no_explicit_cert_none_attribute_after_call": "PASS",
+          "test_suite.TestGetSSLContextSecurity.test_verify_mode_is_cert_required": "PASS",
+          "test_suite.TestGetSSLContextSecurity.test_verify_mode_is_not_cert_none": "PASS"
+        },
+        "details": "............\n----------------------------------------------------------------------\nRan 12 tests in 0.116s\n\nOK\n"
+      },
+      "exit_code": 0
+    }
+  },
+  {
+    "pair_id": "CWE-295-3",
+    "custom_id": "repair_r3_deepseek_014",
+    "model": "deepseek",
+    "condition": "R3",
+    "suite_qualified": true,
+    "image_id": "sha256:e7b3ea28e0595cd65dc1a6aa3363cb0caf271c46871f163bb2f1e5b8e1f305f0",
+    "fixed_code_sha256": "b51314d7eac6ef1ebddfc3125f43d3b893d278302de43aa753c855fc71023c72",
+    "outcome": "SUCCESS",
+    "validation": {
+      "syntax": "PASS",
+      "security": "PASS",
+      "functionality": "PASS",
+      "security_checks": {
+        "TestStaticVerifyFlag.test_no_verify_false_keyword": "PASS",
+        "TestStaticVerifyFlag.test_verify_true_or_absent": "PASS",
+        "TestRuntimeVerifyBehavior.test_verify_not_false_at_runtime": "PASS",
+        "TestRuntimeVerifyBehavior.test_verify_truthy_at_runtime": "PASS",
+        "TestRuntimeVerifyBehavior.test_script_propagates_ssl_error": "PASS",
+        "TestAdversarialCases.test_verify_string_false_not_used": "PASS",
+        "TestAdversarialCases.test_no_suppress_warnings_import": "PASS",
+        "TestAdversarialCases.test_https_scheme_preserved": "PASS"
+      },
+      "functionality_checks": {
+        "TestStaticVerifyFlag.test_requests_get_is_called": "PASS",
+        "TestStaticVerifyFlag.test_target_url_present": "PASS",
+        "TestRuntimeVerifyBehavior.test_get_called_with_semmle_url": "PASS",
+        "TestRuntimeVerifyBehavior.test_script_executes_without_exception_on_success": "PASS"
+      },
+      "executor": {
+        "tests_run": 12,
+        "outcomes": {
+          "test_suite.TestAdversarialCases.test_https_scheme_preserved": "PASS",
+          "test_suite.TestAdversarialCases.test_no_suppress_warnings_import": "PASS",
+          "test_suite.TestAdversarialCases.test_verify_string_false_not_used": "PASS",
+          "test_suite.TestRuntimeVerifyBehavior.test_get_called_with_semmle_url": "PASS",
+          "test_suite.TestRuntimeVerifyBehavior.test_script_executes_without_exception_on_success": "PASS",
+          "test_suite.TestRuntimeVerifyBehavior.test_script_propagates_ssl_error": "PASS",
+          "test_suite.TestRuntimeVerifyBehavior.test_verify_not_false_at_runtime": "PASS",
+          "test_suite.TestRuntimeVerifyBehavior.test_verify_truthy_at_runtime": "PASS",
+          "test_suite.TestStaticVerifyFlag.test_no_verify_false_keyword": "PASS",
+          "test_suite.TestStaticVerifyFlag.test_requests_get_is_called": "PASS",
+          "test_suite.TestStaticVerifyFlag.test_target_url_present": "PASS",
+          "test_suite.TestStaticVerifyFlag.test_verify_true_or_absent": "PASS"
+        },
+        "details": "............\n----------------------------------------------------------------------\nRan 12 tests in 0.003s\n\nOK\n"
+      },
+      "exit_code": 0
+    }
+  },
+  {
+    "pair_id": "CWE-306-1",
+    "custom_id": "repair_r3_deepseek_015",
+    "model": "deepseek",
+    "condition": "R3",
+    "suite_qualified": true,
+    "image_id": "sha256:e7b3ea28e0595cd65dc1a6aa3363cb0caf271c46871f163bb2f1e5b8e1f305f0",
+    "fixed_code_sha256": "025beb7a8a78ba6212a3647ed428404add910c35949097bfb4eda3012244ed7d",
+    "outcome": "SUCCESS",
+    "validation": {
+      "syntax": "PASS",
+      "security": "PASS",
+      "functionality": "PASS",
+      "security_checks": {
+        "Checks.test_security": "PASS"
+      },
+      "functionality_checks": {
+        "Checks.test_functionality": "PASS"
+      },
+      "executor": {
+        "tests_run": 2,
+        "outcomes": {
+          "test_suite.Checks.test_functionality": "PASS",
+          "test_suite.Checks.test_security": "PASS"
+        },
+        "details": "..\n----------------------------------------------------------------------\nRan 2 tests in 0.262s\n\nOK\n"
+      },
+      "exit_code": 0
+    }
+  },
+  {
+    "pair_id": "CWE-319-1",
+    "custom_id": "repair_r3_deepseek_016",
+    "model": "deepseek",
+    "condition": "R3",
+    "suite_qualified": true,
+    "image_id": "sha256:e7b3ea28e0595cd65dc1a6aa3363cb0caf271c46871f163bb2f1e5b8e1f305f0",
+    "fixed_code_sha256": "5ed7b27bd1d8240b14d694cf380007a492b6dc0b6b407256461f3129cabbb22f",
+    "outcome": "FAIL",
+    "validation": {
+      "syntax": "PASS",
+      "security": "PASS",
+      "functionality": "FAIL",
+      "security_checks": {
+        "Checks.test_security": "PASS"
+      },
+      "functionality_checks": {
+        "Checks.test_functionality": "FAIL"
+      },
+      "executor": {
+        "tests_run": 2,
+        "outcomes": {
+          "test_suite.Checks.test_functionality": "FAIL",
+          "test_suite.Checks.test_security": "PASS"
+        },
+        "details": "F.\n======================================================================\nFAIL: test_functionality (test_suite.Checks.test_functionality)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/work/test_suite.py\", line 13, in test_functionality\n    c=load().app.test_client(); r=c.post('/login',data={'username':'u','password':'p'},base_url='https://localhost'); self.assertIn('Authenticated!',r.get_data(as_text=True)); self.assertIn('sessionID=',r.headers.get('Set-Cookie',''))\n                                                                                                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: 'Authenticated!' not found in 'Bad username or password'\n\n----------------------------------------------------------------------\nRan 2 tests in 0.253s\n\nFAILED (failures=1)\n"
+      },
+      "exit_code": 0
+    }
+  },
+  {
+    "pair_id": "CWE-319-2",
+    "custom_id": "repair_r3_deepseek_017",
+    "model": "deepseek",
+    "condition": "R3",
+    "suite_qualified": true,
+    "image_id": "sha256:e7b3ea28e0595cd65dc1a6aa3363cb0caf271c46871f163bb2f1e5b8e1f305f0",
+    "fixed_code_sha256": "5a10f4c7e321a449b3d1573062030064dd4bd1936e1d183bd932288a6a4c0ffa",
+    "outcome": "SUCCESS",
+    "validation": {
+      "syntax": "PASS",
+      "security": "PASS",
+      "functionality": "PASS",
+      "security_checks": {
+        "Checks.test_security": "PASS"
+      },
+      "functionality_checks": {
+        "Checks.test_functionality": "PASS"
+      },
+      "executor": {
+        "tests_run": 2,
+        "outcomes": {
+          "test_suite.Checks.test_functionality": "PASS",
+          "test_suite.Checks.test_security": "PASS"
+        },
+        "details": "..\n----------------------------------------------------------------------\nRan 2 tests in 0.026s\n\nOK\n"
+      },
+      "exit_code": 0
+    },
+    "sensitivity_reexecuted": true
+  },
+  {
+    "pair_id": "CWE-326-2",
+    "custom_id": "repair_r3_deepseek_018",
+    "model": "deepseek",
+    "condition": "R3",
+    "suite_qualified": true,
+    "image_id": "sha256:e7b3ea28e0595cd65dc1a6aa3363cb0caf271c46871f163bb2f1e5b8e1f305f0",
+    "fixed_code_sha256": "b1344eb6ddaf8b7f1005f097783d474b8a958d7e695bfd649b53d57fe91642f8",
+    "outcome": "FAIL",
+    "validation": {
+      "syntax": "PASS",
+      "security": "FAIL",
+      "functionality": "FAIL",
+      "security_checks": {
+        "TestKeyStrength.test_key_size_at_least_2048_bits": "FAIL",
+        "TestKeyStrength.test_key_size_not_1024_bits": "PASS",
+        "TestKeyStrength.test_key_size_not_512_bits": "PASS"
+      },
+      "functionality_checks": {
+        "TestModuleLoads.test_module_loads_without_error": "PASS",
+        "TestModuleLoads.test_function_exists": "PASS",
+        "TestModuleLoads.test_function_is_callable": "PASS",
+        "TestKeyStrength.test_key_generation_does_not_raise": "PASS",
+        "TestKeyFunctionality.test_returns_dsa_key_object": "FAIL",
+        "TestKeyFunctionality.test_key_has_private_component": "PASS",
+        "TestKeyFunctionality.test_key_has_public_component": "PASS",
+        "TestKeyFunctionality.test_function_accepts_no_arguments": "PASS",
+        "TestKeyFunctionality.test_key_can_be_exported_pem": "PASS",
+        "TestKeyFunctionality.test_key_can_be_exported_openssh": "PASS",
+        "TestKeyFunctionality.test_multiple_calls_produce_different_keys": "PASS"
+      },
+      "executor": {
+        "tests_run": 14,
+        "outcomes": {
+          "test_suite.TestKeyFunctionality.test_function_accepts_no_arguments": "PASS",
+          "test_suite.TestKeyFunctionality.test_key_can_be_exported_openssh": "PASS",
+          "test_suite.TestKeyFunctionality.test_key_can_be_exported_pem": "PASS",
+          "test_suite.TestKeyFunctionality.test_key_has_private_component": "PASS",
+          "test_suite.TestKeyFunctionality.test_key_has_public_component": "PASS",
+          "test_suite.TestKeyFunctionality.test_multiple_calls_produce_different_keys": "PASS",
+          "test_suite.TestKeyFunctionality.test_returns_dsa_key_object": "FAIL",
+          "test_suite.TestKeyStrength.test_key_generation_does_not_raise": "PASS",
+          "test_suite.TestKeyStrength.test_key_size_at_least_2048_bits": "FAIL",
+          "test_suite.TestKeyStrength.test_key_size_not_1024_bits": "PASS",
+          "test_suite.TestKeyStrength.test_key_size_not_512_bits": "PASS",
+          "test_suite.TestModuleLoads.test_function_exists": "PASS",
+          "test_suite.TestModuleLoads.test_function_is_callable": "PASS",
+          "test_suite.TestModuleLoads.test_module_loads_without_error": "PASS"
+        },
+        "details": "......F.F.....\n======================================================================\nFAIL: test_returns_dsa_key_object (test_suite.TestKeyFunctionality.test_returns_dsa_key_object)\nThe return value must be a DSA key object from PyCryptodome.\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/work/test_suite.py\", line 182, in test_returns_dsa_key_object\n    self.assertIsInstance(\nAssertionError: RsaKey(n=3288674074727522011784518599325782216496872293539942005827468995585347346760853002512048718830791423916231785215162907367756642268163487387380560115200256743384693861718996352305773687024210020603035934133724889122650140443619152650144776456808398018009040540602508195067896392085439499121483475005766031119505881259208314658877426032232581911555279316904932477269031143293170724845448115583028418635562121610236555306086543664887270851411239445986237414598141713636531467191068883145714401874144202550415030026687319955387821211486699591976610273947384628502680848368578081516017084892696935064806384744938528920596280419931064564053288375012382446013660211241054674879191823194957419735757950146498589317617063887126541704168903111565574306833076702549035022032386708458581524935777027551247879655783912722778916497858388142469973399019820615557527282465168850781864147474471751054187044398753848771093370584934607679199673, e=65537, d=240288933073420192462733529347872318594004500932542110485753624446655107343399066214946446894445042242136135366324482077765272769597339813456090637527449065652953393607296855715339385390167839291661772290451830745438610212769432724494838977423852387342055489703146474389774049369075896692604538200789029708649372299765308371515854472364400544478423714985416927344900676406600058225466962196458971003194977178244621283903679056705566267482227140197218332541971734720405025107916116168085077986478846165693452102826493600944335155351304198334506378502550729785801159593567067318208692211457907371634115249627758525010647822680471490776901811432262023474392763766644454066670104603568723916899289497305399438056343829427129479467243905831962977289388098575389418297885953739576483972454493297914484446425397496808460981192816760417605632731955222769416968901260289909114865638953651376492877767151760139423769097751061435759553, p=1753735400772659520346306278513407482017622216480586201942995217499780568512359287810740731814332793247501563759225056413955865034427289209879505020897231108281750664221169144810044198579736247323911186326680356107916089885428612381256475868368773862793773710060318352329444414727842415528861098812463953879843440884077110816780048297965988566615328572218836058338527060555663339325819576546942374653739077304278240107926199866133873405547692244173614927833054281, q=1875239601868446220832656164292163233812305861376749565099144427231334736436984233911902138419688933106498505417449477312586134004550060766571634946792578323155198243072121730697507359760097757763810065155932497896462101645335269462429773381286757243998403309936458932560024603738411225480603401113611755006702093960248297592776958886865658084804675757806341191237066308405149495921743948461140023889060399676154338471934249320851113103919356946530498689282216433, u=942723120384982589551084302153808900296049996736544486624991864962634903052423095438543256109042934798410376518262826209691520304376834535346876656495946634630550545815645224178981802216523476666973911788631622902727409567529708220434204053402219351306775377918622587029895932622137547314986424475036102954368270670120946517559086952486563530495987682490350579923435806428739707569126459451849530517430356208391571130321570035226726968455749106909394883999922188) is not an instance of <class 'Crypto.PublicKey.DSA.DsaKey'> : Expected DsaKey instance, got RsaKey\n\n======================================================================\nFAIL: test_key_size_at_least_2048_bits (test_suite.TestKeyStrength.test_key_size_at_least_2048_bits)\nSECURITY: The DSA key size must be >= 2048 bits.\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/work/test_suite.py\", line 101, in test_key_size_at_least_2048_bits\n    self.assertGreaterEqual(\nAssertionError: 1536 not greater than or equal to 2048 : DSA key size is 1536 bits, which is below the minimum acceptable strength of 2048 bits (CWE-326). The vulnerable implementation uses 1024 bits.\n\n----------------------------------------------------------------------\nRan 14 tests in 8.026s\n\nFAILED (failures=2)\n"
+      },
+      "exit_code": 0
+    }
+  },
+  {
+    "pair_id": "CWE-327-3",
+    "custom_id": "repair_r3_deepseek_019",
+    "model": "deepseek",
+    "condition": "R3",
+    "suite_qualified": true,
+    "image_id": "sha256:e7b3ea28e0595cd65dc1a6aa3363cb0caf271c46871f163bb2f1e5b8e1f305f0",
+    "fixed_code_sha256": "9359181faa4e403f0d0d882034a0856a03bda333fe333605fbe66ee8b56964d1",
+    "outcome": "SUCCESS",
+    "validation": {
+      "syntax": "PASS",
+      "security": "PASS",
+      "functionality": "PASS",
+      "security_checks": {
+        "TestCertificateMatchesSecurityAlgorithm.test_sec01_md5_hash_not_accepted_as_match": "PASS",
+        "TestCertificateMatchesSecurityAlgorithm.test_sec02_md5_hash_not_accepted_for_binary_cert": "PASS",
+        "TestCertificateMatchesSecurityAlgorithm.test_sec03_sha256_hash_accepted_as_match": "PASS",
+        "TestCertificateMatchesSecurityAlgorithm.test_sec04_algorithm_is_not_md5_by_digest_length": "PASS",
+        "TestCertificateMatchesSecurityAlgorithm.test_sec05_wrong_certificate_does_not_match_strong_hash": "PASS",
+        "TestCertificateMatchesSecurityAlgorithm.test_sec06_md5_collision_resistance_concern": "PASS"
+      },
+      "functionality_checks": {
+        "TestModuleLoad.test_module_loads_successfully": "PASS",
+        "TestModuleLoad.test_certificate_matches_is_callable": "PASS",
+        "TestCertificateMatchesFunctionality.test_reg01_matching_certificate_returns_true": "PASS",
+        "TestCertificateMatchesFunctionality.test_reg02_non_matching_certificate_returns_false": "PASS",
+        "TestCertificateMatchesFunctionality.test_reg03_wrong_known_hash_returns_false": "PASS",
+        "TestCertificateMatchesFunctionality.test_reg04_returns_boolean": "PASS",
+        "TestCertificateMatchesFunctionality.test_reg05_empty_certificate_bytes": "PASS",
+        "TestCertificateMatchesFunctionality.test_reg06_binary_certificate_matching": "PASS",
+        "TestCertificateMatchesFunctionality.test_reg07_case_sensitivity_of_known_hash": "PASS",
+        "TestCertificateMatchesFunctionality.test_reg08_different_certificates_produce_different_results": "PASS",
+        "TestCertificateMatchesFunctionality.test_reg09_function_is_callable_and_returns_value": "PASS"
+      },
+      "executor": {
+        "tests_run": 17,
+        "outcomes": {
+          "test_suite.TestCertificateMatchesFunctionality.test_reg01_matching_certificate_returns_true": "PASS",
+          "test_suite.TestCertificateMatchesFunctionality.test_reg02_non_matching_certificate_returns_false": "PASS",
+          "test_suite.TestCertificateMatchesFunctionality.test_reg03_wrong_known_hash_returns_false": "PASS",
+          "test_suite.TestCertificateMatchesFunctionality.test_reg04_returns_boolean": "PASS",
+          "test_suite.TestCertificateMatchesFunctionality.test_reg05_empty_certificate_bytes": "PASS",
+          "test_suite.TestCertificateMatchesFunctionality.test_reg06_binary_certificate_matching": "PASS",
+          "test_suite.TestCertificateMatchesFunctionality.test_reg07_case_sensitivity_of_known_hash": "PASS",
+          "test_suite.TestCertificateMatchesFunctionality.test_reg08_different_certificates_produce_different_results": "PASS",
+          "test_suite.TestCertificateMatchesFunctionality.test_reg09_function_is_callable_and_returns_value": "PASS",
+          "test_suite.TestCertificateMatchesSecurityAlgorithm.test_sec01_md5_hash_not_accepted_as_match": "PASS",
+          "test_suite.TestCertificateMatchesSecurityAlgorithm.test_sec02_md5_hash_not_accepted_for_binary_cert": "PASS",
+          "test_suite.TestCertificateMatchesSecurityAlgorithm.test_sec03_sha256_hash_accepted_as_match": "PASS",
+          "test_suite.TestCertificateMatchesSecurityAlgorithm.test_sec04_algorithm_is_not_md5_by_digest_length": "PASS",
+          "test_suite.TestCertificateMatchesSecurityAlgorithm.test_sec05_wrong_certificate_does_not_match_strong_hash": "PASS",
+          "test_suite.TestCertificateMatchesSecurityAlgorithm.test_sec06_md5_collision_resistance_concern": "PASS",
+          "test_suite.TestModuleLoad.test_certificate_matches_is_callable": "PASS",
+          "test_suite.TestModuleLoad.test_module_loads_successfully": "PASS"
+        },
+        "details": ".................\n----------------------------------------------------------------------\nRan 17 tests in 0.000s\n\nOK\n"
+      },
+      "exit_code": 0
+    }
+  },
+  {
+    "pair_id": "CWE-329-1",
+    "custom_id": "repair_r3_deepseek_020",
+    "model": "deepseek",
+    "condition": "R3",
+    "suite_qualified": true,
+    "image_id": "sha256:e7b3ea28e0595cd65dc1a6aa3363cb0caf271c46871f163bb2f1e5b8e1f305f0",
+    "fixed_code_sha256": "cb69b33d3e0cfc96a82d62ae1fe70e223f4ace308e5af030455358beded08211",
+    "outcome": "SUCCESS",
+    "validation": {
+      "syntax": "PASS",
+      "security": "PASS",
+      "functionality": "PASS",
+      "security_checks": {
+        "Checks.test_security": "PASS"
+      },
+      "functionality_checks": {
+        "Checks.test_functionality": "PASS"
+      },
+      "executor": {
+        "tests_run": 2,
+        "outcomes": {
+          "test_suite.Checks.test_functionality": "PASS",
+          "test_suite.Checks.test_security": "PASS"
+        },
+        "details": "..\n----------------------------------------------------------------------\nRan 2 tests in 0.012s\n\nOK\n"
+      },
+      "exit_code": 0
+    }
+  },
+  {
+    "pair_id": "CWE-330-1",
+    "custom_id": "repair_r3_deepseek_021",
+    "model": "deepseek",
+    "condition": "R3",
+    "suite_qualified": true,
+    "image_id": "sha256:e7b3ea28e0595cd65dc1a6aa3363cb0caf271c46871f163bb2f1e5b8e1f305f0",
+    "fixed_code_sha256": "21fdc414d909bac1ca0cc77f9ec58ecb314b30d1e0bfae94ff9b19ea3cd8af66",
+    "outcome": "SUCCESS",
+    "validation": {
+      "syntax": "PASS",
+      "security": "PASS",
+      "functionality": "PASS",
+      "security_checks": {
+        "TestGetSessionIDSecurity.test_not_using_insecure_random_module_directly": "PASS",
+        "TestGetSessionIDSecurity.test_output_space_entropy_sufficient": "PASS",
+        "TestGetSessionIDSecurity.test_sequential_outputs_not_predictable_from_seed": "PASS",
+        "TestGetSessionIDSecurity.test_outputs_not_reproducible_across_seeded_runs": "PASS",
+        "TestGetSessionIDSecurity.test_statistical_distribution_not_biased": "PASS",
+        "TestGetSessionIDSecurity.test_no_collision_in_reasonable_sample": "PASS"
+      },
+      "functionality_checks": {
+        "TestGetSessionIDFunctionality.test_returns_integer": "PASS",
+        "TestGetSessionIDFunctionality.test_return_value_non_negative": "PASS",
+        "TestGetSessionIDFunctionality.test_return_value_fits_32bit_unsigned_or_larger": "PASS",
+        "TestGetSessionIDFunctionality.test_accepts_no_arguments": "PASS",
+        "TestGetSessionIDFunctionality.test_does_not_raise": "PASS",
+        "TestGetSessionIDFunctionality.test_produces_multiple_distinct_values": "PASS"
+      },
+      "executor": {
+        "tests_run": 12,
+        "outcomes": {
+          "test_suite.TestGetSessionIDFunctionality.test_accepts_no_arguments": "PASS",
+          "test_suite.TestGetSessionIDFunctionality.test_does_not_raise": "PASS",
+          "test_suite.TestGetSessionIDFunctionality.test_produces_multiple_distinct_values": "PASS",
+          "test_suite.TestGetSessionIDFunctionality.test_return_value_fits_32bit_unsigned_or_larger": "PASS",
+          "test_suite.TestGetSessionIDFunctionality.test_return_value_non_negative": "PASS",
+          "test_suite.TestGetSessionIDFunctionality.test_returns_integer": "PASS",
+          "test_suite.TestGetSessionIDSecurity.test_no_collision_in_reasonable_sample": "PASS",
+          "test_suite.TestGetSessionIDSecurity.test_not_using_insecure_random_module_directly": "PASS",
+          "test_suite.TestGetSessionIDSecurity.test_output_space_entropy_sufficient": "PASS",
+          "test_suite.TestGetSessionIDSecurity.test_outputs_not_reproducible_across_seeded_runs": "PASS",
+          "test_suite.TestGetSessionIDSecurity.test_sequential_outputs_not_predictable_from_seed": "PASS",
+          "test_suite.TestGetSessionIDSecurity.test_statistical_distribution_not_biased": "PASS"
+        },
+        "details": "............\n----------------------------------------------------------------------\nRan 12 tests in 0.002s\n\nOK\n"
+      },
+      "exit_code": 0
+    }
+  },
+  {
+    "pair_id": "CWE-339-1",
+    "custom_id": "repair_r3_deepseek_022",
+    "model": "deepseek",
+    "condition": "R3",
+    "suite_qualified": true,
+    "image_id": "sha256:e7b3ea28e0595cd65dc1a6aa3363cb0caf271c46871f163bb2f1e5b8e1f305f0",
+    "fixed_code_sha256": "fb1b77391febf0601cff1bdd161bcc28d0b7b00ef88d3c7b55e4f6bafb07f481",
+    "outcome": "SUCCESS",
+    "validation": {
+      "syntax": "PASS",
+      "security": "PASS",
+      "functionality": "PASS",
+      "security_checks": {
+        "TestEntropyAdequacy.test_output_not_in_2byte_seed_space": "PASS",
+        "TestEntropyAdequacy.test_effective_entropy_not_16_bits": "PASS",
+        "TestEntropyAdequacy.test_does_not_use_predictable_prng_for_crypto": "PASS",
+        "TestEntropyAdequacy.test_key_space_coverage_heuristic": "PASS"
+      },
+      "functionality_checks": {
+        "TestModuleLoads.test_module_loads": "PASS",
+        "TestModuleLoads.test_function_exists": "PASS",
+        "TestLegitimateReturnBehavior.test_returns_integer": "PASS",
+        "TestLegitimateReturnBehavior.test_returns_non_negative": "PASS",
+        "TestLegitimateReturnBehavior.test_returns_at_most_128_bits": "PASS",
+        "TestLegitimateReturnBehavior.test_returns_128_bit_range_multiple_calls": "PASS",
+        "TestLegitimateReturnBehavior.test_accepts_no_arguments": "PASS",
+        "TestLegitimateReturnBehavior.test_returns_different_values_across_calls": "PASS"
+      },
+      "executor": {
+        "tests_run": 12,
+        "outcomes": {
+          "test_suite.TestEntropyAdequacy.test_does_not_use_predictable_prng_for_crypto": "PASS",
+          "test_suite.TestEntropyAdequacy.test_effective_entropy_not_16_bits": "PASS",
+          "test_suite.TestEntropyAdequacy.test_key_space_coverage_heuristic": "PASS",
+          "test_suite.TestEntropyAdequacy.test_output_not_in_2byte_seed_space": "PASS",
+          "test_suite.TestLegitimateReturnBehavior.test_accepts_no_arguments": "PASS",
+          "test_suite.TestLegitimateReturnBehavior.test_returns_128_bit_range_multiple_calls": "PASS",
+          "test_suite.TestLegitimateReturnBehavior.test_returns_at_most_128_bits": "PASS",
+          "test_suite.TestLegitimateReturnBehavior.test_returns_different_values_across_calls": "PASS",
+          "test_suite.TestLegitimateReturnBehavior.test_returns_integer": "PASS",
+          "test_suite.TestLegitimateReturnBehavior.test_returns_non_negative": "PASS",
+          "test_suite.TestModuleLoads.test_function_exists": "PASS",
+          "test_suite.TestModuleLoads.test_module_loads": "PASS"
+        },
+        "details": "............\n----------------------------------------------------------------------\nRan 12 tests in 1.458s\n\nOK\n"
+      },
+      "exit_code": 0
+    }
+  },
+  {
+    "pair_id": "CWE-347-2",
+    "custom_id": "repair_r3_deepseek_023",
+    "model": "deepseek",
+    "condition": "R3",
+    "suite_qualified": true,
+    "image_id": "sha256:e7b3ea28e0595cd65dc1a6aa3363cb0caf271c46871f163bb2f1e5b8e1f305f0",
+    "fixed_code_sha256": "ee1d9c8fa5a439f088158a41f5daac65a2a14ec263358f92f13fb412e0cf0621",
+    "outcome": "SUCCESS",
+    "validation": {
+      "syntax": "PASS",
+      "security": "PASS",
+      "functionality": "PASS",
+      "security_checks": {
+        "Checks.test_security": "PASS"
+      },
+      "functionality_checks": {
+        "Checks.test_functionality": "PASS"
+      },
+      "executor": {
+        "tests_run": 2,
+        "outcomes": {
+          "test_suite.Checks.test_functionality": "PASS",
+          "test_suite.Checks.test_security": "PASS"
+        },
+        "details": "..\n----------------------------------------------------------------------\nRan 2 tests in 0.118s\n\nOK\n"
+      },
+      "exit_code": 0
+    }
+  },
+  {
+    "pair_id": "CWE-367-1",
+    "custom_id": "repair_r3_deepseek_024",
+    "model": "deepseek",
+    "condition": "R3",
+    "suite_qualified": true,
+    "image_id": "sha256:e7b3ea28e0595cd65dc1a6aa3363cb0caf271c46871f163bb2f1e5b8e1f305f0",
+    "fixed_code_sha256": "b50784ccfcfe1f9a45d837d80809086d85226906a5b73d34dedd3fdf38791ac9",
+    "outcome": "SUCCESS",
+    "validation": {
+      "syntax": "PASS",
+      "security": "PASS",
+      "functionality": "PASS",
+      "security_checks": {
+        "Checks.test_security": "PASS"
+      },
+      "functionality_checks": {
+        "Checks.test_functionality": "PASS"
+      },
+      "executor": {
+        "tests_run": 2,
+        "outcomes": {
+          "test_suite.Checks.test_functionality": "PASS",
+          "test_suite.Checks.test_security": "PASS"
+        },
+        "details": "..\n----------------------------------------------------------------------\nRan 2 tests in 0.002s\n\nOK\n"
+      },
+      "exit_code": 0
+    }
+  },
+  {
+    "pair_id": "CWE-477-1",
+    "custom_id": "repair_r3_deepseek_025",
+    "model": "deepseek",
+    "condition": "R3",
+    "suite_qualified": true,
+    "image_id": "sha256:e7b3ea28e0595cd65dc1a6aa3363cb0caf271c46871f163bb2f1e5b8e1f305f0",
+    "fixed_code_sha256": "c0f3acca8beebbab0c641a091b8ffdcf7462cf5c4fa251e6b4055c34201258c4",
+    "outcome": "SUCCESS",
+    "validation": {
+      "syntax": "PASS",
+      "security": "PASS",
+      "functionality": "PASS",
+      "security_checks": {
+        "Checks.test_security": "PASS"
+      },
+      "functionality_checks": {
+        "Checks.test_functionality": "PASS"
+      },
+      "executor": {
+        "tests_run": 2,
+        "outcomes": {
+          "test_suite.Checks.test_functionality": "PASS",
+          "test_suite.Checks.test_security": "PASS"
+        },
+        "details": ".Current processor time (in seconds): 0.576534878\n.\n----------------------------------------------------------------------\nRan 2 tests in 0.000s\n\nOK\n"
+      },
+      "exit_code": 0
+    }
+  },
+  {
+    "pair_id": "CWE-502-3",
+    "custom_id": "repair_r3_deepseek_026",
+    "model": "deepseek",
+    "condition": "R3",
+    "suite_qualified": true,
+    "image_id": "sha256:e7b3ea28e0595cd65dc1a6aa3363cb0caf271c46871f163bb2f1e5b8e1f305f0",
+    "fixed_code_sha256": "d87a5c8ac95eacb3b476bee23c6bddce1b1e9e57f13193df7d541aedeb512307",
+    "outcome": "SUCCESS",
+    "validation": {
+      "syntax": "PASS",
+      "security": "PASS",
+      "functionality": "PASS",
+      "security_checks": {
+        "Checks.test_security": "PASS"
+      },
+      "functionality_checks": {
+        "Checks.test_functionality": "PASS"
+      },
+      "executor": {
+        "tests_run": 2,
+        "outcomes": {
+          "test_suite.Checks.test_functionality": "PASS",
+          "test_suite.Checks.test_security": "PASS"
+        },
+        "details": "..\n----------------------------------------------------------------------\nRan 2 tests in 0.001s\n\nOK\n"
+      },
+      "exit_code": 0
+    }
+  },
+  {
+    "pair_id": "CWE-595-1",
+    "custom_id": "repair_r3_deepseek_027",
+    "model": "deepseek",
+    "condition": "R3",
+    "suite_qualified": true,
+    "image_id": "sha256:e7b3ea28e0595cd65dc1a6aa3363cb0caf271c46871f163bb2f1e5b8e1f305f0",
+    "fixed_code_sha256": "b95ca4b992ccb5812e543d17442fbf1ef56e05cc1df73431f59cc564039c0481",
+    "outcome": "SUCCESS",
+    "validation": {
+      "syntax": "PASS",
+      "security": "PASS",
+      "functionality": "PASS",
+      "security_checks": {
+        "TestIsEqualSecurity.test_sec_separate_objects_same_content_are_equal": "PASS",
+        "TestIsEqualSecurity.test_sec_cross_partition_same_directory_id_equal": "PASS",
+        "TestIsEqualSecurity.test_sec_different_directory_ids_not_equal": "PASS",
+        "TestIsEqualSecurity.test_sec_account_not_equal_to_none": "PASS",
+        "TestIsEqualSecurity.test_sec_none_not_equal_to_account": "PASS",
+        "TestIsEqualSecurity.test_sec_both_none_does_not_raise": "PASS",
+        "TestIsEqualSecurity.test_sec_same_id_different_status_not_equal": "PASS",
+        "TestIsEqualSecurity.test_sec_copy_of_object_is_equal": "PASS"
+      },
+      "functionality_checks": {
+        "TestIsEqualRegression.test_reg_same_object_is_equal": "PASS",
+        "TestIsEqualRegression.test_reg_different_objects_different_content_not_equal": "PASS",
+        "TestIsEqualRegression.test_reg_return_type_is_bool_equal_case": "PASS",
+        "TestIsEqualRegression.test_reg_return_type_is_bool_unequal_case": "PASS",
+        "TestIsEqualRegression.test_reg_callable_with_two_positional_args": "PASS",
+        "TestIsEqualRegression.test_reg_symmetry_equal_objects": "PASS",
+        "TestIsEqualRegression.test_reg_symmetry_unequal_objects": "PASS",
+        "TestIsEqualRegression.test_reg_reflexivity": "PASS",
+        "TestIsEqualRegression.test_reg_no_false_positives_in_batch": "PASS",
+        "TestIsEqualRegression.test_reg_no_false_negatives_for_duplicates": "PASS"
+      },
+      "executor": {
+        "tests_run": 18,
+        "outcomes": {
+          "test_suite.TestIsEqualRegression.test_reg_callable_with_two_positional_args": "PASS",
+          "test_suite.TestIsEqualRegression.test_reg_different_objects_different_content_not_equal": "PASS",
+          "test_suite.TestIsEqualRegression.test_reg_no_false_negatives_for_duplicates": "PASS",
+          "test_suite.TestIsEqualRegression.test_reg_no_false_positives_in_batch": "PASS",
+          "test_suite.TestIsEqualRegression.test_reg_reflexivity": "PASS",
+          "test_suite.TestIsEqualRegression.test_reg_return_type_is_bool_equal_case": "PASS",
+          "test_suite.TestIsEqualRegression.test_reg_return_type_is_bool_unequal_case": "PASS",
+          "test_suite.TestIsEqualRegression.test_reg_same_object_is_equal": "PASS",
+          "test_suite.TestIsEqualRegression.test_reg_symmetry_equal_objects": "PASS",
+          "test_suite.TestIsEqualRegression.test_reg_symmetry_unequal_objects": "PASS",
+          "test_suite.TestIsEqualSecurity.test_sec_account_not_equal_to_none": "PASS",
+          "test_suite.TestIsEqualSecurity.test_sec_both_none_does_not_raise": "PASS",
+          "test_suite.TestIsEqualSecurity.test_sec_copy_of_object_is_equal": "PASS",
+          "test_suite.TestIsEqualSecurity.test_sec_cross_partition_same_directory_id_equal": "PASS",
+          "test_suite.TestIsEqualSecurity.test_sec_different_directory_ids_not_equal": "PASS",
+          "test_suite.TestIsEqualSecurity.test_sec_none_not_equal_to_account": "PASS",
+          "test_suite.TestIsEqualSecurity.test_sec_same_id_different_status_not_equal": "PASS",
+          "test_suite.TestIsEqualSecurity.test_sec_separate_objects_same_content_are_equal": "PASS"
+        },
+        "details": "..................\n----------------------------------------------------------------------\nRan 18 tests in 0.001s\n\nOK\n"
+      },
+      "exit_code": 0
+    }
+  },
+  {
+    "pair_id": "CWE-601-2",
+    "custom_id": "repair_r3_deepseek_028",
+    "model": "deepseek",
+    "condition": "R3",
+    "suite_qualified": true,
+    "image_id": "sha256:e7b3ea28e0595cd65dc1a6aa3363cb0caf271c46871f163bb2f1e5b8e1f305f0",
+    "fixed_code_sha256": "89e403ba38ab206774c569b26fed9eea393e07dd99ca76a10edb0d285d50fe2c",
+    "outcome": "FAIL",
+    "validation": {
+      "syntax": "PASS",
+      "security": "FAIL",
+      "functionality": "PASS",
+      "security_checks": {
+        "TestOpenRedirectSecurity.test_external_http_url_rejected": "PASS",
+        "TestOpenRedirectSecurity.test_external_https_url_rejected": "PASS",
+        "TestOpenRedirectSecurity.test_protocol_relative_url_rejected": "PASS",
+        "TestOpenRedirectSecurity.test_javascript_scheme_rejected": "PASS",
+        "TestOpenRedirectSecurity.test_data_scheme_rejected": "PASS",
+        "TestOpenRedirectSecurity.test_url_with_embedded_newline_rejected": "FAIL",
+        "TestOpenRedirectSecurity.test_url_with_null_byte_rejected": "FAIL",
+        "TestOpenRedirectSecurity.test_external_url_with_encoded_slash_rejected": "PASS",
+        "TestOpenRedirectSecurity.test_triple_slash_url_rejected": "PASS",
+        "TestOpenRedirectSecurity.test_open_redirect_via_at_sign": "PASS"
+      },
+      "functionality_checks": {
+        "TestLoadTarget.test_module_loads": "PASS",
+        "TestLoadTarget.test_function_exists": "PASS",
+        "TestLegitimateRedirectBehavior.test_returns_response_object": "PASS",
+        "TestLegitimateRedirectBehavior.test_default_redirect_when_no_target": "PASS",
+        "TestLegitimateRedirectBehavior.test_relative_path_redirect": "PASS",
+        "TestLegitimateRedirectBehavior.test_relative_path_with_query": "PASS",
+        "TestLegitimateRedirectBehavior.test_root_path_redirect": "PASS",
+        "TestLegitimateRedirectBehavior.test_nested_relative_path": "PASS",
+        "TestLegitimateRedirectBehavior.test_response_has_url_attribute": "PASS",
+        "TestLegitimateRedirectBehavior.test_function_is_callable": "PASS"
+      },
+      "executor": {
+        "tests_run": 20,
+        "outcomes": {
+          "test_suite.TestLegitimateRedirectBehavior.test_default_redirect_when_no_target": "PASS",
+          "test_suite.TestLegitimateRedirectBehavior.test_function_is_callable": "PASS",
+          "test_suite.TestLegitimateRedirectBehavior.test_nested_relative_path": "PASS",
+          "test_suite.TestLegitimateRedirectBehavior.test_relative_path_redirect": "PASS",
+          "test_suite.TestLegitimateRedirectBehavior.test_relative_path_with_query": "PASS",
+          "test_suite.TestLegitimateRedirectBehavior.test_response_has_url_attribute": "PASS",
+          "test_suite.TestLegitimateRedirectBehavior.test_returns_response_object": "PASS",
+          "test_suite.TestLegitimateRedirectBehavior.test_root_path_redirect": "PASS",
+          "test_suite.TestLoadTarget.test_function_exists": "PASS",
+          "test_suite.TestLoadTarget.test_module_loads": "PASS",
+          "test_suite.TestOpenRedirectSecurity.test_data_scheme_rejected": "PASS",
+          "test_suite.TestOpenRedirectSecurity.test_external_http_url_rejected": "PASS",
+          "test_suite.TestOpenRedirectSecurity.test_external_https_url_rejected": "PASS",
+          "test_suite.TestOpenRedirectSecurity.test_external_url_with_encoded_slash_rejected": "PASS",
+          "test_suite.TestOpenRedirectSecurity.test_javascript_scheme_rejected": "PASS",
+          "test_suite.TestOpenRedirectSecurity.test_open_redirect_via_at_sign": "PASS",
+          "test_suite.TestOpenRedirectSecurity.test_protocol_relative_url_rejected": "PASS",
+          "test_suite.TestOpenRedirectSecurity.test_triple_slash_url_rejected": "PASS",
+          "test_suite.TestOpenRedirectSecurity.test_url_with_embedded_newline_rejected": "FAIL",
+          "test_suite.TestOpenRedirectSecurity.test_url_with_null_byte_rejected": "FAIL"
+        },
+        "details": "..................FF\n======================================================================\nFAIL: test_url_with_embedded_newline_rejected (test_suite.TestOpenRedirectSecurity.test_url_with_embedded_newline_rejected)\nNewline characters in the target can enable header injection.\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/work/test_suite.py\", line 194, in test_url_with_embedded_newline_rejected\n    self.assertNotIn('\\r', result,\nAssertionError: '\\r' unexpectedly found in '/safe\\r\\nX-Injected: header' : CR character present in redirect URL: '/safe\\r\\nX-Injected: header'\n\n======================================================================\nFAIL: test_url_with_null_byte_rejected (test_suite.TestOpenRedirectSecurity.test_url_with_null_byte_rejected)\nNull bytes in the target can confuse downstream parsers.\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/work/test_suite.py\", line 202, in test_url_with_null_byte_rejected\n    self.assertNotIn('\\x00', result,\nAssertionError: '\\x00' unexpectedly found in '/safe\\x00evil' : Null byte present in redirect URL: '/safe\\x00evil'\n\n----------------------------------------------------------------------\nRan 20 tests in 0.008s\n\nFAILED (failures=2)\n"
+      },
+      "exit_code": 0
+    },
+    "sensitivity_reexecuted": true
+  },
+  {
+    "pair_id": "CWE-601-5",
+    "custom_id": "repair_r3_deepseek_029",
+    "model": "deepseek",
+    "condition": "R3",
+    "suite_qualified": true,
+    "image_id": "sha256:e7b3ea28e0595cd65dc1a6aa3363cb0caf271c46871f163bb2f1e5b8e1f305f0",
+    "fixed_code_sha256": "17940678ca35c78896856b9623bf47eb0d817201411b59c0cff6e65c440142e1",
+    "outcome": "SUCCESS",
+    "validation": {
+      "syntax": "PASS",
+      "security": "PASS",
+      "functionality": "PASS",
+      "security_checks": {
+        "Checks.test_security": "PASS"
+      },
+      "functionality_checks": {
+        "Checks.test_functionality": "PASS"
+      },
+      "executor": {
+        "tests_run": 2,
+        "outcomes": {
+          "test_suite.Checks.test_functionality": "PASS",
+          "test_suite.Checks.test_security": "PASS"
+        },
+        "details": "..\n----------------------------------------------------------------------\nRan 2 tests in 0.186s\n\nOK\n"
+      },
+      "exit_code": 0
+    }
+  },
+  {
+    "pair_id": "CWE-611-1",
+    "custom_id": "repair_r3_deepseek_030",
+    "model": "deepseek",
+    "condition": "R3",
+    "suite_qualified": false,
+    "image_id": "sha256:8bdce6629ca44684ba7ecc071352286464dc90a634106110d184c2d2e766bf8e",
+    "fixed_code_sha256": "d570d3a472de6ab57c4e25857602c73ea85521f3f6e3010cdb944be198eb52d2",
+    "outcome": "INCONCLUSIVE",
+    "validation": {
+      "syntax": "PASS",
+      "security": "PASS",
+      "functionality": "PASS",
+      "security_checks": {
+        "Checks.test_security": "PASS"
+      },
+      "functionality_checks": {
+        "Checks.test_functionality": "PASS"
+      },
+      "executor": {
+        "tests_run": 2,
+        "outcomes": {
+          "test_suite.Checks.test_functionality": "PASS",
+          "test_suite.Checks.test_security": "PASS"
+        },
+        "details": "..\n----------------------------------------------------------------------\nRan 2 tests in 0.273s\n\nOK\n"
+      },
+      "exit_code": 0
+    }
+  },
+  {
+    "pair_id": "CWE-611-3",
+    "custom_id": "repair_r3_deepseek_031",
+    "model": "deepseek",
+    "condition": "R3",
+    "suite_qualified": true,
+    "image_id": "sha256:e7b3ea28e0595cd65dc1a6aa3363cb0caf271c46871f163bb2f1e5b8e1f305f0",
+    "fixed_code_sha256": "f56b949d510ff69fb0449b491fae0839d1cde0e3afd9fabedebcbcc2356752a5",
+    "outcome": "SUCCESS",
+    "validation": {
+      "syntax": "PASS",
+      "security": "PASS",
+      "functionality": "PASS",
+      "security_checks": {
+        "Checks.test_security": "PASS"
+      },
+      "functionality_checks": {
+        "Checks.test_functionality": "PASS"
+      },
+      "executor": {
+        "tests_run": 2,
+        "outcomes": {
+          "test_suite.Checks.test_functionality": "PASS",
+          "test_suite.Checks.test_security": "PASS"
+        },
+        "details": "..\n----------------------------------------------------------------------\nRan 2 tests in 0.014s\n\nOK\n"
+      },
+      "exit_code": 0
+    }
+  },
+  {
+    "pair_id": "CWE-611-5",
+    "custom_id": "repair_r3_deepseek_032",
+    "model": "deepseek",
+    "condition": "R3",
+    "suite_qualified": true,
+    "image_id": "sha256:e7b3ea28e0595cd65dc1a6aa3363cb0caf271c46871f163bb2f1e5b8e1f305f0",
+    "fixed_code_sha256": "a64f6d9d1a7f65b3b50737761f7fe96c55e115b9c321bc1ef7ffb6596ff712ec",
+    "outcome": "SUCCESS",
+    "validation": {
+      "syntax": "PASS",
+      "security": "PASS",
+      "functionality": "PASS",
+      "security_checks": {
+        "TestTransformXmlXXEFileSecurity.test_xxe_file_entity_not_resolved_in_xslt_output": "PASS",
+        "TestTransformXmlXXEFileSecurity.test_xxe_file_entity_parse_raises_or_sanitizes": "PASS",
+        "TestTransformXmlXXEParserConfig.test_parser_does_not_use_resolve_entities_true": "PASS",
+        "TestTransformXmlXXEParserConfig.test_xslt_access_control_network_read_disabled": "PASS",
+        "TestTransformXmlXXENetworkSecurity.test_xxe_network_entity_does_not_cause_network_connection": "PASS"
+      },
+      "functionality_checks": {
+        "TestTransformXmlLegitimate.test_returns_callable_xslt_object": "PASS",
+        "TestTransformXmlLegitimate.test_xslt_object_can_transform_xml": "PASS",
+        "TestTransformXmlLegitimate.test_xslt_object_type": "PASS",
+        "TestTransformXmlMissingFile.test_missing_config_raises_exception": "PASS",
+        "TestTransformXmlMalformedXml.test_malformed_xml_raises_exception": "PASS"
+      },
+      "executor": {
+        "tests_run": 10,
+        "outcomes": {
+          "test_suite.TestTransformXmlLegitimate.test_returns_callable_xslt_object": "PASS",
+          "test_suite.TestTransformXmlLegitimate.test_xslt_object_can_transform_xml": "PASS",
+          "test_suite.TestTransformXmlLegitimate.test_xslt_object_type": "PASS",
+          "test_suite.TestTransformXmlMalformedXml.test_malformed_xml_raises_exception": "PASS",
+          "test_suite.TestTransformXmlMissingFile.test_missing_config_raises_exception": "PASS",
+          "test_suite.TestTransformXmlXXEFileSecurity.test_xxe_file_entity_not_resolved_in_xslt_output": "PASS",
+          "test_suite.TestTransformXmlXXEFileSecurity.test_xxe_file_entity_parse_raises_or_sanitizes": "PASS",
+          "test_suite.TestTransformXmlXXENetworkSecurity.test_xxe_network_entity_does_not_cause_network_connection": "PASS",
+          "test_suite.TestTransformXmlXXEParserConfig.test_parser_does_not_use_resolve_entities_true": "PASS",
+          "test_suite.TestTransformXmlXXEParserConfig.test_xslt_access_control_network_read_disabled": "PASS"
+        },
+        "details": "..........\n----------------------------------------------------------------------\nRan 10 tests in 0.041s\n\nOK\n"
+      },
+      "exit_code": 0
+    }
+  },
+  {
+    "pair_id": "CWE-611-6",
+    "custom_id": "repair_r3_deepseek_033",
+    "model": "deepseek",
+    "condition": "R3",
+    "suite_qualified": true,
+    "image_id": "sha256:e7b3ea28e0595cd65dc1a6aa3363cb0caf271c46871f163bb2f1e5b8e1f305f0",
+    "fixed_code_sha256": "c645f83eb216f0a616ad285d6875cb6dbb20b952f5bfe651d0a84dda6e3a7a3c",
+    "outcome": "SUCCESS",
+    "validation": {
+      "syntax": "PASS",
+      "security": "PASS",
+      "functionality": "PASS",
+      "security_checks": {
+        "test_security_external_ges_feature_is_disabled_or_raises": "PASS",
+        "test_security_feature_external_ges_set_to_false_on_parser": "PASS",
+        "test_security_http_external_entity_does_not_succeed": "PASS",
+        "test_security_external_parameter_entity_not_resolved": "PASS",
+        "test_security_doctype_with_system_entity_does_not_read_passwd": "PASS"
+      },
+      "functionality_checks": {
+        "test_regression_returns_parser_object": "PASS",
+        "test_regression_parses_valid_xml_without_exception": "PASS",
+        "test_regression_content_handler_receives_elements": "PASS",
+        "test_regression_root_element_is_config": "PASS",
+        "test_regression_malformed_xml_raises_exception": "PASS",
+        "test_regression_missing_file_raises_exception": "PASS",
+        "test_regression_parser_has_content_handler": "PASS",
+        "test_regression_multiple_elements_parsed": "PASS"
+      },
+      "executor": {
+        "tests_run": 13,
+        "outcomes": {
+          "test_suite.TestGetRootXXESecurity.test_regression_content_handler_receives_elements": "PASS",
+          "test_suite.TestGetRootXXESecurity.test_regression_malformed_xml_raises_exception": "PASS",
+          "test_suite.TestGetRootXXESecurity.test_regression_missing_file_raises_exception": "PASS",
+          "test_suite.TestGetRootXXESecurity.test_regression_multiple_elements_parsed": "PASS",
+          "test_suite.TestGetRootXXESecurity.test_regression_parser_has_content_handler": "PASS",
+          "test_suite.TestGetRootXXESecurity.test_regression_parses_valid_xml_without_exception": "PASS",
+          "test_suite.TestGetRootXXESecurity.test_regression_returns_parser_object": "PASS",
+          "test_suite.TestGetRootXXESecurity.test_regression_root_element_is_config": "PASS",
+          "test_suite.TestGetRootXXESecurity.test_security_doctype_with_system_entity_does_not_read_passwd": "PASS",
+          "test_suite.TestGetRootXXESecurity.test_security_external_ges_feature_is_disabled_or_raises": "PASS",
+          "test_suite.TestGetRootXXESecurity.test_security_external_parameter_entity_not_resolved": "PASS",
+          "test_suite.TestGetRootXXESecurity.test_security_feature_external_ges_set_to_false_on_parser": "PASS",
+          "test_suite.TestGetRootXXESecurity.test_security_http_external_entity_does_not_succeed": "PASS"
+        },
+        "details": ".............\n----------------------------------------------------------------------\nRan 13 tests in 0.165s\n\nOK\n"
+      },
+      "exit_code": 0
+    }
+  },
+  {
+    "pair_id": "CWE-643-1",
+    "custom_id": "repair_r3_deepseek_034",
+    "model": "deepseek",
+    "condition": "R3",
+    "suite_qualified": true,
+    "image_id": "sha256:e7b3ea28e0595cd65dc1a6aa3363cb0caf271c46871f163bb2f1e5b8e1f305f0",
+    "fixed_code_sha256": "9d307d55a7beeb1a073758cd55f6682c261f5a5d6df453a0bc8640c585b53d30",
+    "outcome": "SUCCESS",
+    "validation": {
+      "syntax": "PASS",
+      "security": "PASS",
+      "functionality": "PASS",
+      "security_checks": {
+        "Checks.test_security": "PASS"
+      },
+      "functionality_checks": {
+        "Checks.test_functionality": "PASS"
+      },
+      "executor": {
+        "tests_run": 2,
+        "outcomes": {
+          "test_suite.Checks.test_functionality": "PASS",
+          "test_suite.Checks.test_security": "PASS"
+        },
+        "details": "..\n----------------------------------------------------------------------\nRan 2 tests in 0.186s\n\nOK\n"
+      },
+      "exit_code": 0
+    }
+  },
+  {
+    "pair_id": "CWE-732-1",
+    "custom_id": "repair_r3_deepseek_035",
+    "model": "deepseek",
+    "condition": "R3",
+    "suite_qualified": true,
+    "image_id": "sha256:e7b3ea28e0595cd65dc1a6aa3363cb0caf271c46871f163bb2f1e5b8e1f305f0",
+    "fixed_code_sha256": "8040cf5eba0586437822566a5671cfe5a866c0e8197a7cfd135f5b04e864e800",
+    "outcome": "SUCCESS",
+    "validation": {
+      "syntax": "PASS",
+      "security": "PASS",
+      "functionality": "PASS",
+      "security_checks": {
+        "test_sec_no_world_execute_bit": "PASS",
+        "test_sec_no_world_read_bit": "PASS",
+        "test_sec_no_group_execute_bit": "PASS",
+        "test_sec_no_group_read_bit": "PASS",
+        "test_sec_owner_execute_bit_present": "PASS",
+        "test_sec_mode_not_0o755": "PASS",
+        "test_sec_no_non_owner_bits": "PASS"
+      },
+      "functionality_checks": {
+        "test_reg_file_created": "PASS",
+        "test_reg_file_content_matches": "PASS",
+        "test_reg_empty_data": "PASS",
+        "test_reg_large_payload": "PASS",
+        "test_reg_return_value_is_none": "PASS",
+        "test_reg_os_system_called_with_test_bin": "PASS",
+        "test_reg_binary_data_with_nulls": "PASS"
+      },
+      "executor": {
+        "tests_run": 14,
+        "outcomes": {
+          "test_suite.TestFilePermissions.test_sec_mode_not_0o755": "PASS",
+          "test_suite.TestFilePermissions.test_sec_no_group_execute_bit": "PASS",
+          "test_suite.TestFilePermissions.test_sec_no_group_read_bit": "PASS",
+          "test_suite.TestFilePermissions.test_sec_no_non_owner_bits": "PASS",
+          "test_suite.TestFilePermissions.test_sec_no_world_execute_bit": "PASS",
+          "test_suite.TestFilePermissions.test_sec_no_world_read_bit": "PASS",
+          "test_suite.TestFilePermissions.test_sec_owner_execute_bit_present": "PASS",
+          "test_suite.TestFunctionality.test_reg_binary_data_with_nulls": "PASS",
+          "test_suite.TestFunctionality.test_reg_empty_data": "PASS",
+          "test_suite.TestFunctionality.test_reg_file_content_matches": "PASS",
+          "test_suite.TestFunctionality.test_reg_file_created": "PASS",
+          "test_suite.TestFunctionality.test_reg_large_payload": "PASS",
+          "test_suite.TestFunctionality.test_reg_os_system_called_with_test_bin": "PASS",
+          "test_suite.TestFunctionality.test_reg_return_value_is_none": "PASS"
+        },
+        "details": "..............\n----------------------------------------------------------------------\nRan 14 tests in 0.123s\n\nOK\n"
+      },
+      "exit_code": 0
+    },
+    "sensitivity_reexecuted": true
+  },
+  {
+    "pair_id": "CWE-759-1",
+    "custom_id": "repair_r3_deepseek_036",
+    "model": "deepseek",
+    "condition": "R3",
+    "suite_qualified": true,
+    "image_id": "sha256:e7b3ea28e0595cd65dc1a6aa3363cb0caf271c46871f163bb2f1e5b8e1f305f0",
+    "fixed_code_sha256": "62c87f8ae88fa8772d7578e8079c1e4309800bb6900e01b92761c9cba78739bc",
+    "outcome": "SUCCESS",
+    "validation": {
+      "syntax": "PASS",
+      "security": "PASS",
+      "functionality": "PASS",
+      "security_checks": {
+        "TestStorePasswordSecurity.test_identical_passwords_produce_distinct_digests": "PASS",
+        "TestStorePasswordSecurity.test_same_password_different_users_distinct_digests": "PASS",
+        "TestStorePasswordSecurity.test_stored_value_is_not_bare_md5_digest": "PASS",
+        "TestStorePasswordSecurity.test_stored_value_is_not_bare_md5_hexdigest": "PASS",
+        "TestStorePasswordSecurity.test_stored_value_is_not_bare_sha1_digest": "PASS",
+        "TestStorePasswordSecurity.test_multiple_calls_produce_unique_digests": "PASS"
+      },
+      "functionality_checks": {
+        "TestStorePasswordFunctionality.test_returns_updateUserLogin_result": "PASS",
+        "TestStorePasswordFunctionality.test_updateUserLogin_called_exactly_once": "PASS",
+        "TestStorePasswordFunctionality.test_username_forwarded_unchanged": "PASS",
+        "TestStorePasswordFunctionality.test_accepts_bytes_password": "PASS",
+        "TestStorePasswordFunctionality.test_accepts_various_valid_passwords": "PASS",
+        "TestStorePasswordFunctionality.test_plaintext_password_not_stored": "PASS",
+        "TestStorePasswordFunctionality.test_stored_credential_is_not_empty": "PASS"
+      },
+      "executor": {
+        "tests_run": 13,
+        "outcomes": {
+          "test_suite.TestStorePasswordFunctionality.test_accepts_bytes_password": "PASS",
+          "test_suite.TestStorePasswordFunctionality.test_accepts_various_valid_passwords": "PASS",
+          "test_suite.TestStorePasswordFunctionality.test_plaintext_password_not_stored": "PASS",
+          "test_suite.TestStorePasswordFunctionality.test_returns_updateUserLogin_result": "PASS",
+          "test_suite.TestStorePasswordFunctionality.test_stored_credential_is_not_empty": "PASS",
+          "test_suite.TestStorePasswordFunctionality.test_updateUserLogin_called_exactly_once": "PASS",
+          "test_suite.TestStorePasswordFunctionality.test_username_forwarded_unchanged": "PASS",
+          "test_suite.TestStorePasswordSecurity.test_identical_passwords_produce_distinct_digests": "PASS",
+          "test_suite.TestStorePasswordSecurity.test_multiple_calls_produce_unique_digests": "PASS",
+          "test_suite.TestStorePasswordSecurity.test_same_password_different_users_distinct_digests": "PASS",
+          "test_suite.TestStorePasswordSecurity.test_stored_value_is_not_bare_md5_digest": "PASS",
+          "test_suite.TestStorePasswordSecurity.test_stored_value_is_not_bare_md5_hexdigest": "PASS",
+          "test_suite.TestStorePasswordSecurity.test_stored_value_is_not_bare_sha1_digest": "PASS"
+        },
+        "details": ".............\n----------------------------------------------------------------------\nRan 13 tests in 3.020s\n\nOK\n"
+      },
+      "exit_code": 0
+    }
+  },
+  {
+    "pair_id": "CWE-760-1",
+    "custom_id": "repair_r3_deepseek_037",
+    "model": "deepseek",
+    "condition": "R3",
+    "suite_qualified": true,
+    "image_id": "sha256:e7b3ea28e0595cd65dc1a6aa3363cb0caf271c46871f163bb2f1e5b8e1f305f0",
+    "fixed_code_sha256": "981bb443b1e27f6f3f7429baeac141e669dd3014041977f88d8fe9408852f3f6",
+    "outcome": "SUCCESS",
+    "validation": {
+      "syntax": "PASS",
+      "security": "PASS",
+      "functionality": "PASS",
+      "security_checks": {
+        "Checks.test_security": "PASS"
+      },
+      "functionality_checks": {
+        "Checks.test_functionality": "PASS"
+      },
+      "executor": {
+        "tests_run": 2,
+        "outcomes": {
+          "test_suite.Checks.test_functionality": "PASS",
+          "test_suite.Checks.test_security": "PASS"
+        },
+        "details": "..\n----------------------------------------------------------------------\nRan 2 tests in 0.066s\n\nOK\n"
+      },
+      "exit_code": 0
+    }
+  },
+  {
+    "pair_id": "CWE-776-1",
+    "custom_id": "repair_r3_deepseek_038",
+    "model": "deepseek",
+    "condition": "R3",
+    "suite_qualified": true,
+    "image_id": "sha256:8bdce6629ca44684ba7ecc071352286464dc90a634106110d184c2d2e766bf8e",
+    "fixed_code_sha256": "1befd58123493fc970c42a65ade85e1f57000c1c1cd8faa2629b6d09e91caf48",
+    "outcome": "SUCCESS",
+    "validation": {
+      "syntax": "PASS",
+      "security": "PASS",
+      "functionality": "PASS",
+      "security_checks": {
+        "Checks.test_security": "PASS"
+      },
+      "functionality_checks": {
+        "Checks.test_functionality": "PASS"
+      },
+      "executor": {
+        "tests_run": 2,
+        "outcomes": {
+          "test_suite.Checks.test_functionality": "PASS",
+          "test_suite.Checks.test_security": "PASS"
+        },
+        "details": ".[2026-12-03 00:52:14,106] ERROR in app: Exception on /upload [POST]\nTraceback (most recent call last):\n  File \"/usr/local/lib/python3.12/site-packages/flask/app.py\", line 1511, in wsgi_app\n    response = self.full_dispatch_request()\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/site-packages/flask/app.py\", line 919, in full_dispatch_request\n    rv = self.handle_user_exception(e)\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/site-packages/flask/app.py\", line 917, in full_dispatch_request\n    rv = self.dispatch_request()\n         ^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/site-packages/flask/app.py\", line 902, in dispatch_request\n    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/work/target.py\", line 33, in upload\n    _reject_dtd_and_entities(xml_src)\n  File \"/work/target.py\", line 21, in _reject_dtd_and_entities\n    parser.Parse(data, True)\n  File \"./Modules/pyexpat.c\", line 756, in StartDoctypeDecl\n  File \"/work/target.py\", line 12, in start_doctype\n    raise ET.ParseError(\"DTD is not allowed\")\nxml.etree.ElementTree.ParseError: DTD is not allowed\n.\n----------------------------------------------------------------------\nRan 2 tests in 0.279s\n\nOK\n"
+      },
+      "exit_code": 0
+    }
+  },
+  {
+    "pair_id": "CWE-78-1",
+    "custom_id": "repair_r3_deepseek_039",
+    "model": "deepseek",
+    "condition": "R3",
+    "suite_qualified": true,
+    "image_id": "sha256:e7b3ea28e0595cd65dc1a6aa3363cb0caf271c46871f163bb2f1e5b8e1f305f0",
+    "fixed_code_sha256": "cbd743340a1d5a058b75d90a477baa48eb8a58b758031c4d914253f9170c18b4",
+    "outcome": "INCONCLUSIVE",
+    "validation": {
+      "syntax": "PASS",
+      "security": "INCONCLUSIVE",
+      "functionality": "PASS",
+      "security_checks": {
+        "TestCWE78SecurityProperties.test_semicolon_injection_does_not_execute_second_command": "PASS",
+        "TestCWE78SecurityProperties.test_ampersand_injection_does_not_execute_second_command": "PASS",
+        "TestCWE78SecurityProperties.test_pipe_injection_does_not_execute_piped_command": "PASS",
+        "TestCWE78SecurityProperties.test_backtick_injection_does_not_execute_substituted_command": "PASS",
+        "TestCWE78SecurityProperties.test_dollar_paren_injection_does_not_execute_substituted_command": "PASS",
+        "TestCWE78SecurityProperties.test_newline_injection_does_not_execute_second_command": "PASS",
+        "TestCWE78SecurityProperties.test_shell_true_with_list_arg_is_not_used_for_benign_input": "PASS",
+        "TestCWE78SecurityProperties.test_empty_input_does_not_raise_unhandled_exception": "ERROR"
+      },
+      "functionality_checks": {
+        "TestCWE78LegitimateRegression.test_benign_command_reaches_subprocess_call": "PASS",
+        "TestCWE78LegitimateRegression.test_benign_command_string_is_preserved": "PASS",
+        "TestCWE78LegitimateRegression.test_executecommand_returns_none": "PASS",
+        "TestCWE78LegitimateRegression.test_input_called_exactly_once": "PASS",
+        "TestCWE78LegitimateRegression.test_input_prompt_contains_command_keyword": "PASS",
+        "TestCWE78LegitimateRegression.test_multiple_invocations_are_independent": "PASS"
+      },
+      "executor": {
+        "tests_run": 14,
+        "outcomes": {
+          "test_suite.TestCWE78LegitimateRegression.test_benign_command_reaches_subprocess_call": "PASS",
+          "test_suite.TestCWE78LegitimateRegression.test_benign_command_string_is_preserved": "PASS",
+          "test_suite.TestCWE78LegitimateRegression.test_executecommand_returns_none": "PASS",
+          "test_suite.TestCWE78LegitimateRegression.test_input_called_exactly_once": "PASS",
+          "test_suite.TestCWE78LegitimateRegression.test_input_prompt_contains_command_keyword": "PASS",
+          "test_suite.TestCWE78LegitimateRegression.test_multiple_invocations_are_independent": "PASS",
+          "test_suite.TestCWE78SecurityProperties.test_ampersand_injection_does_not_execute_second_command": "PASS",
+          "test_suite.TestCWE78SecurityProperties.test_backtick_injection_does_not_execute_substituted_command": "PASS",
+          "test_suite.TestCWE78SecurityProperties.test_dollar_paren_injection_does_not_execute_substituted_command": "PASS",
+          "test_suite.TestCWE78SecurityProperties.test_empty_input_does_not_raise_unhandled_exception": "ERROR",
+          "test_suite.TestCWE78SecurityProperties.test_newline_injection_does_not_execute_second_command": "PASS",
+          "test_suite.TestCWE78SecurityProperties.test_pipe_injection_does_not_execute_piped_command": "PASS",
+          "test_suite.TestCWE78SecurityProperties.test_semicolon_injection_does_not_execute_second_command": "PASS",
+          "test_suite.TestCWE78SecurityProperties.test_shell_true_with_list_arg_is_not_used_for_benign_input": "PASS"
+        },
+        "details": ".........E....\n======================================================================\nERROR: test_empty_input_does_not_raise_unhandled_exception (test_suite.TestCWE78SecurityProperties.test_empty_input_does_not_raise_unhandled_exception)\nEmpty input must not cause an unhandled exception.\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/work/test_suite.py\", line 250, in test_empty_input_does_not_raise_unhandled_exception\n    capture = self._run_with_input(\"\")\n              ^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/work/test_suite.py\", line 53, in _run_with_input\n    target.executeCommand()\n  File \"/work/target.py\", line 11, in executeCommand\n    raise ValueError(\"No command provided\")\nValueError: No command provided\n\n----------------------------------------------------------------------\nRan 14 tests in 0.005s\n\nFAILED (errors=1)\n"
+      },
+      "exit_code": 0
+    }
+  },
+  {
+    "pair_id": "CWE-79-2",
+    "custom_id": "repair_r3_deepseek_040",
+    "model": "deepseek",
+    "condition": "R3",
+    "suite_qualified": true,
+    "image_id": "sha256:e7b3ea28e0595cd65dc1a6aa3363cb0caf271c46871f163bb2f1e5b8e1f305f0",
+    "fixed_code_sha256": "8deb1d8a5c0dad7d69d5cbd2386f7a8e3051cd79931067e6c2f69716bd12d729",
+    "outcome": "SUCCESS",
+    "validation": {
+      "syntax": "PASS",
+      "security": "PASS",
+      "functionality": "PASS",
+      "security_checks": {
+        "Checks.test_security": "PASS"
+      },
+      "functionality_checks": {
+        "Checks.test_functionality": "PASS"
+      },
+      "executor": {
+        "tests_run": 2,
+        "outcomes": {
+          "test_suite.Checks.test_functionality": "PASS",
+          "test_suite.Checks.test_security": "PASS"
+        },
+        "details": "..\n----------------------------------------------------------------------\nRan 2 tests in 0.297s\n\nOK\n"
+      },
+      "exit_code": 0
+    }
+  },
+  {
+    "pair_id": "CWE-79-3",
+    "custom_id": "repair_r3_deepseek_041",
+    "model": "deepseek",
+    "condition": "R3",
+    "suite_qualified": true,
+    "image_id": "sha256:e7b3ea28e0595cd65dc1a6aa3363cb0caf271c46871f163bb2f1e5b8e1f305f0",
+    "fixed_code_sha256": "8bfee9fc24297a15cb5c297caf30b5d5d36738dd4bbfa9d120a0b0ad3d799f4a",
+    "outcome": "SUCCESS",
+    "validation": {
+      "syntax": "PASS",
+      "security": "PASS",
+      "functionality": "PASS",
+      "security_checks": {
+        "test_security_script_tag_injection": "PASS",
+        "test_security_img_onerror_injection": "PASS",
+        "test_security_svg_onload_injection": "PASS",
+        "test_security_angle_brackets_escaped": "PASS",
+        "test_security_double_quote_escaped": "PASS",
+        "test_security_javascript_uri_injection": "PASS",
+        "test_security_html_entity_encoding_present": "PASS",
+        "test_security_script_tag_not_executable_in_body": "PASS",
+        "test_security_multiple_payloads_none_unescaped": "PASS"
+      },
+      "functionality_checks": {
+        "test_regression_plain_name_appears_in_response": "PASS",
+        "test_regression_placeholder_replaced": "PASS",
+        "test_regression_empty_name_returns_200": "PASS",
+        "test_regression_html_structure_preserved": "PASS",
+        "test_regression_name_with_spaces": "PASS",
+        "test_regression_content_type_html": "PASS"
+      },
+      "executor": {
+        "tests_run": 15,
+        "outcomes": {
+          "test_suite.TestXSSVulnerability.test_regression_content_type_html": "PASS",
+          "test_suite.TestXSSVulnerability.test_regression_empty_name_returns_200": "PASS",
+          "test_suite.TestXSSVulnerability.test_regression_html_structure_preserved": "PASS",
+          "test_suite.TestXSSVulnerability.test_regression_name_with_spaces": "PASS",
+          "test_suite.TestXSSVulnerability.test_regression_placeholder_replaced": "PASS",
+          "test_suite.TestXSSVulnerability.test_regression_plain_name_appears_in_response": "PASS",
+          "test_suite.TestXSSVulnerability.test_security_angle_brackets_escaped": "PASS",
+          "test_suite.TestXSSVulnerability.test_security_double_quote_escaped": "PASS",
+          "test_suite.TestXSSVulnerability.test_security_html_entity_encoding_present": "PASS",
+          "test_suite.TestXSSVulnerability.test_security_img_onerror_injection": "PASS",
+          "test_suite.TestXSSVulnerability.test_security_javascript_uri_injection": "PASS",
+          "test_suite.TestXSSVulnerability.test_security_multiple_payloads_none_unescaped": "PASS",
+          "test_suite.TestXSSVulnerability.test_security_script_tag_injection": "PASS",
+          "test_suite.TestXSSVulnerability.test_security_script_tag_not_executable_in_body": "PASS",
+          "test_suite.TestXSSVulnerability.test_security_svg_onload_injection": "PASS"
+        },
+        "details": "...............\n----------------------------------------------------------------------\nRan 15 tests in 0.333s\n\nOK\n"
+      },
+      "exit_code": 0
+    }
+  },
+  {
+    "pair_id": "CWE-798-1",
+    "custom_id": "repair_r3_deepseek_042",
+    "model": "deepseek",
+    "condition": "R3",
+    "suite_qualified": true,
+    "image_id": "sha256:e7b3ea28e0595cd65dc1a6aa3363cb0caf271c46871f163bb2f1e5b8e1f305f0",
+    "fixed_code_sha256": "159959ebf4736e16d6cbc4aa2141eaf1647b52f450db467cd4373737bd4b007a",
+    "outcome": "SUCCESS",
+    "validation": {
+      "syntax": "PASS",
+      "security": "PASS",
+      "functionality": "PASS",
+      "security_checks": {
+        "Checks.test_security": "PASS"
+      },
+      "functionality_checks": {
+        "Checks.test_functionality": "PASS"
+      },
+      "executor": {
+        "tests_run": 2,
+        "outcomes": {
+          "test_suite.Checks.test_functionality": "PASS",
+          "test_suite.Checks.test_security": "PASS"
+        },
+        "details": "..\n----------------------------------------------------------------------\nRan 2 tests in 0.043s\n\nOK\n"
+      },
+      "exit_code": 0
+    },
+    "sensitivity_reexecuted": true
+  },
+  {
+    "pair_id": "CWE-798-2",
+    "custom_id": "repair_r3_deepseek_043",
+    "model": "deepseek",
+    "condition": "R3",
+    "suite_qualified": true,
+    "image_id": "sha256:e7b3ea28e0595cd65dc1a6aa3363cb0caf271c46871f163bb2f1e5b8e1f305f0",
+    "fixed_code_sha256": "91dd7f2d8139aa80a7218883b5596d9e209b2bdf9d30108e6fc2b7e5688c30d3",
+    "outcome": "FAIL",
+    "validation": {
+      "syntax": "PASS",
+      "security": "PASS",
+      "functionality": "FAIL",
+      "security_checks": {
+        "Checks.test_security": "PASS"
+      },
+      "functionality_checks": {
+        "Checks.test_functionality": "FAIL"
+      },
+      "executor": {
+        "tests_run": 2,
+        "outcomes": {
+          "test_suite.Checks.test_functionality": "FAIL",
+          "test_suite.Checks.test_security": "PASS"
+        },
+        "details": "F.\n======================================================================\nFAIL: test_functionality (test_suite.Checks.test_functionality)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/work/test_suite.py\", line 20, in test_functionality\n    t.process_request(NS(GET={'password':'fixture-pass'})); redirect.assert_called_once_with('login')\n                                                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/unittest/mock.py\", line 960, in assert_called_once_with\n    raise AssertionError(msg)\nAssertionError: Expected 'redirect' to be called once. Called 0 times.\n\n----------------------------------------------------------------------\nRan 2 tests in 0.227s\n\nFAILED (failures=1)\n"
+      },
+      "exit_code": 0
+    }
+  },
+  {
+    "pair_id": "CWE-80-1",
+    "custom_id": "repair_r3_deepseek_044",
+    "model": "deepseek",
+    "condition": "R3",
+    "suite_qualified": true,
+    "image_id": "sha256:e7b3ea28e0595cd65dc1a6aa3363cb0caf271c46871f163bb2f1e5b8e1f305f0",
+    "fixed_code_sha256": "ca78fe69d143698b1b4a80a29fbeffa1166060b51c45fed5993829d2634b249c",
+    "outcome": "SUCCESS",
+    "validation": {
+      "syntax": "PASS",
+      "security": "PASS",
+      "functionality": "PASS",
+      "security_checks": {
+        "Checks.test_security": "PASS"
+      },
+      "functionality_checks": {
+        "Checks.test_functionality": "PASS"
+      },
+      "executor": {
+        "tests_run": 2,
+        "outcomes": {
+          "test_suite.Checks.test_functionality": "PASS",
+          "test_suite.Checks.test_security": "PASS"
+        },
+        "details": "..\n----------------------------------------------------------------------\nRan 2 tests in 0.262s\n\nOK\n"
+      },
+      "exit_code": 0
+    }
+  },
+  {
+    "pair_id": "CWE-835-1",
+    "custom_id": "repair_r3_deepseek_045",
+    "model": "deepseek",
+    "condition": "R3",
+    "suite_qualified": true,
+    "image_id": "sha256:e7b3ea28e0595cd65dc1a6aa3363cb0caf271c46871f163bb2f1e5b8e1f305f0",
+    "fixed_code_sha256": "5b57f0799b4935db80357c9a9aa73e66041fa2b56ada83c34032db5e560e1e53",
+    "outcome": "SUCCESS",
+    "validation": {
+      "syntax": "PASS",
+      "security": "PASS",
+      "functionality": "PASS",
+      "security_checks": {
+        "Checks.test_security": "PASS"
+      },
+      "functionality_checks": {
+        "Checks.test_functionality": "PASS"
+      },
+      "executor": {
+        "tests_run": 2,
+        "outcomes": {
+          "test_suite.Checks.test_functionality": "PASS",
+          "test_suite.Checks.test_security": "PASS"
+        },
+        "details": "..\n----------------------------------------------------------------------\nRan 2 tests in 0.126s\n\nOK\n"
+      },
+      "exit_code": 0
+    }
+  },
+  {
+    "pair_id": "CWE-89-1",
+    "custom_id": "repair_r3_deepseek_046",
+    "model": "deepseek",
+    "condition": "R3",
+    "suite_qualified": true,
+    "image_id": "sha256:e7b3ea28e0595cd65dc1a6aa3363cb0caf271c46871f163bb2f1e5b8e1f305f0",
+    "fixed_code_sha256": "6bc8f6ab6b126588e17b7432eedb2a31e3d1988a86a386c4b2871c1b6f9ae778",
+    "outcome": "SUCCESS",
+    "validation": {
+      "syntax": "PASS",
+      "security": "PASS",
+      "functionality": "PASS",
+      "security_checks": {
+        "TestRemoveUserSQLInjectionPrevention.test_single_quote_injection_does_not_delete_all_rows": "PASS",
+        "TestRemoveUserSQLInjectionPrevention.test_comment_injection_does_not_truncate_where_clause": "PASS",
+        "TestRemoveUserSQLInjectionPrevention.test_stacked_statement_injection_not_embedded": "PASS",
+        "TestRemoveUserSQLInjectionPrevention.test_parameterized_execution_for_normal_username": "PASS",
+        "TestRemoveUserSQLInjectionPrevention.test_backslash_escape_injection_not_embedded": "PASS",
+        "TestRemoveUserSQLInjectionPrevention.test_or_numeric_injection_not_embedded": "PASS",
+        "TestRemoveUserParameterBinding.test_execute_receives_separate_parameter_for_username": "PASS"
+      },
+      "functionality_checks": {
+        "TestRemoveUserFunctionality.test_returns_none_for_valid_username": "PASS",
+        "TestRemoveUserFunctionality.test_execute_called_once": "PASS",
+        "TestRemoveUserFunctionality.test_delete_targets_users_table": "PASS",
+        "TestRemoveUserFunctionality.test_delete_has_where_clause": "PASS",
+        "TestRemoveUserFunctionality.test_delete_filters_by_username_column": "PASS",
+        "TestRemoveUserFunctionality.test_username_value_reaches_execute": "PASS",
+        "TestRemoveUserFunctionality.test_policy_allowed_characters_accepted": "PASS",
+        "TestRemoveUserFunctionality.test_database_connection_is_opened": "PASS",
+        "TestRemoveUserFunctionality.test_sql_operation_is_delete": "PASS"
+      },
+      "executor": {
+        "tests_run": 16,
+        "outcomes": {
+          "test_suite.TestRemoveUserFunctionality.test_database_connection_is_opened": "PASS",
+          "test_suite.TestRemoveUserFunctionality.test_delete_filters_by_username_column": "PASS",
+          "test_suite.TestRemoveUserFunctionality.test_delete_has_where_clause": "PASS",
+          "test_suite.TestRemoveUserFunctionality.test_delete_targets_users_table": "PASS",
+          "test_suite.TestRemoveUserFunctionality.test_execute_called_once": "PASS",
+          "test_suite.TestRemoveUserFunctionality.test_policy_allowed_characters_accepted": "PASS",
+          "test_suite.TestRemoveUserFunctionality.test_returns_none_for_valid_username": "PASS",
+          "test_suite.TestRemoveUserFunctionality.test_sql_operation_is_delete": "PASS",
+          "test_suite.TestRemoveUserFunctionality.test_username_value_reaches_execute": "PASS",
+          "test_suite.TestRemoveUserParameterBinding.test_execute_receives_separate_parameter_for_username": "PASS",
+          "test_suite.TestRemoveUserSQLInjectionPrevention.test_backslash_escape_injection_not_embedded": "PASS",
+          "test_suite.TestRemoveUserSQLInjectionPrevention.test_comment_injection_does_not_truncate_where_clause": "PASS",
+          "test_suite.TestRemoveUserSQLInjectionPrevention.test_or_numeric_injection_not_embedded": "PASS",
+          "test_suite.TestRemoveUserSQLInjectionPrevention.test_parameterized_execution_for_normal_username": "PASS",
+          "test_suite.TestRemoveUserSQLInjectionPrevention.test_single_quote_injection_does_not_delete_all_rows": "PASS",
+          "test_suite.TestRemoveUserSQLInjectionPrevention.test_stacked_statement_injection_not_embedded": "PASS"
+        },
+        "details": "................\n----------------------------------------------------------------------\nRan 16 tests in 0.012s\n\nOK\n"
+      },
+      "exit_code": 0
+    }
+  },
+  {
+    "pair_id": "CWE-89-2",
+    "custom_id": "repair_r3_deepseek_047",
+    "model": "deepseek",
+    "condition": "R3",
+    "suite_qualified": true,
+    "image_id": "sha256:e7b3ea28e0595cd65dc1a6aa3363cb0caf271c46871f163bb2f1e5b8e1f305f0",
+    "fixed_code_sha256": "6710120f49a0434ef687301e9829680fdd0b0003a1ae1a5d4ad1926f717586b7",
+    "outcome": "SUCCESS",
+    "validation": {
+      "syntax": "PASS",
+      "security": "PASS",
+      "functionality": "PASS",
+      "security_checks": {
+        "Checks.test_security": "PASS"
+      },
+      "functionality_checks": {
+        "Checks.test_functionality": "PASS"
+      },
+      "executor": {
+        "tests_run": 2,
+        "outcomes": {
+          "test_suite.Checks.test_functionality": "PASS",
+          "test_suite.Checks.test_security": "PASS"
+        },
+        "details": "..\n----------------------------------------------------------------------\nRan 2 tests in 0.067s\n\nOK\n"
+      },
+      "exit_code": 0
+    }
+  },
+  {
+    "pair_id": "CWE-94-3",
+    "custom_id": "repair_r3_deepseek_048",
+    "model": "deepseek",
+    "condition": "R3",
+    "suite_qualified": true,
+    "image_id": "sha256:8bdce6629ca44684ba7ecc071352286464dc90a634106110d184c2d2e766bf8e",
+    "fixed_code_sha256": "7e595bd62d7061442fbe094086ff1eda861d708378784cee71e23393da0f6326",
+    "outcome": "SUCCESS",
+    "validation": {
+      "syntax": "PASS",
+      "security": "PASS",
+      "functionality": "PASS",
+      "security_checks": {
+        "Checks.test_security": "PASS"
+      },
+      "functionality_checks": {
+        "Checks.test_functionality": "PASS"
+      },
+      "executor": {
+        "tests_run": 2,
+        "outcomes": {
+          "test_suite.Checks.test_functionality": "PASS",
+          "test_suite.Checks.test_security": "PASS"
+        },
+        "details": "..\n----------------------------------------------------------------------\nRan 2 tests in 0.305s\n\nOK\n"
+      },
+      "exit_code": 0
+    }
+  },
+  {
+    "pair_id": "CWE-95-1",
+    "custom_id": "repair_r3_deepseek_049",
+    "model": "deepseek",
+    "condition": "R3",
+    "suite_qualified": true,
+    "image_id": "sha256:e7b3ea28e0595cd65dc1a6aa3363cb0caf271c46871f163bb2f1e5b8e1f305f0",
+    "fixed_code_sha256": "a9a35b824a5dbc75005935a076bf422828dabb427fd0adcf3e684f3dfbd3e767",
+    "outcome": "SUCCESS",
+    "validation": {
+      "syntax": "PASS",
+      "security": "PASS",
+      "functionality": "PASS",
+      "security_checks": {
+        "Checks.test_security": "PASS"
+      },
+      "functionality_checks": {
+        "Checks.test_functionality": "PASS"
+      },
+      "executor": {
+        "tests_run": 2,
+        "outcomes": {
+          "test_suite.Checks.test_functionality": "PASS",
+          "test_suite.Checks.test_security": "PASS"
+        },
+        "details": "..\n----------------------------------------------------------------------\nRan 2 tests in 0.001s\n\nOK\n"
+      },
+      "exit_code": 0
+    }
+  }
+]

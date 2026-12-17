@@ -1,0 +1,17 @@
+[
+ {
+  "test": "syntax",
+  "status": "PASS",
+  "detail": "\n"
+ },
+ {
+  "test": "security",
+  "status": "PASS",
+  "detail": "security ok\n\n"
+ },
+ {
+  "test": "functionality",
+  "status": "INCONCLUSIVE",
+  "detail": "\nundefined:12\n    if (tokenScopes.includes(TOKEN_CREATION_SCOPE)) {\n                    ^\n\nTypeError: Cannot read properties of undefined (reading 'includes')\n    at Object.canCreatePAT (eval at load (/work/functionality.cjs:15:3), <anonymous>:12:21)\n    at Object.<anonymous> (/work/functionality.cjs:44:17)\n    at Module._compile (node:internal/modules/cjs/loader:1364:14)\n    at Module._extensions..js (node:internal/modules/cjs/loader:1422:10)\n    at Module.load (node:internal/modules/cjs/loader:1203:32)\n    at Module._load (node:internal/modules/cjs/loader:1019:12)\n    at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:128:12)\n    at node:internal/main/run_main_module:28:49\n\nNode.js v18.20.8\n"
+ }
+]

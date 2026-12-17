@@ -1,0 +1,17 @@
+[
+ {
+  "test": "syntax",
+  "status": "INCONCLUSIVE",
+  "detail": "\ngo: finding module for package google.golang.org/grpc/peer\ncandidate.go:36:2: module google.golang.org/grpc@latest found (v0.0.0-00010101000000-000000000000, replaced by ./stubs/grpc), but does not contain package google.golang.org/grpc/peer\n"
+ },
+ {
+  "test": "security",
+  "status": "INCONCLUSIVE",
+  "detail": "\ngo: finding module for package google.golang.org/grpc/peer\ncandidate.go:36:2: module google.golang.org/grpc@latest found (v0.0.0-00010101000000-000000000000, replaced by ./stubs/grpc), but does not contain package google.golang.org/grpc/peer\n"
+ },
+ {
+  "test": "functionality",
+  "status": "INCONCLUSIVE",
+  "detail": "\ngo: finding module for package google.golang.org/grpc/peer\ncandidate.go:36:2: module google.golang.org/grpc@latest found (v0.0.0-00010101000000-000000000000, replaced by ./stubs/grpc), but does not contain package google.golang.org/grpc/peer\n"
+ }
+]

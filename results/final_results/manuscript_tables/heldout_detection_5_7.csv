@@ -1,0 +1,19 @@
+metric,verified_value,numerator,denominator,manuscript_value,status,scoring_mode,cohort
+structured original f1,70.8075,114,161,70.81,PASS,structured (S0),held-out 180
+explanation-aware original f1,71.6049,116,162,71.6,PASS,explanation-aware (S2),held-out 180
+original ids equal manifest,True,,,True,PASS,,
+structured after feedback f1,73.9394,122,165,73.94,PASS,structured (S0),held-out 180
+explanation-aware after feedback f1,74.6988,124,166,74.7,PASS,explanation-aware (S2),held-out 180
+after feedback ids equal manifest,True,,,True,PASS,,
+final explanation-aware TP,62,,,62,PASS,S2,held-out 180
+final explanation-aware TN,72,,,72,PASS,S2,held-out 180
+final explanation-aware FP,15,,,15,PASS,S2,held-out 180
+final explanation-aware FN,27,,,27,PASS,S2,held-out 180
+final explanation-aware unresolved,4,,,4,PASS,S2,held-out 180
+final structured TP,61,,,61,PASS,S0,held-out 180
+final structured TN,72,,,72,PASS,S0,held-out 180
+final structured FP,15,,,15,PASS,S0,held-out 180
+final structured FN,28,,,28,PASS,S0,held-out 180
+final structured unresolved,4,,,4,PASS,S0,held-out 180
+implementations differing between scoring modes,1,,,1,PASS,,
+S0 original/final equal case table (mismatches),0,,,0,PASS,,

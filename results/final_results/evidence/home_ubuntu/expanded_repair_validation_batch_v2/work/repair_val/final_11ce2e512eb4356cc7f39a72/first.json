@@ -1,0 +1,17 @@
+[
+ {
+  "test": "syntax",
+  "status": "PASS",
+  "detail": "\n"
+ },
+ {
+  "test": "security",
+  "status": "INCONCLUSIVE",
+  "detail": "\ninfrastructure error TypeError: this.queryService.isVisibleForMe is not a function\n    at ExportFavoritesProcessorService.process (/work/candidate_compiled.js:107:50)\n    at async run (/work/harness.cjs:89:5)\n"
+ },
+ {
+  "test": "functionality",
+  "status": "INCONCLUSIVE",
+  "detail": "\ninfrastructure error TypeError: this.queryService.isVisibleForMe is not a function\n    at ExportFavoritesProcessorService.process (/work/candidate_compiled.js:107:50)\n    at async run (/work/harness.cjs:89:5)\n"
+ }
+]

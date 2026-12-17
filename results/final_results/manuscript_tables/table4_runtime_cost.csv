@@ -1,0 +1,16 @@
+metric,verified_value,numerator,denominator,manuscript_value,status,scoring_mode,cohort
+completed latency mean s,184.782,,528,184.78,PASS,per-execution wall time; linear-interpolation percentile,repeatability
+completed latency median s,178.1693,,528,178.17,PASS,per-execution wall time; linear-interpolation percentile,repeatability
+completed latency P95 s,320.9349,,528,320.93,PASS,per-execution wall time; linear-interpolation percentile,repeatability
+all attempts latency mean s,185.1833,,530,185.18,PASS,per-execution wall time; linear-interpolation percentile,repeatability
+all attempts latency median s,178.3115,,530,178.31,PASS,per-execution wall time; linear-interpolation percentile,repeatability
+all attempts latency P95 s,323.8517,,530,323.85,PASS,per-execution wall time; linear-interpolation percentile,repeatability
+mean mechanism discovery latency s,43.7476,,528,43.75,PASS,stage trace,repeatability
+mean retrieval latency s,0.4004,,528,0.4,PASS,stage trace,repeatability
+mean classification latency s,116.3485,,528,116.35,PASS,stage trace,repeatability
+mean conditional repair latency s,34.603,,370,34.6,PASS,stage trace,repeatability
+recorded mechanism discovery cost USD,0.936387,,530,0.9364,PASS,sum of per-request usage.cost,repeatability
+recorded classification cost USD,3.210086,,530,3.2101,PASS,sum of per-request usage.cost,repeatability
+recorded repair cost USD,0.690739,,370,0.6907,PASS,sum of per-request usage.cost,repeatability
+total recorded LLM cost USD,4.837211,,530,4.8372,PASS,excludes embeddings,repeatability
+mean cost per attempted execution USD,0.0091268,4.8372,530,0.00913,PASS,,repeatability

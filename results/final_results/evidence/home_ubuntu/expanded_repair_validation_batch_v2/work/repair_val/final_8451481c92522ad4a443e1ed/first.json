@@ -1,0 +1,17 @@
+[
+ {
+  "test": "syntax",
+  "status": "PASS",
+  "detail": "\n"
+ },
+ {
+  "test": "security",
+  "status": "FAIL",
+  "detail": "SECURITY_ASSERTION: no personal-access-token specific check exported (canCreatePAT missing); personal tokens cannot be restricted\n\n"
+ },
+ {
+  "test": "functionality",
+  "status": "FAIL",
+  "detail": "FUNCTIONALITY_ASSERTION: held tokens:write allowed for general tokens expected true observed false\n\n"
+ }
+]

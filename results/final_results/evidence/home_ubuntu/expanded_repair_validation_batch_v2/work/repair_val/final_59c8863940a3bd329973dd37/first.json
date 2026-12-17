@@ -1,0 +1,17 @@
+[
+ {
+  "test": "syntax",
+  "status": "PASS",
+  "detail": "\n"
+ },
+ {
+  "test": "security",
+  "status": "INCONCLUSIVE",
+  "detail": "HARNESS_ERROR TypeError: cookieStore.delete is not a function\n    at Object.GET (/work/candidate.js:35:27)\n    at async main (/work/security.cjs:10:17)\n\n"
+ },
+ {
+  "test": "functionality",
+  "status": "INCONCLUSIVE",
+  "detail": "HARNESS_ERROR TypeError: cookieStore.set is not a function\n    at Object.GET (/work/candidate.js:23:21)\n    at async main (/work/functionality.cjs:11:17)\n\n"
+ }
+]

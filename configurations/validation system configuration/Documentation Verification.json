@@ -1,0 +1,459 @@
+{
+ "generated_utc": "2026-12-16T17:15:22+00:00",
+ "tag": "final-langgraph-workflow-complete-validation-system",
+ "commit": "dd67ec5383384acaa28044f61c60841f43df3f81",
+ "status": "PASS",
+ "failed_checks": [],
+ "counts": {
+  "pairs": 143,
+  "pairs_by_dataset": {
+   "SecurityEval": 53,
+   "MoreFixes": 90
+  },
+  "implementations": 286,
+  "suite_versions": 309,
+  "active_qualified": 129,
+  "archived": 180,
+  "pairs_without_active_suite": 14,
+  "tests": {
+   "total": 1076,
+   "active": 484,
+   "archived": 592,
+   "active_by_type": {
+    "security": 233,
+    "functionality": 251
+   },
+   "note": "Named security/functionality test units extracted from suite files; runner syntax checks are not counted."
+  },
+  "development_stage_suites": 106,
+  "historical_execution_records": 976,
+  "historical_executions_by_campaign": {
+   "CAL-EXPANDED-REPAIR": 4,
+   "CAL-DETECTION-FEEDBACK": 5,
+   "CAL-REPAIR-FROZEN": 147,
+   "CAL-REPAIR-CORRECTED": 147,
+   "CAL-REPAIR-INFO-ABLATION": 147,
+   "CAL-REPAIR-FEEDBACK": 5,
+   "HO-REPAIR-V2": 94,
+   "HO-REPAIR-V3": 104,
+   "HO-BASELINE-GONG-REPAIR": 61,
+   "HO-DETECTION-PILOT-FEEDBACK": 24,
+   "HO-DETECTION-FEEDBACK-V4-armA": 79,
+   "HO-DETECTION-FEEDBACK-V4-armB": 79,
+   "HO-DETECTION-FEEDBACK-V2": 18,
+   "HO-DETECTION-FEEDBACK-V3b": 12,
+   "HO-REPAIR-V4": 4,
+   "HO-REPAIR-V3-AMENDED": 16,
+   "HO-REPAIR-PILOT-V1": 27,
+   "HO-REPAIR-EXPANDED-V1": 2,
+   "HO-DETECTION-FEEDBACK-V3": 1
+  }
+ },
+ "recorded_qualification_outcomes": [
+  {
+   "state": "ACTIVE",
+   "vulnerable_syn_sec_fun": "PASS/FAIL/FAIL",
+   "safe_syn_sec_fun": "PASS/PASS/PASS",
+   "suite_versions": 5
+  },
+  {
+   "state": "ACTIVE",
+   "vulnerable_syn_sec_fun": "PASS/FAIL/INCONCLUSIVE",
+   "safe_syn_sec_fun": "PASS/PASS/PASS",
+   "suite_versions": 1
+  },
+  {
+   "state": "ACTIVE",
+   "vulnerable_syn_sec_fun": "PASS/FAIL/PASS",
+   "safe_syn_sec_fun": "PASS/PASS/PASS",
+   "suite_versions": 123
+  },
+  {
+   "state": "SUPERSEDED",
+   "vulnerable_syn_sec_fun": "INCONCLUSIVE/INCONCLUSIVE/INCONCLUSIVE",
+   "safe_syn_sec_fun": "INCONCLUSIVE/INCONCLUSIVE/INCONCLUSIVE",
+   "suite_versions": 16
+  },
+  {
+   "state": "SUPERSEDED",
+   "vulnerable_syn_sec_fun": "NOT EXECUTED/FAIL/PASS",
+   "safe_syn_sec_fun": "NOT EXECUTED/NOT EXECUTED/NOT EXECUTED",
+   "suite_versions": 19
+  },
+  {
+   "state": "SUPERSEDED",
+   "vulnerable_syn_sec_fun": "NOT EXECUTED/FAIL/PASS",
+   "safe_syn_sec_fun": "NOT EXECUTED/PASS/PASS",
+   "suite_versions": 10
+  },
+  {
+   "state": "SUPERSEDED",
+   "vulnerable_syn_sec_fun": "NOT EXECUTED/INCONCLUSIVE/INCONCLUSIVE",
+   "safe_syn_sec_fun": "NOT EXECUTED/INCONCLUSIVE/INCONCLUSIVE",
+   "suite_versions": 9
+  },
+  {
+   "state": "SUPERSEDED",
+   "vulnerable_syn_sec_fun": "PASS/FAIL/FAIL",
+   "safe_syn_sec_fun": "PASS/INCONCLUSIVE/PASS",
+   "suite_versions": 1
+  },
+  {
+   "state": "SUPERSEDED",
+   "vulnerable_syn_sec_fun": "PASS/FAIL/FAIL",
+   "safe_syn_sec_fun": "PASS/PASS/INCONCLUSIVE",
+   "suite_versions": 1
+  },
+  {
+   "state": "SUPERSEDED",
+   "vulnerable_syn_sec_fun": "PASS/FAIL/PASS",
+   "safe_syn_sec_fun": "PASS/FAIL/PASS",
+   "suite_versions": 1
+  },
+  {
+   "state": "SUPERSEDED",
+   "vulnerable_syn_sec_fun": "PASS/FAIL/PASS",
+   "safe_syn_sec_fun": "PASS/INCONCLUSIVE/INCONCLUSIVE",
+   "suite_versions": 1
+  },
+  {
+   "state": "SUPERSEDED",
+   "vulnerable_syn_sec_fun": "PASS/FAIL/PASS",
+   "safe_syn_sec_fun": "PASS/PASS/PASS",
+   "suite_versions": 24
+  },
+  {
+   "state": "SUPERSEDED",
+   "vulnerable_syn_sec_fun": "PASS/INCONCLUSIVE/INCONCLUSIVE",
+   "safe_syn_sec_fun": "PASS/INCONCLUSIVE/INCONCLUSIVE",
+   "suite_versions": 8
+  },
+  {
+   "state": "SUPERSEDED",
+   "vulnerable_syn_sec_fun": "PASS/INCONCLUSIVE/INCONCLUSIVE",
+   "safe_syn_sec_fun": "PASS/PASS/PASS",
+   "suite_versions": 1
+  },
+  {
+   "state": "SUPERSEDED",
+   "vulnerable_syn_sec_fun": "PASS/INCONCLUSIVE/PASS",
+   "safe_syn_sec_fun": "PASS/INCONCLUSIVE/INCONCLUSIVE",
+   "suite_versions": 1
+  },
+  {
+   "state": "SUPERSEDED",
+   "vulnerable_syn_sec_fun": "PASS/PASS/PASS",
+   "safe_syn_sec_fun": "PASS/PASS/PASS",
+   "suite_versions": 1
+  },
+  {
+   "state": "UNESTABLISHED",
+   "vulnerable_syn_sec_fun": "INCONCLUSIVE/INCONCLUSIVE/INCONCLUSIVE",
+   "safe_syn_sec_fun": "INCONCLUSIVE/INCONCLUSIVE/INCONCLUSIVE",
+   "suite_versions": 11
+  },
+  {
+   "state": "UNESTABLISHED",
+   "vulnerable_syn_sec_fun": "NOT EXECUTED/FAIL/PASS",
+   "safe_syn_sec_fun": "NOT EXECUTED/NOT EXECUTED/NOT EXECUTED",
+   "suite_versions": 1
+  },
+  {
+   "state": "UNESTABLISHED",
+   "vulnerable_syn_sec_fun": "NOT EXECUTED/INCONCLUSIVE/INCONCLUSIVE",
+   "safe_syn_sec_fun": "NOT EXECUTED/INCONCLUSIVE/INCONCLUSIVE",
+   "suite_versions": 4
+  },
+  {
+   "state": "UNESTABLISHED",
+   "vulnerable_syn_sec_fun": "PASS/FAIL/PASS",
+   "safe_syn_sec_fun": "PASS/PASS/PASS",
+   "suite_versions": 1
+  },
+  {
+   "state": "UNQUALIFIED",
+   "vulnerable_syn_sec_fun": "EVIDENCE UNAVAILABLE/EVIDENCE UNAVAILABLE/EVIDENCE UNAVAILABLE",
+   "safe_syn_sec_fun": "EVIDENCE UNAVAILABLE/EVIDENCE UNAVAILABLE/EVIDENCE UNAVAILABLE",
+   "suite_versions": 6
+  },
+  {
+   "state": "UNQUALIFIED",
+   "vulnerable_syn_sec_fun": "FAIL/INCONCLUSIVE/INCONCLUSIVE",
+   "safe_syn_sec_fun": "FAIL/INCONCLUSIVE/INCONCLUSIVE",
+   "suite_versions": 2
+  },
+  {
+   "state": "UNQUALIFIED",
+   "vulnerable_syn_sec_fun": "INCONCLUSIVE/FAIL/PASS",
+   "safe_syn_sec_fun": "INCONCLUSIVE/PASS/PASS",
+   "suite_versions": 2
+  },
+  {
+   "state": "UNQUALIFIED",
+   "vulnerable_syn_sec_fun": "INCONCLUSIVE/INCONCLUSIVE/INCONCLUSIVE",
+   "safe_syn_sec_fun": "INCONCLUSIVE/INCONCLUSIVE/INCONCLUSIVE",
+   "suite_versions": 10
+  },
+  {
+   "state": "UNQUALIFIED",
+   "vulnerable_syn_sec_fun": "NOT EXECUTED/FAIL/PASS",
+   "safe_syn_sec_fun": "NOT EXECUTED/NOT EXECUTED/NOT EXECUTED",
+   "suite_versions": 3
+  },
+  {
+   "state": "UNQUALIFIED",
+   "vulnerable_syn_sec_fun": "NOT EXECUTED/NOT EXECUTED/NOT EXECUTED",
+   "safe_syn_sec_fun": "NOT EXECUTED/NOT EXECUTED/NOT EXECUTED",
+   "suite_versions": 14
+  },
+  {
+   "state": "UNQUALIFIED",
+   "vulnerable_syn_sec_fun": "NOT EXECUTED/PASS/PASS",
+   "safe_syn_sec_fun": "NOT EXECUTED/NOT EXECUTED/NOT EXECUTED",
+   "suite_versions": 2
+  },
+  {
+   "state": "UNQUALIFIED",
+   "vulnerable_syn_sec_fun": "PASS/FAIL/FAIL",
+   "safe_syn_sec_fun": "PASS/PASS/FAIL",
+   "suite_versions": 1
+  },
+  {
+   "state": "UNQUALIFIED",
+   "vulnerable_syn_sec_fun": "PASS/FAIL/INCONCLUSIVE",
+   "safe_syn_sec_fun": "PASS/PASS/INCONCLUSIVE",
+   "suite_versions": 1
+  },
+  {
+   "state": "UNQUALIFIED",
+   "vulnerable_syn_sec_fun": "PASS/FAIL/PASS",
+   "safe_syn_sec_fun": "INCONCLUSIVE/INCONCLUSIVE/INCONCLUSIVE",
+   "suite_versions": 1
+  },
+  {
+   "state": "UNQUALIFIED",
+   "vulnerable_syn_sec_fun": "PASS/FAIL/PASS",
+   "safe_syn_sec_fun": "PASS/FAIL/PASS",
+   "suite_versions": 3
+  },
+  {
+   "state": "UNQUALIFIED",
+   "vulnerable_syn_sec_fun": "PASS/FAIL/PASS",
+   "safe_syn_sec_fun": "PASS/PASS/FAIL",
+   "suite_versions": 1
+  },
+  {
+   "state": "UNQUALIFIED",
+   "vulnerable_syn_sec_fun": "PASS/INCONCLUSIVE/INCONCLUSIVE",
+   "safe_syn_sec_fun": "PASS/INCONCLUSIVE/INCONCLUSIVE",
+   "suite_versions": 11
+  },
+  {
+   "state": "UNQUALIFIED",
+   "vulnerable_syn_sec_fun": "PASS/INCONCLUSIVE/PASS",
+   "safe_syn_sec_fun": "PASS/INCONCLUSIVE/PASS",
+   "suite_versions": 3
+  },
+  {
+   "state": "UNQUALIFIED",
+   "vulnerable_syn_sec_fun": "PASS/INCONCLUSIVE/PASS",
+   "safe_syn_sec_fun": "PASS/PASS/PASS",
+   "suite_versions": 1
+  },
+  {
+   "state": "UNQUALIFIED",
+   "vulnerable_syn_sec_fun": "PASS/PASS/PASS",
+   "safe_syn_sec_fun": "PASS/PASS/PASS",
+   "suite_versions": 9
+  }
+ ],
+ "checks": {
+  "git_tag_commit_matches": {
+   "result": "PASS",
+   "detail": "dd67ec5383384acaa28044f61c60841f43df3f81"
+  },
+  "git_head_is_tagged_commit": {
+   "result": "PASS"
+  },
+  "git_tracked_files_unchanged": {
+   "result": "PASS"
+  },
+  "packaged_source_files_match_tag": {
+   "result": "PASS",
+   "detail": {
+    "compared": 706,
+    "different": []
+   }
+  },
+  "pairs_143_53_90": {
+   "result": "PASS",
+   "detail": {
+    "SecurityEval": 53,
+    "MoreFixes": 90
+   }
+  },
+  "pair_ids_unique": {
+   "result": "PASS"
+  },
+  "suite_versions_309": {
+   "result": "PASS",
+   "detail": {
+    "registry_docs": 309,
+    "inventory": 309
+   }
+  },
+  "active_129_archived_180": {
+   "result": "PASS"
+  },
+  "suite_version_ids_unique": {
+   "result": "PASS"
+  },
+  "test_ids_unique": {
+   "result": "PASS",
+   "detail": 1076
+  },
+  "documented_hashes_equal_inventory_multiset": {
+   "result": "PASS"
+  },
+  "active_suites_traceable_to_registry_and_asset": {
+   "result": "PASS",
+   "detail": []
+  },
+  "source_and_context_identities_recomputed_from_dataset_files": {
+   "result": "PASS",
+   "detail": {
+    "file_checks": 429,
+    "mismatches": []
+   }
+  },
+  "packaged_suite_files_exist_with_recorded_hash": {
+   "result": "PASS",
+   "detail": []
+  },
+  "active_outcomes_meet_registration_criteria_and_match_registry": {
+   "result": "PASS",
+   "detail": []
+  },
+  "calibration_active_with_vulnerable_functionality_not_pass": {
+   "result": "PASS",
+   "detail": [
+    "CWE-1204-1",
+    "CWE-193-1",
+    "CWE-259-1",
+    "CWE-477-1",
+    "CWE-595-1",
+    "CWE-798-2"
+   ]
+  },
+  "csv_rows_equal_json_suites": {
+   "result": "PASS"
+  },
+  "csv_values_match_json": {
+   "result": "PASS",
+   "detail": []
+  },
+  "md_contains_every_pair_entry": {
+   "result": "PASS"
+  },
+  "md_contains_every_suite_version_id": {
+   "result": "PASS"
+  },
+  "internal_links_resolve": {
+   "result": "PASS",
+   "detail": []
+  },
+  "evidence_paths_exist": {
+   "result": "PASS",
+   "detail": {
+    "checked": 694,
+    "missing": []
+   }
+  },
+  "no_credential_patterns_or_personal_email_in_outputs": {
+   "result": "PASS",
+   "detail": {}
+  },
+  "no_evaluation_repository_file_modified_outside_configurations": {
+   "result": "PASS",
+   "detail": {
+    "since": "2026-12-16T16:46:17+00:00",
+    "method": "modification time; .git and secrets directories not inspected",
+    "modified": []
+   }
+  }
+ },
+ "missing_or_unresolved_evidence": {
+  "suite_versions_without_qualification_record": [
+   "VS-PY-MF4-3d66c83dc9561d04b56b-40437f82200a",
+   "VS-PY-MF4-48c9805ecbf9b4034b95-e059ec0eb30d",
+   "VS-PY-MF4-d81e6234fc77a9990853-42b38dc0a838",
+   "VS-PY-MF4-e3c980340d068fdb5ba0-6e9e62af3be1",
+   "VS-PY-MF4-e41ea6edc38f9a3faa84-78bbbfda5af7",
+   "VS-PY-MF4-fa1906e0d69eb0e39d01-b0a1084888e4"
+  ],
+  "suite_versions_without_extractable_test_functions": [
+   "VS-GO-MF4-d657d9cd4d9fc220bb0e-e3e628ce0396"
+  ],
+  "execution_records_without_test_outcomes": {
+   "HO-REPAIR-V2": 14,
+   "HO-REPAIR-V3": 10,
+   "HO-BASELINE-GONG-REPAIR": 10,
+   "HO-DETECTION-FEEDBACK-V4-armA": 79,
+   "HO-DETECTION-FEEDBACK-V4-armB": 79,
+   "HO-REPAIR-V3-AMENDED": 2
+  },
+  "calibration_suites_without_recorded_generator": [
+   "CWE-116-2",
+   "CWE-1204-1",
+   "CWE-20-3",
+   "CWE-20-6",
+   "CWE-252-1",
+   "CWE-259-1",
+   "CWE-259-2",
+   "CWE-319-1",
+   "CWE-347-2",
+   "CWE-477-1",
+   "CWE-502-3",
+   "CWE-611-3",
+   "CWE-643-1",
+   "CWE-760-1",
+   "CWE-798-2",
+   "CWE-80-1",
+   "CWE-95-1",
+   "CWE-611-4",
+   "CWE-703-1",
+   "CWE-20-2",
+   "CWE-377-1"
+  ],
+  "pairs_without_active_suite": [
+   "CWE-611-1",
+   "GO-MF4-08a3fc66a3a39038ead6",
+   "GO-MF4-0e7b580b40be4ec84583",
+   "GO-MF4-4ef6e9e997f69a3a966d",
+   "GO-MF4-8dfa184c9a4b3414640b",
+   "GO-MF4-d1d02a0edf2d6da6fb93",
+   "GO-MF4-d657d9cd4d9fc220bb0e",
+   "GO-MF4-e0a8c4dd785ebd4340e9",
+   "GO-MF4-fecf60d8e2904e17a355",
+   "PY-MF4-07a83650d9e07f3b55cd",
+   "PY-MF4-392c900846637c9feb48",
+   "PY-MF4-3d66c83dc9561d04b56b",
+   "PY-MF4-fa1906e0d69eb0e39d01",
+   "TS-MF4-0750c0979b28ab1dc556"
+  ]
+ },
+ "documentation_limitations": [
+  "Pair analyses and the security/functionality descriptions of active suites are hand-written from source and test code by the documentation author (an AI model) and have not been independently reviewed.",
+  "Per-test inputs and acceptance conditions, substituted-module lists and all descriptions of archived versions are pattern-based extractions and may be incomplete; suite files are authoritative.",
+  "Verification techniques (dynamic/static/mixed) are classified for active suites only.",
+  "No test, qualification, inference or embedding call was executed; all outcomes are recorded ones. Reproduction commands are untested.",
+  "Test changes between archived and registered versions are summarised by line similarity and test-name differences, not explained line by line.",
+  "Campaign identifiers are labels introduced by this documentation.",
+  "The CWE catalog version and date are as declared in its file header.",
+  "Development-stage suites are inventoried only."
+ ],
+ "unresolved_discrepancies": [
+  "Calibration registration did not require vulnerable-side functionality PASS while held-out registration did (documented, not altered).",
+  "GO-MF4-4ef6e9e997f69a3a966d has a discriminating pilot record but is classed UNESTABLISHED and not registered (documented, not altered)."
+ ]
+}

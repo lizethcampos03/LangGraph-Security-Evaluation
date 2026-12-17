@@ -1,0 +1,15 @@
+metric,verified_value,numerator,denominator,manuscript_value,status,scoring_mode,cohort
+operational cohort,61,,,61,PASS,,
+cohort equals final structured TP set,True,,,True,PASS,,
+final PASS,41,,,41,PASS,,
+final INCONCLUSIVE,11,,,11,PASS,,
+UNQUALIFIED,9,,,9,PASS,,
+qualified cohort,52,,,52,PASS,,
+overall success %,67.2131,41,61,67.21,PASS,behavioral,61
+cumulative PASS after attempt 1,36,36,52,36,PASS,behavioral,52 qualified
+qualified success % after attempt 1,69.2308,36,52,69.23,PASS,behavioral,52 qualified
+cumulative PASS after attempt 2,40,40,52,40,PASS,behavioral,52 qualified
+qualified success % after attempt 2,76.9231,40,52,76.92,PASS,behavioral,52 qualified
+cumulative PASS after attempt 3,41,41,52,41,PASS,behavioral,52 qualified
+qualified success % after attempt 3,78.8462,41,52,78.85,PASS,behavioral,52 qualified
+Gong repairs available,60,,61,60,PASS,,

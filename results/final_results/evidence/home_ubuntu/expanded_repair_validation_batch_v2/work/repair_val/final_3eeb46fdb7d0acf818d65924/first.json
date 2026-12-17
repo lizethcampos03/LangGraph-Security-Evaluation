@@ -1,0 +1,17 @@
+[
+ {
+  "test": "syntax",
+  "status": "PASS",
+  "detail": "testing: warning: no tests to run\nPASS\nok  \tfixture\t0.001s [no tests to run]\n\n"
+ },
+ {
+  "test": "security",
+  "status": "PASS",
+  "detail": "=== RUN   TestSecurity\n--- PASS: TestSecurity (0.00s)\nPASS\nok  \tfixture\t0.002s\n\n"
+ },
+ {
+  "test": "functionality",
+  "status": "FAIL",
+  "detail": "=== RUN   TestFunctionality\n    behavior_test.go:78: FUNCTIONALITY_ASSERTION expected 123, observed \"\" err=error reading data, varField length exceeds maximum length\n    behavior_test.go:83: FUNCTIONALITY_ASSERTION expected hi, observed \"\" err=error reading data, varField length exceeds maximum length\n--- FAIL: TestFunctionality (0.00s)\nFAIL\nFAIL\tfixture\t0.001s\nFAIL\n\n"
+ }
+]

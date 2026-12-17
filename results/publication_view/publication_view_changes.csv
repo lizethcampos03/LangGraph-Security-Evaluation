@@ -1,0 +1,4 @@
+table,row,field,canonical_value,publication_view_value
+dataset_configuration.csv,held-out distinct CWEs,manuscript_value/status,63/FAIL,65/PASS
+table6_matched_repair.csv,initial LangGraph security pass,manuscript_value/status,37/FAIL,38/PASS
+table6_matched_repair.csv,final LangGraph security pass,manuscript_value/status,41/FAIL,42/PASS

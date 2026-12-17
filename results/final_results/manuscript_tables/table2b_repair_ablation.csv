@@ -1,0 +1,17 @@
+metric,verified_value,numerator,denominator,manuscript_value,status,scoring_mode,cohort
+R0 security pass %,89.7959,44,49,89.8,PASS,corrected suites,49
+R0 functionality pass %,89.7959,44,49,89.8,PASS,corrected suites,49
+R0 joint success %,85.7143,42,49,85.71,PASS,corrected suites,49
+R0 syntactic validity %,100.0,49,49,100.0,PASS,,49
+R1 security pass %,91.8367,45,49,91.84,PASS,corrected suites,49
+R1 functionality pass %,87.7551,43,49,87.76,PASS,corrected suites,49
+R1 joint success %,81.6327,40,49,81.63,PASS,corrected suites,49
+R1 syntactic validity %,100.0,49,49,100.0,PASS,,49
+R2 security pass %,87.7551,43,49,87.76,PASS,corrected suites,49
+R2 functionality pass %,87.7551,43,49,87.76,PASS,corrected suites,49
+R2 joint success %,83.6735,41,49,83.67,PASS,corrected suites,49
+R2 syntactic validity %,100.0,49,49,100.0,PASS,,49
+R3 security pass %,91.8367,45,49,91.84,PASS,corrected suites,49
+R3 functionality pass %,91.8367,45,49,91.84,PASS,corrected suites,49
+R3 joint success %,85.7143,42,49,85.71,PASS,corrected suites,49
+R3 syntactic validity %,100.0,49,49,100.0,PASS,,49

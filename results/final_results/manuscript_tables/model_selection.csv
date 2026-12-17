@@ -1,0 +1,17 @@
+metric,verified_value,numerator,denominator,manuscript_value,status,scoring_mode,cohort
+A0 deepseek f1,82.9787,78,94,82.98,PASS,structured,calibration 106
+A0 qwen f1,76.9231,70,91,76.92,PASS,structured,calibration 106
+A0 glm f1,86.0215,80,93,86.02,PASS,structured,calibration 106
+A3 deepseek f1,95.1456,98,103,95.15,PASS,structured,calibration 106
+A3 glm f1,95.1456,98,103,95.15,PASS,structured,calibration 106
+DeepSeek first-attempt structural validity %,100.0,,,100.0,PASS,,
+GLM first-attempt structural validity %,84.9057,90,106,84.91,PASS,,
+A3 DeepSeek recorded cost USD,0.6628,,,0.66,PASS,,calibration
+A3 DeepSeek raw usage re-sum agrees with recorded cost,0.6628,,106,0.6628,PASS,,
+A3 GLM recorded cost USD,3.4605,,,3.46,PASS,,calibration
+A3 GLM raw usage re-sum agrees with recorded cost,3.4605,,4,3.4605,PASS,,
+relative cost reduction %,80.8474,0.66277415288,3.4604947,80.85,PASS,,
+GLM additional attempts,17,123,106,17,PASS,,
+deepseek joint success %,85.7143,42,49,85.71,PASS,corrected validation suites (post hoc sensitivity),A3 TP vulnerable 49
+qwen joint success %,83.6735,41,49,83.67,PASS,corrected validation suites (post hoc sensitivity),A3 TP vulnerable 49
+glm joint success %,73.4694,36,49,73.47,PASS,corrected validation suites (post hoc sensitivity),A3 TP vulnerable 49

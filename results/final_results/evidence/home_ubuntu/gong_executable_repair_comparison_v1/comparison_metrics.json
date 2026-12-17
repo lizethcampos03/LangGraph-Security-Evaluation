@@ -1,0 +1,900 @@
+{
+ "generated": "2026-12-06",
+ "A_langgraph_first_attempt_vs_gong_oneshot": {
+  "full_intended_cohort": {
+   "n": 61,
+   "langgraph": {
+    "total_implementations": 61,
+    "repairs_available": 61,
+    "repairs_missing": 0,
+    "qualified": 52,
+    "qualified_available": 52,
+    "outcomes": {
+     "PASS": 36,
+     "INCONCLUSIVE": 10,
+     "UNQUALIFIED": 9,
+     "CONTRADICTORY": 6
+    },
+    "PASS": 36,
+    "CONTRADICTORY": 6,
+    "INCONCLUSIVE": 10,
+    "UNQUALIFIED": 9,
+    "NO_REPAIR_GENERATED": 0,
+    "joint_success_full_cohort": {
+     "k": 36,
+     "n": 61,
+     "rate": 0.5902
+    },
+    "joint_success_qualified": {
+     "k": 36,
+     "n": 52,
+     "rate": 0.6923
+    },
+    "joint_success_qualified_available": {
+     "k": 36,
+     "n": 52,
+     "rate": 0.6923
+    },
+    "pass_of_conclusive_qualified_available": {
+     "k": 36,
+     "n": 42
+    },
+    "per_test_on_qualified_available": {
+     "syntax": {
+      "pass_": 51,
+      "fail": 0,
+      "inconclusive": 1,
+      "recorded": 52,
+      "of_qualified_available": 52
+     },
+     "security": {
+      "pass_": 38,
+      "fail": 5,
+      "inconclusive": 9,
+      "recorded": 52,
+      "of_qualified_available": 52
+     },
+     "functionality": {
+      "pass_": 38,
+      "fail": 4,
+      "inconclusive": 10,
+      "recorded": 52,
+      "of_qualified_available": 52
+     }
+    }
+   },
+   "gong": {
+    "total_implementations": 61,
+    "repairs_available": 60,
+    "repairs_missing": 1,
+    "qualified": 52,
+    "qualified_available": 51,
+    "outcomes": {
+     "PASS": 32,
+     "INCONCLUSIVE": 7,
+     "UNQUALIFIED": 9,
+     "CONTRADICTORY": 12,
+     "NO_REPAIR_GENERATED": 1
+    },
+    "PASS": 32,
+    "CONTRADICTORY": 12,
+    "INCONCLUSIVE": 7,
+    "UNQUALIFIED": 9,
+    "NO_REPAIR_GENERATED": 1,
+    "joint_success_full_cohort": {
+     "k": 32,
+     "n": 61,
+     "rate": 0.5246
+    },
+    "joint_success_qualified": {
+     "k": 32,
+     "n": 52,
+     "rate": 0.6154
+    },
+    "joint_success_qualified_available": {
+     "k": 32,
+     "n": 51,
+     "rate": 0.6275
+    },
+    "pass_of_conclusive_qualified_available": {
+     "k": 32,
+     "n": 44
+    },
+    "per_test_on_qualified_available": {
+     "syntax": {
+      "pass_": 48,
+      "fail": 2,
+      "inconclusive": 1,
+      "recorded": 51,
+      "of_qualified_available": 51
+     },
+     "security": {
+      "pass_": 35,
+      "fail": 8,
+      "inconclusive": 8,
+      "recorded": 51,
+      "of_qualified_available": 51
+     },
+     "functionality": {
+      "pass_": 40,
+      "fail": 3,
+      "inconclusive": 8,
+      "recorded": 51,
+      "of_qualified_available": 51
+     }
+    }
+   },
+   "paired": {
+    "n": 61,
+    "both_pass": 28,
+    "langgraph_only_passes": 8,
+    "gong_only_passes": 4,
+    "neither_passes": 21,
+    "detail": {
+     "both_pass|-|-": 28,
+     "gong_only_passes|CONTRADICTORY|-": 2,
+     "gong_only_passes|INCONCLUSIVE|-": 2,
+     "langgraph_only_passes|-|CONTRADICTORY": 6,
+     "langgraph_only_passes|-|INCONCLUSIVE": 1,
+     "langgraph_only_passes|-|NO_REPAIR_GENERATED": 1,
+     "neither_passes|CONTRADICTORY|CONTRADICTORY": 4,
+     "neither_passes|INCONCLUSIVE|CONTRADICTORY": 2,
+     "neither_passes|INCONCLUSIVE|INCONCLUSIVE": 6,
+     "neither_passes|UNQUALIFIED|UNQUALIFIED": 9
+    },
+    "comparisons_with_unresolved_side": 8,
+    "mcnemar_exact_p_all_discordant": 0.3877,
+    "conclusive_discordant": {
+     "langgraph_pass_gong_contradictory": 6,
+     "gong_pass_langgraph_contradictory": 2,
+     "mcnemar_exact_p": 0.2891
+    }
+   },
+   "pp_difference_joint_success_langgraph_minus_gong": 6.56,
+   "lg_rate": 0.5902,
+   "gong_rate": 0.5246
+  },
+  "qualified": {
+   "n": 52,
+   "langgraph": {
+    "total_implementations": 52,
+    "repairs_available": 52,
+    "repairs_missing": 0,
+    "qualified": 52,
+    "qualified_available": 52,
+    "outcomes": {
+     "PASS": 36,
+     "INCONCLUSIVE": 10,
+     "CONTRADICTORY": 6
+    },
+    "PASS": 36,
+    "CONTRADICTORY": 6,
+    "INCONCLUSIVE": 10,
+    "UNQUALIFIED": 0,
+    "NO_REPAIR_GENERATED": 0,
+    "joint_success_full_cohort": {
+     "k": 36,
+     "n": 52,
+     "rate": 0.6923
+    },
+    "joint_success_qualified": {
+     "k": 36,
+     "n": 52,
+     "rate": 0.6923
+    },
+    "joint_success_qualified_available": {
+     "k": 36,
+     "n": 52,
+     "rate": 0.6923
+    },
+    "pass_of_conclusive_qualified_available": {
+     "k": 36,
+     "n": 42
+    },
+    "per_test_on_qualified_available": {
+     "syntax": {
+      "pass_": 51,
+      "fail": 0,
+      "inconclusive": 1,
+      "recorded": 52,
+      "of_qualified_available": 52
+     },
+     "security": {
+      "pass_": 38,
+      "fail": 5,
+      "inconclusive": 9,
+      "recorded": 52,
+      "of_qualified_available": 52
+     },
+     "functionality": {
+      "pass_": 38,
+      "fail": 4,
+      "inconclusive": 10,
+      "recorded": 52,
+      "of_qualified_available": 52
+     }
+    }
+   },
+   "gong": {
+    "total_implementations": 52,
+    "repairs_available": 51,
+    "repairs_missing": 1,
+    "qualified": 52,
+    "qualified_available": 51,
+    "outcomes": {
+     "PASS": 32,
+     "INCONCLUSIVE": 7,
+     "CONTRADICTORY": 12,
+     "NO_REPAIR_GENERATED": 1
+    },
+    "PASS": 32,
+    "CONTRADICTORY": 12,
+    "INCONCLUSIVE": 7,
+    "UNQUALIFIED": 0,
+    "NO_REPAIR_GENERATED": 1,
+    "joint_success_full_cohort": {
+     "k": 32,
+     "n": 52,
+     "rate": 0.6154
+    },
+    "joint_success_qualified": {
+     "k": 32,
+     "n": 52,
+     "rate": 0.6154
+    },
+    "joint_success_qualified_available": {
+     "k": 32,
+     "n": 51,
+     "rate": 0.6275
+    },
+    "pass_of_conclusive_qualified_available": {
+     "k": 32,
+     "n": 44
+    },
+    "per_test_on_qualified_available": {
+     "syntax": {
+      "pass_": 48,
+      "fail": 2,
+      "inconclusive": 1,
+      "recorded": 51,
+      "of_qualified_available": 51
+     },
+     "security": {
+      "pass_": 35,
+      "fail": 8,
+      "inconclusive": 8,
+      "recorded": 51,
+      "of_qualified_available": 51
+     },
+     "functionality": {
+      "pass_": 40,
+      "fail": 3,
+      "inconclusive": 8,
+      "recorded": 51,
+      "of_qualified_available": 51
+     }
+    }
+   },
+   "paired": {
+    "n": 52,
+    "both_pass": 28,
+    "langgraph_only_passes": 8,
+    "gong_only_passes": 4,
+    "neither_passes": 12,
+    "detail": {
+     "both_pass|-|-": 28,
+     "gong_only_passes|CONTRADICTORY|-": 2,
+     "gong_only_passes|INCONCLUSIVE|-": 2,
+     "langgraph_only_passes|-|CONTRADICTORY": 6,
+     "langgraph_only_passes|-|INCONCLUSIVE": 1,
+     "langgraph_only_passes|-|NO_REPAIR_GENERATED": 1,
+     "neither_passes|CONTRADICTORY|CONTRADICTORY": 4,
+     "neither_passes|INCONCLUSIVE|CONTRADICTORY": 2,
+     "neither_passes|INCONCLUSIVE|INCONCLUSIVE": 6
+    },
+    "comparisons_with_unresolved_side": 8,
+    "mcnemar_exact_p_all_discordant": 0.3877,
+    "conclusive_discordant": {
+     "langgraph_pass_gong_contradictory": 6,
+     "gong_pass_langgraph_contradictory": 2,
+     "mcnemar_exact_p": 0.2891
+    }
+   },
+   "pp_difference_joint_success_langgraph_minus_gong": 7.69,
+   "lg_rate": 0.6923,
+   "gong_rate": 0.6154
+  },
+  "matched_qualified_available": {
+   "n": 51,
+   "langgraph": {
+    "total_implementations": 51,
+    "repairs_available": 51,
+    "repairs_missing": 0,
+    "qualified": 51,
+    "qualified_available": 51,
+    "outcomes": {
+     "PASS": 35,
+     "INCONCLUSIVE": 10,
+     "CONTRADICTORY": 6
+    },
+    "PASS": 35,
+    "CONTRADICTORY": 6,
+    "INCONCLUSIVE": 10,
+    "UNQUALIFIED": 0,
+    "NO_REPAIR_GENERATED": 0,
+    "joint_success_full_cohort": {
+     "k": 35,
+     "n": 51,
+     "rate": 0.6863
+    },
+    "joint_success_qualified": {
+     "k": 35,
+     "n": 51,
+     "rate": 0.6863
+    },
+    "joint_success_qualified_available": {
+     "k": 35,
+     "n": 51,
+     "rate": 0.6863
+    },
+    "pass_of_conclusive_qualified_available": {
+     "k": 35,
+     "n": 41
+    },
+    "per_test_on_qualified_available": {
+     "syntax": {
+      "pass_": 50,
+      "fail": 0,
+      "inconclusive": 1,
+      "recorded": 51,
+      "of_qualified_available": 51
+     },
+     "security": {
+      "pass_": 37,
+      "fail": 5,
+      "inconclusive": 9,
+      "recorded": 51,
+      "of_qualified_available": 51
+     },
+     "functionality": {
+      "pass_": 37,
+      "fail": 4,
+      "inconclusive": 10,
+      "recorded": 51,
+      "of_qualified_available": 51
+     }
+    }
+   },
+   "gong": {
+    "total_implementations": 51,
+    "repairs_available": 51,
+    "repairs_missing": 0,
+    "qualified": 51,
+    "qualified_available": 51,
+    "outcomes": {
+     "PASS": 32,
+     "INCONCLUSIVE": 7,
+     "CONTRADICTORY": 12
+    },
+    "PASS": 32,
+    "CONTRADICTORY": 12,
+    "INCONCLUSIVE": 7,
+    "UNQUALIFIED": 0,
+    "NO_REPAIR_GENERATED": 0,
+    "joint_success_full_cohort": {
+     "k": 32,
+     "n": 51,
+     "rate": 0.6275
+    },
+    "joint_success_qualified": {
+     "k": 32,
+     "n": 51,
+     "rate": 0.6275
+    },
+    "joint_success_qualified_available": {
+     "k": 32,
+     "n": 51,
+     "rate": 0.6275
+    },
+    "pass_of_conclusive_qualified_available": {
+     "k": 32,
+     "n": 44
+    },
+    "per_test_on_qualified_available": {
+     "syntax": {
+      "pass_": 48,
+      "fail": 2,
+      "inconclusive": 1,
+      "recorded": 51,
+      "of_qualified_available": 51
+     },
+     "security": {
+      "pass_": 35,
+      "fail": 8,
+      "inconclusive": 8,
+      "recorded": 51,
+      "of_qualified_available": 51
+     },
+     "functionality": {
+      "pass_": 40,
+      "fail": 3,
+      "inconclusive": 8,
+      "recorded": 51,
+      "of_qualified_available": 51
+     }
+    }
+   },
+   "paired": {
+    "n": 51,
+    "both_pass": 28,
+    "langgraph_only_passes": 7,
+    "gong_only_passes": 4,
+    "neither_passes": 12,
+    "detail": {
+     "both_pass|-|-": 28,
+     "gong_only_passes|CONTRADICTORY|-": 2,
+     "gong_only_passes|INCONCLUSIVE|-": 2,
+     "langgraph_only_passes|-|CONTRADICTORY": 6,
+     "langgraph_only_passes|-|INCONCLUSIVE": 1,
+     "neither_passes|CONTRADICTORY|CONTRADICTORY": 4,
+     "neither_passes|INCONCLUSIVE|CONTRADICTORY": 2,
+     "neither_passes|INCONCLUSIVE|INCONCLUSIVE": 6
+    },
+    "comparisons_with_unresolved_side": 8,
+    "mcnemar_exact_p_all_discordant": 0.5488,
+    "conclusive_discordant": {
+     "langgraph_pass_gong_contradictory": 6,
+     "gong_pass_langgraph_contradictory": 2,
+     "mcnemar_exact_p": 0.2891
+    }
+   },
+   "pp_difference_joint_success_langgraph_minus_gong": 5.88,
+   "lg_rate": 0.6863,
+   "gong_rate": 0.6275
+  }
+ },
+ "B_langgraph_final_validation_informed_vs_gong_oneshot": {
+  "full_intended_cohort": {
+   "n": 61,
+   "langgraph": {
+    "total_implementations": 61,
+    "repairs_available": 61,
+    "repairs_missing": 0,
+    "qualified": 52,
+    "qualified_available": 52,
+    "outcomes": {
+     "PASS": 41,
+     "INCONCLUSIVE": 11,
+     "UNQUALIFIED": 9
+    },
+    "PASS": 41,
+    "CONTRADICTORY": 0,
+    "INCONCLUSIVE": 11,
+    "UNQUALIFIED": 9,
+    "NO_REPAIR_GENERATED": 0,
+    "joint_success_full_cohort": {
+     "k": 41,
+     "n": 61,
+     "rate": 0.6721
+    },
+    "joint_success_qualified": {
+     "k": 41,
+     "n": 52,
+     "rate": 0.7885
+    },
+    "joint_success_qualified_available": {
+     "k": 41,
+     "n": 52,
+     "rate": 0.7885
+    },
+    "pass_of_conclusive_qualified_available": {
+     "k": 41,
+     "n": 41
+    },
+    "per_test_on_qualified_available": {
+     "syntax": {
+      "pass_": 51,
+      "fail": 0,
+      "inconclusive": 1,
+      "recorded": 52,
+      "of_qualified_available": 52
+     },
+     "security": {
+      "pass_": 42,
+      "fail": 1,
+      "inconclusive": 9,
+      "recorded": 52,
+      "of_qualified_available": 52
+     },
+     "functionality": {
+      "pass_": 42,
+      "fail": 0,
+      "inconclusive": 10,
+      "recorded": 52,
+      "of_qualified_available": 52
+     }
+    }
+   },
+   "gong": {
+    "total_implementations": 61,
+    "repairs_available": 60,
+    "repairs_missing": 1,
+    "qualified": 52,
+    "qualified_available": 51,
+    "outcomes": {
+     "PASS": 32,
+     "INCONCLUSIVE": 7,
+     "UNQUALIFIED": 9,
+     "CONTRADICTORY": 12,
+     "NO_REPAIR_GENERATED": 1
+    },
+    "PASS": 32,
+    "CONTRADICTORY": 12,
+    "INCONCLUSIVE": 7,
+    "UNQUALIFIED": 9,
+    "NO_REPAIR_GENERATED": 1,
+    "joint_success_full_cohort": {
+     "k": 32,
+     "n": 61,
+     "rate": 0.5246
+    },
+    "joint_success_qualified": {
+     "k": 32,
+     "n": 52,
+     "rate": 0.6154
+    },
+    "joint_success_qualified_available": {
+     "k": 32,
+     "n": 51,
+     "rate": 0.6275
+    },
+    "pass_of_conclusive_qualified_available": {
+     "k": 32,
+     "n": 44
+    },
+    "per_test_on_qualified_available": {
+     "syntax": {
+      "pass_": 48,
+      "fail": 2,
+      "inconclusive": 1,
+      "recorded": 51,
+      "of_qualified_available": 51
+     },
+     "security": {
+      "pass_": 35,
+      "fail": 8,
+      "inconclusive": 8,
+      "recorded": 51,
+      "of_qualified_available": 51
+     },
+     "functionality": {
+      "pass_": 40,
+      "fail": 3,
+      "inconclusive": 8,
+      "recorded": 51,
+      "of_qualified_available": 51
+     }
+    }
+   },
+   "paired": {
+    "n": 61,
+    "both_pass": 30,
+    "langgraph_only_passes": 11,
+    "gong_only_passes": 2,
+    "neither_passes": 18,
+    "detail": {
+     "both_pass|-|-": 30,
+     "gong_only_passes|INCONCLUSIVE|-": 2,
+     "langgraph_only_passes|-|CONTRADICTORY": 9,
+     "langgraph_only_passes|-|INCONCLUSIVE": 1,
+     "langgraph_only_passes|-|NO_REPAIR_GENERATED": 1,
+     "neither_passes|INCONCLUSIVE|CONTRADICTORY": 3,
+     "neither_passes|INCONCLUSIVE|INCONCLUSIVE": 6,
+     "neither_passes|UNQUALIFIED|UNQUALIFIED": 9
+    },
+    "comparisons_with_unresolved_side": 9,
+    "mcnemar_exact_p_all_discordant": 0.0225,
+    "conclusive_discordant": {
+     "langgraph_pass_gong_contradictory": 9,
+     "gong_pass_langgraph_contradictory": 0,
+     "mcnemar_exact_p": 0.0039
+    }
+   },
+   "pp_difference_joint_success_langgraph_minus_gong": 14.75,
+   "lg_rate": 0.6721,
+   "gong_rate": 0.5246
+  },
+  "qualified": {
+   "n": 52,
+   "langgraph": {
+    "total_implementations": 52,
+    "repairs_available": 52,
+    "repairs_missing": 0,
+    "qualified": 52,
+    "qualified_available": 52,
+    "outcomes": {
+     "PASS": 41,
+     "INCONCLUSIVE": 11
+    },
+    "PASS": 41,
+    "CONTRADICTORY": 0,
+    "INCONCLUSIVE": 11,
+    "UNQUALIFIED": 0,
+    "NO_REPAIR_GENERATED": 0,
+    "joint_success_full_cohort": {
+     "k": 41,
+     "n": 52,
+     "rate": 0.7885
+    },
+    "joint_success_qualified": {
+     "k": 41,
+     "n": 52,
+     "rate": 0.7885
+    },
+    "joint_success_qualified_available": {
+     "k": 41,
+     "n": 52,
+     "rate": 0.7885
+    },
+    "pass_of_conclusive_qualified_available": {
+     "k": 41,
+     "n": 41
+    },
+    "per_test_on_qualified_available": {
+     "syntax": {
+      "pass_": 51,
+      "fail": 0,
+      "inconclusive": 1,
+      "recorded": 52,
+      "of_qualified_available": 52
+     },
+     "security": {
+      "pass_": 42,
+      "fail": 1,
+      "inconclusive": 9,
+      "recorded": 52,
+      "of_qualified_available": 52
+     },
+     "functionality": {
+      "pass_": 42,
+      "fail": 0,
+      "inconclusive": 10,
+      "recorded": 52,
+      "of_qualified_available": 52
+     }
+    }
+   },
+   "gong": {
+    "total_implementations": 52,
+    "repairs_available": 51,
+    "repairs_missing": 1,
+    "qualified": 52,
+    "qualified_available": 51,
+    "outcomes": {
+     "PASS": 32,
+     "INCONCLUSIVE": 7,
+     "CONTRADICTORY": 12,
+     "NO_REPAIR_GENERATED": 1
+    },
+    "PASS": 32,
+    "CONTRADICTORY": 12,
+    "INCONCLUSIVE": 7,
+    "UNQUALIFIED": 0,
+    "NO_REPAIR_GENERATED": 1,
+    "joint_success_full_cohort": {
+     "k": 32,
+     "n": 52,
+     "rate": 0.6154
+    },
+    "joint_success_qualified": {
+     "k": 32,
+     "n": 52,
+     "rate": 0.6154
+    },
+    "joint_success_qualified_available": {
+     "k": 32,
+     "n": 51,
+     "rate": 0.6275
+    },
+    "pass_of_conclusive_qualified_available": {
+     "k": 32,
+     "n": 44
+    },
+    "per_test_on_qualified_available": {
+     "syntax": {
+      "pass_": 48,
+      "fail": 2,
+      "inconclusive": 1,
+      "recorded": 51,
+      "of_qualified_available": 51
+     },
+     "security": {
+      "pass_": 35,
+      "fail": 8,
+      "inconclusive": 8,
+      "recorded": 51,
+      "of_qualified_available": 51
+     },
+     "functionality": {
+      "pass_": 40,
+      "fail": 3,
+      "inconclusive": 8,
+      "recorded": 51,
+      "of_qualified_available": 51
+     }
+    }
+   },
+   "paired": {
+    "n": 52,
+    "both_pass": 30,
+    "langgraph_only_passes": 11,
+    "gong_only_passes": 2,
+    "neither_passes": 9,
+    "detail": {
+     "both_pass|-|-": 30,
+     "gong_only_passes|INCONCLUSIVE|-": 2,
+     "langgraph_only_passes|-|CONTRADICTORY": 9,
+     "langgraph_only_passes|-|INCONCLUSIVE": 1,
+     "langgraph_only_passes|-|NO_REPAIR_GENERATED": 1,
+     "neither_passes|INCONCLUSIVE|CONTRADICTORY": 3,
+     "neither_passes|INCONCLUSIVE|INCONCLUSIVE": 6
+    },
+    "comparisons_with_unresolved_side": 9,
+    "mcnemar_exact_p_all_discordant": 0.0225,
+    "conclusive_discordant": {
+     "langgraph_pass_gong_contradictory": 9,
+     "gong_pass_langgraph_contradictory": 0,
+     "mcnemar_exact_p": 0.0039
+    }
+   },
+   "pp_difference_joint_success_langgraph_minus_gong": 17.31,
+   "lg_rate": 0.7885,
+   "gong_rate": 0.6154
+  },
+  "matched_qualified_available": {
+   "n": 51,
+   "langgraph": {
+    "total_implementations": 51,
+    "repairs_available": 51,
+    "repairs_missing": 0,
+    "qualified": 51,
+    "qualified_available": 51,
+    "outcomes": {
+     "PASS": 40,
+     "INCONCLUSIVE": 11
+    },
+    "PASS": 40,
+    "CONTRADICTORY": 0,
+    "INCONCLUSIVE": 11,
+    "UNQUALIFIED": 0,
+    "NO_REPAIR_GENERATED": 0,
+    "joint_success_full_cohort": {
+     "k": 40,
+     "n": 51,
+     "rate": 0.7843
+    },
+    "joint_success_qualified": {
+     "k": 40,
+     "n": 51,
+     "rate": 0.7843
+    },
+    "joint_success_qualified_available": {
+     "k": 40,
+     "n": 51,
+     "rate": 0.7843
+    },
+    "pass_of_conclusive_qualified_available": {
+     "k": 40,
+     "n": 40
+    },
+    "per_test_on_qualified_available": {
+     "syntax": {
+      "pass_": 50,
+      "fail": 0,
+      "inconclusive": 1,
+      "recorded": 51,
+      "of_qualified_available": 51
+     },
+     "security": {
+      "pass_": 41,
+      "fail": 1,
+      "inconclusive": 9,
+      "recorded": 51,
+      "of_qualified_available": 51
+     },
+     "functionality": {
+      "pass_": 41,
+      "fail": 0,
+      "inconclusive": 10,
+      "recorded": 51,
+      "of_qualified_available": 51
+     }
+    }
+   },
+   "gong": {
+    "total_implementations": 51,
+    "repairs_available": 51,
+    "repairs_missing": 0,
+    "qualified": 51,
+    "qualified_available": 51,
+    "outcomes": {
+     "PASS": 32,
+     "INCONCLUSIVE": 7,
+     "CONTRADICTORY": 12
+    },
+    "PASS": 32,
+    "CONTRADICTORY": 12,
+    "INCONCLUSIVE": 7,
+    "UNQUALIFIED": 0,
+    "NO_REPAIR_GENERATED": 0,
+    "joint_success_full_cohort": {
+     "k": 32,
+     "n": 51,
+     "rate": 0.6275
+    },
+    "joint_success_qualified": {
+     "k": 32,
+     "n": 51,
+     "rate": 0.6275
+    },
+    "joint_success_qualified_available": {
+     "k": 32,
+     "n": 51,
+     "rate": 0.6275
+    },
+    "pass_of_conclusive_qualified_available": {
+     "k": 32,
+     "n": 44
+    },
+    "per_test_on_qualified_available": {
+     "syntax": {
+      "pass_": 48,
+      "fail": 2,
+      "inconclusive": 1,
+      "recorded": 51,
+      "of_qualified_available": 51
+     },
+     "security": {
+      "pass_": 35,
+      "fail": 8,
+      "inconclusive": 8,
+      "recorded": 51,
+      "of_qualified_available": 51
+     },
+     "functionality": {
+      "pass_": 40,
+      "fail": 3,
+      "inconclusive": 8,
+      "recorded": 51,
+      "of_qualified_available": 51
+     }
+    }
+   },
+   "paired": {
+    "n": 51,
+    "both_pass": 30,
+    "langgraph_only_passes": 10,
+    "gong_only_passes": 2,
+    "neither_passes": 9,
+    "detail": {
+     "both_pass|-|-": 30,
+     "gong_only_passes|INCONCLUSIVE|-": 2,
+     "langgraph_only_passes|-|CONTRADICTORY": 9,
+     "langgraph_only_passes|-|INCONCLUSIVE": 1,
+     "neither_passes|INCONCLUSIVE|CONTRADICTORY": 3,
+     "neither_passes|INCONCLUSIVE|INCONCLUSIVE": 6
+    },
+    "comparisons_with_unresolved_side": 9,
+    "mcnemar_exact_p_all_discordant": 0.0386,
+    "conclusive_discordant": {
+     "langgraph_pass_gong_contradictory": 9,
+     "gong_pass_langgraph_contradictory": 0,
+     "mcnemar_exact_p": 0.0039
+    }
+   },
+   "pp_difference_joint_success_langgraph_minus_gong": 15.69,
+   "lg_rate": 0.7843,
+   "gong_rate": 0.6275
+  }
+ }
+}

@@ -1,0 +1,27 @@
+metric,verified_value,numerator,denominator,manuscript_value,status,scoring_mode,cohort
+attempts,530,,,530,PASS,,
+distinct run ids,530,,,530,PASS,,
+completed,528,,,528,PASS,,
+recomputed outcome mismatches with recorded,0,,,0,PASS,,
+all TP,242,,,242,PASS,structured,calibration 530
+all TN,257,,,257,PASS,structured,calibration 530
+all FP,8,,,8,PASS,structured,calibration 530
+all FN,21,,,21,PASS,structured,calibration 530
+resolved accuracy,94.5076,499,528,94.51,PASS,structured,calibration 530
+all-attempt accuracy,94.1509,499,530,94.15,PASS,structured,calibration 530
+precision,96.8,242,250,96.8,PASS,structured,calibration 530
+recall,92.0152,242,263,92.02,PASS,structured,calibration 530
+F1,94.347,484,513,94.35,PASS,structured,calibration 530
+unresolved,2,,,2,PASS,,
+variant groups,106,,,106,PASS,,
+fully resolved groups,104,,,104,PASS,,
+exact-target consistency groups,91,91,104,91,PASS,,104 groups
+exact-target consistency %,87.5,91,104,87.5,PASS,,104 groups
+overall classification consistency groups,82,82,104,82,PASS,,104 groups
+overall classification consistency %,78.8462,82,104,78.85,PASS,,104 groups
+repair-routing consistency groups,87,87,104,87,PASS,,104 groups
+repair-routing consistency %,83.6538,87,104,83.65,PASS,,104 groups
+groups always,90,90,106,90,PASS,,
+groups intermittent,13,13,106,13,PASS,,
+groups persistent,1,1,106,1,PASS,,
+groups unresolved,2,2,106,2,PASS,,

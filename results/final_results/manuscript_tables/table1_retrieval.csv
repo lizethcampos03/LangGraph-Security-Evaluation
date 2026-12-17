@@ -1,0 +1,28 @@
+metric,verified_value,numerator,denominator,manuscript_value,status,scoring_mode,cohort
+Source-conditioned R@5,74.5283,79,106,74.53,PASS,exact label,calibration 106
+Source-conditioned R@10,82.0755,87,106,82.08,PASS,exact label,calibration 106
+Source-conditioned MRR@20,0.50828,,106,0.508,PASS,exact label,calibration 106
+Source-conditioned R@20,91.5094,97,106,91.51,PASS,exact label,calibration 106
+Source-conditioned R@30,96.2264,102,106,96.23,PASS,exact label,calibration 106
+MG+Mean R@5,74.5283,79,106,74.53,PASS,exact label,calibration 106
+MG+Mean R@10,88.6792,94,106,88.68,PASS,exact label,calibration 106
+MG+Mean MRR@20,0.53733,,106,0.537,PASS,exact label,calibration 106
+MG+Mean R@20,95.283,101,106,95.28,PASS,exact label,calibration 106
+MG+Mean R@30,100.0,106,106,100.0,PASS,exact label,calibration 106
+MG+Mean+BS R@5,70.7547,75,106,70.75,PASS,exact label,calibration 106
+MG+Mean+BS R@10,84.9057,90,106,84.91,PASS,exact label,calibration 106
+MG+Mean+BS MRR@20,0.47689,,106,0.477,PASS,exact label,calibration 106
+MG+Mean+BS R@20,94.3396,100,106,94.34,PASS,exact label,calibration 106
+MG+Mean+BS R@30,99.0566,105,106,99.06,PASS,exact label,calibration 106
+MG+RRF R@5,70.7547,75,106,70.75,PASS,exact label,calibration 106
+MG+RRF R@10,88.6792,94,106,88.68,PASS,exact label,calibration 106
+MG+RRF MRR@20,0.4864,,106,0.486,PASS,exact label,calibration 106
+MG+RRF R@20,94.3396,100,106,94.34,PASS,exact label,calibration 106
+MG+RRF R@30,97.1698,103,106,97.17,PASS,exact label,calibration 106
+MG+RRF+BS R@5,70.7547,75,106,70.75,PASS,exact label,calibration 106
+MG+RRF+BS R@10,85.8491,91,106,85.85,PASS,exact label,calibration 106
+MG+RRF+BS MRR@20,0.48704,,106,0.487,PASS,exact label,calibration 106
+MG+RRF+BS R@20,95.283,101,106,95.28,PASS,exact label,calibration 106
+MG+RRF+BS R@30,98.1132,104,106,98.11,PASS,exact label,calibration 106
+rankings vs per-variant rank mismatches,0,,,0,PASS,,
+selected configuration,R1-K30,,,R1-K30,PASS,,

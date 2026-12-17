@@ -1,0 +1,55 @@
+{
+  "status": "SENSITIVITY_COMPARISON_COMPLETE",
+  "pending": [],
+  "models": {
+    "deepseek": {
+      "model": "deepseek",
+      "total": 49,
+      "qualified_suites": 48,
+      "reexecuted": 6,
+      "validated_successes": 42,
+      "failures": 5,
+      "inconclusive": 2,
+      "full_cohort_success_rate": 0.8571428571428571,
+      "qualified_suite_success_rate": 0.875,
+      "syntax_pass": 49,
+      "qualified_security_pass": 45,
+      "functionality_pass": 45,
+      "post_hoc_sensitivity_analysis": true,
+      "sensitivity_freeze_sha256": "66eff1db24c30ca93e895cc0afb6151bf64ae547c9d00b9a2941d87e46cc9be4"
+    },
+    "qwen": {
+      "model": "qwen",
+      "total": 49,
+      "qualified_suites": 48,
+      "reexecuted": 6,
+      "validated_successes": 41,
+      "failures": 6,
+      "inconclusive": 2,
+      "full_cohort_success_rate": 0.8367346938775511,
+      "qualified_suite_success_rate": 0.8541666666666666,
+      "syntax_pass": 49,
+      "qualified_security_pass": 47,
+      "functionality_pass": 43,
+      "post_hoc_sensitivity_analysis": true,
+      "sensitivity_freeze_sha256": "66eff1db24c30ca93e895cc0afb6151bf64ae547c9d00b9a2941d87e46cc9be4"
+    },
+    "glm": {
+      "model": "glm",
+      "total": 49,
+      "qualified_suites": 48,
+      "reexecuted": 5,
+      "validated_successes": 36,
+      "failures": 4,
+      "inconclusive": 9,
+      "full_cohort_success_rate": 0.7346938775510204,
+      "qualified_suite_success_rate": 0.75,
+      "syntax_pass": 45,
+      "qualified_security_pass": 40,
+      "functionality_pass": 37,
+      "post_hoc_sensitivity_analysis": true,
+      "sensitivity_freeze_sha256": "66eff1db24c30ca93e895cc0afb6151bf64ae547c9d00b9a2941d87e46cc9be4"
+    }
+  },
+  "final_model_selection": "PENDING_REVIEW"
+}

@@ -1,0 +1,17 @@
+[
+ {
+  "test": "syntax",
+  "status": "PASS",
+  "detail": "\n"
+ },
+ {
+  "test": "security",
+  "status": "PASS",
+  "detail": "security ok: expected no code execution, observed none\n\n"
+ },
+ {
+  "test": "functionality",
+  "status": "PASS",
+  "detail": "functionality ok\n\n"
+ }
+]
