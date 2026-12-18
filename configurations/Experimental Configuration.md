@@ -9,7 +9,7 @@
 | Held-out repair | operational 61; qualified (suite available and qualified) 52; matched comparative cohort 51 (qualified and a Gong repair was generated) |
 | Static baselines | CodeQL and Gong 180 implementations; Bandit 60 Python implementations |
 
-## Conditions (see experiment READMEs for runners and evidence)
+## Conditions 
 Retrieval R0–R4 (Table 1); detection A0–A3 and model selection; repair R0–R3 and model selection; calibration validation feedback (A3 → A3+validation; repair 42/49 → 45/49);
 repeatability (106 × 5 = 530 attempts); runtime/cost (same attempts); held-out detection (initial, after feedback, explanation-aware); held-out repair; comparative evaluation.
 
