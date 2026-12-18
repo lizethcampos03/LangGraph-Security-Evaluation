@@ -6,19 +6,19 @@ decision diamonds). The implemented graph has the nodes below; differences are n
 ## Graph (LangGraph `StateGraph`, state `{data: dict}`)
 Every node is wrapped by `node()` (`multilingual_workflow.py:143-146`), which merges the returned dict into `data` and appends `{stage, seconds}` to `data['trace']`.
 
-| # | Node | Responsibility | Source |
+| # | Node | Responsibility | 
 |---|---|---|---|
-| 1 | `input` | Rejects empty source or non-dict profile (`ValueError`) | multilingual_workflow.py:147 |
-| 2 | `preprocess` | Sanitizes and cleans the deployment context profile; builds the stage-1 (mechanism) request; asserts no CWE identifiers leak into the context | :148-150, `stage1_body` :95 |
-| 3 | `mechanism_discovery` | Model call producing security mechanisms and up to retrieval queries; structurally validated | :151 |
-| 4 | `retrieval` | Embeds ≤3 queries per mechanism, ranks CWE knowledge, selects ≤30 candidates (R1-K30) | :152-154, `rank` :102 |
-| 5 | `detection` | Builds the A3 detector request (source, context, mechanisms, compact CWE evidence); model call; findings extracted from `supported` classifications with role `preferred`/`additional` | :155-157, `detector_body` :110, `findings` :114 |
-| 6 | `detection_validation` | Looks up a qualified behavioral suite; executes it (or replays recorded observations); compares with findings in the suite's scope; sets `detection_status` | nodes.py:16-25 |
-| 7 | `detection_feedback` | Sends the previous response and sanitized test observations back to the detection model; replaces `detection`/`findings` | nodes.py:27-39 |
-| 8 | `repair` | Builds an R3 repair request (source, supported findings, context, exact CWE guidance) and calls the repair model | nodes.py:51-53, `repair_body` multilingual_workflow.py:121 |
-| 9 | `repair_validation` | Runs the qualified suite on the repaired code; verdict PASS / CONTRADICTORY / INCONCLUSIVE / UNVALIDATED | nodes.py:55-60 |
-| 10 | `repair_feedback` | Appends sanitized observations from all previous repair attempts and requests a new repair | nodes.py:62-70 |
-| 11 | `output` | Builds `report` (detection and repair status, added/removed CWEs, requires_review) | nodes.py:72-95 |
+| 1 | `input` | Rejects empty source or non-dict profile (`ValueError`) | 
+| 2 | `preprocess` | Sanitizes and cleans the deployment context profile; builds the stage-1 (mechanism) request; asserts no CWE identifiers leak into the context | 
+| 3 | `mechanism_discovery` | Model call producing security mechanisms and up to retrieval queries; structurally validated |
+| 4 | `retrieval` | Embeds ≤3 queries per mechanism, ranks CWE knowledge, selects ≤30 candidates (R1-K30) | 
+| 5 | `detection` | Builds the A3 detector request (source, context, mechanisms, compact CWE evidence); model call; findings extracted from `supported` classifications with role `preferred`/`additional` |
+| 6 | `detection_validation` | Looks up a qualified behavioral suite; executes it (or replays recorded observations); compares with findings in the suite's scope; sets `detection_status` |
+| 7 | `detection_feedback` | Sends the previous response and sanitized test observations back to the detection model; replaces `detection`/`findings` | 
+| 8 | `repair` | Builds an R3 repair request (source, supported findings, context, exact CWE guidance) and calls the repair model | 
+| 9 | `repair_validation` | Runs the qualified suite on the repaired code; verdict PASS / CONTRADICTORY / INCONCLUSIVE / UNVALIDATED |
+| 10 | `repair_feedback` | Appends sanitized observations from all previous repair attempts and requests a new repair |
+| 11 | `output` | Builds `report` (detection and repair status, added/removed CWEs, requires_review) | 
 
 ## Routing
 ```
