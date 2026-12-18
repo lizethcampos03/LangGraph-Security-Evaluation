@@ -7,7 +7,7 @@ decision diamonds). The implemented graph has the nodes below; differences are n
 Every node is wrapped by `node()` (`multilingual_workflow.py:143-146`), which merges the returned dict into `data` and appends `{stage, seconds}` to `data['trace']`.
 
 | # | Node | Responsibility | 
-|---|---|---|---|
+|---|---|---|
 | 1 | `input` | Rejects empty source or non-dict profile (`ValueError`) | 
 | 2 | `preprocess` | Sanitizes and cleans the deployment context profile; builds the stage-1 (mechanism) request; asserts no CWE identifiers leak into the context | 
 | 3 | `mechanism_discovery` | Model call producing security mechanisms and up to retrieval queries; structurally validated |
