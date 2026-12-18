@@ -15,7 +15,7 @@ initial LangGraph contradictory,6,6,51,6,PASS,behavioral,51 matched
 initial LangGraph inconclusive,10,10,51,10,PASS,behavioral,51 matched
 initial LangGraph success %,68.6275,35,51,68.63,PASS,behavioral,51 matched
 initial LangGraph syntax pass,50,50,51,50,PASS,behavioral,51 matched
-initial LangGraph security pass,38,38,51,37,FAIL,behavioral,51 matched
+initial LangGraph security pass,38,38,51,38,FAIL,behavioral,51 matched
 initial LangGraph functionality pass,37,37,51,37,PASS,behavioral,51 matched
 initial LangGraph outcome consistent with per-test record (mismatches),0,,,0,PASS,,
 final LangGraph PASS,40,40,51,40,PASS,behavioral,51 matched
@@ -23,7 +23,7 @@ final LangGraph contradictory,0,0,51,0,PASS,behavioral,51 matched
 final LangGraph inconclusive,11,11,51,11,PASS,behavioral,51 matched
 final LangGraph success %,78.4314,40,51,78.43,PASS,behavioral,51 matched
 final LangGraph syntax pass,50,50,51,50,PASS,behavioral,51 matched
-final LangGraph security pass,42,42,51,41,FAIL,behavioral,51 matched
+final LangGraph security pass,42,42,51,42,FAIL,behavioral,51 matched
 final LangGraph functionality pass,41,41,51,41,PASS,behavioral,51 matched
 final LangGraph outcome consistent with per-test record (mismatches),0,,,0,PASS,,
 final python PASS,16,16,21,16,PASS,behavioral,matched
