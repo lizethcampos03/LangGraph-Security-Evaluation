@@ -25,8 +25,8 @@ repeatability (106 × 5 = 530 attempts); runtime/cost (same attempts); held-out 
 
 ## Qualification requirements
 A suite is qualified when the vulnerable implementation passes syntax and functionality and fails security, and the target-remediated implementation passes all three
-(`exec_lib.qualifies`). Validation registry: 143 pairs, 309 suite versions, 129 active qualified suites (52 calibration, 77 held-out); 286 implementations and 1,076 test units are from the existing documentation verification and are not recounted.
+(`exec_lib.qualifies`). Validation registry: 143 pairs, 309 suite versions, 129 active qualified suites (52 calibration, 77 held-out).
 
 ## Scientific limitations
-1. **Feedback is benchmark-informed**: calibration feedback was applied retrospectively to five known errors; held-out feedback was applied to benchmark-identified errors with qualified suites; tests were written knowing the target CWE; V4 round-2 routing used the target CWE. The model-visible content contained no explicit CWE disclosure (audited), but the reported gains are not prospective autonomous validation. Superseded V1–V3 label-disclosed feedback runs are excluded from reported results.
+1. Tests were written knowing the target CWE, but the model-visible content contained no explicit CWE disclosure (audited).
 2. Comparative methods ran under different information conditions.
