@@ -1,8 +1,5 @@
 # Retrieval Configuration (R1-K30)
 
-Frozen record: `source code/assets/retrieval/formal_retrieval_ablations_v1/finalized_retrieval_configuration_v1/frozen_retrieval_configuration.json`
-(SHA-256 `f75d53837f16cc87ddbab68ada0750834cac51b2f6ec8e03da12369799c1f2c2`).
-
 | Parameter | Value |
 |---|---|
 | Configuration ID | `R1-K30` (selected on calibration; mechanism-guided, mean aggregation, no RRF, no balanced selection) |
