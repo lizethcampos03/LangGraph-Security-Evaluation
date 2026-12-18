@@ -269,6 +269,5 @@ The current system is intentionally preliminary. This document records it and do
 <a id="references"></a>
 ## 10. References and provenance
 
-**MITRE CWE.** Entries are identified as CWE-*n*, with the public page form `https://cwe.mitre.org/data/definitions/n.html`. The text used in this work is that of the local catalog file in section 2; the online pages may differ. Per-entry text is in the [Registry appendix](Validation%20Suite%20Registry.md#cwe-reference).
-
+**MITRE CWE.** Entries are identified as CWE-*n*, with the public page form `https://cwe.mitre.org/data/definitions/n.html`. The text used in this work is that of the local catalog file in section 2; the online pages may differ. 
 
