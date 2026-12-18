@@ -21,9 +21,7 @@ Historical retrieval ablations (R0–R4, Table 1) are in `experiments/01_retriev
 
 ## Detector-facing evidence policy
 The detector receives the compact CWE knowledge records for the ≤30 candidate CWEs, grouped by mechanism (`make_evidence`, adapted so the evidence budget equals the number of selected CWEs).
-**No retrieved reference-code examples are supplied to the final detector** (`reference_code_enabled: false`). Any code-pattern retrieval resources that exist in the research
-repository (for example `datasets/Retrieval_dataset/`, excluded from reproduction) are internal development material and are not detector-facing evidence.
-The provisional CVE database is not part of the official configuration and is not enabled.
+**No retrieved reference-code examples are supplied to the final detector** (`reference_code_enabled: false`). 
 
 ## Asset locations and requirements
 | Mode | Required | Location |
