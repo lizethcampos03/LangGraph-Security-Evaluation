@@ -1,7 +1,6 @@
 # Model Configuration
 
-All values are from frozen records in `source code/assets/retrieval/` and the experiment evidence; hashes are those checked by the workflow at start-up
-(`multilingual_workflow.py:63-66`).
+All values are from frozen records in the experiment evidence.
 
 ## Final production models (historical and integrated settings are identical)
 | Role | Model ID | Provider routing | Reasoning | Max output tokens | Other |
