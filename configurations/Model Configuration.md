@@ -22,8 +22,7 @@ No fallback model is configured: `transport.chat` asserts that the response mode
 A `moonshotai/kimi-k3.1-pro:batch` entry exists in the A0 configuration file; it is not part of the manuscript comparison.
 
 ## Comparative baselines
-- Adapted Gong et al.: `deepseek/deepseek-v4.1-flash-1017` with the same provider settings (`tools/Gong et al/README.md`). The Claude-based Gong baseline is superseded.
-- Bandit 1.9.4 and CodeQL 2.27.4 are not LLMs.
+- Adapted Gong et al.: `deepseek/deepseek-v4.1-flash-1017` with the same provider settings (`tools/Gong et al/README.md`). 
 
 ## Fallback and variability
 No provider fallback. Output is stochastic; provider availability, quantization routing and pricing can change, so exact outputs are not reproducible and
