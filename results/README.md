@@ -5,8 +5,5 @@
 - publication_view/: Corrected publication tables.
 - verification/: Offline verification reports.
 
-The corrected publication view takes precedence
-where documented corrections exist.
-
 Use the reproduction notebook to review the
 results and execute the offline verification utility.
