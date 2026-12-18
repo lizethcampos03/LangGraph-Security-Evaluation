@@ -1,6 +1,6 @@
 # LangGraph Security Evaluation
 
-This private research repository contains the
+This research repository contains the
 finalized evaluation artifacts for the LangGraph-based
 vulnerability detection and repair research.
 
@@ -12,7 +12,7 @@ vulnerability detection and repair research.
 | datasets/ | Finalized calibration and held-out datasets |
 | experiments/ | Experimental methodology and offline verification |
 | notebooks/ | Primary paper reproduction notebook |
-| results/ | Historical evaluation evidence and publication tables |
+| results/ | Evaluation evidence and publication tables |
 
 ## Evaluation Datasets
 
@@ -25,7 +25,7 @@ vulnerability detection and repair research.
 Open [paper_reproduction.ipynb](notebooks/paper_reproduction.ipynb)
 in Jupyter or Google Colab and execute all cells.
 
-For Colab, first make the private repository available
+For Colab, first make the repository available
 in the session by uploading and extracting its ZIP file.
 
 The notebook presents archived paper tables and executes
@@ -44,6 +44,3 @@ reported metrics from preserved historical evidence.
 The complete workflow implementation is maintained
 separately. Scientific and reproducibility limitations
 are documented within the reproduction notebook.
-
-Where documented corrections exist, the publication
-view takes precedence over the original manuscript tables.
