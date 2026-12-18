@@ -1,7 +1,7 @@
 metric,verified_value,numerator,denominator,manuscript_value,status,scoring_mode,cohort
 held-out pairs,90,,,90,PASS,,held-out
 held-out implementations,180,,,180,PASS,,
-held-out distinct CWEs,65,,,63,FAIL,,
+held-out distinct CWEs,65,,,65,FAIL,,
 python pairs,30,,,30,PASS,,
 python distinct CWEs,23,,,23,PASS,,
 go pairs,30,,,30,PASS,,
