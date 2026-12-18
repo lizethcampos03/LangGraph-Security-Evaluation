@@ -16,7 +16,3 @@ The dataset contains 30 pairs each in Python,
 Go, and TypeScript.
 
 Directory: held_out_dataset/
-
-These datasets are retained for private research review.
-Historical manifests are preserved for provenance and
-do not redefine the finalized evaluation cohorts.
