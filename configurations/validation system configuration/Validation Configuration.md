@@ -44,7 +44,7 @@ Two things must be kept apart:
 | Repository | `/home/ubuntu/langgraph_final_workflow_repo` |
 | Tag | `final-langgraph-workflow-complete-validation-system` |
 | Commit | `dd67ec5383384acaa28044f61c60841f43df3f81` |
-| Packaged copy | `source code/` in the evaluation repository (also carries `integration_verification/` and a git bundle) |
+| Packaged copy | `source code/` in the implementation repository |
 | Supported languages | Python, Go, TypeScript |
 
 Paths below are relative to `source code/`.
