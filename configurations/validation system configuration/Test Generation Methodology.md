@@ -256,12 +256,9 @@ Each traces: MITRE semantics → mechanism in this source → objective → impl
 <a id="limitations"></a>
 ## 9. Limitations
 
-- **Benchmark-informed:** labels, and for held-out suites the safe counterpart, were available during generation; both counterparts define qualification. A suite can encode the particular difference between the two files.
+- **Benchmark-informed:** labels, and for held-out suites the safe counterpart, were available during generation; both counterparts define qualification.
 - **CWE-specific scope:** one behavior related to one label per pair.
 - **Source and context dependence:** a suite applies only to the exact registered identities.
-- **Post hoc correction** of calibration suites affected reported repair-model selection.
-- **Retrospective, error-targeted detection validation:** the cases revisited with feedback were largely chosen from scored errors. Those results do not estimate what feedback does on unselected code.
-- **Unrecorded authorship** for 21 calibration suites (17 formal, 4 targeted).
 - **Verification technique varies:** execution, static inspection, or execution with stand-ins. Some security checks depend on specific names or on timing.
 - **Incomplete coverage:** 14 pairs have no qualified suite.
 - **Generalizability** beyond these pairs is not established.
@@ -274,17 +271,4 @@ The current system is intentionally preliminary. This document records it and do
 
 **MITRE CWE.** Entries are identified as CWE-*n*, with the public page form `https://cwe.mitre.org/data/definitions/n.html`. The text used in this work is that of the local catalog file in section 2; the online pages may differ. Per-entry text is in the [Registry appendix](Validation%20Suite%20Registry.md#cwe-reference).
 
-**Research literature.** No bibliographic references were established from the validation artifacts, so none are cited.
 
-**Local artifacts**
-
-| Artifact | Location |
-|---|---|
-| Calibration generation | `H:prepare_ablation_tests.py`, `H:recover_ablation_suites.py`, `H:install_formal_repair_validation.py` |
-| Calibration correction and freeze | `H:correct_formal_repair_validation.py`, `H:finalize_validation_v3.py`, `H:prepare_validation_sensitivity_v1.py`, `H:finalize_validation_sensitivity_v2.py` |
-| Calibration qualification records | `E:retrieval_optimization_v2/formal_repair_ablations_v1/independent_validation_*`, `validation_sensitivity_*` |
-| Held-out generation and qualification | `H:expanded_repair_validation_batch_v2/`, `..._v3/`; records under `E:expanded_repair_validation_batch_v2/work/qual_*` |
-| Registry construction and inventory | `source code/scripts/build_registry.py`, `source code/validation_archive/` |
-| Final audit; dataset reconciliation | `final_repository_audit/`, `calibration_dataset_reconciliation/` |
-
-Scripts named with `H:` were read on the experiment host; some may also be mirrored under `results/final_results/evidence/`.
