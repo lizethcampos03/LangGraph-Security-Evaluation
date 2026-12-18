@@ -23,11 +23,3 @@ Historical retrieval ablations (R0–R4, Table 1) are in `experiments/01_retriev
 The detector receives the compact CWE knowledge records for the ≤30 candidate CWEs, grouped by mechanism (`make_evidence`, adapted so the evidence budget equals the number of selected CWEs).
 **No retrieved reference-code examples are supplied to the final detector** (`reference_code_enabled: false`). 
 
-## Asset locations and requirements
-| Mode | Required | Location |
-|---|---|---|
-| Offline ranking verification | per-variant results / rankings | `results/final_results/evidence/.../offline_ablation_results_v1/` |
-| Historical retrieval reproduction | saved mechanism embeddings, source embeddings, index | `experiments/01_retrieval_ablations/recovered/`, `source code/assets/external/` |
-| Final integrated workflow | index + catalog (hash-checked at start-up), compact knowledge | `source code/assets/` (override with `LGV_EMBEDDING_INDEX`, `LGV_CWE_CATALOG`) |
-Query embeddings for new code require OpenAI API calls. No embedding vectors were regenerated during finalization.
-|
