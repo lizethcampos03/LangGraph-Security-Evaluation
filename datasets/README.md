@@ -7,9 +7,6 @@ SecurityEval-based finalized calibration dataset:
 
 Directory: calibration_dataset/
 
-Authoritative release manifest:
-calibration_dataset/final_release_manifest.json
-
 ## Held-out Dataset
 
 MoreFixes-based finalized held-out dataset:
@@ -19,9 +16,6 @@ The dataset contains 30 pairs each in Python,
 Go, and TypeScript.
 
 Directory: held_out_dataset/
-
-Authoritative inventory:
-held_out_dataset/manifests/active_inventory_90.json
 
 These datasets are retained for private research review.
 Historical manifests are preserved for provenance and
