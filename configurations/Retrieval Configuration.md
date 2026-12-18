@@ -30,3 +30,4 @@ The detector receives the compact CWE knowledge records for the ≤30 candidate 
 | Historical retrieval reproduction | saved mechanism embeddings, source embeddings, index | `experiments/01_retrieval_ablations/recovered/`, `source code/assets/external/` |
 | Final integrated workflow | index + catalog (hash-checked at start-up), compact knowledge | `source code/assets/` (override with `LGV_EMBEDDING_INDEX`, `LGV_CWE_CATALOG`) |
 Query embeddings for new code require OpenAI API calls. No embedding vectors were regenerated during finalization.
+|
