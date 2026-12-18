@@ -67,10 +67,3 @@ Report repair statuses: `VALIDATED`, `NOT_GENERATED`, `UNVALIDATED_NO_APPLICABLE
 - The scope CWE is recorded in the report but is never sent to a model (`registry.py:72`); only sanitized observations are (`validation/observations.py`, which also scrubs
   CWE identifiers, pair identifiers and label words).
 
-## Historical benchmark-informed validation vs operational validation
-Historical feedback experiments selected cases and (for V4 round 2) routed using benchmark labels, with tests written knowing the target CWE.
-The integrated `operational` mode selects suites by source/context hash and decides retries from test outcomes only, but the **suites themselves are benchmark-informed**
-and exist only for the 129 qualified benchmark sources. The integration is a proof of concept, not a validator for unseen code, and has not been evaluated for detection or repair effectiveness.
-
-## Out of scope
-The discontinued chain (multi-vulnerability) extension is not part of the supported architecture.
