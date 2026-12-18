@@ -1,8 +1,5 @@
 # Experimental Configuration
 
-Authority: final manuscript (`results/manuscript_reference/`, PDF SHA-256 `5dd800d42bf08ef9b041fb9c3354622afdef263bbe0742d07c25d35ae08800af`) reconciled with the approved artifact inventory
-(`repository_finalization/preflight/selected_artifacts.json`). Per-experiment details are in `experiments/*/README.md`.
-
 ## Datasets and cohorts
 | Name | Definition |
 |---|---|
