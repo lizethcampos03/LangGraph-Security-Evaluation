@@ -17,9 +17,9 @@ Retrieval R0–R4 (Table 1); detection A0–A3 and model selection; repair R0–
 repeatability (106 × 5 = 530 attempts); runtime/cost (same attempts); held-out detection (initial, after feedback, explanation-aware); held-out repair; comparative evaluation.
 
 ## Scoring policies
-- **Structured (S0, primary)**: a vulnerable variant is TP when the exact target CWE is among the reported findings, irrespective of unrelated findings or overall classification; its target-remediated counterpart is TN unless the target CWE is reported (FP).
+- **Structured**: a vulnerable variant is TP when the exact target CWE is among the reported findings, irrespective of unrelated findings or overall classification; its target-remediated counterpart is TN unless the target CWE is reported (FP).
   Accuracy uses all attempted variants with unresolved counted unsuccessful; precision, recall, F1 and FPR use resolved predictions.
-- **Explanation-aware (S1/S2, post-hoc secondary)**: also accepts affirmative target recognition outside structured findings; includes recorded manual classifications (S2 adds 3 accepted cases). Does not replace the primary metric.
+- **Explanation-aware**: also accepts affirmative target recognition outside structured findings; includes recorded manual classifications (S2 adds 3 accepted cases). Does not replace the primary metric.
 - **Repair**: syntax, security and functionality tests are recorded separately; **joint success** requires all three. Security-only passes (e.g. 38/42) are not joint success. Unqualified or inconclusive cases are not counted as success.
 - **Comparative repair significance**: exact McNemar over conclusive discordant pairs (PASS vs CONTRADICTORY): initial p = 0.289; final p = 0.0039 (all-discordant sensitivity: 0.549 and 0.039).
 
