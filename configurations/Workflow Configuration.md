@@ -1,9 +1,5 @@
 # Workflow Configuration (frozen final integrated implementation)
 
-Identity: `source code/` is byte-identical to the 706 tracked files of Git tag `final-langgraph-workflow-complete-validation-system`
-(commit `dd67ec5383384acaa28044f61c60841f43df3f81`), verified during finalization (706/706 files identical; bundle `source code/langgraph_workflow.bundle`
-verifies and records complete history). Behavior below was read from the source, not inferred from the manuscript figure.
-
 The manuscript's Figure 1 (`results/paper_results/figures/Figure1_manuscript_extracted.png`) is a **conceptual** diagram (8 stages with two
 decision diamonds). The implemented graph has the nodes below; differences are noted explicitly.
 
