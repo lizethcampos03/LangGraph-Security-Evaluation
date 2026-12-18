@@ -4,7 +4,6 @@ The manuscript's Figure 1 (`results/paper_results/figures/Figure1_manuscript_ext
 decision diamonds). The implemented graph has the nodes below; differences are noted explicitly.
 
 ## Graph (LangGraph `StateGraph`, state `{data: dict}`)
-Defined in `source code/workflow/multilingual_workflow.py:138-162` (`Runtime.graph`) and `source code/workflow/validation/nodes.py:12-105` (`wire`).
 Every node is wrapped by `node()` (`multilingual_workflow.py:143-146`), which merges the returned dict into `data` and appends `{stage, seconds}` to `data['trace']`.
 
 | # | Node | Responsibility | Source |
